@@ -2,7 +2,7 @@
 
 1.12.2026 · владелец `cto-r4d-game-art-01`, thread `01a1f078-de58-7260-bf06-1452b1dcb5e4`, текущий turn `01a2326e-3d2c-7d81-afa8-c887bafead0c`.
 
-**SOURCE_CHECKPOINT_PASS / ART_PAIR_IN_PROGRESS.** ДотМакса передал прямой старт Max (`Sentinel_21dd084518c48191a548eeb5d3e7c66b`) после принятия первого пилота (`Sentinel_d2d5d8ac49b08191ba525c0c48a9d7aa`). Полностью прочитана точная карточка [HO-TECH-PILOT-02 rev1](../../../orders/art-2d/HO-TECH-PILOT-02.md), commit `7a04fd72a87a1fab7e1ed8995800c1add8a78f43`, blob `944daa9fd230c9ef2e34cd1f0f00f3a0df917a03`. Current main совпал с этим blob после безопасного fast-forward до14890dcf; чужие dirty-файлы не сбрасывались. Повторный owner GO не требуется.
+**FIRST_PAIR_V003_DELIVERED / COMMON_FINAL_AND_VISIBLE_MASKS_IN_PROGRESS.** ДотМакса передал прямой старт Max (`Sentinel_21dd084518c48191a548eeb5d3e7c66b`) после принятия первого пилота (`Sentinel_d2d5d8ac49b08191ba525c0c48a9d7aa`). Полностью прочитана точная карточка [HO-TECH-PILOT-02 rev1](../../../orders/art-2d/HO-TECH-PILOT-02.md), commit `7a04fd72a87a1fab7e1ed8995800c1add8a78f43`, blob `944daa9fd230c9ef2e34cd1f0f00f3a0df917a03`. Current main совпал с этим blob после безопасного fast-forward до14890dcf; чужие dirty-файлы не сбрасывались. Повторный owner GO не требуется.
 
 ## План и роли
 
@@ -31,6 +31,14 @@ Builder фактически написал отдельные app.js/index.html
 Artist через native turn подтвердил профиль, проверил hash C2, реально открыл оригинал/предметные увеличения и подготовил редактируемый crop. Два фактических встроенных imageGeneration завершены16:53:35/16:54:14UTC; raw сохранены как art/v001/call01_A_removed_raw.png и call02_B_removed_raw.png в K. Факт **2 встроенных вызова HO-TP-02**, новых платных API нет. Результат реконструкции ещё не принят и два порядка/новые маски не проверены. Точный дальнейший счёт и сборку фиксирует Artist; прогноз первой пары45–90мин от допуска остаётся низкой уверенности.
 
 В main вошла и полностью прочитана координатная rev2, точный [continuity](work/CARD_REV2_CONTINUITY.md): blob5563a9f8e131b2e4825aea138f4bcafec61dcb42 в cf834d5129cd3debe048ece9a8f6e9844095ef9b. Предмет/разрешения не менялись; согласованная история опубликована вbb04e6b0 после обычного merge конкурирующих документальных изменений, без force/reset/stash. Исходное поручение/сверки rev1 сохранены как provenance.
+
+## Точная первая art-пара — 17:01 UTC
+
+Artist turn01a2327e завершён17:01:21UTC: [ARTIST_REPORT](art/ARTIST_REPORT.md), выбранная **v003**, [точный manifest](art/first_pair_manifest_v001.json), SHA9f5a3828e2493c402b692559f389b4d8592d73566c79e4027253a8200cba7597. Факт2 встроенных вызова и15мин21с wall/примерно14–16мин active по автору, не биллинг. A-removed0b79d92b, B-removed4b9746e1; оба1672×941. CTO подтвердил370/970 изменённых пикселей и0 за ROI, открыл сравнения/адресные края/полный кадр. [Предметное решение CTO](qa/CTO_PAIR_REVIEW.md): подготовку продолжить, **ART PARTIAL**, стык скрытой реконструкции не объявлять доказанно правильным.
+
+Вначале CTO преждевременно зафиксировал ранний v001 до завершённого handoff. [Ранний вход отозван](qa/FIRST_PAIR_VISUAL_QA.md), QA остановлен; наблюдения не текущий verdict. После actual handoff точные копии v003+SHA сохранены в K/qa/first-pair-inputs-v003. Существующий Visual QA реально продолжен новым turn **01a23290-fd97-7290-a1d6-67959ad807d3**, [адресная выдача](work/CURRENT_PAIR_VISUAL_QA_TASK.md), без чтения мнения автора/CTO до собственного вывода.
+
+Существующий Artist продолжен безопасным native маршрутом, actual turn **01a23291-2271-7b00-bf7b-8fa58e1f537a**, process/resume.config0 сохранены: [общий финал и видимые маски](work/FINAL_ART_PREPARATION_TASK.md). Следующий один адресный edit both_removed, затем полный manifest и доказанная новая видимая B после A. Это не новая квота; другие способы/коррекции требуют диагноза по факту. Builder HOLD, параллельны только Artist и ранний самостоятельный Visual QA. После полного пакета — интеграция, отдельные итоговые Technical/Visual QA, без публикации/следующего теста.
 
 ## Среда и ориентир
 

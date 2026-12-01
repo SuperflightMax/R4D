@@ -2,7 +2,7 @@
 
 ## Hidden Object — HO-TP-02: предметная сверка завершена, работа передана, 1 декабря 2026
 
-**SOURCE_CHECKPOINT_PASS / ART_PAIR_IN_PROGRESS.** Прямой подписанный старт ДотМакса продолжает согласованную работу после принятого HO-TP-01. Единственная карточка: [HO-TECH-PILOT-02 rev1](../orders/art-2d/HO-TECH-PILOT-02.md), commit `7a04fd72a87a1fab7e1ed8995800c1add8a78f43`, blob `944daa9fd230c9ef2e34cd1f0f00f3a0df917a03`. Повторного owner gate нет. Это один срез той же корзины C2, две зависимо перекрывающиеся булочки; не весь уровень.
+**FIRST_PAIR_V003_DELIVERED / COMMON_FINAL_PREPARATION.** Прямой подписанный старт ДотМакса продолжает согласованную работу после принятого HO-TP-01. Единственная карточка: [HO-TECH-PILOT-02 rev1](../orders/art-2d/HO-TECH-PILOT-02.md), commit `7a04fd72a87a1fab7e1ed8995800c1add8a78f43`, blob `944daa9fd230c9ef2e34cd1f0f00f3a0df917a03`. Повторного owner gate нет. Это один срез той же корзины C2, две зависимо перекрывающиеся булочки; не весь уровень.
 
 [Две предметные сверки и допуск](../experiments/hidden-object/HO-TP-02/preflight/ADMISSION.md) подтвердили реальную связь A→B. Уточнены смещённые примерные координаты карточки без смены предметов/места; плетёный борт неподвижен, L1 не доказана. Существующие Artist и Builder получили адресную работу и фактические turns: Artist `01a2327e-16f5-71c3-a547-4e96eec1f0c9`, Builder `01a2327d-e8b1-7e52-b0dd-2d49df233fae`. Visual QA preflight завершён и HOLD до нового результата; Technical QA отдельно ведёт CTO, не автор арта/кода.
 
