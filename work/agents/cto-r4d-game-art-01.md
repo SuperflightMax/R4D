@@ -1,5 +1,17 @@
 # cto-r4d-game-art-01
 
+Текущий turn `01a2326e-3d2c-7d81-afa8-c887bafead0c`: фактически проверено **gpt-6.1-sol / max / D:\dev\R4D**. 1 декабря 2026.
+
+**HO-TP-02 / SUBJECT_PREFLIGHT_CONFIRMED / ARTIST_AND_BUILDER_STARTED.** Прямой старт Max через ДотМакса, exact rev1 `7a04fd72a87a1fab7e1ed8995800c1add8a78f43`, blob944daa9f. CTO и независимый Visual QA совпали по реальному малому A→B в той же корзине, уточнили адреса A≈841,649/B≈803,638; неподвижный борт сохраняется, L1 не заявлена. [Допуск](../../experiments/hidden-object/HO-TP-02/preflight/ADMISSION.md).
+
+Существующий Artist01a1f0a7-ccf2-7203-ab44-1b9ec4edb5c5 получил производственный START через прежний безопасный native маршрут, turn01a2327e-16f5-71c3-a547-4e96eec1f0c9; bundled31fb, process/resume project_doc_max_bytes0, модель/effort/cwd сохранены. Builder01a1f42b-3411-7c02-97aa-6d3a1da69a15 реально запущен, turn01a2327d-e8b1-7e52-b0dd-2d49df233fae. Первые контрольные файлы ожидаются, ACK не выдаётся за изготовление. Visual preflight01a23271 завершён, QA HOLD. Только2 содержательных потока, CTO отдельно Technical QA без авторства продуктового кода/арта.
+
+[STATE](../../experiments/hidden-object/HO-TP-02/STATE.md) / [JOURNAL](../../experiments/hidden-object/HO-TP-02/JOURNAL.md). Первый art-checkpoint45–90мин после допуска, прогноз низкой уверенности; без переноса8/20, новых людей/бюджетов/доступов/установок/деплоя. Принятый HO-TP-01 заморожен, другие очереди закрыты. Новый ownerGO не нужен.
+
+## Исторические checkpoint до поступления HO-TP-02
+
+Следующие записи о NEXT_EXACT_CARD_PENDING и bounded planning относятся к предыдущему состоянию и не отменяют текущий узкий START выше.
+
 Отдельный постоянный CTO R4D Game Art; thread `01a1f078-de58-7260-bf06-1452b1dcb5e4`. Текущий ход `01a1f52e-271c-7e22-99d4-d8a4f457b973`: фактически подтверждены **gpt-6.1-sol / max / D:\dev\R4D**.
 
 **MAX_ART_ACCEPTED / LEARNING_HANDOFF_DELIVERED / NEXT_EXACT_CARD_PENDING.** Прямое решение ДотМакса Sentinel_d2d5d8ac49b08191ba525c0c48a9d7aa: Макс просмотрел опубликованный exactv004/artv002, серьёзных артефактов не увидел, художественно принял и разрешил продолжение. MAX_ACCEPTANCE.md отдельно фиксирует owner art acceptance; LEARNING_HANDOFF.md редакция1 содержит знания и границы для текущего R4D Architect. Дот передаёт ему решение сам, нового поручения от CTO нет. Frozen releaseebc20613baa280816f95121f08d3bec5b04e55af и его байты/историческийPARTIAL не менять и не пересматривать. Сейчас только bounded planning; exact следующая каноническая карточка не подтверждена. При её поступлении сверить с уже данным GO, не создавать новый owner gate автоматически; существенное расширение проверить. Без полного уровня, ART-UI/FX, найма, расходов, изменения публикации и обращений к Славе.
