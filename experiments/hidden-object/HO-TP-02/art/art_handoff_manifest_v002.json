@@ -1,0 +1,945 @@
+{
+  "schema": "r4d-ho-tp-02-art-handoff-v002",
+  "pilot": "HO-TP-02 rev2",
+  "date": "2026-12-01",
+  "staff_id": "concept-artist-r4d-ho01-f-01",
+  "status": "PACKAGE_COMPLETE_ART_PARTIAL_HOLD_CTO",
+  "normative_card": {
+    "commit": "cf834d5129cd3debe048ece9a8f6e9844095ef9b",
+    "path": "orders/art-2d/HO-TECH-PILOT-02.md",
+    "blob": "5563a9f8e131b2e4825aea138f4bcafec61dcb42",
+    "read_fully": true
+  },
+  "addressed_documents": [
+    {
+      "path": "D:\\dev\\R4D\\experiments\\hidden-object\\HO-TP-02\\work\\FINAL_ART_PREPARATION_TASK.md",
+      "bytes": 6306,
+      "sha256": "a110161caf64ecb92a5e7fb21c6600b33ee66ae496a5d131de5a19750ea2ae9d"
+    },
+    {
+      "path": "D:\\dev\\R4D\\experiments\\hidden-object\\HO-TP-02\\work\\CARD_REV2_CONTINUITY.md",
+      "bytes": 2135,
+      "sha256": "43c319ade869bf2ece44d73858dfe50663379488fdf439c09c69b05c9428a5f5"
+    },
+    {
+      "path": "D:\\dev\\R4D\\experiments\\hidden-object\\HO-TP-02\\qa\\CTO_PAIR_REVIEW.md",
+      "bytes": 4837,
+      "sha256": "1f1fddd161cef84ce8630625b1d907506bf70dcad7a2f61d176810c182b06bde"
+    },
+    {
+      "path": "D:\\dev\\R4D\\experiments\\hidden-object\\HO-TP-02\\runtime\\ART_CONTRACT.md",
+      "bytes": 5966,
+      "sha256": "b0caa1ebbcf55b03282f35118ae9ff848b5cbb0d5acf1a52d584863e175d8961"
+    }
+  ],
+  "config_observed": {
+    "model": "gpt-6.1-sol",
+    "reasoning": "xhigh",
+    "cwd": "D:\\dev\\R4D",
+    "host": "local WIN-36E9FF9EJM0",
+    "process_project_doc_max_bytes": 0,
+    "resume_project_doc_max_bytes": "not separately exposed; confirmed by CTO",
+    "project_AGENTS_or_S_read": false
+  },
+  "source": {
+    "path": "K:\\Agents\\R4D\\Review\\HO-AF-01\\C-ship-bakery\\HO-AF-01_C_selected-master_from-C2-correction01_20261119T085657Z.png",
+    "bytes": 3143145,
+    "sha256": "f6f96897290470778067ae15cba408418673f7578c38195736bee60fb822a65e",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "origin": [
+      0,
+      0
+    ]
+  },
+  "coordinate_system": {
+    "native_size": [
+      1672,
+      941
+    ],
+    "origin": [
+      0,
+      0
+    ],
+    "axes": "x right / y down",
+    "roi_xywh": [
+      650,
+      560,
+      330,
+      255
+    ],
+    "roi_xyxy_half_open": [
+      650,
+      560,
+      980,
+      815
+    ],
+    "box_convention": "half-open x0,y0,x1,y1"
+  },
+  "selected_versions": {
+    "both": "exact C2 original",
+    "intermediates": "frozen v003",
+    "visible_hit_masks": "v005",
+    "common_final": "v006",
+    "handoff_manifest": "v002"
+  },
+  "states": {
+    "both": {
+      "image": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-AF-01\\C-ship-bakery\\HO-AF-01_C_selected-master_from-C2-correction01_20261119T085657Z.png",
+        "bytes": 3143145,
+        "sha256": "f6f96897290470778067ae15cba408418673f7578c38195736bee60fb822a65e",
+        "size": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "origin": [
+          0,
+          0
+        ]
+      },
+      "visible_hit_masks": {
+        "A": {
+          "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v005\\hit_both_A_L_v005.png",
+          "bytes": 1699,
+          "sha256": "6177d5a897e4ede1f136a25e81d245c1fbb3fc482c02bafd4b7149087a1b78a9",
+          "size": [
+            1672,
+            941
+          ],
+          "mode": "L",
+          "origin": [
+            0,
+            0
+          ],
+          "on_pixels": 263,
+          "read": "L>=128; NOT PNG alpha",
+          "bbox_xyxy": [
+            825,
+            641,
+            858,
+            653
+          ]
+        },
+        "B": {
+          "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v005\\hit_both_B_L_v005.png",
+          "bytes": 1744,
+          "sha256": "98123d0b982d17996ddcc209f2d29084fecaf5b0e701dbdc76439ed4af397245",
+          "size": [
+            1672,
+            941
+          ],
+          "mode": "L",
+          "origin": [
+            0,
+            0
+          ],
+          "on_pixels": 698,
+          "read": "L>=128; NOT PNG alpha",
+          "bbox_xyxy": [
+            781,
+            630,
+            829,
+            650
+          ]
+        }
+      },
+      "present_objects": [
+        "A",
+        "B"
+      ],
+      "changed_vs_source": 0,
+      "outside_roi": 0,
+      "bbox_xyxy": null
+    },
+    "a_removed": {
+      "image": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v003\\state_A_removed_v003.png",
+        "bytes": 3020709,
+        "sha256": "0b79d92ba0326cee17806bda48153107e88b6edacaaded4433aa2b9d93e82bd8",
+        "size": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "origin": [
+          0,
+          0
+        ]
+      },
+      "visible_hit_masks": {
+        "A": null,
+        "B": {
+          "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v005\\hit_a_removed_B_L_v005.png",
+          "bytes": 1767,
+          "sha256": "eae61dbc411a07a0cd2060ea4cf0126fb80ad445b7e13102356462da116f5da4",
+          "size": [
+            1672,
+            941
+          ],
+          "mode": "L",
+          "origin": [
+            0,
+            0
+          ],
+          "on_pixels": 718,
+          "read": "L>=128; NOT PNG alpha",
+          "bbox_xyxy": [
+            781,
+            630,
+            830,
+            651
+          ]
+        }
+      },
+      "present_objects": [
+        "B"
+      ],
+      "changed_vs_source": 370,
+      "outside_roi": 0,
+      "bbox_xyxy": [
+        823,
+        640,
+        860,
+        654
+      ]
+    },
+    "b_removed": {
+      "image": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v003\\state_B_removed_v003.png",
+        "bytes": 3020738,
+        "sha256": "4b9746e1209601d0d57350872c6a0072bc25eec5f9cd3ed50bc0988f93714e3d",
+        "size": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "origin": [
+          0,
+          0
+        ]
+      },
+      "visible_hit_masks": {
+        "A": {
+          "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v005\\hit_b_removed_A_L_v005.png",
+          "bytes": 1699,
+          "sha256": "6177d5a897e4ede1f136a25e81d245c1fbb3fc482c02bafd4b7149087a1b78a9",
+          "size": [
+            1672,
+            941
+          ],
+          "mode": "L",
+          "origin": [
+            0,
+            0
+          ],
+          "on_pixels": 263,
+          "read": "L>=128; NOT PNG alpha",
+          "bbox_xyxy": [
+            825,
+            641,
+            858,
+            653
+          ]
+        },
+        "B": null
+      },
+      "present_objects": [
+        "A"
+      ],
+      "changed_vs_source": 970,
+      "outside_roi": 0,
+      "bbox_xyxy": [
+        778,
+        628,
+        834,
+        653
+      ]
+    },
+    "both_removed": {
+      "image": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v006\\state_both_removed_v006.png",
+        "bytes": 3020488,
+        "sha256": "fa8ba80cb24b5d6d6b8a1c846fa7f8e5502beabe9687c02d5b0c1ee81f7ca5ca",
+        "size": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "origin": [
+          0,
+          0
+        ]
+      },
+      "visible_hit_masks": {
+        "A": null,
+        "B": null
+      },
+      "present_objects": [],
+      "changed_vs_source": 1340,
+      "outside_roi": 0,
+      "bbox_xyxy": [
+        778,
+        628,
+        860,
+        654
+      ]
+    }
+  },
+  "actions": {
+    "both": {
+      "A": "a_removed",
+      "B": "b_removed"
+    },
+    "a_removed": {
+      "B": "both_removed"
+    },
+    "b_removed": {
+      "A": "both_removed"
+    },
+    "both_removed": {}
+  },
+  "reset_destination": "both",
+  "absent_object_pickup": "no transition; no respawn",
+  "transitions": [
+    {
+      "from": "both",
+      "to": "a_removed",
+      "pickup": "A",
+      "changed_pixels": 370,
+      "bbox_xyxy": [
+        823,
+        640,
+        860,
+        654
+      ],
+      "changed_mask": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v006\\transition_both_to_a_removed_changed_L_v006.png",
+        "bytes": 1703,
+        "sha256": "375cbdb591bf1f1e6e982f891394c7e1108383103d2744ba9faa7085d44ee0f6",
+        "size": [
+          1672,
+          941
+        ],
+        "mode": "L",
+        "origin": [
+          0,
+          0
+        ]
+      },
+      "origin": [
+        0,
+        0
+      ],
+      "duration_hint_ms": 200,
+      "method": "blend only actual RGB difference support from source state to exact destination state; outside mask source pixels unchanged",
+      "source_state": "both",
+      "destination_state": "a_removed",
+      "destination_image_sha256": "0b79d92ba0326cee17806bda48153107e88b6edacaaded4433aa2b9d93e82bd8",
+      "support_definition": "1 iff any RGB channel differs between exact source/destination images; no expanded rectangle"
+    },
+    {
+      "from": "both",
+      "to": "b_removed",
+      "pickup": "B",
+      "changed_pixels": 970,
+      "bbox_xyxy": [
+        778,
+        628,
+        834,
+        653
+      ],
+      "changed_mask": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v006\\transition_both_to_b_removed_changed_L_v006.png",
+        "bytes": 1773,
+        "sha256": "adb038393976152030f96de76b4bf1667653b8d536442b8db180143532846527",
+        "size": [
+          1672,
+          941
+        ],
+        "mode": "L",
+        "origin": [
+          0,
+          0
+        ]
+      },
+      "origin": [
+        0,
+        0
+      ],
+      "duration_hint_ms": 200,
+      "method": "blend only actual RGB difference support from source state to exact destination state; outside mask source pixels unchanged",
+      "source_state": "both",
+      "destination_state": "b_removed",
+      "destination_image_sha256": "4b9746e1209601d0d57350872c6a0072bc25eec5f9cd3ed50bc0988f93714e3d",
+      "support_definition": "1 iff any RGB channel differs between exact source/destination images; no expanded rectangle"
+    },
+    {
+      "from": "a_removed",
+      "to": "both_removed",
+      "pickup": "B",
+      "changed_pixels": 1102,
+      "bbox_xyxy": [
+        778,
+        628,
+        836,
+        653
+      ],
+      "changed_mask": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v006\\transition_a_removed_to_both_removed_changed_L_v006.png",
+        "bytes": 1770,
+        "sha256": "2c978fda0436ec9bb7fe60866b723052a624f69e33591f2551d3e8591aa975a8",
+        "size": [
+          1672,
+          941
+        ],
+        "mode": "L",
+        "origin": [
+          0,
+          0
+        ]
+      },
+      "origin": [
+        0,
+        0
+      ],
+      "duration_hint_ms": 200,
+      "method": "blend only actual RGB difference support from source state to exact destination state; outside mask source pixels unchanged",
+      "source_state": "a_removed",
+      "destination_state": "both_removed",
+      "destination_image_sha256": "fa8ba80cb24b5d6d6b8a1c846fa7f8e5502beabe9687c02d5b0c1ee81f7ca5ca",
+      "support_definition": "1 iff any RGB channel differs between exact source/destination images; no expanded rectangle"
+    },
+    {
+      "from": "b_removed",
+      "to": "both_removed",
+      "pickup": "A",
+      "changed_pixels": 370,
+      "bbox_xyxy": [
+        823,
+        640,
+        860,
+        654
+      ],
+      "changed_mask": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v006\\transition_b_removed_to_both_removed_changed_L_v006.png",
+        "bytes": 1703,
+        "sha256": "375cbdb591bf1f1e6e982f891394c7e1108383103d2744ba9faa7085d44ee0f6",
+        "size": [
+          1672,
+          941
+        ],
+        "mode": "L",
+        "origin": [
+          0,
+          0
+        ]
+      },
+      "origin": [
+        0,
+        0
+      ],
+      "duration_hint_ms": 200,
+      "method": "blend only actual RGB difference support from source state to exact destination state; outside mask source pixels unchanged",
+      "source_state": "b_removed",
+      "destination_state": "both_removed",
+      "destination_image_sha256": "fa8ba80cb24b5d6d6b8a1c846fa7f8e5502beabe9687c02d5b0c1ee81f7ca5ca",
+      "support_definition": "1 iff any RGB channel differs between exact source/destination images; no expanded rectangle"
+    }
+  ],
+  "common_final": {
+    "state": "both_removed",
+    "image": {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v006\\state_both_removed_v006.png",
+      "bytes": 3020488,
+      "sha256": "fa8ba80cb24b5d6d6b8a1c846fa7f8e5502beabe9687c02d5b0c1ee81f7ca5ca",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "shared_by_paths": [
+      [
+        "both",
+        "a_removed",
+        "both_removed"
+      ],
+      [
+        "both",
+        "b_removed",
+        "both_removed"
+      ]
+    ],
+    "asset_graph_endpoint_identity": true,
+    "runtime_orders_tested": false
+  },
+  "hit_mask_semantics": {
+    "format": "PNG mode L, binary 0/255",
+    "threshold": 128,
+    "read_channel": "luminance L, not PNG alpha",
+    "absent_object_mask": null,
+    "object_only": true,
+    "antialiased_boundary_exclusion_approx_native_px": 1,
+    "not_replacement_alphas": true,
+    "manual_source_and_state_raster_tracing": {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v005\\visible_hit_geometry_v005.json",
+      "bytes": 3864,
+      "sha256": "e7416f8b237971b936322ad333170f5756a11849f49b485d61903761b3a5f032"
+    }
+  },
+  "B_reveal": {
+    "newly_visible_mask": {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v005\\B_newly_visible_only_L_v005.png",
+      "bytes": 1642,
+      "sha256": "8d77293eab293f0b5576e05206d7837250347a582d7660c45850582971a42d9a",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "L",
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "pixels": 20,
+    "bbox_xyxy": [
+      826,
+      644,
+      830,
+      651
+    ],
+    "description": "irregular visible orange bread edge in a_removed v003; dark basket excluded; all new mask pixels originally lie in A hit core",
+    "initial_B_core_unchanged": true,
+    "control_xy": [
+      828,
+      647
+    ],
+    "initial_at_control": "A=true; B=false",
+    "after_A_at_control": "A=null; B=true",
+    "after_B_at_control": "A=true; B=null",
+    "hidden_shape_status": "generated plausible reconstruction, not source truth"
+  },
+  "native_controls": {
+    "A_core": {
+      "xy": [
+        841,
+        649
+      ],
+      "both_A": true,
+      "both_B": false,
+      "a_removed_B": false,
+      "b_removed_A": true
+    },
+    "B_core": {
+      "xy": [
+        803,
+        638
+      ],
+      "both_A": false,
+      "both_B": true,
+      "a_removed_B": true,
+      "b_removed_A": false
+    },
+    "new_B": {
+      "xy": [
+        828,
+        647
+      ],
+      "both_A": true,
+      "both_B": false,
+      "a_removed_B": true,
+      "b_removed_A": true
+    },
+    "front_rim": {
+      "xy": [
+        844,
+        656
+      ],
+      "both_A": false,
+      "both_B": false,
+      "a_removed_B": false,
+      "b_removed_A": false
+    },
+    "basket_floor_after_A": {
+      "xy": [
+        837,
+        648
+      ],
+      "both_A": true,
+      "both_B": false,
+      "a_removed_B": false,
+      "b_removed_A": true
+    },
+    "right_fixed_bun": {
+      "xy": [
+        883,
+        641
+      ],
+      "both_A": false,
+      "both_B": false,
+      "a_removed_B": false,
+      "b_removed_A": false
+    }
+  },
+  "final_reconstruction": {
+    "method": "b_removed v003 outside former A; a_removed v003 known visible basket inside former A; registered call03 raw on newly exposed B bread plus the original mixed upper junction (left of x836, 2px blend); preserve the already visible right basket floor. Shared single final PNG for both orders.",
+    "call03_native_patch": {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v006\\revealed_B_restoration_patch_native_v006.png",
+      "bytes": 43384,
+      "sha256": "28c592b800b53aa94ee78a4502dc5b1384a1a0580bdbac6cdb0ba185c30bd67e",
+      "size": [
+        162,
+        108
+      ],
+      "mode": "RGBA",
+      "origin": [
+        755,
+        595
+      ]
+    },
+    "call03_composite_alpha": {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v006\\revealed_B_restoration_alpha_native_v006.png",
+      "bytes": 150,
+      "sha256": "28b41279483c0658101496998743c91ac1cea74688e5ea810608625ca1880eb0",
+      "size": [
+        162,
+        108
+      ],
+      "mode": "L",
+      "origin": [
+        755,
+        595
+      ]
+    },
+    "alpha_is_not_hit_mask": true,
+    "new_raw_support_pixels": 132,
+    "already_visible_basket_pixels_retained_in_former_A": 238,
+    "registration": {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v004\\final_assembly_metrics_v004.json",
+      "bytes": 3562,
+      "sha256": "5cc1d6eb159f219353679550aa949fa0e15124f4ba63cdf0b5a9a7ece81b9cb3"
+    },
+    "final_assembly_metrics": {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v006\\final_assembly_metrics_v006.json",
+      "bytes": 3646,
+      "sha256": "6ce93d96ffd7d1cc09ab420e50ad9b1ce040deb7cb1d72a5ddc44e97efedfd8e"
+    },
+    "artistic_pixels_source": "built-in ImageGen raws only; code performs crop/registration/masks/compositing"
+  },
+  "raw_outputs": [
+    {
+      "call": 1,
+      "raw": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v001\\call01_A_removed_raw.png",
+        "bytes": 2139064,
+        "sha256": "d464ff99b2b52132650a555395703d1e1bd9e93750e11b007ce7d5e1f61cb9d1",
+        "size": [
+          1536,
+          1024
+        ],
+        "mode": "RGB"
+      },
+      "exact_request": {
+        "path": "D:\\dev\\R4D\\experiments\\hidden-object\\HO-TP-02\\art\\prompts_pair_v001.json",
+        "bytes": 4769,
+        "sha256": "6a55269e5c57759c5542f8f09431debb6dd253425f833276e7a337270ff915a8"
+      },
+      "actual_log": {
+        "path": "D:\\dev\\R4D\\experiments\\hidden-object\\HO-TP-02\\art\\calls_v001.json",
+        "bytes": 7292,
+        "sha256": "4077d828508dc895c63b1596b30260a771d78f8e230f728fa7074340028da80e"
+      }
+    },
+    {
+      "call": 2,
+      "raw": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v001\\call02_B_removed_raw.png",
+        "bytes": 2312290,
+        "sha256": "ec7cdf22c562502c4262f861f35c655b600ce50ac8f65d069eb371ed778525fb",
+        "size": [
+          1536,
+          1024
+        ],
+        "mode": "RGB"
+      },
+      "exact_request": {
+        "path": "D:\\dev\\R4D\\experiments\\hidden-object\\HO-TP-02\\art\\prompts_pair_v001.json",
+        "bytes": 4769,
+        "sha256": "6a55269e5c57759c5542f8f09431debb6dd253425f833276e7a337270ff915a8"
+      },
+      "actual_log": {
+        "path": "D:\\dev\\R4D\\experiments\\hidden-object\\HO-TP-02\\art\\calls_v001.json",
+        "bytes": 7292,
+        "sha256": "4077d828508dc895c63b1596b30260a771d78f8e230f728fa7074340028da80e"
+      }
+    },
+    {
+      "call": 3,
+      "raw": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v004\\call03_both_removed_raw.png",
+        "bytes": 2134741,
+        "sha256": "9da04b5f2b38b27f48e803f5dd40eb93d42ae83d170e6ef327ed1faa136e814f",
+        "size": [
+          1536,
+          1024
+        ],
+        "mode": "RGB"
+      },
+      "exact_request": {
+        "path": "D:\\dev\\R4D\\experiments\\hidden-object\\HO-TP-02\\art\\prompt_final_call03_v002.json",
+        "bytes": 1876,
+        "sha256": "43a89d0aa1758bc7a40cbbbc5896348b965d089b3f652237dae0c136441d3008"
+      },
+      "actual_log": {
+        "path": "D:\\dev\\R4D\\experiments\\hidden-object\\HO-TP-02\\art\\call03_actual_v002.json",
+        "bytes": 2790,
+        "sha256": "0f23b33dae6a4f78157727df45649ef9d0b644491801aaa95ee51af5a93e1725"
+      }
+    }
+  ],
+  "edit_inputs": [
+    {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v001\\pair_original_native_v001.png",
+      "bytes": 37423,
+      "sha256": "4203efb6f1de2b8beffc3bab76432d44e229c1b913f3bee702e4b95c000aed47",
+      "size": [
+        162,
+        108
+      ],
+      "mode": "RGB",
+      "origin": [
+        755,
+        595
+      ]
+    },
+    {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v004\\both_removed_edit_target_native_v004.png",
+      "bytes": 37335,
+      "sha256": "f0c746262107a251097fff132f0511c430d94f83f5fdc7fc7d4eeeca77b1cb99",
+      "size": [
+        162,
+        108
+      ],
+      "mode": "RGB",
+      "origin": [
+        755,
+        595
+      ]
+    },
+    {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v004\\both_removed_edit_target_6x_v004.png",
+      "bytes": 568818,
+      "sha256": "b1c779f15c62120ca4723b6b7210a5173f55b52f305694fea2c16ae5387a17dd",
+      "size": [
+        972,
+        648
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v004\\A_removal_location_guide_6x_v004.png",
+      "bytes": 978,
+      "sha256": "aa7dcbd45221e0b8b40fe67e9bef6a291d3320bb276722d8d726850b0dccbb6f",
+      "size": [
+        972,
+        648
+      ],
+      "mode": "L"
+    }
+  ],
+  "comparisons": [
+    {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v006\\four_states_comparison_3x_v006.png",
+      "bytes": 126746,
+      "sha256": "846bebdd1e65ff46d7960382efc307857bd8f667d7dc6012615839178f63e700",
+      "size": [
+        972,
+        700
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v006\\four_states_edges_12x_v006.png",
+      "bytes": 66313,
+      "sha256": "61ab5556b04092c6f0aba4a6083b423649c15e84169a32084ba0c9143ac8f631",
+      "size": [
+        1020,
+        1736
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v006\\A_initial_and_after_B_hit_comparison_v006.png",
+      "bytes": 125569,
+      "sha256": "1947bca498b649a48a7b23868a44ceb406bb6b94681497f9034a3ff7fd6ec4eb",
+      "size": [
+        972,
+        700
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v005\\B_initial_after_A_new_fragment_comparison_v005.png",
+      "bytes": 190054,
+      "sha256": "026768c495c47b89006e842e183c1a249f94c1661189288db14dfddf280dc153",
+      "size": [
+        972,
+        1050
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v005\\B_reveal_real_pixels_and_mask_24x_v005.png",
+      "bytes": 13916,
+      "sha256": "85da49cfc3d7b28160afbe3f529d3c89721db6143b25c08f070560be7af0c909",
+      "size": [
+        1056,
+        868
+      ],
+      "mode": "RGB"
+    }
+  ],
+  "frozen_first_pair": {
+    "manifest": {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\first_pair_manifest_v001.json",
+      "bytes": 32482,
+      "sha256": "9f5a3828e2493c402b692559f389b4d8592d73566c79e4027253a8200cba7597"
+    },
+    "report": {
+      "path": "D:\\dev\\R4D\\experiments\\hidden-object\\HO-TP-02\\art\\ARTIST_REPORT.md",
+      "bytes": 12734,
+      "sha256": "51a5c43d54898f5b877622c050c2404de58c0da440eacd0dc9fbaaf3e1e4fc61"
+    },
+    "freeze_receipt": {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v004\\frozen_inputs_sha256_v004.json",
+      "bytes": 11850,
+      "sha256": "a8daa79abb356a907e47852a3e4f83421fade13f804578cda09f13742e02b358"
+    },
+    "all_frozen_file_hashes_unchanged": true,
+    "files_verified": 78,
+    "art_verdict": "PARTIAL unchanged"
+  },
+  "verification": {
+    "receipt": {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\handoff_verification_v002.json",
+      "bytes": 2489,
+      "sha256": "63a4edcc3f3682d13bee9b88bb6192bf3c6338ebd004b552a2b762e4dde62004"
+    },
+    "offline_asset_checks": true,
+    "independent_technical_QA": false,
+    "independent_visual_QA_read_or_performed": false,
+    "desktop_or_runtime_test": false,
+    "human_art_acceptance": false
+  },
+  "superseded_final_candidates": [
+    {
+      "image": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v004\\state_both_removed_v004.png",
+        "bytes": 3020473,
+        "sha256": "bd9e9d951ea8a83af5f90f09bb7b5f739a136ec3ae7eb393e237db84378d6e57",
+        "size": [
+          1672,
+          941
+        ],
+        "mode": "RGB"
+      },
+      "reason": "changes all former-A basket pixels despite some already being visible"
+    },
+    {
+      "image": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v005\\state_both_removed_v005.png",
+        "bytes": 3020568,
+        "sha256": "d85d8777b1d604ca42ea2f85d2575473e36e4eb533ddce03fb1caa6aa61cde04",
+        "size": [
+          1672,
+          941
+        ],
+        "mode": "RGB"
+      },
+      "reason": "narrow reveal support left visible light upper mixed edge"
+    }
+  ],
+  "technical_diagnostics": [
+    "First hit assertion rejected x828/y650 from the new fragment; final growth 20 rather than 21 pixels.",
+    "An audit initially treated x837/y648 as basket in every state; corrected state condition, since it is A in both and basket only after A removal. No image changed by this test correction."
+  ],
+  "residual_art_risks": [
+    "Author ART PARTIAL v003 retained. Tall rear bun reconstruction tonal join around x817..833/y631..643 remains in b_removed and common final.",
+    "20 new B hit pixels represent visible reconstructed bread, with ~1 native pixel edge uncertainty.",
+    "B removal after A affects 132 pixels of mixed/revealed junction beyond initial B support; includes AA/context and possible already visible material. This local temporal/art consistency risk needs visual review.",
+    "Four images/transition supports share a single final but do not prove real runtime clicks, masking, animation or reset."
+  ],
+  "imagegen": {
+    "route": "built-in image_gen.imagegen only",
+    "calls_previous": 2,
+    "calls_this_assignment": 1,
+    "calls_total_HO_TP_02": 3,
+    "imagegen_failures_this_assignment": 0,
+    "price": "unknown",
+    "separate_quota": "not measured",
+    "no_API_CLI_fallback": true
+  },
+  "resources": {
+    "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\handoff_session_metrics_v002.json",
+    "bytes": 816,
+    "sha256": "b4b3b89732e407be4839942a02fc57079dcc563b941a09f1019147d75c3ddf06"
+  },
+  "report": {
+    "path": "D:\\dev\\R4D\\experiments\\hidden-object\\HO-TP-02\\art\\ART_HANDOFF_V002.md",
+    "bytes": 14125,
+    "sha256": "1b8825f210addeeb5cc9ec27bf38616ff753b03cd79644867239f4851fe5aa31"
+  },
+  "technical_sources": [
+    {
+      "path": "D:\\dev\\R4D\\experiments\\hidden-object\\HO-TP-02\\art\\prepare_final_v004.py",
+      "bytes": 3926,
+      "sha256": "3ca14c4d37e7b9dd8623ec1d8b174308cd1ad429084e66042b8c706616026347"
+    },
+    {
+      "path": "D:\\dev\\R4D\\experiments\\hidden-object\\HO-TP-02\\art\\assemble_final_v004.py",
+      "bytes": 5033,
+      "sha256": "ad7e13b8bd413ac8ad22ef3222eff35a7e55fb725309ea98a4e91d22494f17b0"
+    },
+    {
+      "path": "D:\\dev\\R4D\\experiments\\hidden-object\\HO-TP-02\\art\\visible_hits_v004.py",
+      "bytes": 5170,
+      "sha256": "8fb4bb5288b4f145bed4ce5e70b3a167285e1e0b0a0c5ace1f75b4caf06de548"
+    },
+    {
+      "path": "D:\\dev\\R4D\\experiments\\hidden-object\\HO-TP-02\\art\\visible_hits_v005.py",
+      "bytes": 5274,
+      "sha256": "8ae3e93ced2246d23bc2598e1cac578187635eb5b89d5eeff60e0bfb892eb837"
+    },
+    {
+      "path": "D:\\dev\\R4D\\experiments\\hidden-object\\HO-TP-02\\art\\refine_common_final_v005.py",
+      "bytes": 5333,
+      "sha256": "aa16539a7eec771f9a3ce68b64ae511432a60c1b8b4c6e20560d668934778c68"
+    },
+    {
+      "path": "D:\\dev\\R4D\\experiments\\hidden-object\\HO-TP-02\\art\\refine_common_final_v006.py",
+      "bytes": 5697,
+      "sha256": "3a01589e409de3574580ab0a55fb7ffc02d5a7187ff29e2ea4b30f1ae016d06f"
+    },
+    {
+      "path": "D:\\dev\\R4D\\experiments\\hidden-object\\HO-TP-02\\art\\audit_final_handoff_v002.py",
+      "bytes": 4889,
+      "sha256": "9842320038de786f0d9ca9a5b849004b845a3aab133b73d1fdb4fa073b4674cd"
+    },
+    {
+      "path": "D:\\dev\\R4D\\experiments\\hidden-object\\HO-TP-02\\art\\package_art_handoff_v002.py",
+      "bytes": 10907,
+      "sha256": "b574670b6c181365160c143ae63e64af1e7592f5b76c9dbd918d57df68e25a5a"
+    }
+  ],
+  "scope_end": "HOLD CTO; Builder HOLD, no runtime integration/publication authorized by this package. No new people/access/budget/install, no changes to HO-TP-01, no commit/push/deploy."
+}

@@ -2,11 +2,13 @@
 
 ## Hidden Object — HO-TP-02: предметная сверка завершена, работа передана, 1 декабря 2026
 
-**FIRST_PAIR_V003_DELIVERED / COMMON_FINAL_PREPARATION.** Прямой подписанный старт ДотМакса продолжает согласованную работу после принятого HO-TP-01. Единственная карточка: [HO-TECH-PILOT-02 rev1](../orders/art-2d/HO-TECH-PILOT-02.md), commit `7a04fd72a87a1fab7e1ed8995800c1add8a78f43`, blob `944daa9fd230c9ef2e34cd1f0f00f3a0df917a03`. Повторного owner gate нет. Это один срез той же корзины C2, две зависимо перекрывающиеся булочки; не весь уровень.
+**ART_PACKAGE_DELIVERED / RUNTIME_INTEGRATION_AND_FINAL_ART_QA.** Прямой подписанный старт ДотМакса продолжает согласованную работу после принятого HO-TP-01. Единственная карточка: [HO-TECH-PILOT-02 rev1](../orders/art-2d/HO-TECH-PILOT-02.md), commit `7a04fd72a87a1fab7e1ed8995800c1add8a78f43`, blob `944daa9fd230c9ef2e34cd1f0f00f3a0df917a03`. Повторного owner gate нет. Это один срез той же корзины C2, две зависимо перекрывающиеся булочки; не весь уровень.
 
 [Две предметные сверки и допуск](../experiments/hidden-object/HO-TP-02/preflight/ADMISSION.md) подтвердили реальную связь A→B. Уточнены смещённые примерные координаты карточки без смены предметов/места; плетёный борт неподвижен, L1 не доказана. Существующие Artist и Builder получили адресную работу и фактические turns: Artist `01a2327e-16f5-71c3-a547-4e96eec1f0c9`, Builder `01a2327d-e8b1-7e52-b0dd-2d49df233fae`. Visual QA preflight завершён и HOLD до нового результата; Technical QA отдельно ведёт CTO, не автор арта/кода.
 
 [Живое состояние и выдачи](../experiments/hidden-object/HO-TP-02/STATE.md). Первый запускаемый source/zoom viewer уже создан Builder и независимо проверен CTO:7 проверок, SOURCE_CHECKPOINT_PASS / ART_PENDING; frozen copy K:\Agents\R4D\Review\HO-TP-02\checkpoints\source-v001\index.html. [Протокол](../experiments/hidden-object/HO-TP-02/qa/CTO_FIRST_SOURCE.md). Следующий checkpoint: первая пара восстановленных состояний Artist; предварительно45–90мин от допуска, низкая уверенность. Старый бюджет8/20 не переносится. Только существующий состав/средства, максимум два содержательных потока. Без новых затрат/доступов/найма/публикации, без ART-UI/FX/Tail Evolution/Q3C и других очередей. Принятый HO-TP-01 и его frozenURL не меняются. Запись NEXT_EXACT_CARD_PENDING ниже закрыта поступлением точной карточки; ниже сохранена история.
+
+Полный art manifest06b4faf7 реально передан Builder:4состояния/4видимые маски, общий финалv006;3встроенных вызова, ART PARTIAL и132mixed join pixels сохранены. [Выдача пакета](../experiments/hidden-object/HO-TP-02/work/ART_TO_RUNTIME_HANDOFF_V002.md). Builder01a23298 интегрирует, Visual QA01a232a1 самостоятельно смотрит новый финал/маски, Artist HOLD. Итоговые live Technical/Visual QA ещё впереди.
 
 ## Hidden Object — HO-TP-01 художественно принят Максом; передача знаний, 19 ноября 2026
 

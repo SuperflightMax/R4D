@@ -1,0 +1,185 @@
+{
+  "scope": "Independent visual review of new common final and state-visible masks; no runtime input yet",
+  "source": {
+    "path": "K:\\Agents\\R4D\\Review\\HO-AF-01\\C-ship-bakery\\HO-AF-01_C_selected-master_from-C2-correction01_20261119T085657Z.png",
+    "bytes": 3143145,
+    "sha256": "f6f96897290470778067ae15cba408418673f7578c38195736bee60fb822a65e",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "origin": [
+      0,
+      0
+    ]
+  },
+  "native_size": [
+    1672,
+    941
+  ],
+  "roi_xyxy": [
+    650,
+    560,
+    980,
+    815
+  ],
+  "identity_manifest_path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\art_handoff_manifest_v002.json",
+  "identity_manifest_sha256": "06b4faf7516a2f38d09697a19bbee9265e489903ee3e8b2bebfee81fad8c018d",
+  "states": {
+    "both": {
+      "image": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-AF-01\\C-ship-bakery\\HO-AF-01_C_selected-master_from-C2-correction01_20261119T085657Z.png",
+        "bytes": 3143145,
+        "sha256": "f6f96897290470778067ae15cba408418673f7578c38195736bee60fb822a65e",
+        "size": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "origin": [
+          0,
+          0
+        ]
+      },
+      "visible_hit_masks": {
+        "A": {
+          "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v005\\hit_both_A_L_v005.png",
+          "bytes": 1699,
+          "sha256": "6177d5a897e4ede1f136a25e81d245c1fbb3fc482c02bafd4b7149087a1b78a9",
+          "size": [
+            1672,
+            941
+          ],
+          "mode": "L",
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "B": {
+          "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v005\\hit_both_B_L_v005.png",
+          "bytes": 1744,
+          "sha256": "98123d0b982d17996ddcc209f2d29084fecaf5b0e701dbdc76439ed4af397245",
+          "size": [
+            1672,
+            941
+          ],
+          "mode": "L",
+          "origin": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "a_removed": {
+      "image": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v003\\state_A_removed_v003.png",
+        "bytes": 3020709,
+        "sha256": "0b79d92ba0326cee17806bda48153107e88b6edacaaded4433aa2b9d93e82bd8",
+        "size": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "origin": [
+          0,
+          0
+        ]
+      },
+      "visible_hit_masks": {
+        "A": null,
+        "B": {
+          "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v005\\hit_a_removed_B_L_v005.png",
+          "bytes": 1767,
+          "sha256": "eae61dbc411a07a0cd2060ea4cf0126fb80ad445b7e13102356462da116f5da4",
+          "size": [
+            1672,
+            941
+          ],
+          "mode": "L",
+          "origin": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "b_removed": {
+      "image": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v003\\state_B_removed_v003.png",
+        "bytes": 3020738,
+        "sha256": "4b9746e1209601d0d57350872c6a0072bc25eec5f9cd3ed50bc0988f93714e3d",
+        "size": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "origin": [
+          0,
+          0
+        ]
+      },
+      "visible_hit_masks": {
+        "A": {
+          "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v005\\hit_b_removed_A_L_v005.png",
+          "bytes": 1699,
+          "sha256": "6177d5a897e4ede1f136a25e81d245c1fbb3fc482c02bafd4b7149087a1b78a9",
+          "size": [
+            1672,
+            941
+          ],
+          "mode": "L",
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "B": null
+      }
+    },
+    "both_removed": {
+      "image": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v006\\state_both_removed_v006.png",
+        "bytes": 3020488,
+        "sha256": "fa8ba80cb24b5d6d6b8a1c846fa7f8e5502beabe9687c02d5b0c1ee81f7ca5ca",
+        "size": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "origin": [
+          0,
+          0
+        ]
+      },
+      "visible_hit_masks": {
+        "A": null,
+        "B": null
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "both",
+      "to": "a_removed",
+      "pickup": "A"
+    },
+    {
+      "from": "both",
+      "to": "b_removed",
+      "pickup": "B"
+    },
+    {
+      "from": "a_removed",
+      "to": "both_removed",
+      "pickup": "B"
+    },
+    {
+      "from": "b_removed",
+      "to": "both_removed",
+      "pickup": "A"
+    }
+  ]
+}
