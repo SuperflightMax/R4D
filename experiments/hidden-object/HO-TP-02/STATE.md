@@ -2,7 +2,7 @@
 
 1.12.2026 · владелец `cto-r4d-game-art-01`, thread `01a1f078-de58-7260-bf06-1452b1dcb5e4`, текущий turn `01a2326e-3d2c-7d81-afa8-c887bafead0c`.
 
-**SUBJECT_PREFLIGHT_CONFIRMED / ARTIST_AND_BUILDER_STARTED.** ДотМакса передал прямой старт Max (`Sentinel_21dd084518c48191a548eeb5d3e7c66b`) после принятия первого пилота (`Sentinel_d2d5d8ac49b08191ba525c0c48a9d7aa`). Полностью прочитана точная карточка [HO-TECH-PILOT-02 rev1](../../../orders/art-2d/HO-TECH-PILOT-02.md), commit `7a04fd72a87a1fab7e1ed8995800c1add8a78f43`, blob `944daa9fd230c9ef2e34cd1f0f00f3a0df917a03`. Current main совпал с этим blob после безопасного fast-forward до14890dcf; чужие dirty-файлы не сбрасывались. Повторный owner GO не требуется.
+**SOURCE_CHECKPOINT_PASS / ART_PAIR_IN_PROGRESS.** ДотМакса передал прямой старт Max (`Sentinel_21dd084518c48191a548eeb5d3e7c66b`) после принятия первого пилота (`Sentinel_d2d5d8ac49b08191ba525c0c48a9d7aa`). Полностью прочитана точная карточка [HO-TECH-PILOT-02 rev1](../../../orders/art-2d/HO-TECH-PILOT-02.md), commit `7a04fd72a87a1fab7e1ed8995800c1add8a78f43`, blob `944daa9fd230c9ef2e34cd1f0f00f3a0df917a03`. Current main совпал с этим blob после безопасного fast-forward до14890dcf; чужие dirty-файлы не сбрасывались. Повторный owner GO не требуется.
 
 ## План и роли
 
@@ -21,6 +21,16 @@ Visual QA получил прямой START предметной работы, �
 Фактические старты1.12.2026: Artist **16:44:14UTC**, native `turn/started` **`01a2327e-16f5-71c3-a547-4e96eec1f0c9`**, явные model/effort/cwd и resume.config0 сохранены в локальном event-log; Builder **16:44:02UTC**, активный turn **`01a2327d-e8b1-7e52-b0dd-2d49df233fae`**. [Адресная работа Artist](work/ARTIST_TASK.md), [Builder](work/BUILDER_TASK.md). Первый результат preflight уже существует; статус изготовления нельзя объявлять завершённым до файлов/отчёта.
 
 Приватные доказательства: `K:\Agents\R4D\Review\HO-TP-02\preflight\source-ROI-native.png`, `source-ROI-3x-nearest.png`, `card-centres-5x.png`. C2 неизменён, SHA `f6f96897290470778067ae15cba408418673f7578c38195736bee60fb822a65e`,1672×941.
+
+## Первый запускаемый checkpoint — 16:51 UTC
+
+Builder фактически написал отдельные app.js/index.html/style.css/pack.ps1/ART_CONTRACT/README/author-check. Новый bundle уже открыт CTO в установленном headless Chromium145: **7 проверок SOURCE_CHECKPOINT_PASS / ART_PENDING**. Native RGBA полного/увеличенного кадра совпал с исходным C2; сравнение/1:1/reset работают; нажатие по A не имитирует отсутствующий подбор; ошибок и внешних HTTP-запросов нет. Четыре входных файла стабильны во время проверки. Это первый реальный рабочий результат, не только ACK.
+
+[Независимый протокол CTO](qa/CTO_FIRST_SOURCE.md), [машинный результат](qa/CTO_FIRST_SOURCE.json). Отдельная неизменная копия первого checkpoint: **`K:\Agents\R4D\Review\HO-TP-02\checkpoints\source-v001\index.html`**. SHA checkpoint manifest `e72e604c08b2c341c6ecbd8fa2cdf030f9a86d1359e7425841447ebe9683a621`. Живой runtime остаётся отдельно для будущей интеграции. [BUILD_REPORT Builder](runtime/BUILD_REPORT.md) завершён; его turn completed16:54:54UTC, HOLD до проверенной пары Artist, без пустого опроса/повтора проверок.
+
+Artist через native turn подтвердил профиль, проверил hash C2, реально открыл оригинал/предметные увеличения и подготовил редактируемый crop. Два фактических встроенных imageGeneration завершены16:53:35/16:54:14UTC; raw сохранены как art/v001/call01_A_removed_raw.png и call02_B_removed_raw.png в K. Факт **2 встроенных вызова HO-TP-02**, новых платных API нет. Результат реконструкции ещё не принят и два порядка/новые маски не проверены. Точный дальнейший счёт и сборку фиксирует Artist; прогноз первой пары45–90мин от допуска остаётся низкой уверенности.
+
+В main вошла и полностью прочитана координатная rev2, точный [continuity](work/CARD_REV2_CONTINUITY.md): blob5563a9f8e131b2e4825aea138f4bcafec61dcb42 в cf834d5129cd3debe048ece9a8f6e9844095ef9b. Предмет/разрешения не менялись; согласованная история опубликована вbb04e6b0 после обычного merge конкурирующих документальных изменений, без force/reset/stash. Исходное поручение/сверки rev1 сохранены как provenance.
 
 ## Среда и ориентир
 

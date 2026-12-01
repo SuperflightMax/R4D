@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HO-TP-02 · корзина с булочками</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div><h1>HO-TP-02</h1><p>Две булочки в подвесной корзине</p></div>
+    <nav aria-label="Просмотр и управление">
+      <button id="compare" disabled type="button" aria-pressed="false">Показать исходник</button>
+      <button id="detail" disabled type="button" aria-pressed="false">Крупно: стык A/B</button>
+      <button id="native" disabled type="button" aria-pressed="false">Исходные пиксели 1:1</button>
+      <button id="reset" disabled type="button">Сбросить прогон</button>
+    </nav>
+  </header>
+  <p id="status" role="status">Загрузка точного C2…</p>
+  <main id="viewport">
+    <figure>
+      <figcaption id="caption">Полный рабочий кадр</figcaption>
+      <canvas id="scene" width="1672" height="941" aria-label="Рабочий кадр; подбор ожидает арт-пакет"></canvas>
+    </figure>
+  </main>
+  <footer>
+    <p>A — маленькая передняя булочка около (841,649); B — округлая слева позади неё около (803,638). Борт, ткань и остальные булочки неподвижны.</p>
+    <p id="limits">ART_PENDING: восстановленные состояния и видимые маски ещё не подключены. Подбор недоступен; четыре состояния не предъявляются.</p>
+  </footer>
+</body>
+</html>

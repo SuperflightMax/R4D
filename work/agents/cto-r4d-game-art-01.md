@@ -2,11 +2,13 @@
 
 Текущий turn `01a2326e-3d2c-7d81-afa8-c887bafead0c`: фактически проверено **gpt-6.1-sol / max / D:\dev\R4D**. 1 декабря 2026.
 
-**HO-TP-02 / SUBJECT_PREFLIGHT_CONFIRMED / ARTIST_AND_BUILDER_STARTED.** Прямой старт Max через ДотМакса, exact rev1 `7a04fd72a87a1fab7e1ed8995800c1add8a78f43`, blob944daa9f. CTO и независимый Visual QA совпали по реальному малому A→B в той же корзине, уточнили адреса A≈841,649/B≈803,638; неподвижный борт сохраняется, L1 не заявлена. [Допуск](../../experiments/hidden-object/HO-TP-02/preflight/ADMISSION.md).
+**HO-TP-02 / SOURCE_CHECKPOINT_PASS / ART_PAIR_IN_PROGRESS.** Прямой старт Max через ДотМакса, exact rev1 `7a04fd72a87a1fab7e1ed8995800c1add8a78f43`, blob944daa9f. CTO и независимый Visual QA совпали по реальному малому A→B в той же корзине, уточнили адреса A≈841,649/B≈803,638; неподвижный борт сохраняется, L1 не заявлена. [Допуск](../../experiments/hidden-object/HO-TP-02/preflight/ADMISSION.md).
 
 Существующий Artist01a1f0a7-ccf2-7203-ab44-1b9ec4edb5c5 получил производственный START через прежний безопасный native маршрут, turn01a2327e-16f5-71c3-a547-4e96eec1f0c9; bundled31fb, process/resume project_doc_max_bytes0, модель/effort/cwd сохранены. Builder01a1f42b-3411-7c02-97aa-6d3a1da69a15 реально запущен, turn01a2327d-e8b1-7e52-b0dd-2d49df233fae. Первые контрольные файлы ожидаются, ACK не выдаётся за изготовление. Visual preflight01a23271 завершён, QA HOLD. Только2 содержательных потока, CTO отдельно Technical QA без авторства продуктового кода/арта.
 
 [STATE](../../experiments/hidden-object/HO-TP-02/STATE.md) / [JOURNAL](../../experiments/hidden-object/HO-TP-02/JOURNAL.md). Первый art-checkpoint45–90мин после допуска, прогноз низкой уверенности; без переноса8/20, новых людей/бюджетов/доступов/установок/деплоя. Принятый HO-TP-01 заморожен, другие очереди закрыты. Новый ownerGO не нужен.
+
+Первый source-only viewer реально создан и отдельно проверен CTO:7 проверок, ART_PENDING, frozen K:\Agents\R4D\Review\HO-TP-02\checkpoints\source-v001\index.html; [протокол](../../experiments/hidden-object/HO-TP-02/qa/CTO_FIRST_SOURCE.md). Builder завершён16:54:54UTC/HOLD, Visual QA HOLD. Artist продолжает сборку первой пары после2 фактических встроенных imageGeneration; raw сохранены в K. Художественный результат/4 состояния ещё не приняты.
 
 ## Исторические checkpoint до поступления HO-TP-02
 

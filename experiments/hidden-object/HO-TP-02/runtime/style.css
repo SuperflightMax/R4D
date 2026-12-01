@@ -1,0 +1,26 @@
+:root { color-scheme: dark; font: 15px/1.4 system-ui, sans-serif; background: #181c1f; color: #eeeae2; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 18px 26px; height: 100dvh; display: grid; grid-template-rows: auto auto minmax(0,1fr) auto; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+h1 { margin: 0; font-size: 22px; letter-spacing: .04em; }
+p { margin: 5px 0; }
+header p, footer { color: #bec0bb; }
+nav { display: flex; flex-wrap: wrap; gap: 9px; }
+button { border: 1px solid #697176; border-radius: 5px; padding: 10px 13px; font: inherit; color: #f3eee6; background: #2c353a; cursor: pointer; }
+button:hover:not(:disabled) { background: #3d484f; }
+button:focus-visible { outline: 3px solid #d8bd84; outline-offset: 3px; }
+button[aria-pressed="true"] { background: #655334; border-color: #d8bd84; }
+button:disabled { opacity: .5; cursor: default; }
+#status { margin: 14px 0 12px; padding: 10px 14px; background: #282d30; border-left: 3px solid #d0ad70; }
+#status.error { border-color: #ef9078; color: #ffc9be; }
+main { min-height: 0; min-width: 0; overflow: auto; }
+figure { width: fit-content; margin: 0 auto; }
+figcaption { height: 29px; white-space: nowrap; }
+canvas { display: block; background: #101417; }
+footer { margin-top: 12px; font-size: 13px; }
+@media (max-width: 1200px) {
+  header { align-items: flex-start; flex-direction: column; gap: 10px; }
+  nav { gap: 6px; }
+  button { font-size: 13px; }
+  body { padding: 14px; }
+}

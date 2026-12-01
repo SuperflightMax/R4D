@@ -1,0 +1,236 @@
+{
+  "at": "2026-12-01T16:51:28.782Z",
+  "scope": "Independent first source-only checkpoint, not final HO-TP-02 Technical QA",
+  "verdict": "SOURCE_CHECKPOINT_PASS_ART_PENDING",
+  "checks": [
+    "Full native canvas RGBA equals original; honest ART_PENDING",
+    "Source comparison preserves scale/pixels",
+    "Hard junction detail is exact admitted crop",
+    "Real A click maps to source point and does not fake pickup before art",
+    "Native detail is exactly one CSS pixel per source pixel",
+    "Reset increments run and retains view without enabling unavailable art",
+    "Runtime bytes stable, no page errors or external HTTP requests"
+  ],
+  "states": {
+    "initial": {
+      "checkpoint": "ART_PENDING",
+      "loaded": true,
+      "readyForPickup": false,
+      "state": "both",
+      "availableStates": [
+        "both"
+      ],
+      "run": 1,
+      "comparison": false,
+      "detail": false,
+      "nativePixels": false,
+      "viewRect": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "roi": [
+        650,
+        560,
+        330,
+        255
+      ],
+      "sourceSha256": "f6f96897290470778067ae15cba408418673f7578c38195736bee60fb822a65e",
+      "artistManifest": null,
+      "lastSourcePoint": null
+    },
+    "compare": {
+      "checkpoint": "ART_PENDING",
+      "loaded": true,
+      "readyForPickup": false,
+      "state": "both",
+      "availableStates": [
+        "both"
+      ],
+      "run": 1,
+      "comparison": true,
+      "detail": false,
+      "nativePixels": false,
+      "viewRect": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "roi": [
+        650,
+        560,
+        330,
+        255
+      ],
+      "sourceSha256": "f6f96897290470778067ae15cba408418673f7578c38195736bee60fb822a65e",
+      "artistManifest": null,
+      "lastSourcePoint": null
+    },
+    "detail": {
+      "checkpoint": "ART_PENDING",
+      "loaded": true,
+      "readyForPickup": false,
+      "state": "both",
+      "availableStates": [
+        "both"
+      ],
+      "run": 1,
+      "comparison": true,
+      "detail": true,
+      "nativePixels": false,
+      "viewRect": [
+        760,
+        610,
+        170,
+        100
+      ],
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "roi": [
+        650,
+        560,
+        330,
+        255
+      ],
+      "sourceSha256": "f6f96897290470778067ae15cba408418673f7578c38195736bee60fb822a65e",
+      "artistManifest": null,
+      "lastSourcePoint": null
+    },
+    "afterClick": {
+      "checkpoint": "ART_PENDING",
+      "loaded": true,
+      "readyForPickup": false,
+      "state": "both",
+      "availableStates": [
+        "both"
+      ],
+      "run": 1,
+      "comparison": false,
+      "detail": true,
+      "nativePixels": false,
+      "viewRect": [
+        760,
+        610,
+        170,
+        100
+      ],
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "roi": [
+        650,
+        560,
+        330,
+        255
+      ],
+      "sourceSha256": "f6f96897290470778067ae15cba408418673f7578c38195736bee60fb822a65e",
+      "artistManifest": null,
+      "lastSourcePoint": [
+        840.9999990402548,
+        649.0000001483236
+      ]
+    },
+    "native": {
+      "checkpoint": "ART_PENDING",
+      "loaded": true,
+      "readyForPickup": false,
+      "state": "both",
+      "availableStates": [
+        "both"
+      ],
+      "run": 1,
+      "comparison": false,
+      "detail": true,
+      "nativePixels": true,
+      "viewRect": [
+        760,
+        610,
+        170,
+        100
+      ],
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "roi": [
+        650,
+        560,
+        330,
+        255
+      ],
+      "sourceSha256": "f6f96897290470778067ae15cba408418673f7578c38195736bee60fb822a65e",
+      "artistManifest": null,
+      "lastSourcePoint": [
+        840.9999990402548,
+        649.0000001483236
+      ]
+    },
+    "reset": {
+      "checkpoint": "ART_PENDING",
+      "loaded": true,
+      "readyForPickup": false,
+      "state": "both",
+      "availableStates": [
+        "both"
+      ],
+      "run": 2,
+      "comparison": false,
+      "detail": true,
+      "nativePixels": true,
+      "viewRect": [
+        760,
+        610,
+        170,
+        100
+      ],
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "roi": [
+        650,
+        560,
+        330,
+        255
+      ],
+      "sourceSha256": "f6f96897290470778067ae15cba408418673f7578c38195736bee60fb822a65e",
+      "artistManifest": null,
+      "lastSourcePoint": [
+        840.9999990402548,
+        649.0000001483236
+      ]
+    }
+  },
+  "inputs": {
+    "index.html": "b603559252b2205eabb11ab96b8139713460e039980f8924bbe908c2206d660a",
+    "app.js": "28d085c2860ab1d70b888871fd0de7764cd52086af68b10b4173bee37520683b",
+    "style.css": "168825e97ab8321a06fae805b779eb7f0afcd02a677937ac02ec85d46c057a56",
+    "assets.js": "5aa53b9486e213c69ed0028a23ce18feba962103439491ff9093d4dd73a5f84b"
+  },
+  "expected": {
+    "sourceSHA256": "f6f96897290470778067ae15cba408418673f7578c38195736bee60fb822a65e",
+    "fullRGBA": "d7cdb91db738d979593693e8960fecc8a4024c7006dd86b33fad0eaca60f140e",
+    "detailRGBA": "f3e1ec9db4cb78ae2c7cec644d0a51641da90a5b2afeec2fe3b151a75e2e01c8",
+    "detailRect": [
+      760,
+      610,
+      170,
+      100
+    ]
+  },
+  "errors": [],
+  "external": []
+}
