@@ -2,7 +2,27 @@
 
 1.12.2026 · владелец `cto-r4d-game-art-01`, thread `01a1f078-de58-7260-bf06-1452b1dcb5e4`, текущий turn `01a2326e-3d2c-7d81-afa8-c887bafead0c`.
 
-**ART_PACKAGE_DELIVERED / RUNTIME_INTEGRATION_AND_FINAL_ART_QA.** ДотМакса передал прямой старт Max (`Sentinel_21dd084518c48191a548eeb5d3e7c66b`) после принятия первого пилота (`Sentinel_d2d5d8ac49b08191ba525c0c48a9d7aa`). Полностью прочитана точная карточка [HO-TECH-PILOT-02 rev1](../../../orders/art-2d/HO-TECH-PILOT-02.md), commit `7a04fd72a87a1fab7e1ed8995800c1add8a78f43`, blob `944daa9fd230c9ef2e34cd1f0f00f3a0df917a03`. Current main совпал с этим blob после безопасного fast-forward до14890dcf; чужие dirty-файлы не сбрасывались. Повторный owner GO не требуется.
+**TECHNICAL_QA_PASS / FINAL_LIVE_VISUAL_QA_IN_PROGRESS.** ДотМакса передал прямой старт Max (`Sentinel_21dd084518c48191a548eeb5d3e7c66b`) после принятия первого пилота (`Sentinel_d2d5d8ac49b08191ba525c0c48a9d7aa`). Полностью прочитана точная карточка [HO-TECH-PILOT-02 rev1](../../../orders/art-2d/HO-TECH-PILOT-02.md), commit `7a04fd72a87a1fab7e1ed8995800c1add8a78f43`, blob `944daa9fd230c9ef2e34cd1f0f00f3a0df917a03`. Current main совпал с этим blob после безопасного fast-forward до14890dcf; чужие dirty-файлы не сбрасывались. Повторный owner GO не требуется.
+
+## Окончательный runtime и отдельный Technical PASS
+
+Builder turn01a232b4-0862-71e1-9060-93a3ab63bc01 completed17:53:25UTC/HOLD. [INTEGRATION_UPDATE_V004](runtime/INTEGRATION_UPDATE_V004.md) прочитан полностью. Exact **K:\Agents\R4D\Review\HO-TP-02\checkpoints\runtime-v004-art-v003\index.html**; packageSHAcd23a197521528cae936d8d747c4afaf5454df2432a58901fe54ea8fc606adb5, checkpointSHAf349c7c8dc57e603759ad2402736f790d844e5acbd3649b838c05c224226ea0f. Артm3/v007, Artist HOLD, предыдущие checkpoints сохранены.
+
+[Lean frozen runtime вход](qa/FINAL_RUNTIME_INPUTS_V001.json), SHA64f7d4cda150aa0053ec56a42f27a0359922380a3acbb8103350e3c66e7e4289, опубликован локально только после завершённого handoff и повторной сверки15frozen SHA. Текущий выбранный finalRGBA67dafe1d8d81482164097282ac7cf8ba57ab9dcff75c7dbea693aaf97725c54b вычислен независимо изPNG.
+
+CTO самостоятельно выполнил [Technical QA](qa/CTO_TECH_QA_V001.md), завершён17:55:20UTC: **PASS runtime/data с художественными оговорками**,9группреальныхmousechecks,4midpoint/endpoints,2порядкаодинRGBA,новаяB/блокеры/source/view/native/быстрыйклик/resetduringtransition. FA-01каналовизменения0, внеactualdelta0;15frozenфайловдо/послесовпали, ошибок/HTTP0. Открыты initial full1920×1080 иfinal detail. Root не автор производства.
+
+Существующий Visual QA реально продолжен на отдельный live-verdict, turn **01a232bf-1ec7-7403-9ff7-e0e2c4a46188**, started17:55:15UTC, [точное задание](work/FINAL_RUNTIME_VISUAL_QA_TASK.md). Его собственный вывод пока ожидается; Technical PASS не выдаётся за Visual/Max art acceptance. Artist/Builder HOLD, рабочий поток QA и оформление CTO. [Сохранность scope](qa/SCOPE_PRESERVATION_V001.json): принятый HO-TP-01 Git tree/4local frozen SHA прежние, чужие2dirty bytes совпали. Никакой публикации/новой команды/денег/следующего теста.
+
+## FA-01 исправлена; обновление runtime
+
+Финальная самостоятельная static-часть Visual QA завершена17:30:46UTC, turn01a232a1-baf7-7891-bf66-1fcacd687341. [FINAL_ART_VISUAL_QA_V001](qa/FINAL_ART_VISUAL_QA_V001.md) прочитан целиком: общий финал/маски допущены к live-проверке, найдены14 уже видимых background-пикселей FA-01 `[834,644,836,651)`, maxdelta19. Это не L1 и не все132mixed pixels.
+
+Builder фактически собрал и проверил мышью m2/v006, frozen **K:\Agents\R4D\Review\HO-TP-02\checkpoints\runtime-v003-art-v002\index.html**. [INTEGRATION_REPORT](runtime/INTEGRATION_REPORT.md), packageSHA490f4d2c/checkpointSHA9ca59693. Оба mouse-порядка дали один выбранный RGBA7c8449ed; это авторские проверки, не независимый CTO/Visual PASS. Старый пакет сохранён с FA-01. Отдельный follow-up01a232ac-1380 добавил полученную оговорку без нового тестирования и завершён/HOLD.
+
+CTO передал [точечную FA-01 коррекцию](work/FA01_CONTINUITY_FIX_TASK.md) существующему Artist через protected native process/resume0; turn01a232ac-45df-7c93-885e-fbc3a6590dc5 completed17:41:21UTC. [FA01_FIX_HANDOFF_V003](art/FA01_FIX_HANDOFF_V003.md), новый exact manifest **1de6fd607f0df50415dd42692c0b0dde55d295b58ec5dc7a4733ae6257837797**, общий PNGv007 **a7f84121950c00db50f6fc9d77dfab0424f822500176667fe4d3d1ba68a081c0**. CTO независимо подтвердил: изменены ровно14пикселей, все остальные точныv006; полоса теперь идентична a_removed; source/2intermediates/4hit masks прежние;4transition supports exact370/970/1088/370. Осмотрены native/28× сравнения. Новых генераций0, общий факт3. ART PARTIAL/A-01/B-01/118другихmixed pixels сохраняются.
+
+[Новая фактическая выдача Builder](work/ART_TO_RUNTIME_HANDOFF_V003.md) отправлена: перепривязать exact m3, проверить затронутые реальные порядки/новыйPNG/неподвижностьFA-01 и создать отдельный frozen runtime. Source-v001/старыйruntimev003/HO-TP-01 не перезаписывать. [Независимый CTO QA script](qa/CTO_RUNTIME_QA_V001.cjs) подготовлен, syntaxcheckPASS; **ещё не выполнялся**. Итоговый [liveVisualQA](work/FINAL_RUNTIME_VISUAL_QA_TASK.md) ожидает новый frozen input; VQA/Artist HOLD.
 
 ## Полный art-пакет реально передан Builder
 

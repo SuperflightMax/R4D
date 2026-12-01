@@ -1,0 +1,266 @@
+{
+  "identity": {
+    "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\art_handoff_manifest_v003.json",
+    "sha256": "1de6fd607f0df50415dd42692c0b0dde55d295b58ec5dc7a4733ae6257837797",
+    "schema": "r4d-ho-tp-02-art-handoff-v003",
+    "selectedVersions": {
+      "both": "exact C2 original",
+      "intermediates": "frozen v003",
+      "visible_hit_masks": "v005",
+      "common_final": "v007 FA-01 only",
+      "handoff_manifest": "v003"
+    }
+  },
+  "sourceSha256": "f6f96897290470778067ae15cba408418673f7578c38195736bee60fb822a65e",
+  "roi": [
+    650,
+    560,
+    330,
+    255
+  ],
+  "artStatus": "ART PARTIAL; A-01/B-01 retained; FA-01 exact14-pixel continuity fixed; other118 mixed pixels not classified as background/shadow",
+  "frames": {
+    "a_removed": {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v003\\state_A_removed_v003.png",
+      "bytes": 3020709,
+      "sha256": "0b79d92ba0326cee17806bda48153107e88b6edacaaded4433aa2b9d93e82bd8",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "b_removed": {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v003\\state_B_removed_v003.png",
+      "bytes": 3020738,
+      "sha256": "4b9746e1209601d0d57350872c6a0072bc25eec5f9cd3ed50bc0988f93714e3d",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "both_removed": {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v007\\state_both_removed_v007.png",
+      "bytes": 3020485,
+      "sha256": "a7f84121950c00db50f6fc9d77dfab0424f822500176667fe4d3d1ba68a081c0",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "origin": [
+        0,
+        0
+      ]
+    }
+  },
+  "hits": {
+    "both": {
+      "A": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v005\\hit_both_A_L_v005.png",
+        "bytes": 1699,
+        "sha256": "6177d5a897e4ede1f136a25e81d245c1fbb3fc482c02bafd4b7149087a1b78a9",
+        "width": 1672,
+        "height": 941,
+        "mode": "L",
+        "origin": [
+          0,
+          0
+        ]
+      },
+      "B": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v005\\hit_both_B_L_v005.png",
+        "bytes": 1744,
+        "sha256": "98123d0b982d17996ddcc209f2d29084fecaf5b0e701dbdc76439ed4af397245",
+        "width": 1672,
+        "height": 941,
+        "mode": "L",
+        "origin": [
+          0,
+          0
+        ]
+      }
+    },
+    "a_removed": {
+      "B": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v005\\hit_a_removed_B_L_v005.png",
+        "bytes": 1767,
+        "sha256": "eae61dbc411a07a0cd2060ea4cf0126fb80ad445b7e13102356462da116f5da4",
+        "width": 1672,
+        "height": 941,
+        "mode": "L",
+        "origin": [
+          0,
+          0
+        ]
+      }
+    },
+    "b_removed": {
+      "A": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v005\\hit_b_removed_A_L_v005.png",
+        "bytes": 1699,
+        "sha256": "6177d5a897e4ede1f136a25e81d245c1fbb3fc482c02bafd4b7149087a1b78a9",
+        "width": 1672,
+        "height": 941,
+        "mode": "L",
+        "origin": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "transitions": {
+    "both>a_removed": {
+      "from": "both",
+      "to": "a_removed",
+      "item": "A",
+      "durationMs": 200,
+      "changedPixels": 370,
+      "destinationSha256": "0b79d92ba0326cee17806bda48153107e88b6edacaaded4433aa2b9d93e82bd8",
+      "mask": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v007\\transition_both_to_a_removed_changed_L_v007.png",
+        "bytes": 1703,
+        "sha256": "375cbdb591bf1f1e6e982f891394c7e1108383103d2744ba9faa7085d44ee0f6",
+        "width": 1672,
+        "height": 941,
+        "mode": "L",
+        "origin": [
+          0,
+          0
+        ]
+      }
+    },
+    "both>b_removed": {
+      "from": "both",
+      "to": "b_removed",
+      "item": "B",
+      "durationMs": 200,
+      "changedPixels": 970,
+      "destinationSha256": "4b9746e1209601d0d57350872c6a0072bc25eec5f9cd3ed50bc0988f93714e3d",
+      "mask": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v007\\transition_both_to_b_removed_changed_L_v007.png",
+        "bytes": 1773,
+        "sha256": "adb038393976152030f96de76b4bf1667653b8d536442b8db180143532846527",
+        "width": 1672,
+        "height": 941,
+        "mode": "L",
+        "origin": [
+          0,
+          0
+        ]
+      }
+    },
+    "a_removed>both_removed": {
+      "from": "a_removed",
+      "to": "both_removed",
+      "item": "B",
+      "durationMs": 200,
+      "changedPixels": 1088,
+      "destinationSha256": "a7f84121950c00db50f6fc9d77dfab0424f822500176667fe4d3d1ba68a081c0",
+      "mask": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v007\\transition_a_removed_to_both_removed_changed_L_v007.png",
+        "bytes": 1771,
+        "sha256": "42ea19629e921ed7fd5a8cff4672bb827bd3f5e8f9dc4546575e96e91d599c90",
+        "width": 1672,
+        "height": 941,
+        "mode": "L",
+        "origin": [
+          0,
+          0
+        ]
+      }
+    },
+    "b_removed>both_removed": {
+      "from": "b_removed",
+      "to": "both_removed",
+      "item": "A",
+      "durationMs": 200,
+      "changedPixels": 370,
+      "destinationSha256": "a7f84121950c00db50f6fc9d77dfab0424f822500176667fe4d3d1ba68a081c0",
+      "mask": {
+        "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\v007\\transition_b_removed_to_both_removed_changed_L_v007.png",
+        "bytes": 1703,
+        "sha256": "375cbdb591bf1f1e6e982f891394c7e1108383103d2744ba9faa7085d44ee0f6",
+        "width": 1672,
+        "height": 941,
+        "mode": "L",
+        "origin": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "nativeControls": {
+    "A_core": {
+      "xy": [
+        841,
+        649
+      ],
+      "both_A": true,
+      "both_B": false,
+      "a_removed_B": false,
+      "b_removed_A": true
+    },
+    "B_core": {
+      "xy": [
+        803,
+        638
+      ],
+      "both_A": false,
+      "both_B": true,
+      "a_removed_B": true,
+      "b_removed_A": false
+    },
+    "new_B": {
+      "xy": [
+        828,
+        647
+      ],
+      "both_A": true,
+      "both_B": false,
+      "a_removed_B": true,
+      "b_removed_A": true
+    },
+    "front_rim": {
+      "xy": [
+        844,
+        656
+      ],
+      "both_A": false,
+      "both_B": false,
+      "a_removed_B": false,
+      "b_removed_A": false
+    },
+    "basket_floor_after_A": {
+      "xy": [
+        837,
+        648
+      ],
+      "both_A": true,
+      "both_B": false,
+      "a_removed_B": false,
+      "b_removed_A": true
+    },
+    "right_fixed_bun": {
+      "xy": [
+        883,
+        641
+      ],
+      "both_A": false,
+      "both_B": false,
+      "a_removed_B": false,
+      "b_removed_A": false
+    }
+  },
+  "declaredRisks": [
+    "Author ART PARTIAL v003 and A-01/B-01 remain unchanged; no separate correction opened.",
+    "FA-01 14-pixel strip is exact a_removed continuity. Other118 mixed-junction pixels were not declared background or modified.",
+    "Hidden surfaces remain plausible reconstruction and visible hit-mask boundary ownership has ~1 native pixel uncertainty.",
+    "The single common image and offline edge identities do not prove runtime clicks/orders/reset or animation; Builder and independent QA own those checks."
+  ]
+}

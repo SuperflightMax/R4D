@@ -55,3 +55,15 @@ Artist третий встроенный вызов завершён17:08:01, о
 Artistcompleted 2026-12-01T17:18:59.477Z, пакету присвоен exactSHA06b4faf7; source/2v003/commonv006, masks v005, transitionsv006. CTO собственным аудитом12unique файлов подтвердил форматы/SHA/размеры/ROI,20новыхBвнутриoriginalA,4exactRGBsupports и неизменную A послеB. Все technical sources manifest совпали по SHA. Art/4state изображения лично открыты.
 
 Новый адресный ART_TO_RUNTIME_HANDOFF_V002 фактически отправлен Builder в текущий01a23298; ART PARTIAL/132mixedpixelsне скрыты. Visual QA отдельно продолжен на новый common/masks по leanFINAL_ART_INPUTS без авторскихметрик; предыдущуюv003зановонеаудировать. ДвапотокаBuilder+Visual,ArtistHOLD; новыхгенераций/бюджетов/найманет.
+
+## FA-01: от независимого наблюдения к точной коррекции
+
+Static final QA01a232a1 completed17:30:46, самостоятельно выделил14 background pixels/Δ19, допуск кlive сFA01. CTO выбрал точечное сохранение существующей поверхности безновойгенерации. Artist protectednative01a232ac-45df завершён17:41:21, новыйm3SHA1de6fd60/commonv007a7f84121. Root независимымPIL/RGBсравнением подтвердилexact14 и0 другихизменений, FA01data0, прежниемаски/source, exact4supports. Новая выдача ART_TO_RUNTIME_HANDOFF_V003 реально отправлена Builder; текущийm2/v006frozen490f4d2c сохраняется. ФактImageGen3неизменен.
+
+Коррекция не создаёт новую художественную деталь; источник14пикселей — уже существующий a_removed. A01/B01 иостальныеmixedpixels не открывались массовойправкой. QA-script CTO подготовлен/syntaxPASS, actualQAещевпереди наокончательномfrozen.
+
+## 17:53–17:55UTC — exact окончательный runnable и независимый Technical PASS
+
+Builder новыйcheckpointv004/artv003 frozen17:51:28, turn01a232b4 completed17:53:25, отчётпрочитанCTO. Exactpackagecd23a197/checkpointf349c7c8. До старта независимыхпроверок сверены15top-levelSHA, source/14correctedm3. Rootcfgexpectedfull/cropRGBA вычисленPillowотPNG. RuntimeQA CTO настоящеймышью,обычныеклоки,безручныхstate, завершён17:55:20:9группPASS/4перехода,обаfinal67dafe1d, FA01Δ0середина/end, source/native/resetduringbusy/negativepoints, frozeninputsunchanged. Два browser screenshots открытыCTO. ХудожественныйPARTIALнеотменён.
+
+VQA live реально начат17:55:15 turn01a232bf, используетleanвход и свойпредыдущийstaticконтекст, новыхauthor/CTOverdictдо своегонаблюдениянечитает. Итогожидается. Принятые4файлаHOTP01и2чужихdirtyпровереныSHA:всепрежние; accepted Git tree иworktreeHOTP01неизменны. ИсточникC2прежний. Новыхрасходов/доступов/генераций/найма/деплоянет.

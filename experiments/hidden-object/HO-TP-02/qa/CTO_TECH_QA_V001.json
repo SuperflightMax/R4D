@@ -1,0 +1,1027 @@
+{
+  "at": "2026-12-01T17:55:20.830Z",
+  "verdict": "TECHNICAL_RUNTIME_PASS_WITH_ART_OBSERVATIONS",
+  "scope": "Independent real mouse/runtime/pixel checks; no human artistic acceptance",
+  "runtimeDir": "K:\\Agents\\R4D\\Review\\HO-TP-02\\checkpoints\\runtime-v004-art-v003",
+  "artManifestSha256": "1de6fd607f0df50415dd42692c0b0dde55d295b58ec5dc7a4733ae6257837797",
+  "checks": [
+    "Source, four real assets, fixed rim/linen/neighbour/background exclusions",
+    "Source comparison is read-only and preserves working progress/scale",
+    "Initially occluded point removes A, same point then removes revealed B, no respawn",
+    "Reverse mouse order reaches same independently expected final RGBA",
+    "Rapid double click cannot pick through the active transition",
+    "detail-fit real newly revealed B pickup and exact canvas",
+    "detail-native real newly revealed B pickup and exact canvas",
+    "full-native real newly revealed B pickup and exact canvas",
+    "Reset cancels a real active transition without delayed respawn"
+  ],
+  "transitionChecks": [
+    {
+      "name": "A-first",
+      "from": "both",
+      "to": "a_removed",
+      "progress": 0.3940000000000009,
+      "outsideDelta": 0,
+      "maxMixError": 0,
+      "moving": 362,
+      "fa01ChangedChannels": null,
+      "endSha256": "85a742113a4bfe2d7ea4636094bf3af95374839700aa29c9e70ab963c6b4743e"
+    },
+    {
+      "name": "B-after-A",
+      "from": "a_removed",
+      "to": "both_removed",
+      "progress": 0.36799999997019767,
+      "outsideDelta": 0,
+      "maxMixError": 0,
+      "moving": 1059,
+      "fa01ChangedChannels": 0,
+      "endSha256": "67dafe1d8d81482164097282ac7cf8ba57ab9dcff75c7dbea693aaf97725c54b"
+    },
+    {
+      "name": "B-first",
+      "from": "both",
+      "to": "b_removed",
+      "progress": 0.36699999991059484,
+      "outsideDelta": 0,
+      "maxMixError": 0,
+      "moving": 947,
+      "fa01ChangedChannels": null,
+      "endSha256": "92a67e2d3aef55a7c24ef1e494072be7e5bc76b467a01f675092ea432eb9fc2d"
+    },
+    {
+      "name": "A-after-B",
+      "from": "b_removed",
+      "to": "both_removed",
+      "progress": 0.3184999999701995,
+      "outsideDelta": 0,
+      "maxMixError": 0,
+      "moving": 363,
+      "fa01ChangedChannels": null,
+      "endSha256": "67dafe1d8d81482164097282ac7cf8ba57ab9dcff75c7dbea693aaf97725c54b"
+    }
+  ],
+  "endpointHashes": [
+    "67dafe1d8d81482164097282ac7cf8ba57ab9dcff75c7dbea693aaf97725c54b",
+    "67dafe1d8d81482164097282ac7cf8ba57ab9dcff75c7dbea693aaf97725c54b"
+  ],
+  "finalSnapshot": {
+    "checkpoint": "TECHNICAL_CANDIDATE_ART_PARTIAL",
+    "loaded": true,
+    "artReady": true,
+    "artLoading": false,
+    "readyForPickup": true,
+    "inputBlockedBy": null,
+    "artError": null,
+    "state": "both",
+    "availableStates": [
+      "both",
+      "a_removed",
+      "b_removed",
+      "both_removed"
+    ],
+    "run": 8,
+    "comparison": false,
+    "detail": false,
+    "nativePixels": true,
+    "viewRect": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "roi": [
+      650,
+      560,
+      330,
+      255
+    ],
+    "sourceSha256": "f6f96897290470778067ae15cba408418673f7578c38195736bee60fb822a65e",
+    "artistManifest": {
+      "path": "K:\\Agents\\R4D\\Review\\HO-TP-02\\art\\art_handoff_manifest_v003.json",
+      "sha256": "1de6fd607f0df50415dd42692c0b0dde55d295b58ec5dc7a4733ae6257837797",
+      "schema": "r4d-ho-tp-02-art-handoff-v003",
+      "selectedVersions": {
+        "both": "exact C2 original",
+        "intermediates": "frozen v003",
+        "visible_hit_masks": "v005",
+        "common_final": "v007 FA-01 only",
+        "handoff_manifest": "v003"
+      }
+    },
+    "artStatus": "ART PARTIAL; A-01/B-01 retained; FA-01 exact14-pixel continuity fixed; other118 mixed pixels not classified as background/shadow",
+    "lastSourcePoint": [
+      828.5,
+      647.5
+    ],
+    "busy": false,
+    "transition": null,
+    "events": [
+      {
+        "type": "click_ignored",
+        "run": 1,
+        "state": "both",
+        "sourcePoint": [
+          844.0126083193537,
+          655.3877771871203
+        ],
+        "reason": "NO_VISIBLE_OBJECT"
+      },
+      {
+        "type": "click_ignored",
+        "run": 1,
+        "state": "both",
+        "sourcePoint": [
+          817.7148169122439,
+          691.9758695321992
+        ],
+        "reason": "NO_VISIBLE_OBJECT"
+      },
+      {
+        "type": "click_ignored",
+        "run": 1,
+        "state": "both",
+        "sourcePoint": [
+          882.8876043124726,
+          640.523864671932
+        ],
+        "reason": "NO_VISIBLE_OBJECT"
+      },
+      {
+        "type": "click_ignored",
+        "run": 1,
+        "state": "both",
+        "sourcePoint": [
+          759.4023229225656,
+          679.3987127885783
+        ],
+        "reason": "NO_VISIBLE_OBJECT"
+      },
+      {
+        "type": "click_ignored",
+        "run": 1,
+        "state": "both",
+        "sourcePoint": [
+          900.0383378388486,
+          674.8252012454435
+        ],
+        "reason": "NO_VISIBLE_OBJECT"
+      },
+      {
+        "type": "click_ignored",
+        "run": 1,
+        "state": "both",
+        "sourcePoint": [
+          1399.696374573935,
+          599.362260783718
+        ],
+        "reason": "NO_VISIBLE_OBJECT"
+      },
+      {
+        "type": "pickup",
+        "run": 1,
+        "state": "a_removed",
+        "item": "A",
+        "from": "both",
+        "to": "a_removed",
+        "sourcePoint": [
+          828.0052570280695,
+          647.3841319866343
+        ]
+      },
+      {
+        "type": "transition_end",
+        "run": 1,
+        "state": "a_removed",
+        "from": "both",
+        "to": "a_removed",
+        "item": "A"
+      },
+      {
+        "type": "click_ignored",
+        "run": 1,
+        "state": "a_removed",
+        "sourcePoint": [
+          837.1523149088034,
+          647.3841319866343
+        ],
+        "reason": "NO_VISIBLE_OBJECT"
+      },
+      {
+        "type": "click_ignored",
+        "run": 1,
+        "state": "a_removed",
+        "sourcePoint": [
+          840.5824616140786,
+          648.527509872418
+        ],
+        "reason": "NO_VISIBLE_OBJECT"
+      },
+      {
+        "type": "click_ignored",
+        "run": 1,
+        "state": "a_removed",
+        "sourcePoint": [
+          844.0126083193537,
+          655.3877771871203
+        ],
+        "reason": "NO_VISIBLE_OBJECT"
+      },
+      {
+        "type": "click_ignored",
+        "run": 1,
+        "state": "a_removed",
+        "sourcePoint": [
+          828.0052570280695,
+          647.3841319866343
+        ],
+        "reason": "SOURCE_COMPARISON"
+      },
+      {
+        "type": "pickup",
+        "run": 1,
+        "state": "both_removed",
+        "item": "B",
+        "from": "a_removed",
+        "to": "both_removed",
+        "sourcePoint": [
+          828.0052570280695,
+          647.3841319866343
+        ]
+      },
+      {
+        "type": "transition_end",
+        "run": 1,
+        "state": "both_removed",
+        "from": "a_removed",
+        "to": "both_removed",
+        "item": "B"
+      },
+      {
+        "type": "click_ignored",
+        "run": 1,
+        "state": "both_removed",
+        "sourcePoint": [
+          802.8508478560515,
+          638.2371089003645
+        ],
+        "reason": "ALL_REMOVED"
+      },
+      {
+        "type": "click_ignored",
+        "run": 1,
+        "state": "both_removed",
+        "sourcePoint": [
+          840.5824616140786,
+          648.527509872418
+        ],
+        "reason": "ALL_REMOVED"
+      },
+      {
+        "type": "click_ignored",
+        "run": 1,
+        "state": "both_removed",
+        "sourcePoint": [
+          828.0052570280695,
+          647.3841319866343
+        ],
+        "reason": "ALL_REMOVED"
+      },
+      {
+        "type": "reset",
+        "run": 2,
+        "state": "both"
+      },
+      {
+        "type": "pickup",
+        "run": 2,
+        "state": "b_removed",
+        "item": "B",
+        "from": "both",
+        "to": "b_removed",
+        "sourcePoint": [
+          802.8508478560515,
+          638.2371089003645
+        ]
+      },
+      {
+        "type": "transition_end",
+        "run": 2,
+        "state": "b_removed",
+        "from": "both",
+        "to": "b_removed",
+        "item": "B"
+      },
+      {
+        "type": "click_ignored",
+        "run": 2,
+        "state": "b_removed",
+        "sourcePoint": [
+          802.8508478560515,
+          638.2371089003645
+        ],
+        "reason": "NO_VISIBLE_OBJECT"
+      },
+      {
+        "type": "pickup",
+        "run": 2,
+        "state": "both_removed",
+        "item": "A",
+        "from": "b_removed",
+        "to": "both_removed",
+        "sourcePoint": [
+          828.0052570280695,
+          647.3841319866343
+        ]
+      },
+      {
+        "type": "transition_end",
+        "run": 2,
+        "state": "both_removed",
+        "from": "b_removed",
+        "to": "both_removed",
+        "item": "A"
+      },
+      {
+        "type": "reset",
+        "run": 3,
+        "state": "both"
+      },
+      {
+        "type": "pickup",
+        "run": 3,
+        "state": "a_removed",
+        "item": "A",
+        "from": "both",
+        "to": "a_removed",
+        "sourcePoint": [
+          828.0052570280695,
+          647.3841319866343
+        ]
+      },
+      {
+        "type": "click_ignored",
+        "run": 3,
+        "state": "a_removed",
+        "sourcePoint": [
+          828.0052570280695,
+          647.3841319866343
+        ],
+        "reason": "TRANSITION"
+      },
+      {
+        "type": "transition_end",
+        "run": 3,
+        "state": "a_removed",
+        "from": "both",
+        "to": "a_removed",
+        "item": "A"
+      },
+      {
+        "type": "pickup",
+        "run": 3,
+        "state": "both_removed",
+        "item": "B",
+        "from": "a_removed",
+        "to": "both_removed",
+        "sourcePoint": [
+          828.0052570280695,
+          647.3841319866343
+        ]
+      },
+      {
+        "type": "transition_end",
+        "run": 3,
+        "state": "both_removed",
+        "from": "a_removed",
+        "to": "both_removed",
+        "item": "B"
+      },
+      {
+        "type": "reset",
+        "run": 4,
+        "state": "both"
+      },
+      {
+        "type": "pickup",
+        "run": 4,
+        "state": "a_removed",
+        "item": "A",
+        "from": "both",
+        "to": "a_removed",
+        "sourcePoint": [
+          828.4750173103125,
+          647.4487393681652
+        ]
+      },
+      {
+        "type": "transition_end",
+        "run": 4,
+        "state": "a_removed",
+        "from": "both",
+        "to": "a_removed",
+        "item": "A"
+      },
+      {
+        "type": "pickup",
+        "run": 4,
+        "state": "both_removed",
+        "item": "B",
+        "from": "a_removed",
+        "to": "both_removed",
+        "sourcePoint": [
+          828.4750173103125,
+          647.4487393681652
+        ]
+      },
+      {
+        "type": "transition_end",
+        "run": 4,
+        "state": "both_removed",
+        "from": "a_removed",
+        "to": "both_removed",
+        "item": "B"
+      },
+      {
+        "type": "reset",
+        "run": 5,
+        "state": "both"
+      },
+      {
+        "type": "pickup",
+        "run": 5,
+        "state": "a_removed",
+        "item": "A",
+        "from": "both",
+        "to": "a_removed",
+        "sourcePoint": [
+          828.484375,
+          647.203125
+        ]
+      },
+      {
+        "type": "transition_end",
+        "run": 5,
+        "state": "a_removed",
+        "from": "both",
+        "to": "a_removed",
+        "item": "A"
+      },
+      {
+        "type": "pickup",
+        "run": 5,
+        "state": "both_removed",
+        "item": "B",
+        "from": "a_removed",
+        "to": "both_removed",
+        "sourcePoint": [
+          828.34375,
+          647.203125
+        ]
+      },
+      {
+        "type": "transition_end",
+        "run": 5,
+        "state": "both_removed",
+        "from": "a_removed",
+        "to": "both_removed",
+        "item": "B"
+      },
+      {
+        "type": "reset",
+        "run": 6,
+        "state": "both"
+      },
+      {
+        "type": "pickup",
+        "run": 6,
+        "state": "a_removed",
+        "item": "A",
+        "from": "both",
+        "to": "a_removed",
+        "sourcePoint": [
+          828,
+          647.203125
+        ]
+      },
+      {
+        "type": "transition_end",
+        "run": 6,
+        "state": "a_removed",
+        "from": "both",
+        "to": "a_removed",
+        "item": "A"
+      },
+      {
+        "type": "pickup",
+        "run": 6,
+        "state": "both_removed",
+        "item": "B",
+        "from": "a_removed",
+        "to": "both_removed",
+        "sourcePoint": [
+          828,
+          647.203125
+        ]
+      },
+      {
+        "type": "transition_end",
+        "run": 6,
+        "state": "both_removed",
+        "from": "a_removed",
+        "to": "both_removed",
+        "item": "B"
+      },
+      {
+        "type": "reset",
+        "run": 7,
+        "state": "both"
+      },
+      {
+        "type": "pickup",
+        "run": 7,
+        "state": "a_removed",
+        "item": "A",
+        "from": "both",
+        "to": "a_removed",
+        "sourcePoint": [
+          828,
+          647.203125
+        ]
+      },
+      {
+        "type": "reset",
+        "run": 8,
+        "state": "both"
+      }
+    ],
+    "diagnostics": {
+      "hitCounts": {
+        "both": {
+          "A": 263,
+          "B": 698
+        },
+        "a_removed": {
+          "B": 718
+        },
+        "b_removed": {
+          "A": 263
+        },
+        "both_removed": {}
+      },
+      "newlyVisibleBCount": 20,
+      "newlyVisibleBExamples": [
+        [
+          828,
+          644
+        ],
+        [
+          829,
+          644
+        ],
+        [
+          827,
+          645
+        ],
+        [
+          828,
+          645
+        ],
+        [
+          829,
+          645
+        ],
+        [
+          827,
+          646
+        ],
+        [
+          828,
+          646
+        ],
+        [
+          829,
+          646
+        ],
+        [
+          826,
+          647
+        ],
+        [
+          827,
+          647
+        ],
+        [
+          828,
+          647
+        ],
+        [
+          829,
+          647
+        ],
+        [
+          826,
+          648
+        ],
+        [
+          827,
+          648
+        ],
+        [
+          828,
+          648
+        ],
+        [
+          829,
+          648
+        ],
+        [
+          827,
+          649
+        ],
+        [
+          828,
+          649
+        ],
+        [
+          829,
+          649
+        ],
+        [
+          829,
+          650
+        ]
+      ],
+      "edges": {
+        "both>a_removed": {
+          "item": "A",
+          "changedPixels": 370,
+          "bbox": [
+            823,
+            640,
+            859,
+            653
+          ],
+          "supportSha256": "375cbdb591bf1f1e6e982f891394c7e1108383103d2744ba9faa7085d44ee0f6",
+          "exactSupportVerified": true,
+          "outsideBinaryHit": 107,
+          "outsideBinaryHitExamples": [
+            [
+              830,
+              640
+            ],
+            [
+              831,
+              640
+            ],
+            [
+              832,
+              640
+            ],
+            [
+              833,
+              640
+            ],
+            [
+              834,
+              640
+            ],
+            [
+              835,
+              640
+            ],
+            [
+              836,
+              640
+            ],
+            [
+              837,
+              640
+            ],
+            [
+              838,
+              640
+            ],
+            [
+              839,
+              640
+            ],
+            [
+              840,
+              640
+            ],
+            [
+              841,
+              640
+            ]
+          ]
+        },
+        "both>b_removed": {
+          "item": "B",
+          "changedPixels": 970,
+          "bbox": [
+            778,
+            628,
+            833,
+            652
+          ],
+          "supportSha256": "adb038393976152030f96de76b4bf1667653b8d536442b8db180143532846527",
+          "exactSupportVerified": true,
+          "outsideBinaryHit": 272,
+          "outsideBinaryHitExamples": [
+            [
+              791,
+              628
+            ],
+            [
+              792,
+              628
+            ],
+            [
+              793,
+              628
+            ],
+            [
+              794,
+              628
+            ],
+            [
+              795,
+              628
+            ],
+            [
+              796,
+              628
+            ],
+            [
+              797,
+              628
+            ],
+            [
+              798,
+              628
+            ],
+            [
+              799,
+              628
+            ],
+            [
+              800,
+              628
+            ],
+            [
+              801,
+              628
+            ],
+            [
+              802,
+              628
+            ]
+          ]
+        },
+        "a_removed>both_removed": {
+          "item": "B",
+          "changedPixels": 1088,
+          "bbox": [
+            778,
+            628,
+            835,
+            652
+          ],
+          "supportSha256": "42ea19629e921ed7fd5a8cff4672bb827bd3f5e8f9dc4546575e96e91d599c90",
+          "exactSupportVerified": true,
+          "outsideBinaryHit": 370,
+          "outsideBinaryHitExamples": [
+            [
+              791,
+              628
+            ],
+            [
+              792,
+              628
+            ],
+            [
+              793,
+              628
+            ],
+            [
+              794,
+              628
+            ],
+            [
+              795,
+              628
+            ],
+            [
+              796,
+              628
+            ],
+            [
+              797,
+              628
+            ],
+            [
+              798,
+              628
+            ],
+            [
+              799,
+              628
+            ],
+            [
+              800,
+              628
+            ],
+            [
+              801,
+              628
+            ],
+            [
+              802,
+              628
+            ]
+          ]
+        },
+        "b_removed>both_removed": {
+          "item": "A",
+          "changedPixels": 370,
+          "bbox": [
+            823,
+            640,
+            859,
+            653
+          ],
+          "supportSha256": "375cbdb591bf1f1e6e982f891394c7e1108383103d2744ba9faa7085d44ee0f6",
+          "exactSupportVerified": true,
+          "outsideBinaryHit": 107,
+          "outsideBinaryHitExamples": [
+            [
+              830,
+              640
+            ],
+            [
+              831,
+              640
+            ],
+            [
+              832,
+              640
+            ],
+            [
+              833,
+              640
+            ],
+            [
+              834,
+              640
+            ],
+            [
+              835,
+              640
+            ],
+            [
+              836,
+              640
+            ],
+            [
+              837,
+              640
+            ],
+            [
+              838,
+              640
+            ],
+            [
+              839,
+              640
+            ],
+            [
+              840,
+              640
+            ],
+            [
+              841,
+              640
+            ]
+          ]
+        }
+      },
+      "backgroundConsistency": {
+        "a_removed>both_removed": {
+          "alreadyChangedAgain": 118,
+          "alreadyChangedAgainOutsideVisible": 98,
+          "examples": [
+            [
+              830,
+              640
+            ],
+            [
+              831,
+              640
+            ],
+            [
+              832,
+              640
+            ],
+            [
+              833,
+              640
+            ],
+            [
+              834,
+              640
+            ],
+            [
+              835,
+              640
+            ],
+            [
+              829,
+              641
+            ],
+            [
+              830,
+              641
+            ],
+            [
+              831,
+              641
+            ],
+            [
+              832,
+              641
+            ],
+            [
+              833,
+              641
+            ],
+            [
+              834,
+              641
+            ],
+            [
+              835,
+              641
+            ],
+            [
+              828,
+              642
+            ],
+            [
+              829,
+              642
+            ],
+            [
+              830,
+              642
+            ],
+            [
+              831,
+              642
+            ],
+            [
+              832,
+              642
+            ],
+            [
+              833,
+              642
+            ],
+            [
+              834,
+              642
+            ]
+          ]
+        },
+        "b_removed>both_removed": {
+          "alreadyChangedAgain": 0,
+          "alreadyChangedAgainOutsideVisible": 0,
+          "examples": []
+        }
+      }
+    }
+  },
+  "inputs": {
+    "K:\\Agents\\R4D\\Review\\HO-TP-02\\checkpoints\\runtime-v004-art-v003\\app.js": "6a71a4069f2ea3efe864872d928ac05a46badf817588fff4f73bd096d3f1fa3d",
+    "K:\\Agents\\R4D\\Review\\HO-TP-02\\checkpoints\\runtime-v004-art-v003\\ART_BINDING.json": "2549cc57591897dbbeee59ff6069e9a36c5be3211c8f46620243dff89e8aa20c",
+    "K:\\Agents\\R4D\\Review\\HO-TP-02\\checkpoints\\runtime-v004-art-v003\\ART_CONTRACT.md": "e9ba780c10c2326e41643e441ee83bb09cfd88781e3718bdfbb79abf18ff493d",
+    "K:\\Agents\\R4D\\Review\\HO-TP-02\\checkpoints\\runtime-v004-art-v003\\ARTIST_MANIFEST.json": "1de6fd607f0df50415dd42692c0b0dde55d295b58ec5dc7a4733ae6257837797",
+    "K:\\Agents\\R4D\\Review\\HO-TP-02\\checkpoints\\runtime-v004-art-v003\\assets.js": "471d4ec4e433a66c7657274dc438f4c3c6cf234ef88368031faa836b825dc542",
+    "K:\\Agents\\R4D\\Review\\HO-TP-02\\checkpoints\\runtime-v004-art-v003\\author-check.cjs": "051c93cb0335712dd7ba098540c1cad8dc37aef5c5c0e2cc4edb35f904ac76b9",
+    "K:\\Agents\\R4D\\Review\\HO-TP-02\\checkpoints\\runtime-v004-art-v003\\CHECKPOINT_MANIFEST.json": "f349c7c8dc57e603759ad2402736f790d844e5acbd3649b838c05c224226ea0f",
+    "K:\\Agents\\R4D\\Review\\HO-TP-02\\checkpoints\\runtime-v004-art-v003\\index.html": "b603559252b2205eabb11ab96b8139713460e039980f8924bbe908c2206d660a",
+    "K:\\Agents\\R4D\\Review\\HO-TP-02\\checkpoints\\runtime-v004-art-v003\\integration-author-check.cjs": "f2b0513d5cbd2d11d099200af567df43bd990a7f4f46907413f178ec35be3bbb",
+    "K:\\Agents\\R4D\\Review\\HO-TP-02\\checkpoints\\runtime-v004-art-v003\\integration-pending-check.cjs": "690c304b50f581f95837bae906bf97cd7a428d6317a175bfe041de5ab263cb69",
+    "K:\\Agents\\R4D\\Review\\HO-TP-02\\checkpoints\\runtime-v004-art-v003\\integration-update-check.cjs": "f89cd587ccac6625ddd3d0b1a1c8f146ab95d91e4b2ca85baf52acb0b6ceffb2",
+    "K:\\Agents\\R4D\\Review\\HO-TP-02\\checkpoints\\runtime-v004-art-v003\\pack.ps1": "e50725f802dc261495b0963f3e68132faf2a8482fa56e165d733ba11eccfd26c",
+    "K:\\Agents\\R4D\\Review\\HO-TP-02\\checkpoints\\runtime-v004-art-v003\\PACKAGE_MANIFEST.json": "cd23a197521528cae936d8d747c4afaf5454df2432a58901fe54ea8fc606adb5",
+    "K:\\Agents\\R4D\\Review\\HO-TP-02\\checkpoints\\runtime-v004-art-v003\\README.md": "240820c08f28f05eb746026c64fdecad16a9c1c8b95c8674daf336f1bbaa229c",
+    "K:\\Agents\\R4D\\Review\\HO-TP-02\\checkpoints\\runtime-v004-art-v003\\style.css": "168825e97ab8321a06fae805b779eb7f0afcd02a677937ac02ec85d46c057a56"
+  },
+  "errors": [],
+  "external": []
+}
