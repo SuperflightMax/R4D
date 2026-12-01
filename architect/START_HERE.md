@@ -1,5 +1,9 @@
 # R4D: контекст архитектора
 
+## 1 декабря 2026: Tail Evolution — одна карточка подготовлена, исполнения нет
+
+По прямому ответу Макса «Да» (через ДотМакса, `Sentinel_5e96fd5f956c8191a47c354215461eee`) опубликована [единственная карточка Tail Evolution, редакция 1](../orders/fx-pixel-evolution/TAIL-EVOLUTION-01.md), commit `8642baec48f012784e1324e8deb4dd2532298023`. **READY FOR PRODUCT/MAX REVIEW / WAIT FOR EXECUTION GO.** Это только документация: независимый art owner сначала задаёт художественный эталон, затем один интерактивный срез, независимые художественный veto и technical QA; параметры реализации и оценки — гипотезы. Нет найма, генераций, разработки, расходов. Particle Character отложен, FX-01/HO/ART-UI не изменены.
+
 ## 19 ноября 2026: FX Pixel Evolution — архитектурное ревью опубликовано
 
 **[Короткий аргументированный отзыв архитектора](research/2026-11-19-fx-pixel-evolution-architecture-review.md)** подготовлен по [поручению Product Lead](../work/requests/FX_PIXEL_EVOLUTION_ARCH_REVIEW.md) и [новому продуктовому замыслу](../docs/2026-11-19-fx-pixel-evolution-product-research.md). Две самостоятельные исследовательские линии: A Tail Evolution и B Particle Character. Рекомендованы независимые art-first PoC в R4D, сначала A; их нельзя автоматически добавлять в UX-01 или начинать как производство. Предложены два контрастных технических пути для каждой линии, честные художественные/технические гейты, примерные ресурсы. Старый JumperTail исследован по VFX-документам и коду ветки devdevdev, не по живому визуальному просмотру. **READY FOR PRODUCT/MAX REVIEW; NO EXECUTION GO.** FX-01 READY/HOLD; ART-UI HOLD; HO без нового автоматического этапа.
