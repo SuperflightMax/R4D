@@ -1,6 +1,6 @@
 # MUSIC-PERFORMANCE-01 — пакет исполнения Lead
 
-Состояние: `FIRST_SLICE_QA_PARTIAL / FULL_REV1_CANDIDATE_PENDING / NOT_PUBLISHED`
+Состояние: `FULL_REV1_LOCAL_PASS / RELEASE_HOLD_PHYSICAL_MOBILE / NOT_PUBLISHED`
 
 Lead: `lead-r4d-music-performance-01` · заказчик: `cto-r4d-music-performance-01`
 
@@ -64,39 +64,42 @@ Lead: `lead-r4d-music-performance-01` · заказчик: `cto-r4d-music-perfor
 
 Rollback не удаляет releases и не восстанавливает БД/сессии. Guarded rollback сначала сравнивает SHA-256 активного snippet с записанным post-switch hash; только при совпадении атомарно возвращает сохранённый прежний snippet/root, выполняет `nginx -t` и graceful reload. При более позднем изменении конфигурации rollback отказывается её затирать и работа останавливается для ручного решения CTO.
 
-## 6. Фактический гейт после independent QA
+## 6. Фактический release gate
 
-Текущая проверенная цепочка:
+Текущая exact-цепочка:
 
-- UI direction: `06a4bfb07c48ac8b5863f5883416b5ecc6a86578`;
-- Technical QA harness: `6700533749a1ba83c157a8bba95ed4b57a0b928a`;
-- Music/Audio first slice Mountain King: `87e05b60e446f89b3c95d9440384fbe053946b4d`;
-- первый playable runtime: `a7768b9a41db65aae89744bbea4eaf7dd3dc1d5c`;
-- independent QA commit: `90929866a95776138dc8738bf339b81467d02f9e`;
-- отчёт: `qa/evidence/a7768b9a41db65aae89744bbea4eaf7dd3dc1d5c/REPORT.md`.
+- полный three-piece Music/Audio handoff: `c60d8efa4ef80389fbb8a27eefd0efb937bcd579`;
+- полный rev1 runtime candidate: `1c56e05157f1c743a2282fe5a3afe6effc6542ae`;
+- UI implementation review: `293e863bcb7326cf71d9e3111e8eced0778880a9`, `PASS with known limitations`;
+- independent Technical QA: `d36abd3e1013979a06ad9e23f3989a4e1a8ee364`;
+- QA report: `qa/evidence/1c56e05157f1c743a2282fe5a3afe6effc6542ae/REPORT.md`;
+- UI report: `design/mobile-v1/IMPLEMENTATION-REVIEW-1c56e051.md`.
 
-Verdict: **bounded desktop browser-render для Mountain King подтверждён в перечисленных отчётом пределах; общий verdict `PARTIAL`; полный rev1 — `NOT READY / FAIL_INCOMPLETE`.** Это не release candidate и не основание публикации.
+Verdict: **exact runtime `1c56e051…` — `LOCAL DESKTOP BROWSER PASS`; общий release gate — `PARTIAL`. Публикация на `RELEASE HOLD`.** Substantive code defect в проверенном desktop Web Audio path не найден, поэтому без нового наблюдаемого дефекта Product Builder ничего не исправляет.
 
-Доказано на exact `a7768b9a…`: ненулевой фактический solo browser-render после trusted pointerdown; самостоятельный accompaniment без скрытого автосоло; честные пропуски и пустой tap; ранние/поздние атаки без квантования; short/hold/release, два независимых pointer и `pointercancel`; детерминированная раскладка; отсутствие fetch/decode на note-on после подготовки; ограниченные stop/restart и voice cleanup. Эти наблюдения относятся к desktop Web Audio graph одной композиции и не объявляются физическим выводом телефона или оценкой вкуса.
+Локально подтверждены все три произведения, pairwise-матрица двух tempo/timbre/release/visual-speed и spatial on/off, exact resource hashes, настоящий solo/accompaniment browser render, реальные trusted pointer gestures, holds/cancel/multitouch, miss/empty tap, hands-off silence solo, summaries, stop/restart/song changes, deterministic layout и headroom испытанной двухголосной нагрузки. В 44 browser captures нет samples ≥0.99 FS или full-scale; прежний clipping-risk в этой локально испытанной нагрузке не воспроизведён. Это не доказывает аналоговый выход конкретного телефона.
 
-До достаточного pre-release PASS остаются обязательными:
+UI review не нашёл substantive blocker. Known limitations: плотные/обрезанные выбранные значения на ширине 320 px и визуальная проверка interrupted-state через контролируемый `document.hidden`; реальный системный уход мобильного браузера в фон этим PASS не покрыт.
 
-- полный Music/Audio handoff трёх произведений, то есть ещё две композиции поверх Mountain King;
-- полный обещанный runtime-набор тембров, музыкального темпа, визуальной скорости, release и spatial processing, с проверяемой матрицей;
-- физический телефон и проводной тракт, включая реальную слышимость/тайминг доступным способом;
-- mobile background/foreground и отсутствие зависших голосов/невидимого продолжения;
-- проверка фактической реализации UI Designer относительно `06a4bfb0…` после появления полного runtime candidate;
-- после единственной публикации — exact public URL/build identity/resource hashes, cache-busted мобильная загрузка и независимость от localhost.
+До снятия release HOLD остаются:
 
-Открытый риск, не повышенный QA до доказанного дефекта: overlap-capture содержит 53 full-scale samples в solo и 50 в mix. Это может быть краткий clipping либо ограничение MediaRecorder path. Music/Audio и Product Builder должны проверить уровни/суммирование на полном пакете, а QA — повторить наблюдение на новом candidate и физическом тракте; замалчивать или объявлять исправленным без измерения нельзя.
+- физический телефон с проводными наушниками и независимым слушателем: слышимость, баланс, отсутствие технических срывов и проверка, что accompaniment на слух не дублирует сольную мелодию;
+- аппаратная граница палец→выход доступным внешним PCM capture с общим marker/sample-clock; без общего clock не заявлять абсолютную latency;
+- настоящий mobile system background/foreground: остановка времени/голосов, понятное interrupted-state и чистый restart;
+- после единственной публикации `v001` — exact public URL/build identity/resource hashes, cache-busted мобильная загрузка и отсутствие localhost-зависимости.
 
-Следующая разрешённая последовательность без новых людей:
+Музыкальный кайф и вкус не входят в технический PASS: их оценивает только Max после получения уже технически подготовленной сборки.
 
-1. Existing Music/Audio Builder передаёт один полный three-piece handoff в своём scope, включая разрешённые источники и exact hashes.
-2. Тот же Product Builder собирает полный rev1 runtime candidate и передаёт один exact commit; первый slice `a7768b9a…` не расширяется до PASS словами.
-3. UI Designer читает этот candidate и проверяет фактическую мобильную реализацию против `06a4bfb0…`, записывая результат только в своём scope; подтверждённые runtime-дефекты исправляет Product Builder.
-4. Existing Technical QA получает один exact полный candidate после этих handoff, выполняет независимую матрицу и возвращает verdict на названный SHA. При исправлениях новый SHA требует адресного retest.
-5. Только после достаточного independent pre-release PASS Lead замораживает exact `RC_SOURCE_SHA`, resource manifest и rollback, затем один раз публикует `v001` по неизменённому маршруту раздела 5.
-6. После публикации QA отдельно проверяет public URL и exact ресурсы. При провале публичного гейта версия не чинится на месте: используется guarded rollback и решение CTO.
+## 7. Следующий исполнимый шаг и протокол
 
-Сейчас `release/` не открыт, Review не публиковался, production containers и соседние R4D-маршруты не затрагивались.
+Следующий шаг — **один pre-release physical/mobile gate на неизменённом candidate `1c56e051…`**, без новой команды и без публикации.
+
+1. Перед прогоном подтвердить clean source, exact candidate SHA и runtime tree SHA-256 `53ad5dd8937c844d780b69ec04888e39fd31dbafd3eb4721c67e7c6ceda08803`. Запускать именно этот пакет доступным телефону локальным способом; Review route не использовать и не создавать.
+2. Записать модель телефона, ОС, браузер, проводной тракт и участника-слушателя. Проверить по содержательной фразе каждой из трёх композиций: hands-off accompaniment, реальный solo-вклад, оба timbre, spatial off/on, holds и отсутствие слышимого клиппинга/срывов. Слушатель сообщает только технически слышимые факты, не выносит verdict о вкусе за Max.
+3. Отдельно прослушать hands-off accompaniment и сыгранный вариант каждой композиции: зафиксировать, слышно ли скрытое мелодическое дублирование solo внутри accompaniment. Декларация `containsSolo:false` и browser bus isolation этого слухового шага не заменяют.
+4. Выполнить реальный уход мобильного браузера в фон во время accompaniment и удержания, выдержать паузу, вернуться и начать заново. Сохранить экранное видео/trace и подтвердить отсутствие невидимого счёта, зависшего/двойного голоса и пачки старых нот.
+5. Если безопасный splitter/аттенюатор и независимый line-in доступны, сохранить внешний PCM и hardware marker в одном sample-clock и оценить реальный палец→выход без произвольного обязательного порога. Если такого тракта нет, физическую слышимость можно зафиксировать, но absolute latency остаётся `PENDING`; её нельзя заменить browser timestamp.
+6. Любой фактический дефект возвращается существующему владельцу scope; изменённый runtime получает новый SHA и требует адресных UI/QA retest. Если physical/mobile gate достаточен и runtime не изменился, Lead открывает `release/`, замораживает `1c56e051…`, manifest и guarded rollback.
+7. Только затем Lead один раз публикует `v001` по неизменённому маршруту раздела 5. Existing QA немедленно выполняет public URL/hash/resource/mobile-load проверку. При провале public gate — guarded rollback и решение CTO, без ремонта immutable `v001` на месте.
+
+Сейчас `release/` отсутствует, Review не публиковался, production containers и соседние R4D-маршруты не затрагивались.
