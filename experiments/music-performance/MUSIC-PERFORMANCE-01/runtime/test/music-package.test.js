@@ -22,13 +22,16 @@ test("music package validation returns a stable chronological event contract", (
   assert.equal(Object.isFrozen(result.events), true);
 });
 
-test("hands-off accompaniment must explicitly exclude the solo melody", () => {
+test("every tempo accompaniment must explicitly exclude the solo melody", () => {
   const source = makePackage({
-    accompaniment: {
-      url: "./accompaniment.mp3",
-      sha256: HASH_A,
-      containsSolo: true,
-    },
+    tempoOptions: [
+      {
+        id: "original-60",
+        label: "Original 60 BPM",
+        tempoBpm: 60,
+        accompaniment: { url: "./accompaniment.mp3", sha256: HASH_A, containsSolo: true },
+      },
+    ],
   });
 
   assert.throws(() => validateMusicPackage(source), /containsSolo must be false/);
@@ -36,11 +39,18 @@ test("hands-off accompaniment must explicitly exclude the solo melody", () => {
 
 test("contract rejects external assets and uncovered pitches", () => {
   const external = makePackage({
-    accompaniment: {
-      url: "https://example.com/accompaniment.mp3",
-      sha256: HASH_A,
-      containsSolo: false,
-    },
+    tempoOptions: [
+      {
+        id: "original-60",
+        label: "Original 60 BPM",
+        tempoBpm: 60,
+        accompaniment: {
+          url: "https://example.com/accompaniment.mp3",
+          sha256: HASH_A,
+          containsSolo: false,
+        },
+      },
+    ],
   });
   assert.throws(() => validateMusicPackage(external), MusicPackageError);
 
@@ -52,13 +62,22 @@ test("contract rejects external assets and uncovered pitches", () => {
 
 test("catalog pins every manifest with SHA-256", () => {
   const catalog = validatePackageCatalog({
-    catalogVersion: 1,
+    catalogVersion: 2,
     packages: [
       {
         id: "test-piece",
         title: "Test Piece",
         manifest: "./assets/audio/test-piece/manifest.json",
         manifestSha256: HASH_A,
+        defaultTempoId: "original-60",
+        tempoOptions: [{ id: "original-60", label: "Original 60 BPM", tempoBpm: 60 }],
+        defaultTimbreId: "test-timbre",
+        timbreOptions: [{ id: "test-timbre", label: "Test timbre" }],
+        defaultReleaseId: "natural",
+        releaseOptions: [
+          { id: "articulated", label: "Articulated" },
+          { id: "natural", label: "Natural" },
+        ],
       },
     ],
   });
@@ -67,9 +86,23 @@ test("catalog pins every manifest with SHA-256", () => {
   assert.throws(
     () =>
       validatePackageCatalog({
-        catalogVersion: 1,
+        catalogVersion: 2,
         packages: [
-          { id: "test-piece", title: "Test Piece", manifest: "./manifest.json", manifestSha256: "wrong" },
+          {
+            id: "test-piece",
+            title: "Test Piece",
+            manifest: "./manifest.json",
+            manifestSha256: "wrong",
+            defaultTempoId: "original-60",
+            tempoOptions: [{ id: "original-60", label: "Original 60 BPM", tempoBpm: 60 }],
+            defaultTimbreId: "test-timbre",
+            timbreOptions: [{ id: "test-timbre", label: "Test timbre" }],
+            defaultReleaseId: "natural",
+            releaseOptions: [
+              { id: "articulated", label: "Articulated" },
+              { id: "natural", label: "Natural" },
+            ],
+          },
         ],
       }),
     /lowercase SHA-256/,

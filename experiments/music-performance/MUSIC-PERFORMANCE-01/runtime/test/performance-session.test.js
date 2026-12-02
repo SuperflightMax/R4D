@@ -11,7 +11,7 @@ function createSession(packageOverrides, layoutOptions = {}) {
   const audio = new FakeAudio();
   const manifest = validateMusicPackage(makePackage(packageOverrides));
   const layout = createDeterministicLayout(manifest.events, { leadBeats: 1, missWindowBeats: 0.25, ...layoutOptions });
-  const transport = new AudioClockTransport({ now: () => audio.now(), bpm: manifest.tempoBpm });
+  const transport = new AudioClockTransport({ now: () => audio.now(), bpm: manifest.tempoOptions[0].tempoBpm });
   const session = new PerformanceSession({ manifest, layout, transport, audio });
   session.start(0);
   return { audio, manifest, layout, transport, session };

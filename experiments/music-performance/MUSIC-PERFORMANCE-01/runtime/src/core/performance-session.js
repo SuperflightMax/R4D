@@ -7,12 +7,14 @@ export class PerformanceSession {
   #activePointers = new Map();
   #status = "idle";
   #stopReason = null;
+  #diagnostics;
 
-  constructor({ manifest, layout, transport, audio }) {
+  constructor({ manifest, layout, transport, audio, diagnostics = null }) {
     this.#manifest = manifest;
     this.#layout = layout;
     this.#transport = transport;
     this.#audio = audio;
+    this.#diagnostics = diagnostics;
     this.#notes = new Map(
       layout.map((event) => [
         event.id,
@@ -45,22 +47,30 @@ export class PerformanceSession {
     if (this.#status !== "running") return this.snapshot(at);
     const beat = this.#transport.beatAt(at);
     for (const note of this.#notes.values()) {
-      if (note.state === "pending" && beat > note.event.deadlineBeat) note.state = "missed";
+      if (note.state === "pending" && beat > note.event.deadlineBeat) {
+        note.state = "missed";
+        this.#diagnostics?.record("note_missed", {
+          note_id: note.event.id,
+          expected_transport_s: (note.event.beat * 60) / this.#transport.bpm,
+        });
+      }
     }
     return this.snapshot(at);
   }
 
   press(noteId, pointerId, at = this.#audio.now()) {
-    if (this.#status !== "running") return rejection("session-not-running");
-    if (this.#activePointers.has(pointerId)) return rejection("pointer-already-active");
+    if (this.#status !== "running") return this.#reject(pointerId, "session-not-running");
+    if (this.#activePointers.has(pointerId)) return this.#reject(pointerId, "pointer-already-active");
 
     this.update(at);
     const note = this.#notes.get(noteId);
-    if (!note) return rejection("unknown-note");
-    if (note.state !== "pending") return rejection("note-already-resolved");
+    if (!note) return this.#reject(pointerId, "unknown-note", noteId);
+    if (note.state !== "pending") return this.#reject(pointerId, "note-already-resolved", noteId);
 
     const beat = this.#transport.beatAt(at);
-    if (beat < note.event.spawnBeat || beat > note.event.deadlineBeat) return rejection("note-not-visible");
+    if (beat < note.event.spawnBeat || beat > note.event.deadlineBeat) {
+      return this.#reject(pointerId, "note-not-visible", noteId);
+    }
 
     const voiceId = this.#audio.noteOn(note.event, pointerId, at);
     note.state = "active";
@@ -69,6 +79,14 @@ export class PerformanceSession {
     note.startedAt = at;
     note.startBeat = beat;
     this.#activePointers.set(pointerId, noteId);
+    this.#diagnostics?.record("hit_resolved", {
+      pointer_id: pointerId,
+      result: "note",
+      note_id: noteId,
+      midi: note.event.midi,
+      expected_transport_s: (note.event.beat * 60) / this.#transport.bpm,
+      voice_id: voiceId,
+    });
 
     return Object.freeze({
       accepted: true,
@@ -112,7 +130,7 @@ export class PerformanceSession {
       note.releaseBeat = this.#transport.beatAt(at);
     }
     this.#activePointers.clear();
-    this.#audio.stopAll(at);
+    this.#audio.stopAll(at, reason);
     this.#transport.stopAt(at);
     this.#status = "stopped";
     this.#stopReason = reason;
@@ -148,6 +166,16 @@ export class PerformanceSession {
       playedCount: notes.filter((note) => note.state === "active" || note.state === "released").length,
       missedCount: notes.filter((note) => note.state === "missed").length,
     });
+  }
+
+  #reject(pointerId, reason, noteId = null) {
+    this.#diagnostics?.record("hit_resolved", {
+      pointer_id: pointerId,
+      result: "rejected",
+      note_id: noteId,
+      reason,
+    });
+    return rejection(reason);
   }
 }
 

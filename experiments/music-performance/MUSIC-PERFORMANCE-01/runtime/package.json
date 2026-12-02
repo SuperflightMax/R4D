@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check src/app.js && node --check src/audio/web-audio-engine.js && node --check src/core/music-package.js && node --check src/core/layout.js && node --check src/core/transport.js && node --check src/core/performance-session.js && node --check scripts/integrate-mountain-king.mjs",
-    "integrate:mountain-king": "node scripts/integrate-mountain-king.mjs",
+    "check": "node --check src/app.js && node --check src/audio/web-audio-engine.js && node --check src/core/diagnostics.js && node --check src/core/music-package.js && node --check src/core/layout.js && node --check src/core/settings.js && node --check src/core/summary.js && node --check src/core/transport.js && node --check src/core/performance-session.js && node --check scripts/integrate-rev1-packages.mjs",
+    "integrate": "node scripts/integrate-rev1-packages.mjs",
     "test": "node --test"
   }
 }

@@ -8,28 +8,58 @@ import { makePackage } from "./fixtures.js";
 test("note-on uses only prepared buffers and performs no fetch or decode", async () => {
   const accompanimentBytes = new TextEncoder().encode("accompaniment");
   const sampleBytes = new TextEncoder().encode("solo-sample");
+  const releaseBytes = new TextEncoder().encode("release-sample");
   const manifestSource = makePackage({
-    accompaniment: {
-      url: "./accompaniment.mp3",
-      sha256: hash(accompanimentBytes),
-      containsSolo: false,
-    },
-    solo: {
-      instrumentId: "test-instrument",
-      releaseSeconds: 0.18,
-      samples: [
-        {
-          id: "full-range-short",
-          kind: "short",
-          url: "./solo.mp3",
-          sha256: hash(sampleBytes),
-          rootMidi: 60,
-          minMidi: 48,
-          maxMidi: 72,
-          releaseSeconds: 0.1,
+    tempoOptions: [
+      {
+        id: "original-60",
+        label: "Original 60 BPM",
+        tempoBpm: 60,
+        accompaniment: {
+          url: "./accompaniment.mp3",
+          sha256: hash(accompanimentBytes),
+          containsSolo: false,
         },
-      ],
-    },
+      },
+    ],
+    timbres: [
+      {
+        id: "test-timbre",
+        label: "Test timbre",
+        instrumentId: "test-instrument",
+        samples: [
+          {
+            id: "full-range-short",
+            kind: "short",
+            url: "./solo.mp3",
+            sha256: hash(sampleBytes),
+            rootMidi: 60,
+            minMidi: 48,
+            maxMidi: 72,
+            releaseSeconds: 0.1,
+          },
+        ],
+        releaseProfiles: [
+          {
+            id: "natural",
+            label: "Natural",
+            gainRampSeconds: 0.42,
+            releaseSampleGain: 0.2,
+            samples: [
+              {
+                id: "release-c4",
+                url: "./release.mp3",
+                sha256: hash(releaseBytes),
+                rootMidi: 60,
+                minMidi: 0,
+                maxMidi: 127,
+                gain: 1,
+              },
+            ],
+          },
+        ],
+      },
+    ],
     events: [{ id: "n-1", beat: 1, durationBeats: 0.5, midi: 60, kind: "short" }],
   });
   const manifestBytes = new TextEncoder().encode(JSON.stringify(manifestSource));
@@ -37,6 +67,7 @@ test("note-on uses only prepared buffers and performs no fetch or decode", async
     ["https://runtime.test/assets/audio/test-piece/manifest.json", manifestBytes],
     ["https://runtime.test/assets/audio/test-piece/accompaniment.mp3", accompanimentBytes],
     ["https://runtime.test/assets/audio/test-piece/solo.mp3", sampleBytes],
+    ["https://runtime.test/assets/audio/test-piece/release.mp3", releaseBytes],
   ]);
   const context = new FakeAudioContext();
   let fetchCount = 0;
@@ -67,7 +98,13 @@ test("note-on uses only prepared buffers and performs no fetch or decode", async
       title: "Test Piece",
       manifest: "./assets/audio/test-piece/manifest.json",
       manifestSha256: hash(manifestBytes),
-    });
+      defaultTempoId: "original-60",
+      tempoOptions: [{ id: "original-60", label: "Original 60 BPM", tempoBpm: 60 }],
+      defaultTimbreId: "test-timbre",
+      timbreOptions: [{ id: "test-timbre", label: "Test timbre" }],
+      defaultReleaseId: "natural",
+      releaseOptions: [{ id: "natural", label: "Natural" }],
+    }, { tempoId: "original-60", timbreId: "test-timbre", releaseId: "natural" });
     const fetchesAfterPrepare = fetchCount;
     const decodesAfterPrepare = context.decodeCount;
 
@@ -77,9 +114,9 @@ test("note-on uses only prepared buffers and performs no fetch or decode", async
 
     assert.equal(fetchCount, fetchesAfterPrepare);
     assert.equal(context.decodeCount, decodesAfterPrepare);
-    assert.equal(fetchesAfterPrepare, 3);
-    assert.equal(decodesAfterPrepare, 2);
-    assert.equal(context.startedSources.filter((entry) => entry.type === "start").length, 2);
+    assert.equal(fetchesAfterPrepare, 4);
+    assert.equal(decodesAfterPrepare, 3);
+    assert.equal(context.startedSources.filter((entry) => entry.type === "start").length, 3);
   } finally {
     if (previousLocation === undefined) delete globalThis.location;
     else Object.defineProperty(globalThis, "location", { configurable: true, value: previousLocation });
@@ -151,7 +188,39 @@ class FakeAudioContext {
         exponentialRampToValueAtTime(value) {
           this.value = value;
         },
+        linearRampToValueAtTime(value) {
+          this.value = value;
+        },
       },
+      connect(node) {
+        return node;
+      },
+    };
+  }
+
+  createDelay() {
+    return {
+      delayTime: { value: 0 },
+      connect(node) {
+        return node;
+      },
+    };
+  }
+
+  createBiquadFilter() {
+    return {
+      type: "lowpass",
+      frequency: { value: 0 },
+      Q: { value: 0 },
+      connect(node) {
+        return node;
+      },
+    };
+  }
+
+  createStereoPanner() {
+    return {
+      pan: { value: 0 },
       connect(node) {
         return node;
       },

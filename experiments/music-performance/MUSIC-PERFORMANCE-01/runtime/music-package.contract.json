@@ -4,102 +4,99 @@
   "title": "MUSIC-PERFORMANCE-01 web-ready music package",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "contractVersion",
-    "id",
-    "title",
-    "tempoBpm",
-    "durationBeats",
-    "accompaniment",
-    "solo",
-    "events"
-  ],
+  "required": ["contractVersion", "id", "title", "durationBeats", "tempoOptions", "timbres", "events"],
   "properties": {
-    "contractVersion": {
-      "const": 1
+    "contractVersion": { "const": 2 },
+    "id": { "$ref": "#/$defs/id" },
+    "title": { "$ref": "#/$defs/label" },
+    "durationBeats": { "type": "number", "exclusiveMinimum": 0 },
+    "tempoOptions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/tempo" }
     },
-    "id": {
-      "type": "string",
-      "pattern": "^[a-z0-9][a-z0-9-]*$"
-    },
-    "title": {
-      "type": "string",
-      "minLength": 1
-    },
-    "tempoBpm": {
-      "type": "number",
-      "exclusiveMinimum": 0
-    },
-    "durationBeats": {
-      "type": "number",
-      "exclusiveMinimum": 0
-    },
-    "accompaniment": {
-      "$ref": "#/$defs/accompaniment"
-    },
-    "solo": {
-      "$ref": "#/$defs/solo"
+    "timbres": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/timbre" }
     },
     "events": {
       "type": "array",
       "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/event"
-      }
+      "items": { "$ref": "#/$defs/event" }
     }
   },
   "$defs": {
-    "sha256": {
-      "type": "string",
-      "pattern": "^[a-f0-9]{64}$"
-    },
-    "localAssetUrl": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "label": { "type": "string", "minLength": 1 },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "asset": {
       "type": "string",
       "minLength": 1,
       "pattern": "^(?![a-zA-Z][a-zA-Z0-9+.-]*:)(?!//)(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+    },
+    "tempo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "tempoBpm", "accompaniment"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "$ref": "#/$defs/label" },
+        "tempoBpm": { "type": "number", "exclusiveMinimum": 0 },
+        "accompaniment": { "$ref": "#/$defs/accompaniment" }
+      }
     },
     "accompaniment": {
       "type": "object",
       "additionalProperties": false,
       "required": ["url", "sha256", "containsSolo"],
       "properties": {
-        "url": {
-          "$ref": "#/$defs/localAssetUrl"
-        },
-        "sha256": {
-          "$ref": "#/$defs/sha256"
-        },
-        "containsSolo": {
-          "const": false
-        },
-        "gain": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 2
+        "url": { "$ref": "#/$defs/asset" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "containsSolo": { "const": false },
+        "gain": { "type": "number", "minimum": 0, "maximum": 2 }
+      }
+    },
+    "timbre": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "instrumentId", "samples", "releaseProfiles"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "$ref": "#/$defs/label" },
+        "instrumentId": { "$ref": "#/$defs/label" },
+        "samples": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sample" } },
+        "releaseProfiles": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/releaseProfile" }
         }
       }
     },
-    "solo": {
+    "releaseProfile": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["instrumentId", "releaseSeconds", "samples"],
+      "required": ["id", "label", "gainRampSeconds", "releaseSampleGain", "samples"],
       "properties": {
-        "instrumentId": {
-          "type": "string",
-          "minLength": 1
-        },
-        "releaseSeconds": {
-          "type": "number",
-          "minimum": 0.03,
-          "maximum": 3
-        },
-        "samples": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "$ref": "#/$defs/sample"
-          }
-        }
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "$ref": "#/$defs/label" },
+        "gainRampSeconds": { "type": "number", "minimum": 0.03, "maximum": 3 },
+        "releaseSampleGain": { "type": "number", "minimum": 0, "maximum": 2 },
+        "samples": { "type": "array", "items": { "$ref": "#/$defs/releaseSample" } }
+      }
+    },
+    "releaseSample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "url", "sha256", "rootMidi", "minMidi", "maxMidi", "gain"],
+      "properties": {
+        "id": { "$ref": "#/$defs/label" },
+        "url": { "$ref": "#/$defs/asset" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "rootMidi": { "type": "integer", "minimum": 0, "maximum": 127 },
+        "minMidi": { "type": "integer", "minimum": 0, "maximum": 127 },
+        "maxMidi": { "type": "integer", "minimum": 0, "maximum": 127 },
+        "gain": { "type": "number", "minimum": 0, "maximum": 2 }
       }
     },
     "sample": {
@@ -107,52 +104,17 @@
       "additionalProperties": false,
       "required": ["id", "kind", "url", "sha256", "rootMidi", "minMidi", "maxMidi", "releaseSeconds"],
       "properties": {
-        "id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "url": {
-          "$ref": "#/$defs/localAssetUrl"
-        },
-        "kind": {
-          "enum": ["short", "hold"]
-        },
-        "sha256": {
-          "$ref": "#/$defs/sha256"
-        },
-        "rootMidi": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 127
-        },
-        "minMidi": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 127
-        },
-        "maxMidi": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 127
-        },
-        "gain": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 2
-        },
-        "releaseSeconds": {
-          "type": "number",
-          "minimum": 0.03,
-          "maximum": 3
-        },
-        "loopStartSeconds": {
-          "type": "number",
-          "minimum": 0
-        },
-        "loopEndSeconds": {
-          "type": "number",
-          "exclusiveMinimum": 0
-        }
+        "id": { "$ref": "#/$defs/label" },
+        "kind": { "enum": ["short", "hold"] },
+        "url": { "$ref": "#/$defs/asset" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "rootMidi": { "type": "integer", "minimum": 0, "maximum": 127 },
+        "minMidi": { "type": "integer", "minimum": 0, "maximum": 127 },
+        "maxMidi": { "type": "integer", "minimum": 0, "maximum": 127 },
+        "gain": { "type": "number", "minimum": 0, "maximum": 2 },
+        "releaseSeconds": { "type": "number", "minimum": 0.03, "maximum": 3 },
+        "loopStartSeconds": { "type": "number", "minimum": 0 },
+        "loopEndSeconds": { "type": "number", "exclusiveMinimum": 0 }
       }
     },
     "event": {
@@ -160,26 +122,12 @@
       "additionalProperties": false,
       "required": ["id", "beat", "durationBeats", "midi", "kind"],
       "properties": {
-        "id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "beat": {
-          "type": "number",
-          "minimum": 0
-        },
-        "durationBeats": {
-          "type": "number",
-          "exclusiveMinimum": 0
-        },
-        "midi": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 127
-        },
-        "kind": {
-          "enum": ["short", "hold"]
-        }
+        "id": { "$ref": "#/$defs/label" },
+        "beat": { "type": "number", "minimum": 0 },
+        "durationBeats": { "type": "number", "exclusiveMinimum": 0 },
+        "midi": { "type": "integer", "minimum": 0, "maximum": 127 },
+        "kind": { "enum": ["short", "hold"] },
+        "gain": { "type": "number", "minimum": 0, "maximum": 2 }
       }
     }
   }

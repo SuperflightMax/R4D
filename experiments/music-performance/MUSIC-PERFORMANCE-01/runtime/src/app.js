@@ -1,17 +1,25 @@
 import { WebAudioMusicEngine } from "./audio/web-audio-engine.js";
+import { PassiveDiagnostics } from "./core/diagnostics.js";
 import { createDeterministicLayout } from "./core/layout.js";
 import { validatePackageCatalog } from "./core/music-package.js";
 import { PerformanceSession } from "./core/performance-session.js";
+import { resolveRuntimeSettings, VISUAL_SPEED_OPTIONS } from "./core/settings.js";
+import { buildPerformanceSummary } from "./core/summary.js";
 import { AudioClockTransport } from "./core/transport.js";
 
-const LEAD_BEATS = 4;
 const MISS_WINDOW_BEATS = 1.05;
 const START_SAFETY_SECONDS = 0.08;
+const LAYOUT_VERSION = "four-lane-two-thumb-v1";
 
 const elements = {
   setupView: document.querySelector("#setup-view"),
   setupStatus: document.querySelector("#setup-status"),
   packageSelect: document.querySelector("#package-select"),
+  tempoSelect: document.querySelector("#tempo-select"),
+  visualSpeedSelect: document.querySelector("#visual-speed-select"),
+  timbreSelect: document.querySelector("#timbre-select"),
+  releaseSelect: document.querySelector("#release-select"),
+  spatialFxInput: document.querySelector("#spatial-fx-input"),
   startButton: document.querySelector("#start-button"),
   performanceView: document.querySelector("#performance-view"),
   performanceTitle: document.querySelector("#performance-title"),
@@ -27,16 +35,23 @@ const elements = {
   summaryPlayed: document.querySelector("#summary-played"),
   summaryMissed: document.querySelector("#summary-missed"),
   summaryTiming: document.querySelector("#summary-timing"),
+  summaryHolds: document.querySelector("#summary-holds"),
+  summarySettings: document.querySelector("#summary-settings"),
   restartButton: document.querySelector("#restart-button"),
   backButton: document.querySelector("#back-button"),
 };
 
-const engine = new WebAudioMusicEngine();
+const diagnostics = new PassiveDiagnostics();
+diagnostics.installGlobal();
+const engine = new WebAudioMusicEngine({ diagnostics });
 let catalog = null;
 let manifest = null;
 let layout = null;
 let session = null;
+let selectedOptions = null;
+let runtimeSettings = null;
 let animationFrame = null;
+let nextTransportSampleAt = 0;
 let noteElements = new Map();
 let contacts = new Map();
 
@@ -46,10 +61,16 @@ elements.interruptRestartButton.addEventListener("click", prepareAndStart);
 elements.stopButton.addEventListener("click", () => stopPerformance("manual", { showSummary: false }));
 elements.backButton.addEventListener("click", () => showSetup("Выбери произведение и начни новое исполнение."));
 elements.playfield.addEventListener("pointerdown", handleEmptyPointerDown);
+elements.packageSelect.addEventListener("change", renderPackageOptions);
 document.addEventListener("visibilitychange", handleVisibilityChange);
-window.addEventListener("pagehide", () => stopPerformance("pagehide", { showSummary: false }));
+window.addEventListener("pagehide", () => {
+  diagnostics.record("pagehide", {});
+  stopPerformance("pagehide", { showSummary: false });
+});
+window.addEventListener("pageshow", () => diagnostics.record("pageshow", {}));
 engine.setInterruptionHandler(() => interruptPerformance("audio-suspended"));
 
+renderStaticOptions();
 loadCatalog();
 
 async function loadCatalog() {
@@ -71,6 +92,9 @@ function renderCatalog() {
     elements.packageSelect.append(new Option("Пакет ещё не передан", ""));
     elements.packageSelect.disabled = true;
     elements.startButton.disabled = true;
+    elements.tempoSelect.disabled = true;
+    elements.timbreSelect.disabled = true;
+    elements.releaseSelect.disabled = true;
     elements.setupStatus.textContent =
       "Ждём проверенный web-ready пакет. Runtime не подменяет его генератором тона.";
     return;
@@ -78,14 +102,65 @@ function renderCatalog() {
 
   for (const entry of catalog.packages) elements.packageSelect.append(new Option(entry.title, entry.id));
   elements.packageSelect.disabled = false;
+  renderPackageOptions();
   elements.startButton.disabled = false;
   elements.setupStatus.textContent =
     "Первая команда активирует звук, проверит файлы по SHA-256 и подготовит выбранное произведение.";
 }
 
+function renderStaticOptions() {
+  elements.visualSpeedSelect.replaceChildren(
+    ...VISUAL_SPEED_OPTIONS.map((option) => new Option(option.label, option.id)),
+  );
+  elements.visualSpeedSelect.value = "readable";
+  elements.spatialFxInput.checked = false;
+}
+
+function renderPackageOptions() {
+  const entry = selectedCatalogEntry();
+  elements.tempoSelect.replaceChildren(
+    ...(entry?.tempoOptions ?? []).map((option) => new Option(option.label, option.id)),
+  );
+  elements.timbreSelect.replaceChildren(
+    ...(entry?.timbreOptions ?? []).map((option) => new Option(option.label, option.id)),
+  );
+  elements.releaseSelect.replaceChildren(
+    ...(entry?.releaseOptions ?? []).map((option) => new Option(option.label, option.id)),
+  );
+  elements.tempoSelect.disabled = !entry;
+  elements.timbreSelect.disabled = !entry;
+  elements.releaseSelect.disabled = !entry;
+  if (entry) {
+    elements.tempoSelect.value = entry.defaultTempoId;
+    elements.timbreSelect.value = entry.defaultTimbreId;
+    elements.releaseSelect.value = entry.defaultReleaseId;
+  }
+}
+
 async function prepareAndStart() {
   const entry = selectedCatalogEntry();
   if (!entry) return;
+  const selection = {
+    tempoId: elements.tempoSelect.value,
+    timbreId: elements.timbreSelect.value,
+    releaseId: elements.releaseSelect.value,
+  };
+  runtimeSettings = resolveRuntimeSettings({
+    visualSpeedId: elements.visualSpeedSelect.value,
+    spatialFx: elements.spatialFxInput.checked,
+  });
+  diagnostics.beginSession({
+    packageId: entry.id,
+    manifestSha256: entry.manifestSha256,
+    layoutVersion: LAYOUT_VERSION,
+    settings: {
+      tempo: selection.tempoId,
+      visual_speed: runtimeSettings.visualSpeed.id,
+      timbre: selection.timbreId,
+      release: selection.releaseId,
+      spatial_fx: runtimeSettings.spatialFx,
+    },
+  });
 
   elements.startButton.disabled = true;
   elements.restartButton.disabled = true;
@@ -93,12 +168,22 @@ async function prepareAndStart() {
   elements.setupStatus.textContent = "Активируем звук и готовим музыкальный пакет…";
 
   try {
-    const activation = engine.activate();
-    await activation;
-    manifest = await engine.preparePackage(entry);
+    await engine.activate();
+    engine.configure({ spatialFx: runtimeSettings.spatialFx });
+    manifest = await engine.preparePackage(entry, selection);
+    selectedOptions = engine.preparedOptions;
     layout = createDeterministicLayout(manifest.events, {
-      leadBeats: LEAD_BEATS,
+      leadBeats: runtimeSettings.visualSpeed.leadBeats,
       missWindowBeats: MISS_WINDOW_BEATS,
+    });
+    diagnostics.record("layout_snapshot", {
+      snapshot: layout.map((event) => ({
+        note_id: event.id,
+        column: event.lane,
+        expected_transport_s: (event.beat * 60) / selectedOptions.tempo.tempoBpm,
+        duration_s: (event.durationBeats * 60) / selectedOptions.tempo.tempoBpm,
+      })),
+      version: LAYOUT_VERSION,
     });
     beginPerformance();
   } catch (error) {
@@ -112,19 +197,30 @@ async function prepareAndStart() {
 
 function beginPerformance() {
   stopPerformance("restart", { showSummary: false, preserveView: true });
-  const transport = new AudioClockTransport({ now: () => engine.now(), bpm: manifest.tempoBpm });
-  session = new PerformanceSession({ manifest, layout, transport, audio: engine });
+  const transport = new AudioClockTransport({ now: () => engine.now(), bpm: selectedOptions.tempo.tempoBpm });
+  session = new PerformanceSession({ manifest, layout, transport, audio: engine, diagnostics });
   buildNoteElements();
 
   elements.performanceTitle.textContent = manifest.title;
-  elements.performanceMeta.textContent = `${manifest.solo.instrumentId} · ${manifest.tempoBpm} BPM`;
+  elements.performanceMeta.textContent = `${selectedOptions.timbre.label} · ${selectedOptions.tempo.tempoBpm} BPM`;
   elements.setupView.hidden = true;
   elements.summaryView.hidden = true;
   elements.performanceView.hidden = false;
   elements.interruptedOverlay.hidden = true;
 
-  const startAt = engine.now() + (LEAD_BEATS * 60) / manifest.tempoBpm + START_SAFETY_SECONDS;
+  const startAt =
+    engine.now() +
+    (runtimeSettings.visualSpeed.leadBeats * 60) / selectedOptions.tempo.tempoBpm +
+    START_SAFETY_SECONDS;
   session.start(startAt);
+  diagnostics.record("transport_start", {
+    transport_s: 0,
+    tempo: selectedOptions.tempo.tempoBpm,
+    song_id: manifest.id,
+    reason: "performance_start",
+  });
+  engine.sampleOutputTimestamp();
+  nextTransportSampleAt = performance.now();
   animationFrame = requestAnimationFrame(renderFrame);
 }
 
@@ -176,6 +272,7 @@ function pressTile(pointerEvent, event, tile) {
   pointerEvent.stopPropagation();
   if (!session || session.status !== "running") return;
 
+  recordPointer("pointerdown", pointerEvent);
   const result = session.press(event.id, pointerEvent.pointerId, engine.now());
   if (!result.accepted) return;
   tile.dataset.state = "active";
@@ -191,6 +288,7 @@ function pressTile(pointerEvent, event, tile) {
 
 function releaseTile(pointerEvent, tile, reason) {
   if (!session || session.status !== "running") return;
+  if (reason === "pointerup" || reason === "pointercancel") recordPointer(reason, pointerEvent);
   const result = session.release(pointerEvent.pointerId, engine.now(), reason);
   if (!result.accepted) return;
   tile.dataset.state = "released";
@@ -267,6 +365,8 @@ function handleEmptyPointerDown(pointerEvent) {
   pointerEvent.preventDefault();
   if (!session || session.status !== "running") return;
 
+  recordPointer("pointerdown", pointerEvent);
+  diagnostics.record("hit_resolved", { pointer_id: pointerEvent.pointerId, result: "empty" });
   const bounds = elements.playfield.getBoundingClientRect();
   const ripple = document.createElement("span");
   ripple.className = "empty-tap";
@@ -276,11 +376,31 @@ function handleEmptyPointerDown(pointerEvent) {
   ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
 }
 
+function recordPointer(event, pointerEvent) {
+  diagnostics.record(event, {
+    pointer_id: pointerEvent.pointerId,
+    x: pointerEvent.clientX,
+    y: pointerEvent.clientY,
+    is_primary: pointerEvent.isPrimary,
+    pointer_type: pointerEvent.pointerType,
+  });
+}
+
 function renderFrame() {
   if (!session || session.status !== "running") return;
   const at = engine.now();
   const snapshot = session.update(at);
   renderSnapshot(snapshot);
+  if (performance.now() >= nextTransportSampleAt) {
+    diagnostics.record("transport_sample", {
+      transport_s: (snapshot.beat * 60) / selectedOptions.tempo.tempoBpm,
+      tempo: selectedOptions.tempo.tempoBpm,
+      song_id: manifest.id,
+      reason: "animation_sample",
+    });
+    engine.sampleOutputTimestamp();
+    nextTransportSampleAt = performance.now() + 1000;
+  }
 
   if (snapshot.beat > manifest.durationBeats + MISS_WINDOW_BEATS + 0.1) {
     stopPerformance("complete", { showSummary: true });
@@ -321,6 +441,19 @@ function stopPerformance(reason, { showSummary, preserveView = false }) {
 
   let finalSnapshot = null;
   if (session && session.status === "running") finalSnapshot = session.stop(reason, engine.now());
+  if (finalSnapshot) {
+    diagnostics.record("transport_stop", {
+      transport_s: (finalSnapshot.beat * 60) / selectedOptions.tempo.tempoBpm,
+      tempo: selectedOptions.tempo.tempoBpm,
+      song_id: manifest.id,
+      reason,
+    });
+    diagnostics.record("run_end", {
+      reason,
+      transport_s: (finalSnapshot.beat * 60) / selectedOptions.tempo.tempoBpm,
+      active_voice_ids: [],
+    });
+  }
   session = null;
   elements.notesLayer.replaceChildren();
   elements.emptyTapLayer.replaceChildren();
@@ -333,17 +466,32 @@ function stopPerformance(reason, { showSummary, preserveView = false }) {
 }
 
 function showSummaryView(snapshot) {
-  const timingErrorsMs = snapshot.notes
-    .filter((note) => note.timingErrorBeats !== null)
-    .map((note) => Math.abs(note.timingErrorBeats) * (60_000 / manifest.tempoBpm));
-  const typicalTiming = median(timingErrorsMs);
-
-  elements.summaryPlayed.textContent = `${snapshot.playedCount} из ${snapshot.notes.length}`;
-  elements.summaryMissed.textContent = `${snapshot.missedCount}`;
-  elements.summaryTiming.textContent = typicalTiming === null ? "нет сыгранных нот" : `${Math.round(typicalTiming)} мс`;
+  const settingsSnapshot = {
+    tempo: selectedOptions.tempo.id,
+    tempo_bpm: selectedOptions.tempo.tempoBpm,
+    visual_speed: runtimeSettings.visualSpeed.id,
+    timbre: selectedOptions.timbre.id,
+    release: selectedOptions.release.id,
+    spatial_fx: runtimeSettings.spatialFx,
+  };
+  const summary = buildPerformanceSummary(snapshot, selectedOptions.tempo.tempoBpm, settingsSnapshot);
+  elements.summaryPlayed.textContent = `${summary.played} из ${summary.total}`;
+  elements.summaryMissed.textContent = `${summary.missed}`;
+  elements.summaryTiming.textContent =
+    summary.medianAbsoluteAttackErrorMs === null
+      ? "нет сыгранных нот"
+      : `${Math.round(summary.medianAbsoluteAttackErrorMs)} мс`;
+  elements.summaryHolds.textContent = formatHoldFacts(summary.holds);
+  elements.summarySettings.textContent = `${selectedOptions.tempo.tempoBpm} BPM · ${selectedOptions.timbre.label} · ${selectedOptions.release.label} · пространство ${runtimeSettings.spatialFx ? "вкл" : "выкл"}`;
+  diagnostics.record("summary_snapshot", { snapshot: summary });
   elements.setupView.hidden = true;
   elements.performanceView.hidden = true;
   elements.summaryView.hidden = false;
+}
+
+function formatHoldFacts(holds) {
+  if (holds.played === 0) return "нет сыгранных удержаний";
+  return `${holds.shorter} короче · ${holds.close} близко · ${holds.longer} дольше`;
 }
 
 function showSetup(message) {
@@ -355,6 +503,7 @@ function showSetup(message) {
 }
 
 function handleVisibilityChange() {
+  diagnostics.record("visibility_change", { state: document.visibilityState });
   if (!document.hidden) return;
   if (session?.status === "running") interruptPerformance("background");
   engine.suspend();
@@ -367,6 +516,13 @@ function interruptPerformance(reason) {
     animationFrame = null;
   }
   const frozenSnapshot = session.stop(reason, engine.now());
+  diagnostics.record("audio_interruption", { reason });
+  diagnostics.record("transport_stop", {
+    transport_s: (frozenSnapshot.beat * 60) / selectedOptions.tempo.tempoBpm,
+    tempo: selectedOptions.tempo.tempoBpm,
+    song_id: manifest.id,
+    reason,
+  });
   session = null;
   renderSnapshot(frozenSnapshot);
   clearContacts();
@@ -385,11 +541,4 @@ function reasonMessage(reason) {
   if (reason === "pagehide") return "Исполнение остановлено.";
   if (reason === "manual") return "Исполнение остановлено. Старые голоса и сопровождение освобождены.";
   return "Можно начать новое исполнение.";
-}
-
-function median(values) {
-  if (values.length === 0) return null;
-  const sorted = [...values].sort((left, right) => left - right);
-  const middle = Math.floor(sorted.length / 2);
-  return sorted.length % 2 === 0 ? (sorted[middle - 1] + sorted[middle]) / 2 : sorted[middle];
 }

@@ -20,11 +20,37 @@
           Плашки запускают сольные ноты. Сопровождение держит собственный темп и не ждёт касаний.
         </p>
 
-        <label class="package-field" for="package-select">
+        <label class="setting-field setting-field-wide" for="package-select">
           <span>Музыкальный пакет</span>
           <select id="package-select" disabled>
             <option>Пакет ещё не передан</option>
           </select>
+        </label>
+
+        <div class="settings-grid" aria-label="Настройки исполнения">
+          <label class="setting-field" for="tempo-select">
+            <span>Музыкальный темп</span>
+            <select id="tempo-select" disabled></select>
+          </label>
+          <label class="setting-field" for="visual-speed-select">
+            <span>Скорость плашек</span>
+            <select id="visual-speed-select"></select>
+          </label>
+          <label class="setting-field" for="timbre-select">
+            <span>Сольный тембр</span>
+            <select id="timbre-select" disabled></select>
+          </label>
+          <label class="setting-field" for="release-select">
+            <span>Отпускание</span>
+            <select id="release-select"></select>
+          </label>
+        </div>
+        <label class="switch-field" for="spatial-fx-input">
+          <span>
+            <strong>Пространство</strong>
+            <small>Умеренный хвост, не скрывающий атаку</small>
+          </span>
+          <input id="spatial-fx-input" type="checkbox" />
         </label>
 
         <button class="primary-action" id="start-button" type="button" disabled>
@@ -71,7 +97,9 @@
         <dl class="summary-facts">
           <div><dt>Сыграно</dt><dd id="summary-played">—</dd></div>
           <div><dt>Пропущено</dt><dd id="summary-missed">—</dd></div>
-          <div><dt>Типичная ошибка начала</dt><dd id="summary-timing">—</dd></div>
+          <div><dt>Медиана ошибки атаки</dt><dd id="summary-timing">—</dd></div>
+          <div><dt>Удержания</dt><dd id="summary-holds">—</dd></div>
+          <div><dt>Настройки</dt><dd id="summary-settings">—</dd></div>
         </dl>
         <button class="primary-action" id="restart-button" type="button">Ещё раз</button>
         <button class="secondary-action" id="back-button" type="button">Выбрать произведение</button>
