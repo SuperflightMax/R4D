@@ -1,0 +1,59 @@
+{
+  "schema": "music-performance.qa-summary.v1",
+  "candidate_commit": "a7768b9a41db65aae89744bbea4eaf7dd3dc1d5c",
+  "order_blob": "bf950f9b54421b34e2ad3973174d1c0739e83574",
+  "verdict": "PARTIAL",
+  "full_order_readiness": "FAIL_INCOMPLETE",
+  "browser_render": "PASS_BOUNDED",
+  "physical_phone_wired_output": "PENDING",
+  "review_url": "PENDING_NOT_PUBLISHED",
+  "runtime_tree": {
+    "file_count": 39,
+    "sha256": "6cec5964a50b3f7381559a3067845c66ad2ce166e2a6d8ca3fd6e8bdffc9914d"
+  },
+  "package": {
+    "catalog_entries": 1,
+    "package_id": "mountain-king-v1",
+    "tempo_bpm": 104,
+    "events": 76,
+    "solo_samples": 18,
+    "manifest_sha256": "76b62c34377c2bd0d91e5bf4506b20fd54107c76b28ba2bfa89e22f79549308e",
+    "accompaniment_sha256": "fa48eef159c6c2f4140a4203394c4ac3f71d7f01ecc34b2a9e4ee35960ae87cf"
+  },
+  "tap_to_internal_render": {
+    "note_id": "solo-001",
+    "pointer_audio_s": 0.920090703,
+    "source_start_when_s": 0.920090703,
+    "analyser_signal_onset_audio_s": 0.952018141,
+    "observed_gap_ms": 31.927438,
+    "scope": "internal Web Audio graph; not physical output latency",
+    "poll_interval_ms": 2,
+    "analyser_fft_size": 256,
+    "sample_rate_hz": 44100
+  },
+  "hands_off": {
+    "played": 0,
+    "missed": 76,
+    "decoded_mix_equals_accompaniment": true,
+    "duration_s": 30.54,
+    "peak": 0.305695,
+    "rms": 0.068162,
+    "wav_sha256": "3ed82095cdfc8960e7e7f569df42bc99de118578c7cb4ae19f8e1ccd9af382aa"
+  },
+  "key_evidence_sha256": {
+    "browser-trace.json": "cf2c33886b97cd52c684defd09269dcc2ad056b971b82f97e731f7d77708bfda",
+    "browser-trace-after-reload.json": "250de41a26a50fc0b6eb2ea611360a1d575f17d9a7a46bdbe890014bf5b5d8aa",
+    "hold5-solo.wav": "f3e6827d53afcefeac6ceba357a04cc6400e93f06a67238dcce826ff9bb43e88",
+    "interactive3-solo.wav": "9d8be4dfa67977db42c7c20a1d283031666546a800f39fdac2d6be34082af3ad",
+    "lifecycle6-solo.wav": "54a9585c2155cfc7e51009d6a90214134cc1a8072404ff73d351c4b955bcdc09"
+  },
+  "limits": [
+    "no physical phone",
+    "no wired-headphone or line-out capture",
+    "no shared hardware sample clock",
+    "desktop visibility transition not reproduced",
+    "only one composition",
+    "no wet processing path",
+    "no Review URL"
+  ]
+}

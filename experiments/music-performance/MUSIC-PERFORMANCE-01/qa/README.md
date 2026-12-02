@@ -1,6 +1,12 @@
 # MUSIC-PERFORMANCE-01 — независимый Technical QA harness
 
-Статус пакета: **HARNESS READY / CANDIDATE ABSENT / NO VERDICT**.
+Статус пакета: **HARNESS READY / EXACT CANDIDATE a7768b9a CHECKED / BOUNDED PARTIAL**.
+
+Однократный независимый отчёт по exact candidate
+`a7768b9a41db65aae89744bbea4eaf7dd3dc1d5c` находится в
+`evidence/a7768b9a41db65aae89744bbea4eaf7dd3dc1d5c/REPORT.md`. Полного PASS нет:
+проверен desktop browser-render, но не физический телефон/проводной тракт и не
+Review URL; кандидат также не покрывает весь объём карточки.
 
 Этот каталог подготовлен до появления exact candidate. Он не содержит результата
 приёмки и не даёт PASS. QA читает продукт и музыкальные материалы, но не меняет
