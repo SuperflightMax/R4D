@@ -1,16 +1,19 @@
 # MUSIC-PERFORMANCE-01 — независимый Technical QA harness
 
-Статус пакета: **HARNESS READY / EXACT CANDIDATE a7768b9a CHECKED / BOUNDED PARTIAL**.
+Статус пакета: **HARNESS READY / EXACT CANDIDATE 1c56e051 CHECKED / LOCAL BROWSER PASS / RELEASE GATE PARTIAL**.
 
-Однократный независимый отчёт по exact candidate
-`a7768b9a41db65aae89744bbea4eaf7dd3dc1d5c` находится в
-`evidence/a7768b9a41db65aae89744bbea4eaf7dd3dc1d5c/REPORT.md`. Полного PASS нет:
-проверен desktop browser-render, но не физический телефон/проводной тракт и не
-Review URL; кандидат также не покрывает весь объём карточки.
+Актуальный однократный независимый отчёт по полному runtime candidate
+`1c56e05157f1c743a2282fe5a3afe6effc6542ae` находится в
+`evidence/1c56e05157f1c743a2282fe5a3afe6effc6542ae/REPORT.md`. Локальный desktop
+browser-render прошёл; полного release PASS нет без физического телефона,
+проводного тракта, реального mobile background/foreground и будущего Review URL.
+Предыдущий bounded-отчёт по первому slice `a7768b9a…` сохранён отдельно в его
+evidence-каталоге и не описывает финальный candidate.
 
-Этот каталог подготовлен до появления exact candidate. Он не содержит результата
-приёмки и не даёт PASS. QA читает продукт и музыкальные материалы, но не меняет
-`runtime/`, `music/` или `design/`. Автор реализации не считается независимым QA.
+Harness был подготовлен до появления кандидатов; результаты каждого exact SHA
+записываются только в соответствующем evidence-каталоге. QA читает продукт и
+музыкальные материалы, но не меняет `runtime/`, `music/` или `design/`. Автор
+реализации не считается независимым QA.
 
 Канон проверки — `orders/music-performance/MUSIC-PERFORMANCE-01.md`, редакция 1,
 blob `bf950f9b54421b34e2ad3973174d1c0739e83574`, и прямое поручение CTO на этот

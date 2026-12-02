@@ -1,0 +1,96 @@
+{
+  "schema": "music-performance.qa-summary.v2",
+  "date": "2026-12-03",
+  "candidate_commit": "1c56e05157f1c743a2282fe5a3afe6effc6542ae",
+  "workspace_head": "293e863bcb7326cf71d9e3111e8eced0778880a9",
+  "runtime_diff_from_candidate_to_head": "EMPTY",
+  "order_blob": "bf950f9b54421b34e2ad3973174d1c0739e83574",
+  "verdict": "PARTIAL",
+  "local_desktop_browser": "PASS",
+  "full_release_gate": "PENDING_PHYSICAL_MOBILE_AND_REVIEW",
+  "runtime_tree": {
+    "file_count": 170,
+    "sha256": "53ad5dd8937c844d780b69ec04888e39fd31dbafd3eb4721c67e7c6ceda08803",
+    "verify": "MATCH"
+  },
+  "browser_evidence": {
+    "file_count": 94,
+    "sha256": "5ce0bb4497bf8072cb9c4c580047b390c6f4c71d7715f31b6feffbc11d289d1d",
+    "decoded_wav_tracks": 44,
+    "probe_sha256": "3073f1f052996bf2809dd0de2b18704da68ae257ec41ed12a402386e4d8b8df0"
+  },
+  "packages": [
+    {
+      "id": "r4d-music-mountain-king-rev1",
+      "manifest_sha256": "c4a72653f6607a1ecde0dcdfb2d8401bd34d299d6aea5ce4a6b8d9cc62584aa5",
+      "tempos_bpm": [104, 120],
+      "events": 76,
+      "hands_off": { "played": 0, "missed": 76 }
+    },
+    {
+      "id": "r4d-music-rondo-alla-turca-rev1",
+      "manifest_sha256": "483ed22c6b29bd1a361d888a4e3f7a863cd5b4ea2fd837f146a3745e242f2fb1",
+      "tempos_bpm": [120, 132],
+      "events": 128,
+      "hands_off": { "played": 0, "missed": 128 }
+    },
+    {
+      "id": "r4d-music-wellerman-rev1",
+      "manifest_sha256": "71262164442247461e95b181e1d769a2f67d02d6b3b0ba46cf7b121e0deba87d",
+      "tempos_bpm": [100, 112],
+      "events": 51,
+      "hands_off": { "played": 0, "missed": 51 }
+    }
+  ],
+  "resources": {
+    "references": 144,
+    "unique_files": 144,
+    "accompaniment": 6,
+    "attack_hold_samples": 96,
+    "release_samples": 42,
+    "sha256_mismatches": 0,
+    "all_containsSolo_false": true,
+    "oscillator_created": 0,
+    "forbidden_runtime_materials": 0
+  },
+  "pointer_to_audio": {
+    "trusted_note_pairs": 14,
+    "exact_same_clock_starts": 13,
+    "max_start_quantum_ms": 5.805,
+    "fetch_or_decode_between_pointer_and_start": 0,
+    "internal_signal_onset_range_ms": [8.707, 130.612],
+    "physical_dac_latency_measured": false
+  },
+  "hands_off_audio": {
+    "solo_dry_zero_all_three": true,
+    "wet_zero_all_three": true,
+    "mix_accompaniment_correlation_range": [0.9993824, 0.9995217],
+    "mix_accompaniment_gain_scale_range": [0.8190485, 0.8196299]
+  },
+  "visual_speed": {
+    "same_resource_and_tempo": true,
+    "aligned_accompaniment_correlation": 0.9994967,
+    "layout_repeatable_all_three": true,
+    "lane_set_all_three": [0, 1, 2, 3],
+    "spawn_delta_beats": 1.5
+  },
+  "headroom": {
+    "wav_tracks": 44,
+    "max_accompaniment_peak": 0.309662,
+    "max_mix_peak": 0.293213,
+    "max_solo_dry_peak": 0.239777,
+    "max_wet_peak": 0.030884,
+    "samples_ge_0_99": 0,
+    "full_scale_samples": 0,
+    "two_voice_spatial_mix_peak": 0.251923
+  },
+  "pending": [
+    "physical phone and wired headphones",
+    "independent analog or loopback capture",
+    "absolute finger-to-DAC latency",
+    "real mobile system background and foreground",
+    "human listening for accompaniment melodic doubling",
+    "Review URL and exact public resources",
+    "Max musical taste review"
+  ]
+}
