@@ -1,0 +1,43 @@
+{
+  "schema": "r4d.music-performance.playback-map.v1",
+  "packageId": "r4d-music-mountain-king-rev1",
+  "tempoVariants": [
+    {
+      "bpm": 104,
+      "musicalDurationSeconds": 27.692308,
+      "accompanimentMp3": "accompaniment/r4d-music-mountain-king-rev1-104bpm-accompaniment.mp3",
+      "accompanimentWav": "accompaniment/r4d-music-mountain-king-rev1-104bpm-accompaniment.wav"
+    },
+    {
+      "bpm": 120,
+      "musicalDurationSeconds": 24.0,
+      "accompanimentMp3": "accompaniment/r4d-music-mountain-king-rev1-120bpm-accompaniment.mp3",
+      "accompanimentWav": "accompaniment/r4d-music-mountain-king-rev1-120bpm-accompaniment.wav"
+    }
+  ],
+  "timbres": [
+    {
+      "id": "vcsl-baroque-alto-recorder-rev1",
+      "name": "VCSL Baroque Alto Recorder",
+      "recommendedSoloGain": 0.36
+    },
+    {
+      "id": "vcsl-hohner-special20-c-rev1",
+      "name": "VCSL Hohner Special 20 C Harmonica",
+      "recommendedSoloGain": 0.3
+    }
+  ],
+  "releaseProfiles": [
+    {
+      "id": "articulated",
+      "character": "clean, prompt note-off with the recorded attack left intact"
+    },
+    {
+      "id": "natural",
+      "character": "longer acoustic tail; harmonica uses the recorded Soft release zone"
+    }
+  ],
+  "spatialProcessingId": "moderate-early-reflections-native-webaudio-v1",
+  "soloScheduling": "Use solo-events.json only in response to player input; never schedule it automatically.",
+  "qaReferencePolicy": "Files under qa-reference-only are prohibited in runtime."
+}

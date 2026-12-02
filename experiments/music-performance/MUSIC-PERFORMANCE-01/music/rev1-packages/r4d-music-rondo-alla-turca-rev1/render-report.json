@@ -1,0 +1,83 @@
+{
+  "schema": "r4d.music-performance.render-report.v1",
+  "packageId": "r4d-music-rondo-alla-turca-rev1",
+  "sampleRate": 44100,
+  "channels": 2,
+  "runtimeGainRecommendation": {
+    "accompanimentBus": 0.72,
+    "recorderSolo": 0.36,
+    "harmonicaSolo": 0.3,
+    "masterCeilingCheckDbfs": -1.0
+  },
+  "policy": "No limiter/compressor/waveshaper. Static gain is measured and recorded per render.",
+  "variants": [
+    {
+      "tempoBpm": 120,
+      "musicalDurationSeconds": 26.5,
+      "renderDurationSeconds": 28.0,
+      "accompanimentWav": "accompaniment/r4d-music-rondo-alla-turca-rev1-120bpm-accompaniment.wav",
+      "accompanimentMp3": "accompaniment/r4d-music-rondo-alla-turca-rev1-120bpm-accompaniment.mp3",
+      "qaFullReferenceMp3": "qa-reference-only/r4d-music-rondo-alla-turca-rev1-120bpm-full-reference-not-for-runtime.mp3",
+      "accompanimentMetrics": {
+        "preMasterPeak": 0.31883615,
+        "preMasterPeakDbfs": -9.929,
+        "staticMasterGain": 1.0,
+        "finalPeak": 0.31883615,
+        "finalPeakDbfs": -9.929,
+        "rms": 0.05214092,
+        "limiterOrWaveshaperUsed": false
+      },
+      "soloQaMetrics": {
+        "preMasterPeak": 0.11684901,
+        "preMasterPeakDbfs": -18.647,
+        "staticMasterGain": 1.0,
+        "finalPeak": 0.11684901,
+        "finalPeakDbfs": -18.647,
+        "rms": 0.02646276,
+        "limiterOrWaveshaperUsed": false
+      },
+      "combinedQa": {
+        "accompanimentGain": 0.72,
+        "soloGain": 0.62,
+        "peak": 0.23223689,
+        "peakDbfs": -12.681,
+        "limiterOrWaveshaperUsed": false,
+        "runtimeAllowed": false
+      }
+    },
+    {
+      "tempoBpm": 132,
+      "musicalDurationSeconds": 24.090909,
+      "renderDurationSeconds": 25.590909,
+      "accompanimentWav": "accompaniment/r4d-music-rondo-alla-turca-rev1-132bpm-accompaniment.wav",
+      "accompanimentMp3": "accompaniment/r4d-music-rondo-alla-turca-rev1-132bpm-accompaniment.mp3",
+      "qaFullReferenceMp3": "qa-reference-only/r4d-music-rondo-alla-turca-rev1-132bpm-full-reference-not-for-runtime.mp3",
+      "accompanimentMetrics": {
+        "preMasterPeak": 0.31060052,
+        "preMasterPeakDbfs": -10.156,
+        "staticMasterGain": 1.0,
+        "finalPeak": 0.31060052,
+        "finalPeakDbfs": -10.156,
+        "rms": 0.05487213,
+        "limiterOrWaveshaperUsed": false
+      },
+      "soloQaMetrics": {
+        "preMasterPeak": 0.11753193,
+        "preMasterPeakDbfs": -18.597,
+        "staticMasterGain": 1.0,
+        "finalPeak": 0.11753193,
+        "finalPeakDbfs": -18.597,
+        "rms": 0.02682567,
+        "limiterOrWaveshaperUsed": false
+      },
+      "combinedQa": {
+        "accompanimentGain": 0.72,
+        "soloGain": 0.62,
+        "peak": 0.24073932,
+        "peakDbfs": -12.369,
+        "limiterOrWaveshaperUsed": false,
+        "runtimeAllowed": false
+      }
+    }
+  ]
+}

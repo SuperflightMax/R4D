@@ -1,0 +1,83 @@
+{
+  "schema": "r4d.music-performance.render-report.v1",
+  "packageId": "r4d-music-wellerman-rev1",
+  "sampleRate": 44100,
+  "channels": 2,
+  "runtimeGainRecommendation": {
+    "accompanimentBus": 0.72,
+    "recorderSolo": 0.36,
+    "harmonicaSolo": 0.3,
+    "masterCeilingCheckDbfs": -1.0
+  },
+  "policy": "No limiter/compressor/waveshaper. Static gain is measured and recorded per render.",
+  "variants": [
+    {
+      "tempoBpm": 100,
+      "musicalDurationSeconds": 29.4,
+      "renderDurationSeconds": 30.9,
+      "accompanimentWav": "accompaniment/r4d-music-wellerman-rev1-100bpm-accompaniment.wav",
+      "accompanimentMp3": "accompaniment/r4d-music-wellerman-rev1-100bpm-accompaniment.mp3",
+      "qaFullReferenceMp3": "qa-reference-only/r4d-music-wellerman-rev1-100bpm-full-reference-not-for-runtime.mp3",
+      "accompanimentMetrics": {
+        "preMasterPeak": 0.38808396,
+        "preMasterPeakDbfs": -8.221,
+        "staticMasterGain": 1.0,
+        "finalPeak": 0.38808396,
+        "finalPeakDbfs": -8.221,
+        "rms": 0.03681855,
+        "limiterOrWaveshaperUsed": false
+      },
+      "soloQaMetrics": {
+        "preMasterPeak": 0.19001636,
+        "preMasterPeakDbfs": -14.424,
+        "staticMasterGain": 1.0,
+        "finalPeak": 0.19001636,
+        "finalPeakDbfs": -14.424,
+        "rms": 0.06026774,
+        "limiterOrWaveshaperUsed": false
+      },
+      "combinedQa": {
+        "accompanimentGain": 0.72,
+        "soloGain": 0.62,
+        "peak": 0.35230619,
+        "peakDbfs": -9.062,
+        "limiterOrWaveshaperUsed": false,
+        "runtimeAllowed": false
+      }
+    },
+    {
+      "tempoBpm": 112,
+      "musicalDurationSeconds": 26.25,
+      "renderDurationSeconds": 27.75,
+      "accompanimentWav": "accompaniment/r4d-music-wellerman-rev1-112bpm-accompaniment.wav",
+      "accompanimentMp3": "accompaniment/r4d-music-wellerman-rev1-112bpm-accompaniment.mp3",
+      "qaFullReferenceMp3": "qa-reference-only/r4d-music-wellerman-rev1-112bpm-full-reference-not-for-runtime.mp3",
+      "accompanimentMetrics": {
+        "preMasterPeak": 0.40731019,
+        "preMasterPeakDbfs": -7.801,
+        "staticMasterGain": 1.0,
+        "finalPeak": 0.40731019,
+        "finalPeakDbfs": -7.801,
+        "rms": 0.03902264,
+        "limiterOrWaveshaperUsed": false
+      },
+      "soloQaMetrics": {
+        "preMasterPeak": 0.19624512,
+        "preMasterPeakDbfs": -14.144,
+        "staticMasterGain": 1.0,
+        "finalPeak": 0.19624512,
+        "finalPeakDbfs": -14.144,
+        "rms": 0.05929773,
+        "limiterOrWaveshaperUsed": false
+      },
+      "combinedQa": {
+        "accompanimentGain": 0.72,
+        "soloGain": 0.62,
+        "peak": 0.33544791,
+        "peakDbfs": -9.487,
+        "limiterOrWaveshaperUsed": false,
+        "runtimeAllowed": false
+      }
+    }
+  ]
+}
