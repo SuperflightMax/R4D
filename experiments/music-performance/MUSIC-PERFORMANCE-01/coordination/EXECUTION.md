@@ -1,6 +1,6 @@
 # MUSIC-PERFORMANCE-01 — пакет исполнения Lead
 
-Состояние: `FULL_REV1_LOCAL_PASS / RELEASE_HOLD_PHYSICAL_MOBILE / NOT_PUBLISHED`
+Состояние: `PUBLISHED_EARLY_DEMO_V001 / EXACT_RESOURCE_SMOKE_PASS / INDEPENDENT_PUBLIC_QA_PENDING / PHYSICAL_MOBILE_PENDING`
 
 Lead: `lead-r4d-music-performance-01` · заказчик: `cto-r4d-music-performance-01`
 
@@ -75,13 +75,13 @@ Rollback не удаляет releases и не восстанавливает Б�
 - QA report: `qa/evidence/1c56e05157f1c743a2282fe5a3afe6effc6542ae/REPORT.md`;
 - UI report: `design/mobile-v1/IMPLEMENTATION-REVIEW-1c56e051.md`.
 
-Verdict: **exact runtime `1c56e051…` — `LOCAL DESKTOP BROWSER PASS`; общий release gate — `PARTIAL`. Публикация на `RELEASE HOLD`.** Substantive code defect в проверенном desktop Web Audio path не найден, поэтому без нового наблюдаемого дефекта Product Builder ничего не исправляет.
+Verdict: **exact runtime `1c56e051…` — `LOCAL DESKTOP BROWSER PASS`; полный rev1 gate остаётся `PARTIAL`. По прямому GO Max `Sentinel_43ab88bfe0088191a83dce4cf022eecb` physical phone/wired gate не блокирует ранний Review: неизменённый candidate опубликован как `v001`; это не превращает технический verdict в полный PASS.** Substantive code defect в проверенном desktop Web Audio path не найден, поэтому без нового наблюдаемого дефекта Product Builder ничего не исправляет.
 
 Локально подтверждены все три произведения, pairwise-матрица двух tempo/timbre/release/visual-speed и spatial on/off, exact resource hashes, настоящий solo/accompaniment browser render, реальные trusted pointer gestures, holds/cancel/multitouch, miss/empty tap, hands-off silence solo, summaries, stop/restart/song changes, deterministic layout и headroom испытанной двухголосной нагрузки. В 44 browser captures нет samples ≥0.99 FS или full-scale; прежний clipping-risk в этой локально испытанной нагрузке не воспроизведён. Это не доказывает аналоговый выход конкретного телефона.
 
 UI review не нашёл substantive blocker. Known limitations: плотные/обрезанные выбранные значения на ширине 320 px и визуальная проверка interrupted-state через контролируемый `document.hidden`; реальный системный уход мобильного браузера в фон этим PASS не покрыт.
 
-До снятия release HOLD остаются:
+После ранней публикации всё ещё остаются:
 
 - физический телефон с проводными наушниками и независимым слушателем: слышимость, баланс, отсутствие технических срывов и проверка, что accompaniment на слух не дублирует сольную мелодию;
 - аппаратная граница палец→выход доступным внешним PCM capture с общим marker/sample-clock; без общего clock не заявлять абсолютную latency;
@@ -92,14 +92,11 @@ UI review не нашёл substantive blocker. Known limitations: плотные
 
 ## 7. Следующий исполнимый шаг и протокол
 
-Следующий шаг — **один pre-release physical/mobile gate на неизменённом candidate `1c56e051…`**, без новой команды и без публикации.
+Следующий шаг — **existing Technical QA получает exact опубликованный URL и build identity от CTO/заказчика и выполняет независимый public gate**, без новой команды и без исправления immutable `v001` на месте.
 
-1. Перед прогоном подтвердить clean source, exact candidate SHA и runtime tree SHA-256 `53ad5dd8937c844d780b69ec04888e39fd31dbafd3eb4721c67e7c6ceda08803`. Запускать именно этот пакет доступным телефону локальным способом; Review route не использовать и не создавать.
-2. Записать модель телефона, ОС, браузер, проводной тракт и участника-слушателя. Проверить по содержательной фразе каждой из трёх композиций: hands-off accompaniment, реальный solo-вклад, оба timbre, spatial off/on, holds и отсутствие слышимого клиппинга/срывов. Слушатель сообщает только технически слышимые факты, не выносит verdict о вкусе за Max.
-3. Отдельно прослушать hands-off accompaniment и сыгранный вариант каждой композиции: зафиксировать, слышно ли скрытое мелодическое дублирование solo внутри accompaniment. Декларация `containsSolo:false` и browser bus isolation этого слухового шага не заменяют.
-4. Выполнить реальный уход мобильного браузера в фон во время accompaniment и удержания, выдержать паузу, вернуться и начать заново. Сохранить экранное видео/trace и подтвердить отсутствие невидимого счёта, зависшего/двойного голоса и пачки старых нот.
-5. Если безопасный splitter/аттенюатор и независимый line-in доступны, сохранить внешний PCM и hardware marker в одном sample-clock и оценить реальный палец→выход без произвольного обязательного порога. Если такого тракта нет, физическую слышимость можно зафиксировать, но absolute latency остаётся `PENDING`; её нельзя заменить browser timestamp.
-6. Любой фактический дефект возвращается существующему владельцу scope; изменённый runtime получает новый SHA и требует адресных UI/QA retest. Если physical/mobile gate достаточен и runtime не изменился, Lead открывает `release/`, замораживает `1c56e051…`, manifest и guarded rollback.
-7. Только затем Lead один раз публикует `v001` по неизменённому маршруту раздела 5. Existing QA немедленно выполняет public URL/hash/resource/mobile-load проверку. При провале public gate — guarded rollback и решение CTO, без ремонта immutable `v001` на месте.
+1. Exact delivery: `https://superflight.space/review/r4d/music-performance-01/v001/`, candidate `1c56e05157f1c743a2282fe5a3afe6effc6542ae`, runtime tree SHA-256 `53ad5dd8937c844d780b69ec04888e39fd31dbafd3eb4721c67e7c6ceda08803`, public build identity SHA-256 `b5cd185f145c23edc8b0bcf1c8c1184e5ddfafdcbb4cc9a77ec8334eddd2f01e`.
+2. Existing QA проверяет cache-busted HTTPS resources против public identity, отсутствие localhost/private dependencies и фактическую мобильную загрузку URL. Lead release smoke уже подтвердил 161/161 объявленных ресурсов по size/SHA/MIME и восемь отрицательных путей как 404; это не заменяет независимый QA verdict.
+3. Physical phone + wired headphones, независимое слуховое наблюдение, реальный background/foreground и аппаратная latency-граница остаются `PENDING`, но по прямому GO Max не блокируют эту раннюю Review-публикацию. Музыкальный вкус остаётся только за Max.
+4. Подтверждённый public defect означает guarded rollback через сохранённый backup и решение CTO. Runtime/identity в опубликованном `v001` не ремонтируются на месте; новый продуктовый байт требует нового candidate SHA и адресных retest.
 
-Сейчас `release/` отсутствует, Review не публиковался, production containers и соседние R4D-маршруты не затрагивались.
+Фактически опубликован один immutable `v001`; `release/` содержит receipt и воспроизводимые release helpers. Production containers, каталоги, DNS, права, соседние R4D-маршруты и прежние releases не изменялись.
