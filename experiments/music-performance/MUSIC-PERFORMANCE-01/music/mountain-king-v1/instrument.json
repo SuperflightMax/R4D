@@ -1,0 +1,140 @@
+{
+  "schema": "r4d.music-performance.sample-instrument.v1",
+  "id": "vcsl-baroque-alto-recorder-v1",
+  "name": "VCSL Baroque Alto Recorder",
+  "sampleSource": {
+    "project": "Versilian Community Sample Library",
+    "mirror": "smpldsnds/sgossner-vcsl",
+    "commit": "62296c0b7916f273b623513c74b140aa7b9696ee",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "credit": "Versilian Studios / Sam Gossner"
+  },
+  "playback": {
+    "engine": "AudioBufferSourceNode playbackRate; no oscillator",
+    "short": {
+      "oneShot": true,
+      "releaseSeconds": 0.1
+    },
+    "hold": {
+      "oneShot": false,
+      "loop": false,
+      "releaseSeconds": 0.42
+    },
+    "noteOff": "stop the active source through a GainNode release ramp"
+  },
+  "zones": {
+    "short": [
+      {
+        "rootMidi": 58,
+        "rootNote": "A#3",
+        "pathFromPackageRoot": "solo/short/AltRecorder_Stac_A#3_rr1_Main.mp3",
+        "sourceUrl": "https://raw.githubusercontent.com/smpldsnds/sgossner-vcsl/62296c0b7916f273b623513c74b140aa7b9696ee/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Staccato/AltRecorder_Stac_A%233_rr1_Main.ogg"
+      },
+      {
+        "rootMidi": 60,
+        "rootNote": "C4",
+        "pathFromPackageRoot": "solo/short/AltRecorder_Stac_C4_rr1_Main.mp3",
+        "sourceUrl": "https://raw.githubusercontent.com/smpldsnds/sgossner-vcsl/62296c0b7916f273b623513c74b140aa7b9696ee/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Staccato/AltRecorder_Stac_C4_rr1_Main.ogg"
+      },
+      {
+        "rootMidi": 62,
+        "rootNote": "D4",
+        "pathFromPackageRoot": "solo/short/AltRecorder_Stac_D4_rr1_Main.mp3",
+        "sourceUrl": "https://raw.githubusercontent.com/smpldsnds/sgossner-vcsl/62296c0b7916f273b623513c74b140aa7b9696ee/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Staccato/AltRecorder_Stac_D4_rr1_Main.ogg"
+      },
+      {
+        "rootMidi": 64,
+        "rootNote": "E4",
+        "pathFromPackageRoot": "solo/short/AltRecorder_Stac_E4_rr1_Main.mp3",
+        "sourceUrl": "https://raw.githubusercontent.com/smpldsnds/sgossner-vcsl/62296c0b7916f273b623513c74b140aa7b9696ee/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Staccato/AltRecorder_Stac_E4_rr1_Main.ogg"
+      },
+      {
+        "rootMidi": 66,
+        "rootNote": "F#4",
+        "pathFromPackageRoot": "solo/short/AltRecorder_Stac_F#4_rr1_Main.mp3",
+        "sourceUrl": "https://raw.githubusercontent.com/smpldsnds/sgossner-vcsl/62296c0b7916f273b623513c74b140aa7b9696ee/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Staccato/AltRecorder_Stac_F%234_rr1_Main.ogg"
+      },
+      {
+        "rootMidi": 68,
+        "rootNote": "G#4",
+        "pathFromPackageRoot": "solo/short/AltRecorder_Stac_G#4_rr1_Main.mp3",
+        "sourceUrl": "https://raw.githubusercontent.com/smpldsnds/sgossner-vcsl/62296c0b7916f273b623513c74b140aa7b9696ee/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Staccato/AltRecorder_Stac_G%234_rr1_Main.ogg"
+      },
+      {
+        "rootMidi": 70,
+        "rootNote": "A#4",
+        "pathFromPackageRoot": "solo/short/AltRecorder_Stac_A#4_rr1_Main.mp3",
+        "sourceUrl": "https://raw.githubusercontent.com/smpldsnds/sgossner-vcsl/62296c0b7916f273b623513c74b140aa7b9696ee/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Staccato/AltRecorder_Stac_A%234_rr1_Main.ogg"
+      },
+      {
+        "rootMidi": 72,
+        "rootNote": "C5",
+        "pathFromPackageRoot": "solo/short/AltRecorder_Stac_C5_rr1_Main.mp3",
+        "sourceUrl": "https://raw.githubusercontent.com/smpldsnds/sgossner-vcsl/62296c0b7916f273b623513c74b140aa7b9696ee/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Staccato/AltRecorder_Stac_C5_rr1_Main.ogg"
+      },
+      {
+        "rootMidi": 74,
+        "rootNote": "D5",
+        "pathFromPackageRoot": "solo/short/AltRecorder_Stac_D5_rr1_Main.mp3",
+        "sourceUrl": "https://raw.githubusercontent.com/smpldsnds/sgossner-vcsl/62296c0b7916f273b623513c74b140aa7b9696ee/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Staccato/AltRecorder_Stac_D5_rr1_Main.ogg"
+      }
+    ],
+    "hold": [
+      {
+        "rootMidi": 58,
+        "rootNote": "A#3",
+        "pathFromPackageRoot": "solo/hold/AltRecorder_Sus_A#3_rr1_Main.mp3",
+        "sourceUrl": "https://raw.githubusercontent.com/smpldsnds/sgossner-vcsl/62296c0b7916f273b623513c74b140aa7b9696ee/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Sustain/AltRecorder_Sus_A%233_rr1_Main.ogg"
+      },
+      {
+        "rootMidi": 60,
+        "rootNote": "C4",
+        "pathFromPackageRoot": "solo/hold/AltRecorder_Sus_C4_rr1_Main.mp3",
+        "sourceUrl": "https://raw.githubusercontent.com/smpldsnds/sgossner-vcsl/62296c0b7916f273b623513c74b140aa7b9696ee/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Sustain/AltRecorder_Sus_C4_rr1_Main.ogg"
+      },
+      {
+        "rootMidi": 62,
+        "rootNote": "D4",
+        "pathFromPackageRoot": "solo/hold/AltRecorder_Sus_D4_rr1_Main.mp3",
+        "sourceUrl": "https://raw.githubusercontent.com/smpldsnds/sgossner-vcsl/62296c0b7916f273b623513c74b140aa7b9696ee/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Sustain/AltRecorder_Sus_D4_rr1_Main.ogg"
+      },
+      {
+        "rootMidi": 64,
+        "rootNote": "E4",
+        "pathFromPackageRoot": "solo/hold/AltRecorder_Sus_E4_rr1_Main.mp3",
+        "sourceUrl": "https://raw.githubusercontent.com/smpldsnds/sgossner-vcsl/62296c0b7916f273b623513c74b140aa7b9696ee/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Sustain/AltRecorder_Sus_E4_rr1_Main.ogg"
+      },
+      {
+        "rootMidi": 66,
+        "rootNote": "F#4",
+        "pathFromPackageRoot": "solo/hold/AltRecorder_Sus_F#4_rr1_Main.mp3",
+        "sourceUrl": "https://raw.githubusercontent.com/smpldsnds/sgossner-vcsl/62296c0b7916f273b623513c74b140aa7b9696ee/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Sustain/AltRecorder_Sus_F%234_rr1_Main.ogg"
+      },
+      {
+        "rootMidi": 68,
+        "rootNote": "G#4",
+        "pathFromPackageRoot": "solo/hold/AltRecorder_Sus_G#4_rr1_Main.mp3",
+        "sourceUrl": "https://raw.githubusercontent.com/smpldsnds/sgossner-vcsl/62296c0b7916f273b623513c74b140aa7b9696ee/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Sustain/AltRecorder_Sus_G%234_rr1_Main.ogg"
+      },
+      {
+        "rootMidi": 70,
+        "rootNote": "A#4",
+        "pathFromPackageRoot": "solo/hold/AltRecorder_Sus_A#4_rr1_Main.mp3",
+        "sourceUrl": "https://raw.githubusercontent.com/smpldsnds/sgossner-vcsl/62296c0b7916f273b623513c74b140aa7b9696ee/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Sustain/AltRecorder_Sus_A%234_rr1_Main.ogg"
+      },
+      {
+        "rootMidi": 72,
+        "rootNote": "C5",
+        "pathFromPackageRoot": "solo/hold/AltRecorder_Sus_C5_rr1_Main.mp3",
+        "sourceUrl": "https://raw.githubusercontent.com/smpldsnds/sgossner-vcsl/62296c0b7916f273b623513c74b140aa7b9696ee/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Sustain/AltRecorder_Sus_C5_rr1_Main.ogg"
+      },
+      {
+        "rootMidi": 74,
+        "rootNote": "D5",
+        "pathFromPackageRoot": "solo/hold/AltRecorder_Sus_D5_rr1_Main.mp3",
+        "sourceUrl": "https://raw.githubusercontent.com/smpldsnds/sgossner-vcsl/62296c0b7916f273b623513c74b140aa7b9696ee/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Sustain/AltRecorder_Sus_D5_rr1_Main.ogg"
+      }
+    ]
+  }
+}
