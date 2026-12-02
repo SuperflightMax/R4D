@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://r4d.local/music-performance-01/music-package.contract.json",
+  "title": "MUSIC-PERFORMANCE-01 web-ready music package",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "id",
+    "title",
+    "tempoBpm",
+    "durationBeats",
+    "accompaniment",
+    "solo",
+    "events"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tempoBpm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "durationBeats": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "accompaniment": {
+      "$ref": "#/$defs/accompaniment"
+    },
+    "solo": {
+      "$ref": "#/$defs/solo"
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "localAssetUrl": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![a-zA-Z][a-zA-Z0-9+.-]*:)(?!//)(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+    },
+    "accompaniment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "sha256", "containsSolo"],
+      "properties": {
+        "url": {
+          "$ref": "#/$defs/localAssetUrl"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "containsSolo": {
+          "const": false
+        },
+        "gain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        }
+      }
+    },
+    "solo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instrumentId", "releaseSeconds", "samples"],
+      "properties": {
+        "instrumentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "releaseSeconds": {
+          "type": "number",
+          "minimum": 0.03,
+          "maximum": 3
+        },
+        "samples": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/sample"
+          }
+        }
+      }
+    },
+    "sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "url", "sha256", "rootMidi", "minMidi", "maxMidi", "releaseSeconds"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "$ref": "#/$defs/localAssetUrl"
+        },
+        "kind": {
+          "enum": ["short", "hold"]
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "rootMidi": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "minMidi": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "maxMidi": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "gain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "releaseSeconds": {
+          "type": "number",
+          "minimum": 0.03,
+          "maximum": 3
+        },
+        "loopStartSeconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "loopEndSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "beat", "durationBeats", "midi", "kind"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "beat": {
+          "type": "number",
+          "minimum": 0
+        },
+        "durationBeats": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "midi": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "kind": {
+          "enum": ["short", "hold"]
+        }
+      }
+    }
+  }
+}

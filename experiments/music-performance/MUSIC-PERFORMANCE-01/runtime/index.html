@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101530" />
+    <title>Music Performance 01</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" id="app">
+      <section class="setup-card" id="setup-view" aria-labelledby="setup-title">
+        <p class="eyebrow">R4D · MUSIC PERFORMANCE 01</p>
+        <h1 id="setup-title">Сыграй мелодию сам</h1>
+        <p class="setup-copy">
+          Плашки запускают сольные ноты. Сопровождение держит собственный темп и не ждёт касаний.
+        </p>
+
+        <label class="package-field" for="package-select">
+          <span>Музыкальный пакет</span>
+          <select id="package-select" disabled>
+            <option>Пакет ещё не передан</option>
+          </select>
+        </label>
+
+        <button class="primary-action" id="start-button" type="button" disabled>
+          Подготовить и начать
+        </button>
+        <p class="status-message" id="setup-status" role="status" aria-live="polite">
+          Ждём проверенный web-ready пакет. Runtime не подменяет его генератором тона.
+        </p>
+      </section>
+
+      <section class="performance-view" id="performance-view" hidden>
+        <header class="performance-header">
+          <div>
+            <h2 id="performance-title">—</h2>
+            <p class="performance-meta" id="performance-meta">—</p>
+          </div>
+          <button class="stop-action" id="stop-button" type="button" aria-label="Остановить исполнение">Ⅱ</button>
+        </header>
+
+        <div class="playfield" id="playfield" aria-label="Четыре музыкальные колонки">
+          <div class="aurora-waves" aria-hidden="true"><span></span><span></span></div>
+          <div class="lane-grid" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="lane-labels" aria-hidden="true"><span>I</span><span>II</span><span>III</span><span>IV</span></div>
+          <div class="rhythm-band" aria-hidden="true"></div>
+          <div class="timing-line" aria-hidden="true"><span class="rhythm-label">РИТМ</span></div>
+          <div class="notes-layer" id="notes-layer"></div>
+          <div class="empty-tap-layer" id="empty-tap-layer" aria-hidden="true"></div>
+          <div class="contact-layer" id="contact-layer" aria-hidden="true"></div>
+        </div>
+
+        <div class="interrupted-overlay" id="interrupted-overlay" hidden>
+          <div class="interrupted-panel">
+            <p>Звук приостановлен</p>
+            <button class="primary-action" id="interrupt-restart-button" type="button">Повторить фрагмент</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="summary-card" id="summary-view" hidden aria-labelledby="summary-title">
+        <p class="eyebrow">ИСПОЛНЕНИЕ ЗАВЕРШЕНО</p>
+        <h2 id="summary-title">Что произошло</h2>
+        <dl class="summary-facts">
+          <div><dt>Сыграно</dt><dd id="summary-played">—</dd></div>
+          <div><dt>Пропущено</dt><dd id="summary-missed">—</dd></div>
+          <div><dt>Типичная ошибка начала</dt><dd id="summary-timing">—</dd></div>
+        </dl>
+        <button class="primary-action" id="restart-button" type="button">Ещё раз</button>
+        <button class="secondary-action" id="back-button" type="button">Выбрать произведение</button>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

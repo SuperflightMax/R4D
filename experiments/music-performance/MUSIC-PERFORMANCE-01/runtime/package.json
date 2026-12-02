@@ -1,0 +1,11 @@
+{
+  "name": "r4d-music-performance-01-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check src/app.js && node --check src/audio/web-audio-engine.js && node --check src/core/music-package.js && node --check src/core/layout.js && node --check src/core/transport.js && node --check src/core/performance-session.js && node --check scripts/integrate-mountain-king.mjs",
+    "integrate:mountain-king": "node scripts/integrate-mountain-king.mjs",
+    "test": "node --test"
+  }
+}

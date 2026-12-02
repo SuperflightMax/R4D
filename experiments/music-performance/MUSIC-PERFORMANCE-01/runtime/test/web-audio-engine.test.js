@@ -1,0 +1,160 @@
+import assert from "node:assert/strict";
+import { createHash, webcrypto } from "node:crypto";
+import test from "node:test";
+
+import { WebAudioMusicEngine } from "../src/audio/web-audio-engine.js";
+import { makePackage } from "./fixtures.js";
+
+test("note-on uses only prepared buffers and performs no fetch or decode", async () => {
+  const accompanimentBytes = new TextEncoder().encode("accompaniment");
+  const sampleBytes = new TextEncoder().encode("solo-sample");
+  const manifestSource = makePackage({
+    accompaniment: {
+      url: "./accompaniment.mp3",
+      sha256: hash(accompanimentBytes),
+      containsSolo: false,
+    },
+    solo: {
+      instrumentId: "test-instrument",
+      releaseSeconds: 0.18,
+      samples: [
+        {
+          id: "full-range-short",
+          kind: "short",
+          url: "./solo.mp3",
+          sha256: hash(sampleBytes),
+          rootMidi: 60,
+          minMidi: 48,
+          maxMidi: 72,
+          releaseSeconds: 0.1,
+        },
+      ],
+    },
+    events: [{ id: "n-1", beat: 1, durationBeats: 0.5, midi: 60, kind: "short" }],
+  });
+  const manifestBytes = new TextEncoder().encode(JSON.stringify(manifestSource));
+  const files = new Map([
+    ["https://runtime.test/assets/audio/test-piece/manifest.json", manifestBytes],
+    ["https://runtime.test/assets/audio/test-piece/accompaniment.mp3", accompanimentBytes],
+    ["https://runtime.test/assets/audio/test-piece/solo.mp3", sampleBytes],
+  ]);
+  const context = new FakeAudioContext();
+  let fetchCount = 0;
+  const engine = new WebAudioMusicEngine({
+    contextFactory: () => context,
+    cryptoImpl: webcrypto,
+    fetchImpl: async (url) => {
+      fetchCount += 1;
+      const bytes = files.get(url);
+      return {
+        ok: Boolean(bytes),
+        status: bytes ? 200 : 404,
+        arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
+      };
+    },
+  });
+
+  const previousLocation = globalThis.location;
+  Object.defineProperty(globalThis, "location", {
+    configurable: true,
+    value: new URL("https://runtime.test/index.html"),
+  });
+
+  try {
+    await engine.activate();
+    await engine.preparePackage({
+      id: "test-piece",
+      title: "Test Piece",
+      manifest: "./assets/audio/test-piece/manifest.json",
+      manifestSha256: hash(manifestBytes),
+    });
+    const fetchesAfterPrepare = fetchCount;
+    const decodesAfterPrepare = context.decodeCount;
+
+    engine.startAccompaniment(0.1);
+    const voiceId = engine.noteOn(manifestSource.events[0], 7, 0.2);
+    engine.noteOff(voiceId, 0.4);
+
+    assert.equal(fetchCount, fetchesAfterPrepare);
+    assert.equal(context.decodeCount, decodesAfterPrepare);
+    assert.equal(fetchesAfterPrepare, 3);
+    assert.equal(decodesAfterPrepare, 2);
+    assert.equal(context.startedSources.filter((entry) => entry.type === "start").length, 2);
+  } finally {
+    if (previousLocation === undefined) delete globalThis.location;
+    else Object.defineProperty(globalThis, "location", { configurable: true, value: previousLocation });
+  }
+});
+
+function hash(bytes) {
+  return createHash("sha256").update(bytes).digest("hex");
+}
+
+class FakeAudioContext {
+  constructor() {
+    this.state = "suspended";
+    this.currentTime = 0;
+    this.destination = {};
+    this.decodeCount = 0;
+    this.startedSources = [];
+    this.listeners = new Map();
+  }
+
+  addEventListener(name, listener) {
+    this.listeners.set(name, listener);
+  }
+
+  async resume() {
+    this.state = "running";
+    this.listeners.get("statechange")?.();
+  }
+
+  async suspend() {
+    this.state = "suspended";
+    this.listeners.get("statechange")?.();
+  }
+
+  async decodeAudioData() {
+    this.decodeCount += 1;
+    return { duration: 1 };
+  }
+
+  createBufferSource() {
+    const context = this;
+    return {
+      buffer: null,
+      loop: false,
+      loopStart: 0,
+      loopEnd: 0,
+      playbackRate: { value: 1 },
+      connect(node) {
+        return node;
+      },
+      start(at) {
+        context.startedSources.push({ type: "start", at, source: this });
+      },
+      stop(at) {
+        context.startedSources.push({ type: "stop", at, source: this });
+      },
+      onended: null,
+    };
+  }
+
+  createGain() {
+    return {
+      gain: {
+        value: 1,
+        cancelScheduledValues() {},
+        setValueAtTime(value) {
+          this.value = value;
+        },
+        exponentialRampToValueAtTime(value) {
+          this.value = value;
+        },
+      },
+      connect(node) {
+        return node;
+      },
+    };
+  }
+}
