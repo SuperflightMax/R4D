@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1080" viewBox="0 0 1440 1080" role="img" aria-labelledby="title desc">
+  <title id="title">MUSIC-PERFORMANCE-01 mobile-v1 state sheet</title>
+  <desc id="desc">A builder state sheet for normal, down, hold, release, consumed, miss, empty tap, positive response, two-finger and interrupted states in one portrait mobile visual direction.</desc>
+  <defs>
+    <linearGradient id="sheet-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071321"/>
+      <stop offset="0.58" stop-color="#0D1730"/>
+      <stop offset="1" stop-color="#18112D"/>
+    </linearGradient>
+    <linearGradient id="cell-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#102039"/>
+      <stop offset="1" stop-color="#091624"/>
+    </linearGradient>
+    <linearGradient id="lane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E5F4FF" stop-opacity="0.03"/>
+      <stop offset="1" stop-color="#E5F4FF" stop-opacity="0.075"/>
+    </linearGradient>
+    <linearGradient id="note" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2FBFF"/>
+      <stop offset="1" stop-color="#BFD8EA"/>
+    </linearGradient>
+    <linearGradient id="note-active" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#CDEBF0"/>
+    </linearGradient>
+    <linearGradient id="hold-cyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#61D6FF" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#61D6FF" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="hold-amber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFCA76" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#FFCA76" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="rhythm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7DDCFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#7DDCFF" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#B69CFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft-glow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="large-glow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <symbol id="lane-slice" viewBox="0 0 80 168">
+      <rect width="80" height="168" rx="20" fill="url(#lane)" stroke="#D7EAFF" stroke-opacity="0.12"/>
+      <line x1="40" y1="16" x2="40" y2="152" stroke="currentColor" stroke-opacity="0.08"/>
+    </symbol>
+    <symbol id="note-card" viewBox="0 0 68 52">
+      <rect x="1" y="1" width="66" height="50" rx="14" fill="url(#note)" stroke="currentColor" stroke-width="2"/>
+      <circle cx="34" cy="26" r="7" fill="currentColor"/>
+      <circle cx="34" cy="26" r="2.6" fill="#0B1A29" fill-opacity="0.58"/>
+    </symbol>
+    <symbol id="note-active-card" viewBox="0 0 68 52">
+      <rect x="1.5" y="1.5" width="65" height="49" rx="14" fill="url(#note-active)" stroke="currentColor" stroke-width="3"/>
+      <circle cx="34" cy="26" r="8" fill="currentColor"/>
+      <circle cx="34" cy="26" r="3" fill="#0B1A29" fill-opacity="0.6"/>
+    </symbol>
+  </defs>
+
+  <rect width="1440" height="1080" fill="url(#sheet-bg)"/>
+  <ellipse cx="180" cy="98" rx="310" ry="160" fill="#61D6FF" fill-opacity="0.08" filter="url(#large-glow)"/>
+  <ellipse cx="1280" cy="962" rx="320" ry="190" fill="#B69CFF" fill-opacity="0.08" filter="url(#large-glow)"/>
+
+  <text x="32" y="42" fill="#F0FAFF" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="500">MOBILE V1 · СЕВЕРНОЕ СИЯНИЕ ПАРТИТУРЫ</text>
+  <text x="32" y="70" fill="#BBD0E1" font-family="Inter, Segoe UI, sans-serif" font-size="14">portrait 390 × 844 · состояние определяется вводом и музыкальным временем, не декоративной анимацией</text>
+  <g transform="translate(1271 26)">
+    <rect width="137" height="40" rx="20" fill="#EAF7FF" fill-opacity="0.08" stroke="#D7EAFF" stroke-opacity="0.16"/>
+    <text x="68.5" y="25" text-anchor="middle" fill="#D8F5FF" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="500" letter-spacing="1">BUILDER SHEET</text>
+  </g>
+
+  <!-- Row 1 cells -->
+  <g id="normal">
+    <rect x="32" y="100" width="332" height="280" rx="24" fill="url(#cell-bg)" stroke="#D7EAFF" stroke-opacity="0.13"/>
+    <text x="54" y="134" fill="#F0FAFF" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="500">normal</text>
+    <text x="54" y="157" fill="#AFC4D5" font-family="Inter, Segoe UI, sans-serif" font-size="12">видима · нажимаема · движется по music time</text>
+    <g color="#61D6FF">
+      <use href="#lane-slice" x="158" y="185" width="80" height="168"/>
+      <rect x="192" y="208" width="12" height="74" rx="6" fill="url(#hold-cyan)"/>
+      <use href="#note-card" x="164" y="266" width="68" height="52"/>
+    </g>
+    <line x1="136" y1="322" x2="260" y2="322" stroke="#CDF5FF" stroke-opacity="0.68" stroke-width="2"/>
+    <text x="274" y="326" fill="#8EA8BC" font-family="Inter, Segoe UI, sans-serif" font-size="11">ориентир</text>
+  </g>
+
+  <g id="down">
+    <rect x="380" y="100" width="332" height="280" rx="24" fill="url(#cell-bg)" stroke="#D7EAFF" stroke-opacity="0.13"/>
+    <text x="402" y="134" fill="#F0FAFF" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="500">down</text>
+    <text x="402" y="157" fill="#AFC4D5" font-family="Inter, Segoe UI, sans-serif" font-size="12">pointerdown + note-on · один запуск</text>
+    <g color="#78E6B6">
+      <use href="#lane-slice" x="506" y="185" width="80" height="168"/>
+      <rect x="500" y="274" width="92" height="58" rx="29" fill="url(#rhythm)"/>
+      <line x1="494" y1="303" x2="598" y2="303" stroke="#CDF5FF" stroke-opacity="0.68" stroke-width="2"/>
+      <circle cx="546" cy="306" r="33" fill="#78E6B6" fill-opacity="0.12" filter="url(#soft-glow)"/>
+      <use href="#note-active-card" x="512" y="280" width="68" height="52"/>
+      <circle cx="546" cy="309" r="29" fill="none" stroke="#78E6B6" stroke-width="3"/>
+    </g>
+    <text x="546" y="363" text-anchor="middle" fill="#CDE7DA" font-family="Inter, Segoe UI, sans-serif" font-size="11">0–60 ms · scale 1 → .96</text>
+  </g>
+
+  <g id="hold">
+    <rect x="728" y="100" width="332" height="280" rx="24" fill="url(#cell-bg)" stroke="#D7EAFF" stroke-opacity="0.13"/>
+    <text x="750" y="134" fill="#F0FAFF" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="500">hold</text>
+    <text x="750" y="157" fill="#AFC4D5" font-family="Inter, Segoe UI, sans-serif" font-size="12">якорь принадлежит пальцу, не прямоугольнику</text>
+    <g color="#FFCA76">
+      <use href="#lane-slice" x="854" y="185" width="80" height="168"/>
+      <rect x="888" y="198" width="12" height="112" rx="6" fill="url(#hold-amber)"/>
+      <use href="#note-card" x="860" y="184" width="68" height="52" opacity="0.34"/>
+      <line x1="906" y1="222" x2="906" y2="316" stroke="#FFCA76" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="906" cy="222" r="4" fill="#FFCA76"/>
+      <circle cx="894" cy="320" r="31" fill="#FFCA76" fill-opacity="0.12"/>
+      <circle cx="894" cy="320" r="29" fill="none" stroke="#FFCA76" stroke-width="3"/>
+      <path d="M887 320 H901 M894 313 V327" stroke="#FFCA76" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <text x="894" y="363" text-anchor="middle" fill="#EBD9B6" font-family="Inter, Segoe UI, sans-serif" font-size="11">плашка ушла · hold остаётся</text>
+  </g>
+
+  <g id="release">
+    <rect x="1076" y="100" width="332" height="280" rx="24" fill="url(#cell-bg)" stroke="#D7EAFF" stroke-opacity="0.13"/>
+    <text x="1098" y="134" fill="#F0FAFF" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="500">release</text>
+    <text x="1098" y="157" fill="#AFC4D5" font-family="Inter, Segoe UI, sans-serif" font-size="12">pointerup/cancel + note-off · хвост 180 ms</text>
+    <g color="#B69CFF">
+      <use href="#lane-slice" x="1202" y="185" width="80" height="168"/>
+      <line x1="1242" y1="214" x2="1242" y2="291" stroke="#B69CFF" stroke-opacity="0.38" stroke-width="2"/>
+      <circle cx="1242" cy="304" r="22" fill="#B69CFF" fill-opacity="0.08"/>
+      <circle cx="1242" cy="304" r="30" fill="none" stroke="#B69CFF" stroke-opacity="0.82" stroke-width="2.5"/>
+      <circle cx="1242" cy="304" r="40" fill="none" stroke="#B69CFF" stroke-opacity="0.26" stroke-width="2"/>
+      <path d="M1228 326 C1233 335 1251 335 1256 326" fill="none" stroke="#B69CFF" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <text x="1242" y="363" text-anchor="middle" fill="#CFC2EE" font-family="Inter, Segoe UI, sans-serif" font-size="11">ring 1 → 1.18 · opacity → 0</text>
+  </g>
+
+  <!-- Row 2 cells -->
+  <g id="consumed">
+    <rect x="32" y="396" width="332" height="280" rx="24" fill="url(#cell-bg)" stroke="#D7EAFF" stroke-opacity="0.13"/>
+    <text x="54" y="430" fill="#F0FAFF" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="500">consumed</text>
+    <text x="54" y="453" fill="#AFC4D5" font-family="Inter, Segoe UI, sans-serif" font-size="12">single-use · hit-test выключен</text>
+    <g color="#A7B5C4">
+      <use href="#lane-slice" x="158" y="481" width="80" height="168"/>
+      <use href="#note-card" x="164" y="550" width="68" height="52" opacity="0.2"/>
+      <rect x="168" y="558" width="60" height="44" rx="12" fill="none" stroke="#A7B5C4" stroke-opacity="0.34" stroke-width="2" stroke-dasharray="4 5"/>
+      <path d="M180 615 H216" stroke="#A7B5C4" stroke-opacity="0.22" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <text x="198" y="659" text-anchor="middle" fill="#AFC0CF" font-family="Inter, Segoe UI, sans-serif" font-size="11">180 ms · opacity 1 → .14</text>
+  </g>
+
+  <g id="miss">
+    <rect x="380" y="396" width="332" height="280" rx="24" fill="url(#cell-bg)" stroke="#D7EAFF" stroke-opacity="0.13"/>
+    <text x="402" y="430" fill="#F0FAFF" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="500">miss</text>
+    <text x="402" y="453" fill="#AFC4D5" font-family="Inter, Segoe UI, sans-serif" font-size="12">видимый факт · без тревоги и наказания</text>
+    <g color="#A7B5C4">
+      <use href="#lane-slice" x="506" y="481" width="80" height="168"/>
+      <line x1="494" y1="558" x2="598" y2="558" stroke="#CDF5FF" stroke-opacity="0.56" stroke-width="2"/>
+      <use href="#note-card" x="512" y="578" width="68" height="52" opacity="0.42"/>
+      <path d="M530 635 L526 647 M546 635 L546 652 M562 635 L566 647" stroke="#A7B5C4" stroke-opacity="0.34" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <text x="546" y="659" text-anchor="middle" fill="#AFC0CF" font-family="Inter, Segoe UI, sans-serif" font-size="11">260 ms · neutral · вниз 14 px</text>
+  </g>
+
+  <g id="empty-tap">
+    <rect x="728" y="396" width="332" height="280" rx="24" fill="url(#cell-bg)" stroke="#D7EAFF" stroke-opacity="0.13"/>
+    <text x="750" y="430" fill="#F0FAFF" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="500">empty tap</text>
+    <text x="750" y="453" fill="#AFC4D5" font-family="Inter, Segoe UI, sans-serif" font-size="12">локально · без звука · ничего не расходует</text>
+    <g color="#A7B5C4">
+      <use href="#lane-slice" x="854" y="481" width="80" height="168"/>
+      <circle cx="894" cy="569" r="17" fill="#A7B5C4" fill-opacity="0.06"/>
+      <circle cx="894" cy="569" r="24" fill="none" stroke="#A7B5C4" stroke-opacity="0.48" stroke-width="2"/>
+      <circle cx="894" cy="569" r="34" fill="none" stroke="#A7B5C4" stroke-opacity="0.14" stroke-width="2"/>
+    </g>
+    <text x="894" y="659" text-anchor="middle" fill="#AFC0CF" font-family="Inter, Segoe UI, sans-serif" font-size="11">160 ms · ring 24 → 34 px</text>
+  </g>
+
+  <g id="positive-response">
+    <rect x="1076" y="396" width="332" height="280" rx="24" fill="url(#cell-bg)" stroke="#D7EAFF" stroke-opacity="0.13"/>
+    <text x="1098" y="430" fill="#F0FAFF" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="500">positive response</text>
+    <text x="1098" y="453" fill="#AFC4D5" font-family="Inter, Segoe UI, sans-serif" font-size="12">выразительно, но под следующими нотами</text>
+    <g color="#78E6B6">
+      <use href="#lane-slice" x="1202" y="481" width="80" height="168"/>
+      <rect x="1196" y="548" width="92" height="62" rx="31" fill="url(#rhythm)"/>
+      <line x1="1190" y1="579" x2="1294" y2="579" stroke="#CDF5FF" stroke-opacity="0.62" stroke-width="2"/>
+      <path d="M1208 579 C1218 561 1230 557 1242 557 C1254 557 1266 561 1276 579" fill="none" stroke="#FFF0A6" stroke-opacity="0.4" stroke-width="2"/>
+      <path d="M1214 579 C1222 568 1232 565 1242 565 C1252 565 1262 568 1270 579" fill="none" stroke="#FFF0A6" stroke-opacity="0.78" stroke-width="2.5"/>
+      <path d="M1215 549 L1211 540 M1242 545 V534 M1269 549 L1273 540" stroke="#FFF0A6" stroke-opacity="0.62" stroke-width="2.5" stroke-linecap="round"/>
+      <use href="#note-active-card" x="1208" y="553" width="68" height="52"/>
+    </g>
+    <text x="1242" y="659" text-anchor="middle" fill="#E7DFC0" font-family="Inter, Segoe UI, sans-serif" font-size="11">320 ms · max opacity .55</text>
+  </g>
+
+  <!-- Row 3: wide behavioral states -->
+  <g id="two-finger">
+    <rect x="32" y="692" width="680" height="356" rx="24" fill="url(#cell-bg)" stroke="#D7EAFF" stroke-opacity="0.13"/>
+    <text x="54" y="726" fill="#F0FAFF" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="500">two-finger</text>
+    <text x="54" y="749" fill="#AFC4D5" font-family="Inter, Segoe UI, sans-serif" font-size="12">два contactId · два независимых якоря, tether и release</text>
+
+    <g color="#61D6FF">
+      <use href="#lane-slice" x="224" y="782" width="80" height="220" preserveAspectRatio="none"/>
+      <rect x="258" y="796" width="12" height="106" rx="6" fill="url(#hold-cyan)"/>
+      <use href="#note-card" x="230" y="786" width="68" height="52" opacity="0.36"/>
+      <line x1="276" y1="818" x2="276" y2="928" stroke="#61D6FF" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="264" cy="930" r="33" fill="#61D6FF" fill-opacity="0.12"/>
+      <circle cx="264" cy="930" r="29" fill="none" stroke="#61D6FF" stroke-width="3"/>
+      <circle cx="264" cy="930" r="5" fill="#61D6FF"/>
+    </g>
+    <text x="264" y="1026" text-anchor="middle" fill="#A9DFF0" font-family="Inter, Segoe UI, sans-serif" font-size="11">contact A · lane 1</text>
+
+    <g color="#B69CFF">
+      <use href="#lane-slice" x="416" y="782" width="80" height="220" preserveAspectRatio="none"/>
+      <use href="#note-card" x="422" y="832" width="68" height="52"/>
+      <line x1="444" y1="858" x2="444" y2="924" stroke="#B69CFF" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="456" cy="930" r="33" fill="#B69CFF" fill-opacity="0.12"/>
+      <circle cx="456" cy="930" r="29" fill="none" stroke="#B69CFF" stroke-width="3"/>
+      <path d="M449 930 H463 M456 923 V937" stroke="#B69CFF" stroke-width="3" stroke-linecap="round"/>
+      <use href="#note-card" x="422" y="790" width="68" height="52" opacity="0.84"/>
+    </g>
+    <text x="456" y="1026" text-anchor="middle" fill="#CFC2EE" font-family="Inter, Segoe UI, sans-serif" font-size="11">contact B · lane 3</text>
+
+    <g transform="translate(548 809)">
+      <circle cx="30" cy="30" r="30" fill="#EAF7FF" fill-opacity="0.06"/>
+      <path d="M18 30 H42 M30 18 V42" stroke="#DDF6FF" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+      <text x="30" y="84" text-anchor="middle" fill="#9FB7C9" font-family="Inter, Segoe UI, sans-serif" font-size="11">не сливать</text>
+      <text x="30" y="100" text-anchor="middle" fill="#9FB7C9" font-family="Inter, Segoe UI, sans-serif" font-size="11">эффекты</text>
+    </g>
+  </g>
+
+  <g id="background-interrupted">
+    <rect x="728" y="692" width="680" height="356" rx="24" fill="url(#cell-bg)" stroke="#D7EAFF" stroke-opacity="0.13"/>
+    <text x="750" y="726" fill="#F0FAFF" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="500">background / interrupted</text>
+    <text x="750" y="749" fill="#AFC4D5" font-family="Inter, Segoe UI, sans-serif" font-size="12">время заморожено · голоса освобождены · miss не начисляются</text>
+
+    <g transform="translate(916 774)">
+      <rect width="304" height="244" rx="28" fill="#071321" stroke="#D7EAFF" stroke-opacity="0.16"/>
+      <rect x="20" y="18" width="58" height="208" rx="18" fill="url(#lane)" stroke="#D7EAFF" stroke-opacity="0.09"/>
+      <rect x="86" y="18" width="58" height="208" rx="18" fill="url(#lane)" stroke="#D7EAFF" stroke-opacity="0.09"/>
+      <rect x="152" y="18" width="58" height="208" rx="18" fill="url(#lane)" stroke="#D7EAFF" stroke-opacity="0.09"/>
+      <rect x="218" y="18" width="58" height="208" rx="18" fill="url(#lane)" stroke="#D7EAFF" stroke-opacity="0.09"/>
+      <rect x="26" y="92" width="46" height="38" rx="11" fill="url(#note)" stroke="#61D6FF" stroke-width="2"/>
+      <rect x="158" y="126" width="46" height="38" rx="11" fill="url(#note)" stroke="#B69CFF" stroke-width="2"/>
+      <rect width="304" height="244" rx="28" fill="#050A16" fill-opacity="0.72"/>
+      <g transform="translate(48 61)">
+        <rect width="208" height="124" rx="22" fill="#102039" stroke="#D7EAFF" stroke-opacity="0.18"/>
+        <circle cx="104" cy="34" r="14" fill="#EAF7FF" fill-opacity="0.08" stroke="#D8F5FF" stroke-opacity="0.42"/>
+        <rect x="99" y="26" width="4" height="16" rx="2" fill="#D8F5FF"/>
+        <rect x="107" y="26" width="4" height="16" rx="2" fill="#D8F5FF"/>
+        <text x="104" y="68" text-anchor="middle" fill="#F0FAFF" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="500">Звук приостановлен</text>
+        <rect x="38" y="82" width="132" height="28" rx="14" fill="#EAF7FF"/>
+        <text x="104" y="101" text-anchor="middle" fill="#0B1A29" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="500">Повторить фрагмент</text>
+      </g>
+    </g>
+    <g transform="translate(778 821)" font-family="Inter, Segoe UI, sans-serif" font-size="12">
+      <circle cx="5" cy="5" r="5" fill="#78E6B6"/>
+      <text x="22" y="10" fill="#C8DBE9">music time остановлен</text>
+      <circle cx="5" cy="39" r="5" fill="#78E6B6"/>
+      <text x="22" y="44" fill="#C8DBE9">pointer states очищены</text>
+      <circle cx="5" cy="73" r="5" fill="#78E6B6"/>
+      <text x="22" y="78" fill="#C8DBE9">нет фоновых промахов</text>
+      <circle cx="5" cy="107" r="5" fill="#78E6B6"/>
+      <text x="22" y="112" fill="#C8DBE9">чистый повтор после возврата</text>
+    </g>
+  </g>
+</svg>

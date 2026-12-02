@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-labelledby="title desc">
+  <title id="title">MUSIC-PERFORMANCE-01 — portrait mobile game screen</title>
+  <desc id="desc">Four falling-note lanes in a dark aurora visual world. Two independent touches are active near a broad rhythm guide; the next notes remain visible above their local effects.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071321"/>
+      <stop offset="0.56" stop-color="#0B1830"/>
+      <stop offset="1" stop-color="#18112D"/>
+    </linearGradient>
+    <radialGradient id="aurora-a" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#61D6FF" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#61D6FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aurora-b" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#B69CFF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#B69CFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E5F4FF" stop-opacity="0.025"/>
+      <stop offset="0.72" stop-color="#E5F4FF" stop-opacity="0.055"/>
+      <stop offset="1" stop-color="#E5F4FF" stop-opacity="0.025"/>
+    </linearGradient>
+    <linearGradient id="rhythm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7DDCFF" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#7DDCFF" stop-opacity="0.12"/>
+      <stop offset="0.55" stop-color="#B69CFF" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#B69CFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="note" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2FBFF"/>
+      <stop offset="1" stop-color="#BFD8EA"/>
+    </linearGradient>
+    <linearGradient id="note-active" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.72" stop-color="#D9F2FA"/>
+      <stop offset="1" stop-color="#BDE4EB"/>
+    </linearGradient>
+    <linearGradient id="hold-cyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#61D6FF" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#61D6FF" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="hold-amber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFCA76" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#FFCA76" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="blur-24" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="glow-cyan" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-mint" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-amber" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="screen-clip"><rect width="390" height="844" rx="32"/></clipPath>
+    <clipPath id="lane-1-clip"><rect x="20" y="104" width="80" height="708" rx="22"/></clipPath>
+    <clipPath id="lane-2-clip"><rect x="110" y="104" width="80" height="708" rx="22"/></clipPath>
+    <clipPath id="lane-3-clip"><rect x="200" y="104" width="80" height="708" rx="22"/></clipPath>
+    <clipPath id="lane-4-clip"><rect x="290" y="104" width="80" height="708" rx="22"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#screen-clip)">
+    <rect width="390" height="844" fill="url(#bg)"/>
+    <ellipse cx="80" cy="246" rx="164" ry="142" fill="url(#aurora-a)" filter="url(#blur-24)"/>
+    <ellipse cx="342" cy="470" rx="170" ry="190" fill="url(#aurora-b)" filter="url(#blur-24)"/>
+    <path d="M-40 208 C70 150 102 238 206 186 S360 152 446 206" fill="none" stroke="#61D6FF" stroke-opacity="0.08" stroke-width="20"/>
+    <path d="M-52 294 C58 236 120 326 218 274 S362 248 452 300" fill="none" stroke="#B69CFF" stroke-opacity="0.07" stroke-width="26"/>
+
+    <!-- Compact composition chrome -->
+    <text x="22" y="48" fill="#EAF7FF" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="500" letter-spacing="0.8">WELLERMAN</text>
+    <text x="22" y="70" fill="#BDD1E3" fill-opacity="0.82" font-family="Inter, Segoe UI, sans-serif" font-size="12">фортепиано · 92 BPM · подсказки 1.0×</text>
+    <circle cx="350" cy="54" r="20" fill="#EAF7FF" fill-opacity="0.08" stroke="#D7EAFF" stroke-opacity="0.18"/>
+    <rect x="344" y="47" width="4" height="14" rx="2" fill="#EAF7FF" fill-opacity="0.88"/>
+    <rect x="352" y="47" width="4" height="14" rx="2" fill="#EAF7FF" fill-opacity="0.88"/>
+
+    <!-- Four lanes -->
+    <rect x="20" y="104" width="80" height="708" rx="22" fill="url(#lane)" stroke="#D7EAFF" stroke-opacity="0.11"/>
+    <rect x="110" y="104" width="80" height="708" rx="22" fill="url(#lane)" stroke="#D7EAFF" stroke-opacity="0.11"/>
+    <rect x="200" y="104" width="80" height="708" rx="22" fill="url(#lane)" stroke="#D7EAFF" stroke-opacity="0.11"/>
+    <rect x="290" y="104" width="80" height="708" rx="22" fill="url(#lane)" stroke="#D7EAFF" stroke-opacity="0.11"/>
+    <line x1="60" y1="128" x2="60" y2="790" stroke="#61D6FF" stroke-opacity="0.07"/>
+    <line x1="150" y1="128" x2="150" y2="790" stroke="#78E6B6" stroke-opacity="0.07"/>
+    <line x1="240" y1="128" x2="240" y2="790" stroke="#B69CFF" stroke-opacity="0.07"/>
+    <line x1="330" y1="128" x2="330" y2="790" stroke="#FFCA76" stroke-opacity="0.07"/>
+
+    <!-- Broad rhythm guide: visual reference, not a gate -->
+    <rect x="14" y="608" width="362" height="104" rx="30" fill="url(#rhythm)"/>
+    <line x1="18" y1="660" x2="372" y2="660" stroke="#CDF5FF" stroke-opacity="0.76" stroke-width="2"/>
+    <line x1="22" y1="648" x2="22" y2="672" stroke="#CDF5FF" stroke-opacity="0.62" stroke-width="2" stroke-linecap="round"/>
+    <text x="28" y="631" fill="#D9F7FF" fill-opacity="0.58" font-family="Inter, Segoe UI, sans-serif" font-size="10" letter-spacing="1.5">РИТМ</text>
+
+    <!-- Incoming hold, lane 1 -->
+    <g>
+      <rect x="54" y="160" width="12" height="106" rx="6" fill="url(#hold-cyan)"/>
+      <rect x="26" y="252" width="68" height="52" rx="15" fill="url(#note)" stroke="#61D6FF" stroke-width="2"/>
+      <path d="M44 279 H76" stroke="#0B1A29" stroke-opacity="0.34" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="60" cy="279" r="5" fill="#61D6FF"/>
+    </g>
+
+    <!-- Incoming short notes -->
+    <g>
+      <rect x="116" y="360" width="68" height="52" rx="15" fill="url(#note)" stroke="#78E6B6" stroke-width="2"/>
+      <circle cx="150" cy="386" r="7" fill="#78E6B6"/>
+      <circle cx="150" cy="386" r="2.5" fill="#0B1A29" fill-opacity="0.62"/>
+    </g>
+    <g>
+      <rect x="206" y="500" width="68" height="52" rx="15" fill="url(#note)" stroke="#B69CFF" stroke-width="2"/>
+      <path d="M230 526 H250" stroke="#B69CFF" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <g opacity="0.82">
+      <rect x="296" y="428" width="68" height="52" rx="15" fill="url(#note)" stroke="#FFCA76" stroke-width="2"/>
+      <path d="M318 454 H342" stroke="#FFCA76" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="330" cy="454" r="3" fill="#0B1A29" fill-opacity="0.55"/>
+    </g>
+
+    <!-- Next note remains above the local touch effect -->
+    <g>
+      <rect x="206" y="580" width="68" height="52" rx="15" fill="url(#note)" stroke="#B69CFF" stroke-width="2"/>
+      <circle cx="240" cy="606" r="7" fill="#B69CFF"/>
+      <path d="M235 606 H245" stroke="#0B1A29" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Positive resonance under lane 2 note -->
+    <g clip-path="url(#lane-2-clip)" fill="none" stroke="#FFF0A6" stroke-linecap="round">
+      <path d="M119 660 C128 646 138 641 150 641 C162 641 172 646 181 660" stroke-opacity="0.45" stroke-width="2"/>
+      <path d="M124 660 C132 651 140 648 150 648 C160 648 168 651 176 660" stroke-opacity="0.7" stroke-width="2"/>
+      <path d="M122 635 L118 626 M150 628 L150 618 M178 635 L182 626" stroke-opacity="0.55" stroke-width="2.5"/>
+    </g>
+    <circle cx="150" cy="670" r="34" fill="#78E6B6" fill-opacity="0.13" filter="url(#glow-mint)"/>
+
+    <!-- Finger A: accepted down in lane 2 -->
+    <g>
+      <rect x="116" y="634" width="68" height="52" rx="15" fill="url(#note-active)" stroke="#78E6B6" stroke-width="3"/>
+      <circle cx="150" cy="660" r="8" fill="#78E6B6"/>
+      <circle cx="150" cy="660" r="3" fill="#0B1A29" fill-opacity="0.62"/>
+      <circle cx="150" cy="670" r="31" fill="none" stroke="#78E6B6" stroke-width="3" stroke-opacity="0.92"/>
+      <circle cx="150" cy="670" r="22" fill="#78E6B6" fill-opacity="0.13"/>
+    </g>
+
+    <!-- Finger B: long hold remains understandable after the head moved below the finger -->
+    <g clip-path="url(#lane-4-clip)">
+      <rect x="324" y="505" width="12" height="172" rx="6" fill="url(#hold-amber)"/>
+      <line x1="342" y1="534" x2="342" y2="706" stroke="#FFCA76" stroke-width="2" stroke-opacity="0.82" stroke-linecap="round"/>
+      <circle cx="342" cy="534" r="4" fill="#FFCA76"/>
+      <circle cx="342" cy="706" r="4" fill="#FFCA76"/>
+      <rect x="296" y="718" width="68" height="52" rx="15" fill="url(#note-active)" stroke="#FFCA76" stroke-width="3" opacity="0.46"/>
+    </g>
+    <g>
+      <circle cx="330" cy="706" r="36" fill="#FFCA76" fill-opacity="0.11" filter="url(#glow-amber)"/>
+      <circle cx="330" cy="706" r="31" fill="none" stroke="#FFCA76" stroke-width="3" stroke-opacity="0.94"/>
+      <circle cx="330" cy="706" r="22" fill="#FFCA76" fill-opacity="0.13"/>
+      <path d="M323 706 H337" stroke="#FFCA76" stroke-width="3" stroke-linecap="round"/>
+      <path d="M330 699 V713" stroke="#FFCA76" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Lane ownership marks stay outside the active note area -->
+    <g font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="500" text-anchor="middle">
+      <text x="60" y="798" fill="#61D6FF" fill-opacity="0.72">I</text>
+      <text x="150" y="798" fill="#78E6B6" fill-opacity="0.72">II</text>
+      <text x="240" y="798" fill="#B69CFF" fill-opacity="0.72">III</text>
+      <text x="330" y="798" fill="#FFCA76" fill-opacity="0.72">IV</text>
+    </g>
+    <rect x="148" y="823" width="94" height="5" rx="2.5" fill="#EAF7FF" fill-opacity="0.38"/>
+  </g>
+  <rect x="0.75" y="0.75" width="388.5" height="842.5" rx="31.25" fill="none" stroke="#D7EAFF" stroke-opacity="0.14" stroke-width="1.5"/>
+</svg>
