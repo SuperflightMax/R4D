@@ -1,6 +1,6 @@
 # MUSIC-PERFORMANCE-01 — пакет исполнения Lead
 
-Состояние: `COORDINATION_READY / EXECUTION_STARTED / NO_CANDIDATE / NOT_PUBLISHED`
+Состояние: `FIRST_SLICE_QA_PARTIAL / FULL_REV1_CANDIDATE_PENDING / NOT_PUBLISHED`
 
 Lead: `lead-r4d-music-performance-01` · заказчик: `cto-r4d-music-performance-01`
 
@@ -64,9 +64,39 @@ Lead: `lead-r4d-music-performance-01` · заказчик: `cto-r4d-music-perfor
 
 Rollback не удаляет releases и не восстанавливает БД/сессии. Guarded rollback сначала сравнивает SHA-256 активного snippet с записанным post-switch hash; только при совпадении атомарно возвращает сохранённый прежний snippet/root, выполняет `nginx -t` и graceful reload. При более позднем изменении конфигурации rollback отказывается её затирать и работа останавливается для ручного решения CTO.
 
-## 6. Фактическое состояние на открытии Stage 2
+## 6. Фактический гейт после independent QA
 
-- Pinned commit является предком общей ветки; blob заказа в текущем HEAD совпадает с pinned blob.
-- Координационный пакет создан; предметные handoff-коммиты, runtime candidate, QA и `release/` ещё отсутствуют.
-- Публичная доступность exact URL и наличие одноимённого server root в этом ходе не проверялись; публикация и серверные изменения не выполнялись.
-- Следующий разрешённый переход: параллельные scoped handoff Music/Audio и UI, затем Product Builder по зависимости выше.
+Текущая проверенная цепочка:
+
+- UI direction: `06a4bfb07c48ac8b5863f5883416b5ecc6a86578`;
+- Technical QA harness: `6700533749a1ba83c157a8bba95ed4b57a0b928a`;
+- Music/Audio first slice Mountain King: `87e05b60e446f89b3c95d9440384fbe053946b4d`;
+- первый playable runtime: `a7768b9a41db65aae89744bbea4eaf7dd3dc1d5c`;
+- independent QA commit: `90929866a95776138dc8738bf339b81467d02f9e`;
+- отчёт: `qa/evidence/a7768b9a41db65aae89744bbea4eaf7dd3dc1d5c/REPORT.md`.
+
+Verdict: **bounded desktop browser-render для Mountain King подтверждён в перечисленных отчётом пределах; общий verdict `PARTIAL`; полный rev1 — `NOT READY / FAIL_INCOMPLETE`.** Это не release candidate и не основание публикации.
+
+Доказано на exact `a7768b9a…`: ненулевой фактический solo browser-render после trusted pointerdown; самостоятельный accompaniment без скрытого автосоло; честные пропуски и пустой tap; ранние/поздние атаки без квантования; short/hold/release, два независимых pointer и `pointercancel`; детерминированная раскладка; отсутствие fetch/decode на note-on после подготовки; ограниченные stop/restart и voice cleanup. Эти наблюдения относятся к desktop Web Audio graph одной композиции и не объявляются физическим выводом телефона или оценкой вкуса.
+
+До достаточного pre-release PASS остаются обязательными:
+
+- полный Music/Audio handoff трёх произведений, то есть ещё две композиции поверх Mountain King;
+- полный обещанный runtime-набор тембров, музыкального темпа, визуальной скорости, release и spatial processing, с проверяемой матрицей;
+- физический телефон и проводной тракт, включая реальную слышимость/тайминг доступным способом;
+- mobile background/foreground и отсутствие зависших голосов/невидимого продолжения;
+- проверка фактической реализации UI Designer относительно `06a4bfb0…` после появления полного runtime candidate;
+- после единственной публикации — exact public URL/build identity/resource hashes, cache-busted мобильная загрузка и независимость от localhost.
+
+Открытый риск, не повышенный QA до доказанного дефекта: overlap-capture содержит 53 full-scale samples в solo и 50 в mix. Это может быть краткий clipping либо ограничение MediaRecorder path. Music/Audio и Product Builder должны проверить уровни/суммирование на полном пакете, а QA — повторить наблюдение на новом candidate и физическом тракте; замалчивать или объявлять исправленным без измерения нельзя.
+
+Следующая разрешённая последовательность без новых людей:
+
+1. Existing Music/Audio Builder передаёт один полный three-piece handoff в своём scope, включая разрешённые источники и exact hashes.
+2. Тот же Product Builder собирает полный rev1 runtime candidate и передаёт один exact commit; первый slice `a7768b9a…` не расширяется до PASS словами.
+3. UI Designer читает этот candidate и проверяет фактическую мобильную реализацию против `06a4bfb0…`, записывая результат только в своём scope; подтверждённые runtime-дефекты исправляет Product Builder.
+4. Existing Technical QA получает один exact полный candidate после этих handoff, выполняет независимую матрицу и возвращает verdict на названный SHA. При исправлениях новый SHA требует адресного retest.
+5. Только после достаточного independent pre-release PASS Lead замораживает exact `RC_SOURCE_SHA`, resource manifest и rollback, затем один раз публикует `v001` по неизменённому маршруту раздела 5.
+6. После публикации QA отдельно проверяет public URL и exact ресурсы. При провале публичного гейта версия не чинится на месте: используется guarded rollback и решение CTO.
+
+Сейчас `release/` не открыт, Review не публиковался, production containers и соседние R4D-маршруты не затрагивались.
