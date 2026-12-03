@@ -1,0 +1,368 @@
+{
+  "automatic_pass": false,
+  "baseline_commit": "1c56e05157f1c743a2282fe5a3afe6effc6542ae",
+  "baseline_runtime_tree_sha256": "53ad5dd8937c844d780b69ec04888e39fd31dbafd3eb4721c67e7c6ceda08803",
+  "candidate_commit": "43a419271cd04862dd27ab01fe892317fb2be350",
+  "limitations": [
+    "approximately 2x overall and 3x in hard places are rev2 correction directions, not universal human limits",
+    "automated layout metrics and simulated inputs do not establish two-thumb mobile playability",
+    "human observation must consider hand posture, transfers, holds, visibility, recovery and musical phrasing"
+  ],
+  "packages": [
+    {
+      "candidate": {
+        "action_count": 24,
+        "action_rate_per_s": 0.8,
+        "bpm": 96.0,
+        "densest_1s_all_actions": {
+          "action_ids": [
+            "mk-action-01"
+          ],
+          "count": 1,
+          "end_s": 0.0,
+          "start_s": 0.0
+        },
+        "duration_beats": 48.0,
+        "duration_s": 30.0,
+        "hands": {
+          "left": {
+            "action_count": 12,
+            "adjacent_lane_transfer_count": 11,
+            "densest_1s": {
+              "action_ids": [
+                "mk-action-01"
+              ],
+              "count": 1,
+              "end_s": 0.0,
+              "start_s": 0.0
+            },
+            "median_gap_s": 2.5,
+            "min_gap_s": 2.5,
+            "same_lane_repetition_count": 0
+          },
+          "right": {
+            "action_count": 12,
+            "adjacent_lane_transfer_count": 11,
+            "densest_1s": {
+              "action_ids": [
+                "mk-action-02"
+              ],
+              "count": 1,
+              "end_s": 1.25,
+              "start_s": 1.25
+            },
+            "median_gap_s": 2.5,
+            "min_gap_s": 2.5,
+            "same_lane_repetition_count": 0
+          }
+        },
+        "hold_count": 3,
+        "onset_group_count": 24,
+        "onset_interval_s": {
+          "median": 1.25,
+          "min": 1.25
+        },
+        "simultaneous_group_count": 0
+      },
+      "comparison": {
+        "hands": {
+          "left": {
+            "candidate_densest_1s": 1,
+            "candidate_min_gap_s": 2.5,
+            "fastest_gap_multiplier": 8.666653,
+            "same_lane_repetitions": {
+              "candidate": 0,
+              "v001": 32
+            },
+            "transfers": {
+              "candidate": 11,
+              "v001": 15
+            },
+            "v001_densest_1s": 4,
+            "v001_min_gap_s": 0.288462
+          },
+          "right": {
+            "candidate_densest_1s": 1,
+            "candidate_min_gap_s": 2.5,
+            "fastest_gap_multiplier": 8.666653,
+            "same_lane_repetitions": {
+              "candidate": 0,
+              "v001": 14
+            },
+            "transfers": {
+              "candidate": 11,
+              "v001": 13
+            },
+            "v001_densest_1s": 4,
+            "v001_min_gap_s": 0.288462
+          }
+        },
+        "hard_3x_density_reference": "more-relief-than-3x-reference",
+        "hard_3x_fastest_gap_reference": "more-relief-than-3x-reference",
+        "hard_density_relief": 4.0,
+        "median_interval_multiplier": 4.333326,
+        "minimum_fastest_same_hand_gap_multiplier": 8.666653,
+        "overall_2x_reference": "more-relief-than-2x-reference",
+        "overall_action_rate_relief": 3.430555
+      },
+      "package_id": "r4d-music-mountain-king-rev1",
+      "v001_reference": {
+        "action_count": 76,
+        "action_rate_per_s": 2.744444,
+        "bpm": 104.0,
+        "densest_1s_all_actions": {
+          "count": 4,
+          "end_s": 0.865385,
+          "event_ids": [
+            "solo-001",
+            "solo-002",
+            "solo-003",
+            "solo-004"
+          ],
+          "start_s": 0
+        },
+        "median_onset_interval_s": 0.288462
+      }
+    },
+    {
+      "candidate": {
+        "action_count": 53,
+        "action_rate_per_s": 1.8,
+        "bpm": 108.0,
+        "densest_1s_all_actions": {
+          "action_ids": [
+            "rondo-action-001",
+            "rondo-action-002"
+          ],
+          "count": 2,
+          "end_s": 0.555556,
+          "start_s": 0.0
+        },
+        "duration_beats": 53.0,
+        "duration_s": 29.444444,
+        "hands": {
+          "left": {
+            "action_count": 27,
+            "adjacent_lane_transfer_count": 26,
+            "densest_1s": {
+              "action_ids": [
+                "rondo-action-001"
+              ],
+              "count": 1,
+              "end_s": 0.0,
+              "start_s": 0.0
+            },
+            "median_gap_s": 1.111111,
+            "min_gap_s": 1.111111,
+            "same_lane_repetition_count": 0
+          },
+          "right": {
+            "action_count": 26,
+            "adjacent_lane_transfer_count": 25,
+            "densest_1s": {
+              "action_ids": [
+                "rondo-action-002"
+              ],
+              "count": 1,
+              "end_s": 0.555556,
+              "start_s": 0.555556
+            },
+            "median_gap_s": 1.111111,
+            "min_gap_s": 1.041667,
+            "same_lane_repetition_count": 0
+          }
+        },
+        "hold_count": 3,
+        "onset_group_count": 53,
+        "onset_interval_s": {
+          "median": 0.555556,
+          "min": 0.486111
+        },
+        "simultaneous_group_count": 0
+      },
+      "comparison": {
+        "hands": {
+          "left": {
+            "candidate_densest_1s": 1,
+            "candidate_min_gap_s": 1.111111,
+            "fastest_gap_multiplier": 8.888888,
+            "same_lane_repetitions": {
+              "candidate": 0,
+              "v001": 28
+            },
+            "transfers": {
+              "candidate": 26,
+              "v001": 2
+            },
+            "v001_densest_1s": 6,
+            "v001_min_gap_s": 0.125
+          },
+          "right": {
+            "candidate_densest_1s": 1,
+            "candidate_min_gap_s": 1.041667,
+            "fastest_gap_multiplier": 8.333336,
+            "same_lane_repetitions": {
+              "candidate": 0,
+              "v001": 72
+            },
+            "transfers": {
+              "candidate": 25,
+              "v001": 24
+            },
+            "v001_densest_1s": 9,
+            "v001_min_gap_s": 0.125
+          }
+        },
+        "hard_3x_density_reference": "more-relief-than-3x-reference",
+        "hard_3x_fastest_gap_reference": "more-relief-than-3x-reference",
+        "hard_density_relief": 4.5,
+        "median_interval_multiplier": 4.444448,
+        "minimum_fastest_same_hand_gap_multiplier": 8.333336,
+        "overall_2x_reference": "more-relief-than-2x-reference",
+        "overall_action_rate_relief": 2.683438
+      },
+      "package_id": "r4d-music-rondo-alla-turca-rev1",
+      "v001_reference": {
+        "action_count": 128,
+        "action_rate_per_s": 4.830189,
+        "bpm": 120.0,
+        "densest_1s_all_actions": {
+          "count": 9,
+          "end_s": 3,
+          "event_ids": [
+            "solo-011",
+            "solo-012",
+            "solo-013",
+            "solo-014",
+            "solo-015",
+            "solo-016",
+            "solo-017",
+            "solo-018",
+            "solo-019"
+          ],
+          "start_s": 2
+        },
+        "median_onset_interval_s": 0.125
+      }
+    },
+    {
+      "candidate": {
+        "action_count": 23,
+        "action_rate_per_s": 0.75102,
+        "bpm": 96.0,
+        "densest_1s_all_actions": {
+          "action_ids": [
+            "wellerman-action-017",
+            "wellerman-action-018"
+          ],
+          "count": 2,
+          "end_s": 22.8125,
+          "start_s": 21.875
+        },
+        "duration_beats": 49.0,
+        "duration_s": 30.625,
+        "hands": {
+          "left": {
+            "action_count": 12,
+            "adjacent_lane_transfer_count": 11,
+            "densest_1s": {
+              "action_ids": [
+                "wellerman-action-001"
+              ],
+              "count": 1,
+              "end_s": 0.0,
+              "start_s": 0.0
+            },
+            "median_gap_s": 2.5,
+            "min_gap_s": 1.875,
+            "same_lane_repetition_count": 0
+          },
+          "right": {
+            "action_count": 11,
+            "adjacent_lane_transfer_count": 10,
+            "densest_1s": {
+              "action_ids": [
+                "wellerman-action-002"
+              ],
+              "count": 1,
+              "end_s": 1.25,
+              "start_s": 1.25
+            },
+            "median_gap_s": 2.5,
+            "min_gap_s": 2.1875,
+            "same_lane_repetition_count": 0
+          }
+        },
+        "hold_count": 2,
+        "onset_group_count": 23,
+        "onset_interval_s": {
+          "median": 1.25,
+          "min": 0.9375
+        },
+        "simultaneous_group_count": 0
+      },
+      "comparison": {
+        "hands": {
+          "left": {
+            "candidate_densest_1s": 1,
+            "candidate_min_gap_s": 1.875,
+            "fastest_gap_multiplier": 6.25,
+            "same_lane_repetitions": {
+              "candidate": 0,
+              "v001": 14
+            },
+            "transfers": {
+              "candidate": 11,
+              "v001": 5
+            },
+            "v001_densest_1s": 3,
+            "v001_min_gap_s": 0.3
+          },
+          "right": {
+            "candidate_densest_1s": 1,
+            "candidate_min_gap_s": 2.1875,
+            "fastest_gap_multiplier": 7.291667,
+            "same_lane_repetitions": {
+              "candidate": 0,
+              "v001": 22
+            },
+            "transfers": {
+              "candidate": 10,
+              "v001": 8
+            },
+            "v001_densest_1s": 4,
+            "v001_min_gap_s": 0.3
+          }
+        },
+        "hard_3x_density_reference": "less-relief-than-3x-reference",
+        "hard_3x_fastest_gap_reference": "more-relief-than-3x-reference",
+        "hard_density_relief": 2.0,
+        "median_interval_multiplier": 2.083333,
+        "minimum_fastest_same_hand_gap_multiplier": 6.25,
+        "overall_2x_reference": "near-2x-reference",
+        "overall_action_rate_relief": 2.309784
+      },
+      "package_id": "r4d-music-wellerman-rev1",
+      "v001_reference": {
+        "action_count": 51,
+        "action_rate_per_s": 1.734694,
+        "bpm": 100.0,
+        "densest_1s_all_actions": {
+          "count": 4,
+          "end_s": 8.1,
+          "event_ids": [
+            "solo-015",
+            "solo-016",
+            "solo-017",
+            "solo-018"
+          ],
+          "start_s": 7.2
+        },
+        "median_onset_interval_s": 0.6
+      }
+    }
+  ],
+  "ratios_are_reference_only": true,
+  "schema": "music-performance.rev2.easy-pattern-comparison.v1",
+  "status": "COMPARISON_ONLY_NOT_A_PLAYABILITY_VERDICT"
+}

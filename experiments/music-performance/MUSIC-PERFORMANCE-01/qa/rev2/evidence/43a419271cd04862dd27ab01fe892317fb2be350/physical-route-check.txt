@@ -1,0 +1,10 @@
+Candidate: 43a419271cd04862dd27ab01fe892317fb2be350
+Checked: 2026-12-04 Europe/Kyiv task date
+
+Read-only environment checks:
+- Get-Command adb: unavailable
+- present portable/phone PnP devices: none returned
+- present AudioEndpoint PnP devices: none returned
+
+Conclusion:
+No physical phone, wired-headphone endpoint, independent listener, or physical capture route was available in this QA environment. Browser MediaStreamDestination/AudioContext evidence is not a substitute for that path.
