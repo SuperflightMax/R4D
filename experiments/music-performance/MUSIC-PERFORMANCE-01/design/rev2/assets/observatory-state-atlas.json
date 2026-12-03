@@ -1,0 +1,23 @@
+{
+  "image": "observatory-state-atlas.png",
+  "size": { "width": 1144, "height": 1375 },
+  "alpha": true,
+  "grid": { "columns": 4, "rows": 3 },
+  "cells": [
+    { "id": "short-normal", "state": "normal", "x": 0, "y": 0, "width": 286, "height": 458 },
+    { "id": "short-down", "state": "down", "x": 286, "y": 0, "width": 286, "height": 458 },
+    { "id": "hold-normal", "state": "normal-hold", "x": 572, "y": 0, "width": 286, "height": 458 },
+    { "id": "hold-active", "state": "active", "x": 858, "y": 0, "width": 286, "height": 458 },
+    { "id": "hold-release", "state": "release", "x": 0, "y": 458, "width": 286, "height": 458 },
+    { "id": "success-consumed", "state": "consumed", "x": 286, "y": 458, "width": 286, "height": 458 },
+    { "id": "short-miss", "state": "miss", "x": 572, "y": 458, "width": 286, "height": 458 },
+    { "id": "empty-tap", "state": "empty-tap", "x": 858, "y": 458, "width": 286, "height": 458 },
+    { "id": "contact-left", "state": "contact-left", "x": 0, "y": 916, "width": 286, "height": 459 },
+    { "id": "contact-right", "state": "contact-right", "x": 286, "y": 916, "width": 286, "height": 459 },
+    { "id": "contact-two-finger", "state": "two-finger", "x": 572, "y": 916, "width": 286, "height": 459 },
+    { "id": "interrupted-sigil", "state": "background-interrupted", "x": 858, "y": 916, "width": 286, "height": 459 }
+  ],
+  "sampling": "nearest-neighbor",
+  "note": "Cells intentionally include transparent padding. Builder may trim sprites while preserving the visual bounds and origin rules in BUILDER-HANDOFF.md."
+}
+
