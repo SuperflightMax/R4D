@@ -187,12 +187,14 @@ export class WebAudioMusicEngine {
       midi: event.midi,
       pointerId,
       noteId: event.id,
+      actionId: event.actionId ?? event.id,
     });
     source.onended = () => this.#voices.delete(voiceId);
     this.#diagnostics?.record("voice_start_request", {
       voice_id: voiceId,
       pointer_id: pointerId,
       note_id: event.id,
+      action_id: event.actionId ?? event.id,
       midi: event.midi,
       scheduled_audio_s: startAt,
       method: "AudioBufferSourceNode.start",
@@ -209,6 +211,7 @@ export class WebAudioMusicEngine {
       voice_id: voiceId,
       pointer_id: voice.pointerId,
       note_id: voice.noteId,
+      action_id: voice.actionId,
       reason,
       release_audio_s: releaseAt,
     });
@@ -226,6 +229,7 @@ export class WebAudioMusicEngine {
         voice_id: voiceId,
         pointer_id: voice.pointerId,
         note_id: voice.noteId,
+        action_id: voice.actionId,
         reason,
         release_audio_s: stopAt,
       });

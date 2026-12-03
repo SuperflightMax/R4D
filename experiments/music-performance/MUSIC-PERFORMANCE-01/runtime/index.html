@@ -45,6 +45,11 @@
             <select id="release-select"></select>
           </label>
         </div>
+        <label class="tempo-contract" for="manual-tempo-input">
+          <span><strong>Ручной BPM</strong><output id="manual-tempo-value">—</output></span>
+          <input id="manual-tempo-input" type="range" min="60" max="140" step="1" disabled />
+          <small id="manual-tempo-status">Ждём rev2 music handoff с реальным изменением темпа без смены высоты.</small>
+        </label>
         <label class="switch-field" for="spatial-fx-input">
           <span>
             <strong>Пространство</strong>
@@ -59,6 +64,7 @@
         <p class="status-message" id="setup-status" role="status" aria-live="polite">
           Ждём проверенный web-ready пакет. Runtime не подменяет его генератором тона.
         </p>
+        <p class="input-hint">Десктоп: клавиши 1–4 соответствуют дорожкам. Телефонная база — касание самой плашки.</p>
       </section>
 
       <section class="performance-view" id="performance-view" hidden>

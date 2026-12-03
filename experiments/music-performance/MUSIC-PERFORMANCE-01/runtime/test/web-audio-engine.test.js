@@ -117,6 +117,18 @@ test("note-on uses only prepared buffers and performs no fetch or decode", async
     assert.equal(fetchesAfterPrepare, 4);
     assert.equal(decodesAfterPrepare, 3);
     assert.equal(context.startedSources.filter((entry) => entry.type === "start").length, 3);
+
+    engine.noteOn(manifestSource.events[0], 8, 2);
+    engine.stopAll(0.5, "reset");
+    const futureSource = context.startedSources.find((entry) => entry.type === "start" && entry.at === 2).source;
+    assert.ok(
+      context.startedSources.some(
+        (entry) => entry.type === "stop" && entry.source === futureSource && entry.at < 2,
+      ),
+      "reset must cancel a future motif note before its scheduled attack",
+    );
+    assert.equal(fetchCount, fetchesAfterPrepare);
+    assert.equal(context.decodeCount, decodesAfterPrepare);
   } finally {
     if (previousLocation === undefined) delete globalThis.location;
     else Object.defineProperty(globalThis, "location", { configurable: true, value: previousLocation });

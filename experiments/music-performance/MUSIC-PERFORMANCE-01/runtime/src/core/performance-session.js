@@ -22,7 +22,7 @@ export class PerformanceSession {
           event,
           state: "pending",
           pointerId: null,
-          voiceId: null,
+          voiceIds: Object.freeze([]),
           startedAt: null,
           releasedAt: null,
           startBeat: null,
@@ -49,8 +49,8 @@ export class PerformanceSession {
     for (const note of this.#notes.values()) {
       if (note.state === "pending" && beat > note.event.deadlineBeat) {
         note.state = "missed";
-        this.#diagnostics?.record("note_missed", {
-          note_id: note.event.id,
+        this.#diagnostics?.record("action_missed", {
+          action_id: note.event.id,
           expected_transport_s: (note.event.beat * 60) / this.#transport.bpm,
         });
       }
@@ -72,27 +72,45 @@ export class PerformanceSession {
       return this.#reject(pointerId, "note-not-visible", noteId);
     }
 
-    const voiceId = this.#audio.noteOn(note.event, pointerId, at);
+    const secondsPerBeat = 60 / this.#transport.bpm;
+    const voiceIds = note.event.notes.map((musicalNote) =>
+      this.#audio.noteOn(
+        {
+          id: `${note.event.id}/${musicalNote.sourceId}`,
+          actionId: note.event.id,
+          midi: musicalNote.midi,
+          kind: musicalNote.kind,
+          gain: musicalNote.gain,
+          durationBeats: musicalNote.durationBeats,
+        },
+        pointerId,
+        at + musicalNote.offsetBeats * secondsPerBeat,
+      ),
+    );
     note.state = "active";
     note.pointerId = pointerId;
-    note.voiceId = voiceId;
+    note.voiceIds = Object.freeze(voiceIds);
     note.startedAt = at;
     note.startBeat = beat;
     this.#activePointers.set(pointerId, noteId);
     this.#diagnostics?.record("hit_resolved", {
       pointer_id: pointerId,
       result: "note",
-      note_id: noteId,
-      midi: note.event.midi,
+      action_id: noteId,
+      source_note_ids: note.event.notes.map((musicalNote) => musicalNote.sourceId),
+      kind: note.event.kind,
       expected_transport_s: (note.event.beat * 60) / this.#transport.bpm,
-      voice_id: voiceId,
+      voice_ids: voiceIds,
+      internal_offsets_s: note.event.notes.map((musicalNote) => musicalNote.offsetBeats * secondsPerBeat),
     });
 
     return Object.freeze({
       accepted: true,
       noteId,
       pointerId,
-      voiceId,
+      voiceId: voiceIds[0],
+      voiceIds,
+      releaseMode: note.event.kind === "hold" ? "pointer" : "musical",
       timingErrorBeats: beat - note.event.beat,
     });
   }
@@ -103,7 +121,7 @@ export class PerformanceSession {
     const note = this.#notes.get(noteId);
     const beat = this.#transport.beatAt(at);
 
-    this.#audio.noteOff(note.voiceId, at, reason);
+    if (note.event.kind === "hold") this.#audio.noteOff(note.voiceIds[0], at, reason);
     note.state = "released";
     note.releasedAt = at;
     note.releaseBeat = beat;
@@ -114,8 +132,10 @@ export class PerformanceSession {
       noteId,
       pointerId,
       reason,
-      heldBeats: beat - note.startBeat,
-      durationErrorBeats: beat - note.startBeat - note.event.durationBeats,
+      heldBeats: note.event.kind === "hold" ? beat - note.startBeat : null,
+      durationErrorBeats:
+        note.event.kind === "hold" ? beat - note.startBeat - note.event.durationBeats : null,
+      releaseMode: note.event.kind === "hold" ? "pointer" : "musical",
     });
   }
 
@@ -150,7 +170,7 @@ export class PerformanceSession {
         releaseBeat: note.releaseBeat,
         timingErrorBeats: note.startBeat === null ? null : note.startBeat - note.event.beat,
         durationErrorBeats:
-          note.startBeat === null || note.releaseBeat === null
+          note.event.kind !== "hold" || note.startBeat === null || note.releaseBeat === null
             ? null
             : note.releaseBeat - note.startBeat - note.event.durationBeats,
       }),
@@ -172,7 +192,7 @@ export class PerformanceSession {
     this.#diagnostics?.record("hit_resolved", {
       pointer_id: pointerId,
       result: "rejected",
-      note_id: noteId,
+      action_id: noteId,
       reason,
     });
     return rejection(reason);

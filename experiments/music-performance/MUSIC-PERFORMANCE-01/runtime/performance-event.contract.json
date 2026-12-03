@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://r4d.local/music-performance-01/performance-event.contract.json",
+  "title": "MUSIC-PERFORMANCE-01 rev2 game action plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "sourcePackageId", "patternId", "difficulty", "sourceNoteCount", "actions"],
+  "properties": {
+    "contractVersion": { "const": 1 },
+    "sourcePackageId": { "type": "string", "minLength": 1 },
+    "patternId": { "const": "two-thumb-easy-rev2" },
+    "difficulty": { "const": "easy" },
+    "sourceNoteCount": { "type": "integer", "minimum": 1 },
+    "actions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "beat", "kind", "musicalDurationBeats", "notes", "hand", "lane", "spawnBeat", "deadlineBeat"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "beat": { "type": "number", "minimum": 0 },
+          "kind": { "enum": ["note", "motif", "hold"] },
+          "durationBeats": { "type": ["number", "null"] },
+          "musicalDurationBeats": { "type": "number", "exclusiveMinimum": 0 },
+          "hand": { "enum": ["left", "right"] },
+          "lane": { "type": "integer", "minimum": 0, "maximum": 3 },
+          "spawnBeat": { "type": "number" },
+          "deadlineBeat": { "type": "number" },
+          "notes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["sourceId", "offsetBeats", "durationBeats", "midi", "kind", "gain"],
+              "properties": {
+                "sourceId": { "type": "string", "minLength": 1 },
+                "offsetBeats": { "type": "number", "minimum": 0 },
+                "durationBeats": { "type": "number", "exclusiveMinimum": 0 },
+                "midi": { "type": "integer", "minimum": 0, "maximum": 127 },
+                "kind": { "enum": ["short", "hold"] },
+                "gain": { "type": "number", "minimum": 0 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

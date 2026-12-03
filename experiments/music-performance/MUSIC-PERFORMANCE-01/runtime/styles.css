@@ -31,7 +31,8 @@ body {
 }
 
 button,
-select { font: inherit; }
+select,
+input { font: inherit; }
 
 button { -webkit-tap-highlight-color: transparent; }
 
@@ -98,6 +99,23 @@ h2 { margin-bottom: 0; line-height: 1; }
 
 .setting-field-wide { font-size: 0.85rem; }
 .setting-field-wide select { min-height: 52px; }
+
+.tempo-contract {
+  display: grid;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #dfe3f8;
+}
+
+.tempo-contract > span { display: flex; justify-content: space-between; gap: 12px; }
+.tempo-contract output { color: #78e6b6; font-weight: 800; }
+.tempo-contract input { width: 100%; accent-color: #78e6b6; }
+.tempo-contract small,
+.input-hint { color: #9ea8ce; font-size: 0.72rem; line-height: 1.35; }
+.input-hint { margin: -8px 0 0; }
 
 .settings-grid {
   display: grid;
@@ -361,6 +379,20 @@ h2 { margin-bottom: 0; line-height: 1; }
   height: 12px;
   border: 4px solid color-mix(in srgb, var(--lane-accent) 62%, #0b1a29);
   background: transparent;
+}
+
+.note-tile[data-kind="note"] .note-mark {
+  width: 12px;
+  height: 12px;
+  border: 4px solid color-mix(in srgb, var(--lane-accent) 62%, #0b1a29);
+  background: transparent;
+}
+
+.note-tile[data-kind="motif"] .note-mark {
+  width: 26px;
+  height: 10px;
+  border: 0;
+  background: radial-gradient(circle, var(--lane-accent) 0 3px, transparent 4px) 0 50% / 10px 10px repeat-x;
 }
 
 .note-tile[data-state="active"] { z-index: 50; }

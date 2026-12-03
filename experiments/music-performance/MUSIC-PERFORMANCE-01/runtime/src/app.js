@@ -1,21 +1,36 @@
 import { WebAudioMusicEngine } from "./audio/web-audio-engine.js";
 import { PassiveDiagnostics } from "./core/diagnostics.js";
-import { createDeterministicLayout } from "./core/layout.js";
 import { validatePackageCatalog } from "./core/music-package.js";
+import { createEasyPerformancePlan, selectNearestVisibleAction } from "./core/performance-events.js";
 import { PerformanceSession } from "./core/performance-session.js";
+import { rev2EasyAuthoringFor } from "./core/rev2-authoring.js";
 import { resolveRuntimeSettings, VISUAL_SPEED_OPTIONS } from "./core/settings.js";
 import { buildPerformanceSummary } from "./core/summary.js";
+import { resolveTempoControl } from "./core/tempo-control.js";
 import { AudioClockTransport } from "./core/transport.js";
 
 const MISS_WINDOW_BEATS = 1.05;
 const START_SAFETY_SECONDS = 0.08;
-const LAYOUT_VERSION = "four-lane-two-thumb-v1";
+const LAYOUT_VERSION = "two-thumb-easy-rev2";
+const KEYBOARD_LANES = Object.freeze({
+  Digit1: 0,
+  Digit2: 1,
+  Digit3: 2,
+  Digit4: 3,
+  Numpad1: 0,
+  Numpad2: 1,
+  Numpad3: 2,
+  Numpad4: 3,
+});
 
 const elements = {
   setupView: document.querySelector("#setup-view"),
   setupStatus: document.querySelector("#setup-status"),
   packageSelect: document.querySelector("#package-select"),
   tempoSelect: document.querySelector("#tempo-select"),
+  manualTempoInput: document.querySelector("#manual-tempo-input"),
+  manualTempoValue: document.querySelector("#manual-tempo-value"),
+  manualTempoStatus: document.querySelector("#manual-tempo-status"),
   visualSpeedSelect: document.querySelector("#visual-speed-select"),
   timbreSelect: document.querySelector("#timbre-select"),
   releaseSelect: document.querySelector("#release-select"),
@@ -46,6 +61,7 @@ diagnostics.installGlobal();
 const engine = new WebAudioMusicEngine({ diagnostics });
 let catalog = null;
 let manifest = null;
+let performancePlan = null;
 let layout = null;
 let session = null;
 let selectedOptions = null;
@@ -54,6 +70,7 @@ let animationFrame = null;
 let nextTransportSampleAt = 0;
 let noteElements = new Map();
 let contacts = new Map();
+let activeKeys = new Map();
 
 elements.startButton.addEventListener("click", prepareAndStart);
 elements.restartButton.addEventListener("click", prepareAndStart);
@@ -62,6 +79,9 @@ elements.stopButton.addEventListener("click", () => stopPerformance("manual", { 
 elements.backButton.addEventListener("click", () => showSetup("Выбери произведение и начни новое исполнение."));
 elements.playfield.addEventListener("pointerdown", handleEmptyPointerDown);
 elements.packageSelect.addEventListener("change", renderPackageOptions);
+elements.tempoSelect.addEventListener("change", renderTempoContractPreview);
+document.addEventListener("keydown", handleKeyDown);
+document.addEventListener("keyup", handleKeyUp);
 document.addEventListener("visibilitychange", handleVisibilityChange);
 window.addEventListener("pagehide", () => {
   diagnostics.record("pagehide", {});
@@ -135,6 +155,17 @@ function renderPackageOptions() {
     elements.timbreSelect.value = entry.defaultTimbreId;
     elements.releaseSelect.value = entry.defaultReleaseId;
   }
+  renderTempoContractPreview();
+}
+
+function renderTempoContractPreview() {
+  const entry = selectedCatalogEntry();
+  const fixedTempo = entry?.tempoOptions.find((option) => option.id === elements.tempoSelect.value);
+  elements.manualTempoInput.disabled = true;
+  elements.manualTempoInput.value = String(fixedTempo?.tempoBpm ?? 100);
+  elements.manualTempoValue.value = fixedTempo ? `${fixedTempo.tempoBpm} BPM · готовый asset` : "—";
+  elements.manualTempoStatus.textContent =
+    "Свободный BPM заблокирован до rev2 music handoff: текущие MP3 имеют только точные готовые темпы.";
 }
 
 async function prepareAndStart() {
@@ -172,18 +203,28 @@ async function prepareAndStart() {
     engine.configure({ spatialFx: runtimeSettings.spatialFx });
     manifest = await engine.preparePackage(entry, selection);
     selectedOptions = engine.preparedOptions;
-    layout = createDeterministicLayout(manifest.events, {
+    performancePlan = createEasyPerformancePlan(manifest, {
+      ...rev2EasyAuthoringFor(manifest.id),
       leadBeats: runtimeSettings.visualSpeed.leadBeats,
       missWindowBeats: MISS_WINDOW_BEATS,
     });
+    layout = performancePlan.actions;
+    const tempoControl = resolveTempoControl(manifest, selectedOptions.tempo);
+    elements.manualTempoValue.value = `${tempoControl.bpm} BPM · готовый asset`;
     diagnostics.record("layout_snapshot", {
       snapshot: layout.map((event) => ({
-        note_id: event.id,
+        action_id: event.id,
+        kind: event.kind,
+        source_note_ids: event.notes.map((note) => note.sourceId),
+        hand: event.hand,
         column: event.lane,
         expected_transport_s: (event.beat * 60) / selectedOptions.tempo.tempoBpm,
-        duration_s: (event.durationBeats * 60) / selectedOptions.tempo.tempoBpm,
+        musical_duration_s: (event.musicalDurationBeats * 60) / selectedOptions.tempo.tempoBpm,
       })),
       version: LAYOUT_VERSION,
+      source_note_count: performancePlan.sourceNoteCount,
+      action_count: performancePlan.actions.length,
+      manual_tempo: tempoControl,
     });
     beginPerformance();
   } catch (error) {
@@ -232,7 +273,7 @@ function buildNoteElements() {
     const tile = document.createElement("button");
     tile.type = "button";
     tile.className = "note-tile";
-    tile.dataset.noteId = event.id;
+    tile.dataset.actionId = event.id;
     tile.dataset.kind = event.kind;
     tile.dataset.lane = event.lane;
     tile.dataset.state = "pending";
@@ -251,8 +292,9 @@ function buildNoteElements() {
     tile.append(head);
     tile.setAttribute(
       "aria-label",
-      `${event.kind === "hold" ? "Удержание" : "Короткая нота"}, колонка ${event.lane + 1}`,
+      `${event.kind === "hold" ? "Удержание" : event.kind === "motif" ? "Короткий мотив" : "Нота"}, колонка ${event.lane + 1}`,
     );
+    tile.setAttribute("aria-keyshortcuts", String(event.lane + 1));
     tile.addEventListener("pointerdown", (pointerEvent) => pressTile(pointerEvent, event, tile));
     tile.addEventListener("pointermove", (pointerEvent) => moveContact(pointerEvent));
     tile.addEventListener("pointerup", (pointerEvent) => releaseTile(pointerEvent, tile, "pointerup"));
@@ -376,6 +418,39 @@ function handleEmptyPointerDown(pointerEvent) {
   ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
 }
 
+function handleKeyDown(keyEvent) {
+  const lane = KEYBOARD_LANES[keyEvent.code];
+  if (lane === undefined || keyEvent.repeat || keyEvent.isComposing) return;
+  if (!session || session.status !== "running") return;
+  keyEvent.preventDefault();
+  if (activeKeys.has(keyEvent.code)) return;
+
+  const at = engine.now();
+  const snapshot = session.update(at);
+  const action = selectNearestVisibleAction(snapshot, lane, snapshot.beat);
+  if (!action) {
+    diagnostics.record("hit_resolved", { pointer_id: `key:${keyEvent.code}`, result: "empty", lane });
+    return;
+  }
+  const pointerId = `key:${keyEvent.code}`;
+  const result = session.press(action.id, pointerId, at);
+  if (!result.accepted) return;
+  const tile = noteElements.get(action.id);
+  if (tile) tile.dataset.state = "active";
+  activeKeys.set(keyEvent.code, { pointerId, tile });
+  diagnostics.record("keyboard_down", { code: keyEvent.code, lane, action_id: action.id });
+}
+
+function handleKeyUp(keyEvent) {
+  const active = activeKeys.get(keyEvent.code);
+  if (!active) return;
+  keyEvent.preventDefault();
+  activeKeys.delete(keyEvent.code);
+  const result = session?.release(active.pointerId, engine.now(), "keyup");
+  if (result?.accepted && active.tile) active.tile.dataset.state = "released";
+  diagnostics.record("keyboard_up", { code: keyEvent.code, accepted: Boolean(result?.accepted) });
+}
+
 function recordPointer(event, pointerEvent) {
   diagnostics.record(event, {
     pointer_id: pointerEvent.pointerId,
@@ -458,6 +533,7 @@ function stopPerformance(reason, { showSummary, preserveView = false }) {
   elements.notesLayer.replaceChildren();
   elements.emptyTapLayer.replaceChildren();
   clearContacts();
+  activeKeys.clear();
   elements.interruptedOverlay.hidden = true;
 
   if (preserveView) return;
@@ -526,6 +602,7 @@ function interruptPerformance(reason) {
   session = null;
   renderSnapshot(frozenSnapshot);
   clearContacts();
+  activeKeys.clear();
   elements.setupView.hidden = true;
   elements.summaryView.hidden = true;
   elements.performanceView.hidden = false;
