@@ -1,0 +1,115 @@
+{
+  "schema": "music-performance.public-qa-summary.v1",
+  "date": "2026-12-03",
+  "candidate_commit": "1c56e05157f1c743a2282fe5a3afe6effc6542ae",
+  "release_receipt_commit": "ff2c3679c7b1cdf7fa777e0cdba524b86b2caeca",
+  "branch": "codex/r4d-music-performance-01",
+  "url": "https://superflight.space/review/r4d/music-performance-01/v001/",
+  "verdict": "PASS_PUBLIC_V001_WITH_NON_PHYSICAL_LIMITATIONS",
+  "full_release_gate": "PARTIAL_PENDING_PHYSICAL_MOBILE_WIRED_DAC_AND_MAX",
+  "identity": {
+    "candidate_runtime_tree_sha256": "53ad5dd8937c844d780b69ec04888e39fd31dbafd3eb4721c67e7c6ceda08803",
+    "entry_sha256": "e69cf849fab1541fc3c10fbae243d7654368d398a5441ab9528a552c2918995b",
+    "build_identity_sha256": "b5cd185f145c23edc8b0bcf1c8c1184e5ddfafdcbb4cc9a77ec8334eddd2f01e",
+    "public_payload_tree_sha256": "7919abe68897b93c4fd561f54315663132c0a5d61b8f82d5095dbfe82f5db662",
+    "public_files": 162,
+    "public_bytes": 12979069,
+    "release_manifest_receipt_sha256": "884c753f6b0273eac11e416222703e2ede0f90cfc6c265612dbaf43a5e3d16f6",
+    "release_manifest_public_http_status": 404
+  },
+  "resources": {
+    "status": "MATCH",
+    "declared": 161,
+    "downloaded": 161,
+    "hash_or_length_mismatches": 0,
+    "mime_counts": {
+      "audio/mpeg": 144,
+      "application/javascript": 9,
+      "application/json": 6,
+      "text/html": 1,
+      "text/css": 1
+    },
+    "private_reference_files": 0,
+    "forbidden_paths": 0,
+    "excluded_path_probes_404": 8
+  },
+  "desktop_browser": {
+    "engine": "Chromium 158",
+    "viewport": [390, 844],
+    "cache_busted_entry_status": 200,
+    "response_lines": 96,
+    "non_200_responses": 0,
+    "page_errors": 0,
+    "unhandled_rejections": 0,
+    "console_errors": 0,
+    "console_warnings": 0,
+    "audio_graph_detected": true,
+    "packages_loaded_and_played": 3
+  },
+  "browser_audio": [
+    {
+      "package": "r4d-music-mountain-king-rev1",
+      "note_id": "solo-076",
+      "pointer_type": "mouse",
+      "trusted": true,
+      "pointer_to_source_ms": 0.7,
+      "pointer_to_analyser_onset_ms": 21.0,
+      "hold_ms": 659.4,
+      "direct_signal_end_after_pointerup_ms": 410.7,
+      "solo_dry_peak_dbfs": -17.378699
+    },
+    {
+      "package": "r4d-music-rondo-alla-turca-rev1",
+      "note_id": "solo-002",
+      "pointer_type": "touch",
+      "trusted": true,
+      "pointer_to_source_ms": 0.4,
+      "pointer_to_analyser_onset_ms": 124.0,
+      "solo_dry_peak_dbfs": -20.754735
+    },
+    {
+      "package": "r4d-music-wellerman-rev1",
+      "note_id": "solo-001",
+      "pointer_type": "mouse",
+      "trusted": true,
+      "pointer_to_source_ms": 0.3,
+      "pointer_to_analyser_onset_ms": 17.4,
+      "hold_ms": 921.1,
+      "direct_signal_end_after_pointerup_ms": 402.0,
+      "solo_dry_peak_dbfs": -17.089528
+    }
+  ],
+  "hands_off": {
+    "package": "r4d-music-mountain-king-rev1",
+    "summary": "0/76",
+    "mix_peak_dbfs": -13.403051,
+    "solo_dry_peak_dbfs": "-inf",
+    "runtime_solo_onsets": 0
+  },
+  "mobile_emulation": {
+    "is_mobile": true,
+    "has_touch": true,
+    "viewport": [390, 844],
+    "device_pixel_ratio": 2,
+    "trusted_touch": true,
+    "note_id": "solo-001",
+    "solo_dry_peak_dbfs": -27.903838,
+    "request_failures": 0,
+    "non_2xx": 0,
+    "console_errors": 0,
+    "physical_device": false
+  },
+  "evidence": {
+    "manifest": "qa/public-v001-1c56e051-evidence-manifest.json",
+    "raw_audio_committed": false
+  },
+  "limitations": [
+    "browser analyser/MediaRecorder does not measure physical DAC output or absolute finger-to-DAC latency",
+    "Android-like browser emulation is not a physical phone or real mobile OS background/foreground",
+    "server-private RELEASE_MANIFEST.json is not exposed over HTTPS; its receipt hash was not independently downloaded",
+    "absence of runtime solo voices does not replace human listening for melodic doubling inside accompaniment",
+    "Max musical taste review"
+  ],
+  "product_files_changed": false,
+  "rollback_required": false
+}

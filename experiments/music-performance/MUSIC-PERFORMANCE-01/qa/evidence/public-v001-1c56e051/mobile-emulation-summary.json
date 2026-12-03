@@ -1,0 +1,156 @@
+{
+  "schema": "mpqa.public-mobile-emulation.v1",
+  "url": "https://superflight.space/review/r4d/music-performance-01/v001/?qa=1&qa_cache_bust=mobile-d81e5918665e438994158b4af0317760",
+  "chosen": {
+    "id": "solo-001",
+    "b": {
+      "x": 26,
+      "y": 208.80770874023438,
+      "width": 68,
+      "height": 52
+    }
+  },
+  "observed": {
+    "events": [
+      {
+        "event": "fetch_end",
+        "perf_ms": 4084.699999988079,
+        "audio_s": 2.780589569160998,
+        "url": "https://superflight.space/review/r4d/music-performance-01/v001/assets/audio/r4d-music-mountain-king-rev1/solo/recorder/hold/AltRecorder_Sus_D5_rr1_Main.mp3",
+        "status": 200
+      },
+      {
+        "event": "decode_start",
+        "perf_ms": 4168.299999952316,
+        "audio_s": 2.861859410430839,
+        "bytes": 274973
+      },
+      {
+        "event": "decode_end",
+        "perf_ms": 4228.699999988079,
+        "audio_s": 2.9315192743764173,
+        "duration_s": 12.216530612244897,
+        "channels": 2,
+        "sample_rate_hz": 44100
+      },
+      {
+        "event": "buffer_source_start",
+        "perf_ms": 4244.699999988079,
+        "audio_s": 2.9402267573696146,
+        "source_id": "source-1",
+        "when": 5.904842141984999,
+        "duration_s": 29.192312925170068,
+        "loop": false,
+        "playback_rate": 1
+      },
+      {
+        "event": "pointerdown",
+        "perf_ms": 5201.699999988079,
+        "audio_s": 3.900952380952381,
+        "pointer_id": 3,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": "solo-001",
+        "target": "note-head"
+      },
+      {
+        "event": "buffer_source_start",
+        "perf_ms": 5202.599999964237,
+        "audio_s": 3.900952380952381,
+        "source_id": "source-2",
+        "when": 3.900952380952381,
+        "duration_s": 0.4191156462585034,
+        "loop": false,
+        "playback_rate": 1.0594631433486938
+      },
+      {
+        "event": "pointerup",
+        "perf_ms": 5205.899999976158,
+        "audio_s": 3.900952380952381,
+        "pointer_id": 3,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": "solo-001",
+        "target": "note-tile"
+      },
+      {
+        "event": "gain_exponential_ramp",
+        "perf_ms": 5206.299999952316,
+        "audio_s": 3.900952380952381,
+        "value": 0.0001,
+        "end_time_s": 4.320952380952381
+      },
+      {
+        "event": "buffer_source_stop",
+        "perf_ms": 5206.399999976158,
+        "audio_s": 3.900952380952381,
+        "source_id": "source-2",
+        "when": 4.3409523809523805,
+        "duration_s": 0.4191156462585034
+      },
+      {
+        "event": "lostpointercapture",
+        "perf_ms": 5206.5,
+        "audio_s": 3.900952380952381,
+        "pointer_id": 3,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": "solo-001",
+        "target": "note-tile"
+      },
+      {
+        "event": "solo_signal_onset",
+        "perf_ms": 5261.099999964237,
+        "audio_s": 3.961904761904762,
+        "peak": 0.032675109803676605
+      },
+      {
+        "event": "solo_signal_ended",
+        "perf_ms": 5499.599999964237,
+        "audio_s": 4.20281179138322
+      }
+    ],
+    "peaks": {
+      "mix": 0.026793591678142548,
+      "accompaniment": 0,
+      "soloDry": 0.032675109803676605,
+      "wet": 0
+    },
+    "graph": {
+      "detected": true,
+      "master_inputs": 3,
+      "detected_at_audio_s": 0
+    },
+    "ua": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+    "viewport": {
+      "w": 390,
+      "h": 844,
+      "dpr": 2
+    },
+    "touch": 1
+  },
+  "sizes": {
+    "mix": 8655,
+    "accompaniment": 1947,
+    "soloDry": 7425,
+    "wet": 1991
+  },
+  "request_failures": [],
+  "bad_responses": [],
+  "console_errors": [],
+  "wav_astats": [
+    {
+      "capture": "mobile-mountain-mix",
+      "peak_dbfs": "-29.592137",
+      "rms_dbfs": "-53.284257",
+      "wav_sha256": "37366f1327a6b54a4bf5e49b94f1b2eeb19a1b0cfbf4312ad63cb4148fae5e28"
+    },
+    {
+      "capture": "mobile-mountain-soloDry",
+      "peak_dbfs": "-27.903838",
+      "rms_dbfs": "-50.833162",
+      "wav_sha256": "30d3fc559c6f9a43ed1d20beab4ce3da9235a3e6d2f98b7419ee8b19155a6e1b"
+    }
+  ],
+  "limitation": "Android-like Playwright emulation is not a physical phone, wired endpoint, or system background test."
+}
