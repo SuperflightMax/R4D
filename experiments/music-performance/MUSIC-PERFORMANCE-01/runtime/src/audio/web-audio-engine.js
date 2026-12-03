@@ -179,8 +179,12 @@ export class WebAudioMusicEngine {
     const releaseId = selection.releaseId;
     const releaseProfile = handoff.instruments.releaseProfiles[releaseId];
     if (!releaseProfile) throw new Error(`unknown rev2 release profile ${releaseId}`);
-    const timbre = catalogEntry.timbreOptions.find((option) => option.id === selection.timbreId);
-    if (!timbre) throw new Error(`unknown rev2 timbre ${selection.timbreId}`);
+    const catalogTimbre = catalogEntry.timbreOptions.find((option) => option.id === selection.timbreId);
+    const timbre = handoff.timbres.find((option) => option.id === selection.timbreId);
+    if (!catalogTimbre || !timbre) throw new Error(`unknown rev2 timbre ${selection.timbreId}`);
+    const selectedReleaseRole = timbre.releaseSampleRoles.includes(releaseProfile.harmonicaReleaseRole)
+      ? releaseProfile.harmonicaReleaseRole
+      : null;
 
     const sampleBuffers = new Map();
     for (const zone of rev2SampleZones(handoff.instruments)) {
@@ -190,7 +194,7 @@ export class WebAudioMusicEngine {
     }
     const runtimeManifest = Object.freeze({
       ...manifest,
-      patternId: "mountain-king-authored-rev2",
+      patternId: `${manifest.id}:authored-rev2`,
       authoredActions: handoff.actions.actions,
     });
     const options = Object.freeze({
@@ -200,11 +204,17 @@ export class WebAudioMusicEngine {
         tempoBpm: bpm,
         mode: "event-timeline",
       }),
-      timbre: Object.freeze({ id: timbre.id, label: timbre.label }),
+      timbre: Object.freeze({
+        id: timbre.id,
+        label: timbre.label,
+        shortRole: timbre.shortRole,
+        holdRole: timbre.holdRole,
+      }),
       release: Object.freeze({
         id: releaseId,
         label: catalogEntry.releaseOptions.find((option) => option.id === releaseId)?.label ?? releaseId,
         gainRampSeconds: releaseProfile.gainRampSeconds,
+        sampleRole: selectedReleaseRole,
         releaseSampleGain: 0,
         samples: Object.freeze([]),
       }),
@@ -371,7 +381,9 @@ export class WebAudioMusicEngine {
   }
 
   #timelineNoteOn(event, pointerId, when) {
-    const role = event.articulation === "hold" ? "soloHold" : "soloShort";
+    const role = event.articulation === "hold"
+      ? this.#prepared.options.timbre.holdRole
+      : this.#prepared.options.timbre.shortRole;
     const sample = selectNearestSample(this.#prepared.instruments.roles[role], event.midi);
     const source = this.#context.createBufferSource();
     const gain = this.#context.createGain();
@@ -470,6 +482,23 @@ export class WebAudioMusicEngine {
 
   #startReleaseTail(midi, when) {
     const profile = this.#prepared.options.release;
+    if (this.#prepared.mode === "event-timeline") {
+      if (!profile.sampleRole) return;
+      const sample = selectNearestSample(this.#prepared.instruments.roles[profile.sampleRole], midi);
+      const source = this.#context.createBufferSource();
+      const gain = this.#context.createGain();
+      source.buffer = this.#prepared.sampleBuffers.get(sample.assetPath);
+      source.playbackRate.value = playbackRateForMidi(midi, sample.rootMidi);
+      gain.gain.value = 1;
+      source.connect(gain);
+      gain.connect(this.#graph.soloDryBus);
+      gain.connect(this.#graph.wetSend);
+      const tail = { source, gain };
+      this.#releaseTails.add(tail);
+      source.onended = () => this.#releaseTails.delete(tail);
+      source.start(when);
+      return;
+    }
     const sample = selectReleaseSample(profile.samples, midi);
     if (!sample) return;
     const source = this.#context.createBufferSource();

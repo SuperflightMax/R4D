@@ -40,14 +40,22 @@ function analyzeAuthoredRev2(manifest, manifestPath) {
   const actionsReference = manifest.data.actions.url.replace(/^\.\//, "");
   const actions = readJson(path.resolve(path.dirname(manifestPath), actionsReference)).actions;
   const authored = createAuthoredPerformancePlan({ ...manifest, authoredActions: actions }).actions;
+  const v1PackageIds = {
+    "r4d-music-mountain-king-rev2-slice-01": "r4d-music-mountain-king-rev1",
+    "r4d-music-rondo-alla-turca-rev2-01": "r4d-music-rondo-alla-turca-rev1",
+    "r4d-music-wellerman-rev2-01": "r4d-music-wellerman-rev1",
+  };
+  const v1PackageId = v1PackageIds[manifest.id];
+  if (!v1PackageId) throw new Error(`no rev1 density baseline for ${manifest.id}`);
   const v1Manifest = validateMusicPackage(
-    readJson(path.resolve(root, "assets/audio/r4d-music-mountain-king-rev1/manifest.json")),
+    readJson(path.resolve(root, `assets/audio/${v1PackageId}/manifest.json`)),
   );
   return {
     manifest,
     v1: createDeterministicLayout(v1Manifest.events),
     rev2: authored,
-    tempos: [72, 96, 120].map((tempoBpm) => ({ tempoBpm })),
+    tempos: [manifest.manualTempo.minBpm, manifest.manualTempo.defaultBpm, manifest.manualTempo.maxBpm]
+      .map((tempoBpm) => ({ tempoBpm })),
   };
 }
 

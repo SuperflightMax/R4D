@@ -84,29 +84,40 @@ test("remaining v001 pieces produce a bounded deterministic easy action plan", (
   }
 });
 
-test("authored Mountain King maps lanes once and preserves all 24 actions and 76 notes", () => {
+test("all authored rev2 packages map lanes once and preserve their exact action traces", () => {
   const root = new URL("../", import.meta.url);
-  const manifest = JSON.parse(
-    fs.readFileSync(
-      new URL("assets/audio/r4d-music-mountain-king-rev2-slice-01/manifest.json", root),
-    ),
-  );
-  const authoredActions = JSON.parse(
-    fs.readFileSync(
-      new URL("assets/audio/r4d-music-mountain-king-rev2-slice-01/data/motif-events.json", root),
-    ),
-  ).actions;
-  const plan = createAuthoredPerformancePlan({ ...manifest, authoredActions });
+  const specs = [
+    { id: "r4d-music-mountain-king-rev2-slice-01", actions: 24, notes: 76, holds: ["mk-action-08", "mk-action-16", "mk-action-24"] },
+    { id: "r4d-music-rondo-alla-turca-rev2-01", actions: 53, notes: 128, holds: ["rondo-action-016", "rondo-action-032", "rondo-action-048"] },
+    { id: "r4d-music-wellerman-rev2-01", actions: 23, notes: 51, holds: ["wellerman-action-016", "wellerman-action-017"] },
+  ];
 
-  assert.equal(plan.actions.length, 24);
-  assert.equal(plan.sourceNoteCount, 76);
-  assert.deepEqual(plan.actions.map((action) => action.beat), Array.from({ length: 24 }, (_, index) => index * 2));
-  assert.deepEqual(plan.actions.map((action) => action.lane), Array.from({ length: 24 }, (_, index) => [0, 2, 1, 3][index % 4]));
-  assert.deepEqual(
-    plan.actions.filter((action) => action.kind === "hold").map((action) => action.id),
-    ["mk-action-08", "mk-action-16", "mk-action-24"],
-  );
-  assert.equal(plan.actions.filter((action) => action.kind === "motif").length, 21);
-  assert.equal(plan.actions.some((action) => action.authoredLane !== action.lane + 1), false);
-  assert.equal(plan.actions.flatMap((action) => action.notes).every((note) => note.velocity > 0), true);
+  for (const spec of specs) {
+    const packageRoot = new URL(`assets/audio/${spec.id}/`, root);
+    const manifest = JSON.parse(fs.readFileSync(new URL("manifest.json", packageRoot)));
+    const authoredActions = JSON.parse(fs.readFileSync(new URL("data/motif-events.json", packageRoot))).actions;
+    const plan = createAuthoredPerformancePlan({ ...manifest, authoredActions });
+
+    assert.equal(plan.actions.length, spec.actions, spec.id);
+    assert.equal(plan.sourceNoteCount, spec.notes, spec.id);
+    assert.deepEqual(plan.actions.map((action) => action.beat), authoredActions.map((action) => action.expectedBeat), spec.id);
+    assert.deepEqual(
+      plan.actions.map((action) => action.lane),
+      Array.from({ length: spec.actions }, (_, index) => [0, 2, 1, 3][index % 4]),
+      spec.id,
+    );
+    assert.deepEqual(
+      plan.actions.filter((action) => action.kind === "hold").map((action) => action.id),
+      spec.holds,
+      spec.id,
+    );
+    assert.deepEqual(plan.actions.map((action) => action.authoredType), authoredActions.map((action) => action.type), spec.id);
+    assert.equal(
+      plan.actions.every((action) => action.kind === "hold" || action.kind === (action.notes.length > 1 ? "motif" : "note")),
+      true,
+      spec.id,
+    );
+    assert.equal(plan.actions.some((action) => action.authoredLane !== action.lane + 1), false, spec.id);
+    assert.equal(plan.actions.flatMap((action) => action.notes).every((note) => note.velocity > 0), true, spec.id);
+  }
 });

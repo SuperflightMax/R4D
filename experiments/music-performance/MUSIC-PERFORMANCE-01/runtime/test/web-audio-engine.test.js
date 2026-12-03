@@ -138,28 +138,9 @@ test("note-on uses only prepared buffers and performs no fetch or decode", async
   }
 });
 
-test("rev2 event timeline prepares every sample before play and stays offline on note-on", async () => {
+test("all rev2 pieces prepare both timbres and releases before play and stay offline on note-on", async () => {
   const runtimeRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-  const packagePath = "assets/audio/r4d-music-mountain-king-rev2-slice-01";
   const catalog = JSON.parse(fs.readFileSync(path.join(runtimeRoot, "package-catalog.json"), "utf8"));
-  const entry = catalog.packages.find((item) => item.id === "r4d-music-mountain-king-rev2-slice-01");
-  const context = new FakeAudioContext();
-  let fetchCount = 0;
-  const engine = new WebAudioMusicEngine({
-    contextFactory: () => context,
-    cryptoImpl: webcrypto,
-    fetchImpl: async (url) => {
-      fetchCount += 1;
-      const pathname = decodeURIComponent(new URL(url).pathname).replace(/^\//, "");
-      const filename = path.join(runtimeRoot, ...pathname.split("/"));
-      const bytes = fs.existsSync(filename) ? fs.readFileSync(filename) : null;
-      return {
-        ok: Boolean(bytes),
-        status: bytes ? 200 : 404,
-        arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
-      };
-    },
-  });
   const previousLocation = globalThis.location;
   Object.defineProperty(globalThis, "location", {
     configurable: true,
@@ -167,42 +148,86 @@ test("rev2 event timeline prepares every sample before play and stays offline on
   });
 
   try {
-    await engine.activate();
-    const manifest = await engine.preparePackage(entry, {
-      tempoId: "manual-event-timeline",
-      manualBpm: 96,
-      timbreId: "vsco2ce-solo-violin",
-      releaseId: "natural",
-    });
-    const fetchesAfterPrepare = fetchCount;
-    const decodesAfterPrepare = context.decodeCount;
-    const firstNote = manifest.authoredActions[0].notes[0];
+    const releaseSeconds = { articulated: 0.16, natural: 0.42 };
+    for (const entry of catalog.packages) {
+      const manifestSource = JSON.parse(fs.readFileSync(path.join(runtimeRoot, entry.manifest.replace(/^\.\//, "")), "utf8"));
+      const audioFiles = manifestSource.runtimeFiles.filter((item) => item.kind === "audio").length;
+      const accompaniment = JSON.parse(fs.readFileSync(
+        path.join(runtimeRoot, "assets/audio", entry.id, manifestSource.data.accompaniment.url.replace(/^\.\//, "")),
+        "utf8",
+      ));
+      const accompanimentEvents = Object.values(accompaniment.tracks).flat().length;
 
-    engine.startAccompaniment(1);
-    engine.noteOn(
-      {
-        id: "mk-action-01-note-01",
-        actionId: "mk-action-01",
-        midi: firstNote.midi,
-        articulation: firstNote.articulation,
-        velocity: firstNote.velocity,
-        durationSeconds: firstNote.durationBeats * 60 / 96,
-      },
-      9,
-      1.2,
-    );
+      for (const timbreId of entry.timbreOptions.map((item) => item.id)) {
+        for (const releaseId of entry.releaseOptions.map((item) => item.id)) {
+          const context = new FakeAudioContext();
+          let fetchCount = 0;
+          const engine = new WebAudioMusicEngine({
+            contextFactory: () => context,
+            cryptoImpl: webcrypto,
+            fetchImpl: async (url) => {
+              fetchCount += 1;
+              const pathname = decodeURIComponent(new URL(url).pathname).replace(/^\//, "");
+              const filename = path.join(runtimeRoot, ...pathname.split("/"));
+              const bytes = fs.existsSync(filename) ? fs.readFileSync(filename) : null;
+              return {
+                ok: Boolean(bytes),
+                status: bytes ? 200 : 404,
+                arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
+              };
+            },
+          });
 
-    assert.equal(fetchesAfterPrepare, 40);
-    assert.equal(decodesAfterPrepare, 36);
-    assert.equal(fetchCount, fetchesAfterPrepare);
-    assert.equal(context.decodeCount, decodesAfterPrepare);
-    assert.equal(context.startedSources.filter((item) => item.type === "start").length, 185);
-    assert.equal(engine.preparedOptions.tempo.tempoBpm, 96);
-    assert.equal(manifest.authoredActions.length, 24);
-    assert.equal(manifest.authoredActions.flatMap((action) => action.notes).length, 76);
-    assert.ok(manifest.id.startsWith("r4d-music-mountain-king-rev2"));
-    assert.ok(fs.existsSync(path.join(runtimeRoot, packagePath, "manifest.json")));
-    engine.stopAll(1.3, "reset");
+          await engine.activate();
+          const manifest = await engine.preparePackage(entry, {
+            tempoId: "manual-event-timeline",
+            manualBpm: entry.manualTempo.defaultBpm,
+            timbreId,
+            releaseId,
+          });
+          const fetchesAfterPrepare = fetchCount;
+          const decodesAfterPrepare = context.decodeCount;
+          const hold = manifest.authoredActions.find((action) => action.type === "hold");
+          const note = hold.notes[0];
+
+          engine.startAccompaniment(1);
+          assert.equal(
+            context.startedSources.filter((item) => item.type === "start").length,
+            accompanimentEvents,
+            `${entry.id}: hands-off accompaniment must contain no solo source`,
+          );
+          const voiceId = engine.noteOn({
+            id: `${hold.id}-note-01`,
+            actionId: hold.id,
+            midi: note.midi,
+            articulation: note.articulation,
+            velocity: note.velocity,
+            durationSeconds: note.durationBeats * 60 / entry.manualTempo.defaultBpm,
+          }, 9, 1.2);
+          engine.noteOff(voiceId, 1.4);
+
+          assert.equal(fetchesAfterPrepare, 1 + Object.keys(manifestSource.data).length + audioFiles, entry.id);
+          assert.equal(decodesAfterPrepare, audioFiles, entry.id);
+          assert.equal(fetchCount, fetchesAfterPrepare, `${entry.id}: note-on fetched a resource`);
+          assert.equal(context.decodeCount, decodesAfterPrepare, `${entry.id}: note-on decoded a resource`);
+          assert.equal(
+            context.startedSources.filter((item) => item.type === "start").length,
+            accompanimentEvents + 1 + (timbreId === "vcsl-hohner-special20-c-rev2" ? 1 : 0),
+            `${entry.id}:${timbreId}:${releaseId}`,
+          );
+          assert.equal(engine.preparedOptions.tempo.tempoBpm, entry.manualTempo.defaultBpm, entry.id);
+          assert.equal(engine.preparedOptions.timbre.id, timbreId, entry.id);
+          assert.equal(engine.preparedOptions.release.id, releaseId, entry.id);
+          assert.equal(engine.preparedOptions.release.gainRampSeconds, releaseSeconds[releaseId], entry.id);
+          assert.equal(
+            engine.preparedOptions.release.sampleRole,
+            timbreId === "vcsl-hohner-special20-c-rev2" ? `harmonicaRelease${releaseId === "natural" ? "Natural" : "Articulated"}` : null,
+            entry.id,
+          );
+          engine.stopAll(1.5, "reset");
+        }
+      }
+    }
   } finally {
     if (previousLocation === undefined) delete globalThis.location;
     else Object.defineProperty(globalThis, "location", { configurable: true, value: previousLocation });

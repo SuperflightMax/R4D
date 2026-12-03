@@ -88,12 +88,14 @@ export function createAuthoredPerformancePlan(
         gain: 1,
       }),
     );
-    const kind = authored.type;
+    const authoredType = authored.type;
+    const kind = authoredType === "hold" ? "hold" : notes.length > 1 ? "motif" : "note";
     const durationBeats = kind === "hold" ? notes[0].durationBeats : null;
     return Object.freeze({
       id: authored.id,
       beat: authored.expectedBeat,
       kind,
+      authoredType,
       authoredLane: authored.lane,
       hand: authored.hand,
       lane,

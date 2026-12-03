@@ -1,0 +1,707 @@
+{
+  "schema": "r4d.music-performance.motif-actions.rev2",
+  "packageId": "r4d-music-wellerman-rev2-01",
+  "piece": "Wellerman",
+  "composer": "Traditional",
+  "sourceSoloEventCount": 51,
+  "gameActionCount": 23,
+  "reductionFactor": 2.217391,
+  "musicalBeats": 49.0,
+  "manualTempoBpm": {
+    "minimum": 72,
+    "maximum": 120,
+    "default": 96,
+    "step": 1
+  },
+  "normalTapReleaseControlsDuration": false,
+  "specialHoldReleaseControlsDuration": true,
+  "automaticSoloPlaybackAllowedInRuntime": false,
+  "lanePolicy": "easy two-thumb 1-3-2-4 sequence; every adjacent action transfers hands",
+  "arrangementAdjustments": [],
+  "actions": [
+    {
+      "id": "wellerman-action-001",
+      "expectedBeat": 0.0,
+      "lane": 1,
+      "hand": "left",
+      "type": "motif",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 64,
+          "note": "E4",
+          "offsetBeats": 0.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 57,
+          "note": "A3",
+          "offsetBeats": 1.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    },
+    {
+      "id": "wellerman-action-002",
+      "expectedBeat": 2.0,
+      "lane": 3,
+      "hand": "right",
+      "type": "motif",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 57,
+          "note": "A3",
+          "offsetBeats": 0.0,
+          "durationBeats": 0.5,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 57,
+          "note": "A3",
+          "offsetBeats": 0.5,
+          "durationBeats": 0.5,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 57,
+          "note": "A3",
+          "offsetBeats": 1.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    },
+    {
+      "id": "wellerman-action-003",
+      "expectedBeat": 4.0,
+      "lane": 2,
+      "hand": "left",
+      "type": "motif",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 60,
+          "note": "C4",
+          "offsetBeats": 0.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 64,
+          "note": "E4",
+          "offsetBeats": 1.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    },
+    {
+      "id": "wellerman-action-004",
+      "expectedBeat": 6.0,
+      "lane": 4,
+      "hand": "right",
+      "type": "motif",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 64,
+          "note": "E4",
+          "offsetBeats": 0.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 64,
+          "note": "E4",
+          "offsetBeats": 1.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    },
+    {
+      "id": "wellerman-action-005",
+      "expectedBeat": 8.0,
+      "lane": 1,
+      "hand": "left",
+      "type": "motif",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 64,
+          "note": "E4",
+          "offsetBeats": 0.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 65,
+          "note": "F4",
+          "offsetBeats": 1.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    },
+    {
+      "id": "wellerman-action-006",
+      "expectedBeat": 10.0,
+      "lane": 3,
+      "hand": "right",
+      "type": "motif",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 62,
+          "note": "D4",
+          "offsetBeats": 0.0,
+          "durationBeats": 0.5,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 62,
+          "note": "D4",
+          "offsetBeats": 0.5,
+          "durationBeats": 0.5,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 62,
+          "note": "D4",
+          "offsetBeats": 1.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    },
+    {
+      "id": "wellerman-action-007",
+      "expectedBeat": 12.0,
+      "lane": 2,
+      "hand": "left",
+      "type": "motif",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 65,
+          "note": "F4",
+          "offsetBeats": 0.0,
+          "durationBeats": 0.5,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 65,
+          "note": "F4",
+          "offsetBeats": 0.5,
+          "durationBeats": 0.5,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 69,
+          "note": "A4",
+          "offsetBeats": 1.0,
+          "durationBeats": 0.5,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 69,
+          "note": "A4",
+          "offsetBeats": 1.5,
+          "durationBeats": 0.5,
+          "velocity": 0.72,
+          "articulation": "short"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    },
+    {
+      "id": "wellerman-action-008",
+      "expectedBeat": 14.0,
+      "lane": 4,
+      "hand": "right",
+      "type": "motif",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 64,
+          "note": "E4",
+          "offsetBeats": 0.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 64,
+          "note": "E4",
+          "offsetBeats": 1.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    },
+    {
+      "id": "wellerman-action-009",
+      "expectedBeat": 16.0,
+      "lane": 1,
+      "hand": "left",
+      "type": "motif",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 64,
+          "note": "E4",
+          "offsetBeats": 0.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 57,
+          "note": "A3",
+          "offsetBeats": 1.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    },
+    {
+      "id": "wellerman-action-010",
+      "expectedBeat": 18.0,
+      "lane": 3,
+      "hand": "right",
+      "type": "motif",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 57,
+          "note": "A3",
+          "offsetBeats": 0.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 57,
+          "note": "A3",
+          "offsetBeats": 1.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    },
+    {
+      "id": "wellerman-action-011",
+      "expectedBeat": 20.0,
+      "lane": 2,
+      "hand": "left",
+      "type": "motif",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 60,
+          "note": "C4",
+          "offsetBeats": 0.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 64,
+          "note": "E4",
+          "offsetBeats": 1.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    },
+    {
+      "id": "wellerman-action-012",
+      "expectedBeat": 22.0,
+      "lane": 4,
+      "hand": "right",
+      "type": "motif",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 64,
+          "note": "E4",
+          "offsetBeats": 0.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 64,
+          "note": "E4",
+          "offsetBeats": 1.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    },
+    {
+      "id": "wellerman-action-013",
+      "expectedBeat": 24.0,
+      "lane": 1,
+      "hand": "left",
+      "type": "motif",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 64,
+          "note": "E4",
+          "offsetBeats": 0.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 64,
+          "note": "E4",
+          "offsetBeats": 1.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    },
+    {
+      "id": "wellerman-action-014",
+      "expectedBeat": 26.0,
+      "lane": 3,
+      "hand": "right",
+      "type": "motif",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 62,
+          "note": "D4",
+          "offsetBeats": 0.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 60,
+          "note": "C4",
+          "offsetBeats": 1.0,
+          "durationBeats": 0.5,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 60,
+          "note": "C4",
+          "offsetBeats": 1.5,
+          "durationBeats": 0.5,
+          "velocity": 0.72,
+          "articulation": "short"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    },
+    {
+      "id": "wellerman-action-015",
+      "expectedBeat": 28.0,
+      "lane": 2,
+      "hand": "left",
+      "type": "motif",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 59,
+          "note": "B3",
+          "offsetBeats": 0.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 57,
+          "note": "A3",
+          "offsetBeats": 1.0,
+          "durationBeats": 4.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    },
+    {
+      "id": "wellerman-action-016",
+      "expectedBeat": 33.0,
+      "lane": 4,
+      "hand": "right",
+      "type": "hold",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 69,
+          "note": "A4",
+          "offsetBeats": 0.0,
+          "durationBeats": 2.0,
+          "velocity": 0.72,
+          "articulation": "hold"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    },
+    {
+      "id": "wellerman-action-017",
+      "expectedBeat": 35.0,
+      "lane": 1,
+      "hand": "left",
+      "type": "hold",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 69,
+          "note": "A4",
+          "offsetBeats": 0.0,
+          "durationBeats": 1.5,
+          "velocity": 0.72,
+          "articulation": "hold"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    },
+    {
+      "id": "wellerman-action-018",
+      "expectedBeat": 36.5,
+      "lane": 3,
+      "hand": "right",
+      "type": "motif",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 65,
+          "note": "F4",
+          "offsetBeats": 0.0,
+          "durationBeats": 0.5,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 67,
+          "note": "G4",
+          "offsetBeats": 0.5,
+          "durationBeats": 0.5,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 67,
+          "note": "G4",
+          "offsetBeats": 1.0,
+          "durationBeats": 0.5,
+          "velocity": 0.72,
+          "articulation": "short"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    },
+    {
+      "id": "wellerman-action-019",
+      "expectedBeat": 38.0,
+      "lane": 2,
+      "hand": "left",
+      "type": "motif",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 64,
+          "note": "E4",
+          "offsetBeats": 0.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 64,
+          "note": "E4",
+          "offsetBeats": 1.0,
+          "durationBeats": 1.5,
+          "velocity": 0.72,
+          "articulation": "short"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    },
+    {
+      "id": "wellerman-action-020",
+      "expectedBeat": 40.5,
+      "lane": 4,
+      "hand": "right",
+      "type": "motif",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 64,
+          "note": "E4",
+          "offsetBeats": 0.0,
+          "durationBeats": 0.5,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 65,
+          "note": "F4",
+          "offsetBeats": 0.5,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    },
+    {
+      "id": "wellerman-action-021",
+      "expectedBeat": 42.0,
+      "lane": 1,
+      "hand": "left",
+      "type": "motif",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 62,
+          "note": "D4",
+          "offsetBeats": 0.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 62,
+          "note": "D4",
+          "offsetBeats": 1.0,
+          "durationBeats": 0.5,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 62,
+          "note": "D4",
+          "offsetBeats": 1.5,
+          "durationBeats": 0.5,
+          "velocity": 0.72,
+          "articulation": "short"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    },
+    {
+      "id": "wellerman-action-022",
+      "expectedBeat": 44.0,
+      "lane": 3,
+      "hand": "right",
+      "type": "motif",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 65,
+          "note": "F4",
+          "offsetBeats": 0.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 69,
+          "note": "A4",
+          "offsetBeats": 1.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    },
+    {
+      "id": "wellerman-action-023",
+      "expectedBeat": 46.0,
+      "lane": 2,
+      "hand": "left",
+      "type": "motif",
+      "scoreUnits": 1,
+      "notes": [
+        {
+          "midi": 64,
+          "note": "E4",
+          "offsetBeats": 0.0,
+          "durationBeats": 1.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        },
+        {
+          "midi": 64,
+          "note": "E4",
+          "offsetBeats": 1.0,
+          "durationBeats": 2.0,
+          "velocity": 0.72,
+          "articulation": "short"
+        }
+      ],
+      "triggerTiming": "first attack at actual input timestamp; offsets relative to actual input",
+      "missBehavior": "silent; do not queue or catch up"
+    }
+  ]
+}

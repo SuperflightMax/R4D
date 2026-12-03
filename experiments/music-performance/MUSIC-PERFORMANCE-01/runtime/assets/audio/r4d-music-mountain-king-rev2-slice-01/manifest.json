@@ -13,6 +13,27 @@
     "stepBpm": 1,
     "defaultBpm": 96
   },
+  "timbres": [
+    {
+      "id": "vsco2ce-solo-violin-rev2",
+      "label": "VSCO 2 CE Solo Violin",
+      "shortRole": "soloShort",
+      "holdRole": "soloHold",
+      "releaseSampleRoles": [],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "vcsl-hohner-special20-c-rev2",
+      "label": "VCSL Hohner Special 20 C Harmonica",
+      "shortRole": "harmonicaShort",
+      "holdRole": "harmonicaHold",
+      "releaseSampleRoles": [
+        "harmonicaReleaseArticulated",
+        "harmonicaReleaseNatural"
+      ],
+      "license": "CC0-1.0"
+    }
+  ],
   "data": {
     "actions": {
       "url": "./data/motif-events.json",
@@ -25,11 +46,16 @@
     "instruments": {
       "url": "./data/instrument-map.json",
       "sha256": "9b228a1a292a2e334339156d302001de2bda524d2ee85ce5c2d6c5cb479a2594"
+    },
+    "harmonica": {
+      "url": "./data/harmonica-mapping.json",
+      "sha256": "aeb19bbbbea58659ad293ae5a3572efdded5bb3b5c775630d77f6c3d660fad33"
     }
   },
   "source": {
-    "musicCommit": "107a3404d7637987dd8948b25a4bce7f1ce5c895",
-    "packageManifestSha256": "e5c169c5a9a4f47b0bc0183c891ad2cc33bcae555f44c7d54f627ccbb5c5e129"
+    "musicCommit": "61d6831df2a75501637d6de51ff4f60efba26937",
+    "packageManifestSha256": "e5c169c5a9a4f47b0bc0183c891ad2cc33bcae555f44c7d54f627ccbb5c5e129",
+    "sharedTimbreManifestSha256": "d1aa85fb717fb1ae71a7c252035b4b17a8551a3cd42448c925a6aad18ea776f9"
   },
   "rights": {
     "notation": "Public Domain",
@@ -272,6 +298,180 @@
       "path": "data/motif-events.json",
       "sha256": "062000cdb909e48134bc3fa8b7647f992e2be047e93142fc264cc1cfe7a0a000",
       "bytes": 23210,
+      "kind": "data"
+    },
+    {
+      "path": "assets/solo-harmonica/hold/Hohner-Special20_Vib_C4.mp3",
+      "sha256": "1feb15704d6295e8aaab4587bfd5c48c7ac28c1b38d62fa218e91f034016db5b",
+      "bytes": 91944,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/hold/Hohner-Special20_Vib_C5.mp3",
+      "sha256": "001e9ce0b0f2eb5ca70ae8044fb62bd70ab5ace60809b19c9a479944462e9003",
+      "bytes": 89982,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/hold/Hohner-Special20_Vib_C6.mp3",
+      "sha256": "e651cc296212f6ba1e35853d0115fd202bcf08f7044ce02178d8dfb6e2f7a086",
+      "bytes": 70993,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/hold/Hohner-Special20_Vib_E4.mp3",
+      "sha256": "a3e3d8035857aab53a8e95f06c92325ea0641f245e0190c54d5d936aa14846f5",
+      "bytes": 71093,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/hold/Hohner-Special20_Vib_E5.mp3",
+      "sha256": "96244dd26fa86082c8a046bf08f563775b98643dfa2caae922801b9967a81e79",
+      "bytes": 95485,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/hold/Hohner-Special20_Vib_G4.mp3",
+      "sha256": "528d8b7b4b73517d21e265d01ba5ff5526da84e1e6b12601dc9466b39a1acd98",
+      "bytes": 82510,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/hold/Hohner-Special20_Vib_G5.mp3",
+      "sha256": "f36377fe3f5280a6936740c0a1f9c9e183cb14070807914be49d9eca1255dca2",
+      "bytes": 89289,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_C4.mp3",
+      "sha256": "a3c54d6d8b8592cb66ab41ac87b844eb666abdb767be539f65b8366d4437b353",
+      "bytes": 5398,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_C5.mp3",
+      "sha256": "f0e06cc4c7dc029a3eb2e047284e50252e2b6d7ccbbd70c67db52b3dfe1b1fe0",
+      "bytes": 5217,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_C6.mp3",
+      "sha256": "bbdad0d459a775fd21585e800c7b1b4016790154243af22527ac24fe3b344799",
+      "bytes": 4667,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_E4.mp3",
+      "sha256": "0a23dd0bca1926e687df9cc020be4bba4b33dc0652b36ebbcaa687499131cf03",
+      "bytes": 5635,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_E5.mp3",
+      "sha256": "5a2f01e7d6a13cf7e60524aa3458d55693433b47203ffd8078e80b9a7b6ca5e3",
+      "bytes": 5398,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_G4.mp3",
+      "sha256": "0acb87b272cc40fe3abfe7234d2f01959178264d85c727e36cea473ea4f456dc",
+      "bytes": 5217,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_G5.mp3",
+      "sha256": "4339be897704ab7159ac3286f5541ff6ee87c6b44611f414f414866f09c5f3f7",
+      "bytes": 5527,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C4.mp3",
+      "sha256": "a73b0a21ff8d49045cbc0364a72c0d75f395e36dd34b9fc4a2202635ab129d51",
+      "bytes": 4748,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C5.mp3",
+      "sha256": "813f6c8321a6548e265a12ae749b28b28c18c115039fe52f7bfcb15f1d133a64",
+      "bytes": 5660,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C6.mp3",
+      "sha256": "c92c4018c06d5a853de68e9d2e651f41a746d5833509b5edfab70dc9daf510f3",
+      "bytes": 5790,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_E4.mp3",
+      "sha256": "93a6283f7e5e921a4128a813d54eaf2626a4d897afbfb258633e5664f2481fd6",
+      "bytes": 4487,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_E5.mp3",
+      "sha256": "78af607a03dc877d6684fdd406fcc24dee95de12a03b0b8aa22706a6d6ab46c2",
+      "bytes": 5165,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_G4.mp3",
+      "sha256": "7eae0c7698ca060b03bc4b4d60a1a6a7c583999dc5146bfe6eabe82f15cebccc",
+      "bytes": 5269,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_G5.mp3",
+      "sha256": "c46294ec326e2d7f832de71d37765abdb6b8c7ea3cfe4f26a03ed1c98236961d",
+      "bytes": 5165,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/short/Hohner-Special20_Normal_C4.mp3",
+      "sha256": "e99976462a16abeed123c374e981009d45c94e5c01b5154252dc315399f96260",
+      "bytes": 65350,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/short/Hohner-Special20_Normal_C5.mp3",
+      "sha256": "e99e1cc6a3e8dfce6158144aa17853b34668261cd90aa80c8757386a3ef4aebb",
+      "bytes": 71431,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/short/Hohner-Special20_Normal_C6.mp3",
+      "sha256": "f1caceaaf947bf9c4fc27cc8e2ab813fb155e3f7b8a8351670c472fba9383e88",
+      "bytes": 61958,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/short/Hohner-Special20_Normal_E4.mp3",
+      "sha256": "8263bf8006d84b33edcb1ae65b4b5aaa45a873fea1dbbd842397fcfb64e8ce02",
+      "bytes": 70572,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/short/Hohner-Special20_Normal_E5.mp3",
+      "sha256": "45d13bcc41295b3b0f0f8ad1841a58cb263c006b7b538fd1423069e27457db62",
+      "bytes": 57095,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/short/Hohner-Special20_Normal_G4.mp3",
+      "sha256": "0a719d65e1a83c30ec7eb7ff3eafce3bb924c0c40e2a2629ac647efe7ab470eb",
+      "bytes": 62262,
+      "kind": "audio"
+    },
+    {
+      "path": "assets/solo-harmonica/short/Hohner-Special20_Normal_G5.mp3",
+      "sha256": "192459dadd66d0a35fda6d324ab8a15cf94cc31d6e0fea075a612e5a7a447afc",
+      "bytes": 70119,
+      "kind": "audio"
+    },
+    {
+      "path": "data/harmonica-mapping.json",
+      "sha256": "aeb19bbbbea58659ad293ae5a3572efdded5bb3b5c775630d77f6c3d660fad33",
+      "bytes": 14006,
       "kind": "data"
     }
   ]

@@ -9,11 +9,11 @@
 
 Runtime не создаёт oscillator, технический тон или иной продуктовый fallback. `package-catalog.json` содержит только музыкальные пакеты, проверенные по handoff manifest и скопированные в `assets/audio/` командой интеграции.
 
-Перед исполнением отдельно выбираются переданные музыкальным пакетом темп и тембр, а runtime независимо задаёт визуальную скорость плашек, один из двух естественных release-профилей и умеренный spatial wet-path. Mountain King rev2 использует настоящий event timeline с ручным `72–132 BPM` (default `96`, step `1`): меняются времена событий, а не playback rate готового mix. Rondo и Wellerman остаются честными v001-вариантами с фиксированными render-темпами. Если handoff содержит один тембр, runtime показывает только его и не синтезирует отсутствующий вариант.
+Перед исполнением отдельно выбираются ручной музыкальный BPM и один из двух sampled solo timbre: VSCO 2 CE violin либо VCSL Hohner Special 20 C harmonica. Runtime независимо задаёт визуальную скорость плашек, articulated/natural release и умеренный spatial wet-path. Все три rev2-пакета используют настоящий event timeline: Mountain King `72–132 BPM` (default `96`), Rondo `84–132` (default `108`), Wellerman `72–120` (default `96`), везде step `1`. Меняются времена событий, но не sample pitch и не playback rate готового mix.
 
 Плашка `note` или `motif` начинает первую атаку на `pointerdown`; внутренние атаки мотива планируются от времени этого тапа. Отпускание освобождает контакт, но не обрывает обычный звук. Только явно authored `hold` получает `noteOff` от `pointerup` / `pointercancel`. Reset, background и смена произведения вызывают `stopAll`, включая ещё не наступившие атаки мотива. Клавиши `1/2/3/4` выбирают ближайшую видимую плашку своей дорожки, игнорируют repeat и не создают нижних мобильных кнопок.
 
-Gain staging фиксирован: master `0.82`, accompaniment bus `0.82`, solo dry bus `1.0` вместе с явно переданным `recommendedSoloGain`; wet-path использует два умеренных early reflection по handoff. Это заранее объявленный headroom, а не динамическая нормализация или скрытая подмена вклада игрока.
+Gain staging фиксирован handoff-данными: master `0.82`, accompaniment bus `0.78`, solo dry bus `0.72`; wet-path использует два умеренных early reflection. Это заранее объявленный headroom, а не динамическая нормализация, limiter или скрытая подмена вклада игрока.
 
 ## Локальная проверка
 
@@ -30,9 +30,15 @@ python -m http.server 4173
 
 ## Контракт музыкального пакета
 
-V001-машинная форма — `music-package.contract.json`, runtime-проверка — `src/core/music-package.js`. Authored Mountain King rev2 имеет `contractVersion: 3`; его allowlist, event-timeline data и sample map проверяет `src/core/rev2-package.js`, а абсолютный музыкальный план строит `src/core/event-timeline.js`.
+V001-машинная форма — `music-package.contract.json`, runtime-проверка — `src/core/music-package.js`. Все три authored rev2-пакета имеют `contractVersion: 3`; их allowlist, event-timeline data и sample maps проверяет `src/core/rev2-package.js`, а абсолютный музыкальный план строит `src/core/event-timeline.js`.
 
-Rev2 runtime manifest: `assets/audio/r4d-music-mountain-king-rev2-slice-01/manifest.json`, SHA-256 `18ad00fb63d559973e106db5ebaa1f584918ada53b20b09284f1ff4d47dc9c95`. Он ссылается на source handoff manifest SHA-256 `e5c169c5a9a4f47b0bc0183c891ad2cc33bcae555f44c7d54f627ccbb5c5e129` и содержит ровно 36 разрешённых MP3 + 3 JSON data-файла. Интеграционная проверка повторно сверяет весь исходный handoff, exact hashes и отсутствие QA-reference, renders, source, WAV/OGG.
+Exact generated rev2 manifests:
+
+- Mountain King `5387a0245256729cd6de0ee5d0caebacc6947976f799616209a355496ca4bed9` — 64 MP3 + 4 JSON;
+- Rondo `434a423471f148149487f5e49ddd1d2f4bc2244832c9c71c4a608daa5eafd750` — 68 MP3 + 4 JSON;
+- Wellerman `361014724cac29531098f622ab4fbcf6099ae2a2efd29f42a75662c8f47aadc8` — 68 MP3 + 4 JSON.
+
+Они ссылаются на source handoff commit `61d6831df2a75501637d6de51ff4f60efba26937`; shared harmonica manifest SHA-256 — `d1aa85fb717fb1ae71a7c252035b4b17a8551a3cd42448c925a6aad18ea776f9`. Интеграционная проверка повторно сверяет исходные manifests, Rondo/Wellerman runtime allowlists, каждый exact file hash и отсутствие QA-reference, renders, source, WAV/OGG.
 
 Manifest каждого произведения размещается вместе с разрешёнными web-ready файлами внутри `assets/audio/<package-id>/`. Все `url` в manifest относительны к самому manifest. Каждый аудиофайл имеет нижнерегистровый SHA-256. Сопровождение обязано явно декларировать `containsSolo: false`; это проверяемое обязательство handoff, а не автоматический анализ содержимого записи.
 
@@ -118,7 +124,7 @@ Manifest каждого произведения размещается вмес
 
 ## Контракт игровых событий rev2
 
-Машинная форма — `performance-event.contract.json`, runtime-проверка — `src/core/performance-events.js`. Для Mountain King source handoff уже authored: ровно 24 действия (`21 motif + hold mk-action-08/16/24`), 76 нот, beats `0,2,…46`, lanes `1,3,2,4`; runtime лишь один раз переводит lanes в `0–3`, не группирует и не перестраивает их. Все note offsets, durations, velocities и articulations сохраняются. `motif` начинает первую атаку от фактического тапа без catch-up; обычный `pointerup` его не обрывает, а authored hold освобождается только release/cancel. Rondo/Wellerman пока используют детерминированную preliminary easy-раскладку. Baseline и точные метрики находятся в `REV2-GAMEPLAY-BASELINE.md`.
+Машинная форма — `performance-event.contract.json`, runtime-проверка — `src/core/performance-events.js`. Все три source handoff authored и проходят без группировки или auto-lane: Mountain King `24 actions / 76 notes / 3 holds`, Rondo `53 / 128 / 3`, Wellerman `23 / 51 / 2`. Runtime один раз переводит lanes `1–4` в `0–3`; IDs, authored types, hands, beats, offsets, durations, velocities и articulations сохраняются. Однонотный authored motif Rondo отображается как `note`-tile, сохраняя `authoredType`, потому что игровой контракт различает ноту и настоящий многонотный motif. `motif` начинает первую атаку от фактического тапа без catch-up; обычный `pointerup` его не обрывает, а authored hold освобождается только release/cancel. Baseline и точные метрики находятся в `REV2-GAMEPLAY-BASELINE.md`.
 
 ## UI rev2
 

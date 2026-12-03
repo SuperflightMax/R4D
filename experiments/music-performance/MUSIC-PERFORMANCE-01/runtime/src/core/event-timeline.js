@@ -1,6 +1,8 @@
 const TRACK_SAMPLE_ROLES = Object.freeze({
   pianoBass: "piano",
   pianoInner: "piano",
+  pianoLeftHand: "piano",
+  pianoHarmony: "piano",
   celloSpiccato: "celloSpiccato",
   celloSustain: "celloSustain",
   timpani: "timpani",

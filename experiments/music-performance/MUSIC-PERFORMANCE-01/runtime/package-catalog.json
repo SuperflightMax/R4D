@@ -5,7 +5,7 @@
       "id": "r4d-music-mountain-king-rev2-slice-01",
       "title": "В пещере горного короля · rev2",
       "manifest": "./assets/audio/r4d-music-mountain-king-rev2-slice-01/manifest.json",
-      "manifestSha256": "18ad00fb63d559973e106db5ebaa1f584918ada53b20b09284f1ff4d47dc9c95",
+      "manifestSha256": "5387a0245256729cd6de0ee5d0caebacc6947976f799616209a355496ca4bed9",
       "defaultTempoId": "manual-event-timeline",
       "tempoOptions": [
         {
@@ -14,11 +14,15 @@
           "tempoBpm": 96
         }
       ],
-      "defaultTimbreId": "vsco2ce-solo-violin",
+      "defaultTimbreId": "vsco2ce-solo-violin-rev2",
       "timbreOptions": [
         {
-          "id": "vsco2ce-solo-violin",
+          "id": "vsco2ce-solo-violin-rev2",
           "label": "VSCO 2 CE Solo Violin"
+        },
+        {
+          "id": "vcsl-hohner-special20-c-rev2",
+          "label": "VCSL Hohner Special 20 C Harmonica"
         }
       ],
       "defaultReleaseId": "natural",
@@ -44,31 +48,26 @@
       }
     },
     {
-      "id": "r4d-music-rondo-alla-turca-rev1",
-      "title": "Rondo alla turca",
-      "manifest": "./assets/audio/r4d-music-rondo-alla-turca-rev1/manifest.json",
-      "manifestSha256": "483ed22c6b29bd1a361d888a4e3f7a863cd5b4ea2fd837f146a3745e242f2fb1",
-      "defaultTempoId": "tempo-120",
+      "id": "r4d-music-rondo-alla-turca-rev2-01",
+      "title": "Rondo alla turca · rev2",
+      "manifest": "./assets/audio/r4d-music-rondo-alla-turca-rev2-01/manifest.json",
+      "manifestSha256": "434a423471f148149487f5e49ddd1d2f4bc2244832c9c71c4a608daa5eafd750",
+      "defaultTempoId": "manual-event-timeline",
       "tempoOptions": [
         {
-          "id": "tempo-120",
-          "label": "Основной · 120 BPM",
-          "tempoBpm": 120
-        },
-        {
-          "id": "tempo-132",
-          "label": "Быстрее · 132 BPM",
-          "tempoBpm": 132
+          "id": "manual-event-timeline",
+          "label": "Событийный transport",
+          "tempoBpm": 108
         }
       ],
-      "defaultTimbreId": "vcsl-baroque-alto-recorder-rev1",
+      "defaultTimbreId": "vsco2ce-solo-violin-rev2",
       "timbreOptions": [
         {
-          "id": "vcsl-baroque-alto-recorder-rev1",
-          "label": "VCSL Baroque Alto Recorder"
+          "id": "vsco2ce-solo-violin-rev2",
+          "label": "VSCO 2 CE Solo Violin"
         },
         {
-          "id": "vcsl-hohner-special20-c-rev1",
+          "id": "vcsl-hohner-special20-c-rev2",
           "label": "VCSL Hohner Special 20 C Harmonica"
         }
       ],
@@ -82,34 +81,39 @@
           "id": "natural",
           "label": "Мягкое"
         }
-      ]
+      ],
+      "manualTempo": {
+        "audioStrategy": "event-timeline",
+        "preservesPitch": true,
+        "accompanimentFollowsBpm": true,
+        "soloFollowsBpm": true,
+        "minBpm": 84,
+        "maxBpm": 132,
+        "stepBpm": 1,
+        "defaultBpm": 108
+      }
     },
     {
-      "id": "r4d-music-wellerman-rev1",
-      "title": "Wellerman",
-      "manifest": "./assets/audio/r4d-music-wellerman-rev1/manifest.json",
-      "manifestSha256": "71262164442247461e95b181e1d769a2f67d02d6b3b0ba46cf7b121e0deba87d",
-      "defaultTempoId": "tempo-100",
+      "id": "r4d-music-wellerman-rev2-01",
+      "title": "Wellerman · rev2",
+      "manifest": "./assets/audio/r4d-music-wellerman-rev2-01/manifest.json",
+      "manifestSha256": "361014724cac29531098f622ab4fbcf6099ae2a2efd29f42a75662c8f47aadc8",
+      "defaultTempoId": "manual-event-timeline",
       "tempoOptions": [
         {
-          "id": "tempo-100",
-          "label": "Основной · 100 BPM",
-          "tempoBpm": 100
-        },
-        {
-          "id": "tempo-112",
-          "label": "Быстрее · 112 BPM",
-          "tempoBpm": 112
+          "id": "manual-event-timeline",
+          "label": "Событийный transport",
+          "tempoBpm": 96
         }
       ],
-      "defaultTimbreId": "vcsl-baroque-alto-recorder-rev1",
+      "defaultTimbreId": "vsco2ce-solo-violin-rev2",
       "timbreOptions": [
         {
-          "id": "vcsl-baroque-alto-recorder-rev1",
-          "label": "VCSL Baroque Alto Recorder"
+          "id": "vsco2ce-solo-violin-rev2",
+          "label": "VSCO 2 CE Solo Violin"
         },
         {
-          "id": "vcsl-hohner-special20-c-rev1",
+          "id": "vcsl-hohner-special20-c-rev2",
           "label": "VCSL Hohner Special 20 C Harmonica"
         }
       ],
@@ -123,7 +127,17 @@
           "id": "natural",
           "label": "Мягкое"
         }
-      ]
+      ],
+      "manualTempo": {
+        "audioStrategy": "event-timeline",
+        "preservesPitch": true,
+        "accompanimentFollowsBpm": true,
+        "soloFollowsBpm": true,
+        "minBpm": 72,
+        "maxBpm": 120,
+        "stepBpm": 1,
+        "defaultBpm": 96
+      }
     }
   ]
 }
