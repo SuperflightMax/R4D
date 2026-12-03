@@ -15,7 +15,7 @@ import { AudioClockTransport } from "./core/transport.js";
 
 const MISS_WINDOW_BEATS = 1.05;
 const START_SAFETY_SECONDS = 0.08;
-const LAYOUT_VERSION = "two-thumb-easy-rev2";
+const LAYOUT_VERSION = "two-thumb-easy-rev2-product-2";
 const KEYBOARD_LANES = Object.freeze({
   Digit1: 0,
   Digit2: 1,
@@ -248,6 +248,8 @@ async function prepareAndStart() {
         source_note_ids: event.notes.map((note) => note.sourceId),
         note_count: event.notes.length,
         authored_lane: event.authoredLane ?? null,
+        product_lane: event.productLane ?? event.lane + 1,
+        source_expected_beat: event.sourceExpectedBeat ?? event.beat,
         hand: event.hand,
         column: event.lane,
         expected_transport_s: (event.beat * 60) / selectedOptions.tempo.tempoBpm,

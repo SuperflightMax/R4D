@@ -1,3 +1,5 @@
+import { projectRev2ProductChart, REV2_PRODUCT_CHART_VERSION } from "./rev2-product-chart.js";
+
 const EPSILON = 1e-9;
 
 export const PERFORMANCE_EVENT_CONTRACT_VERSION = 1;
@@ -66,7 +68,8 @@ export function createAuthoredPerformancePlan(
     throw new PerformanceEventError("authored performance plan requires actions");
   }
 
-  const actions = manifest.authoredActions.map((authored, actionIndex) => {
+  const productChart = projectRev2ProductChart(manifest.id, manifest.authoredActions);
+  const actions = productChart.map((authored, actionIndex) => {
     if (!Number.isInteger(authored.lane) || authored.lane < 1 || authored.lane > 4) {
       throw new PerformanceEventError(`${authored.id} authored lane must be in 1..4`);
     }
@@ -96,7 +99,9 @@ export function createAuthoredPerformancePlan(
       beat: authored.expectedBeat,
       kind,
       authoredType,
-      authoredLane: authored.lane,
+      authoredLane: authored.sourceLane,
+      productLane: authored.lane,
+      sourceExpectedBeat: authored.sourceExpectedBeat,
       hand: authored.hand,
       lane,
       scoreUnits: authored.scoreUnits,
@@ -114,7 +119,7 @@ export function createAuthoredPerformancePlan(
   const plan = Object.freeze({
     contractVersion: PERFORMANCE_EVENT_CONTRACT_VERSION,
     sourcePackageId: manifest.id,
-    patternId: manifest.patternId ?? "authored-rev2",
+    patternId: `${manifest.id}:${REV2_PRODUCT_CHART_VERSION}`,
     difficulty: "easy",
     sourceNoteCount: actions.flatMap((action) => action.notes).length,
     actions: Object.freeze(actions),

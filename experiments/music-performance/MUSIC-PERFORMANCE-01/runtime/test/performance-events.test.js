@@ -9,6 +9,7 @@ import {
   validatePerformancePlan,
 } from "../src/core/performance-events.js";
 import { rev2EasyAuthoringFor } from "../src/core/rev2-authoring.js";
+import { assertRev2ChartLoad } from "../src/core/rev2-product-chart.js";
 import { makePackage } from "./fixtures.js";
 
 test("easy plan is deterministic, covers every source note once and alternates singleton hands", () => {
@@ -84,12 +85,12 @@ test("remaining v001 pieces produce a bounded deterministic easy action plan", (
   }
 });
 
-test("all authored rev2 packages map lanes once and preserve their exact action traces", () => {
+test("all authored rev2 packages project losslessly into complete two-thumb product charts", () => {
   const root = new URL("../", import.meta.url);
   const specs = [
-    { id: "r4d-music-mountain-king-rev2-slice-01", actions: 24, notes: 76, holds: ["mk-action-08", "mk-action-16", "mk-action-24"] },
-    { id: "r4d-music-rondo-alla-turca-rev2-01", actions: 53, notes: 128, holds: ["rondo-action-016", "rondo-action-032", "rondo-action-048"] },
-    { id: "r4d-music-wellerman-rev2-01", actions: 23, notes: 51, holds: ["wellerman-action-016", "wellerman-action-017"] },
+    { id: "r4d-music-mountain-king-rev2-slice-01", actions: 24, notes: 76, hands: { left: 12, right: 12 }, holds: ["mk-action-08", "mk-action-16", "mk-action-24"], double: ["mk-action-05", "mk-action-06"] },
+    { id: "r4d-music-rondo-alla-turca-rev2-01", actions: 53, notes: 128, hands: { left: 27, right: 26 }, holds: ["rondo-action-016", "rondo-action-032", "rondo-action-048"], double: ["rondo-action-009", "rondo-action-010"] },
+    { id: "r4d-music-wellerman-rev2-01", actions: 23, notes: 51, hands: { left: 12, right: 11 }, holds: ["wellerman-action-016", "wellerman-action-017"], double: ["wellerman-action-008", "wellerman-action-009"] },
   ];
 
   for (const spec of specs) {
@@ -100,12 +101,14 @@ test("all authored rev2 packages map lanes once and preserve their exact action 
 
     assert.equal(plan.actions.length, spec.actions, spec.id);
     assert.equal(plan.sourceNoteCount, spec.notes, spec.id);
-    assert.deepEqual(plan.actions.map((action) => action.beat), authoredActions.map((action) => action.expectedBeat), spec.id);
-    assert.deepEqual(
-      plan.actions.map((action) => action.lane),
-      Array.from({ length: spec.actions }, (_, index) => [0, 2, 1, 3][index % 4]),
-      spec.id,
-    );
+    const load = assertRev2ChartLoad(plan.actions);
+    assert.deepEqual(load.hands, spec.hands, spec.id);
+    assert.equal(load.sameHandTransitions.length, 4, spec.id);
+    assert.equal(load.sameLaneRepeats.length, 2, spec.id);
+    assert.equal(load.sameHandTransfers.length, 2, spec.id);
+    assert.equal(load.doubleEvents.length, 1, spec.id);
+    assert.deepEqual(load.doubleEvents[0].actionIds, spec.double, spec.id);
+    assert.equal(load.boundedBurstWindows.length, 3, spec.id);
     assert.deepEqual(
       plan.actions.filter((action) => action.kind === "hold").map((action) => action.id),
       spec.holds,
@@ -117,7 +120,27 @@ test("all authored rev2 packages map lanes once and preserve their exact action 
       true,
       spec.id,
     );
-    assert.equal(plan.actions.some((action) => action.authoredLane !== action.lane + 1), false, spec.id);
+    assert.deepEqual(plan.actions.map((action) => action.authoredLane), authoredActions.map((action) => action.lane), spec.id);
+    assert.deepEqual(plan.actions.map((action) => action.sourceExpectedBeat), authoredActions.map((action) => action.expectedBeat), spec.id);
+    assert.deepEqual(
+      plan.actions.map((action) => action.notes.map((note) => ({
+        note: note.noteName,
+        midi: note.midi,
+        offsetBeats: note.offsetBeats,
+        durationBeats: note.durationBeats,
+        velocity: note.velocity,
+        articulation: note.articulation,
+      }))),
+      authoredActions.map((action) => action.notes.map((note) => ({
+        note: note.note,
+        midi: note.midi,
+        offsetBeats: note.offsetBeats,
+        durationBeats: note.durationBeats,
+        velocity: note.velocity,
+        articulation: note.articulation,
+      }))),
+      spec.id,
+    );
     assert.equal(plan.actions.flatMap((action) => action.notes).every((note) => note.velocity > 0), true, spec.id);
   }
 });

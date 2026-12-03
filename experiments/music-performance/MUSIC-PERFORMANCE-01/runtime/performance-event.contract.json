@@ -8,7 +8,10 @@
   "properties": {
     "contractVersion": { "const": 1 },
     "sourcePackageId": { "type": "string", "minLength": 1 },
-    "patternId": { "const": "two-thumb-easy-rev2" },
+    "patternId": {
+      "type": "string",
+      "pattern": "^(two-thumb-easy-rev2|r4d-music-[a-z0-9-]+:two-thumb-easy-rev2-product-2)$"
+    },
     "difficulty": { "const": "easy" },
     "sourceNoteCount": { "type": "integer", "minimum": 1 },
     "actions": {
