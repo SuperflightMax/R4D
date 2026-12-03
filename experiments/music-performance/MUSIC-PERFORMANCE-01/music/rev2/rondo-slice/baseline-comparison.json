@@ -1,0 +1,52 @@
+{
+  "schema": "r4d.music-performance.baseline-comparison.v1",
+  "packageId": "r4d-music-rondo-alla-turca-rev2-01",
+  "baseline": {
+    "commit": "5e8d058da6426932bb089a3afdd3832d9f1176fd",
+    "actions": 128,
+    "actionsPerSecondRange": [
+      4.83,
+      5.31
+    ],
+    "minimumIntervalMsRange": [
+      125,
+      114
+    ],
+    "peakActionsPerRollingSecond": 9,
+    "leftActions": 31,
+    "rightActions": 97
+  },
+  "rev2": {
+    "actions": 53,
+    "actionReductionFactor": 2.415094,
+    "leftActions": 27,
+    "rightActions": 26,
+    "leftRightDifference": 1,
+    "sameHandAdjacentTransfers": 0,
+    "holds": 3,
+    "tempoReports": [
+      {
+        "bpm": 84,
+        "durationSeconds": 37.857143,
+        "actionsPerSecond": 1.4,
+        "minimumInterActionIntervalMs": 625.0,
+        "peakActionsPerRollingSecond": 2
+      },
+      {
+        "bpm": 108,
+        "durationSeconds": 29.444444,
+        "actionsPerSecond": 1.8,
+        "minimumInterActionIntervalMs": 486.111,
+        "peakActionsPerRollingSecond": 2
+      },
+      {
+        "bpm": 132,
+        "durationSeconds": 24.090909,
+        "actionsPerSecond": 2.2,
+        "minimumInterActionIntervalMs": 397.727,
+        "peakActionsPerRollingSecond": 3
+      }
+    ]
+  },
+  "interpretation": "The approximately 2x overall / approximately 3x hard-burst target is comparative, not a mechanical acceptance threshold. Motif boundaries follow musical gesture and every adjacent action transfers hands."
+}

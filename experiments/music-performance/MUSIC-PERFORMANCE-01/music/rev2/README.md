@@ -71,3 +71,37 @@ See `RIGHTS.md` and the generated `source-lock.json`. The notation source is a
 public-domain Mutopia edition. VSCO 2 CE and VCSL samples are CC0-1.0. The
 arrangement, motif grouping, event data, runner and renders in this handoff
 were created for this task by `builder-r4d-music-audio-01`.
+
+## Remaining two music handoffs
+
+The same proven event/motif contract is now authored for the two remaining
+pieces without changing the integrated Mountain package:
+
+- `r4d-music-rondo-alla-turca-rev2-01`: 128 source solo notes in 53 authored
+  actions, 27 left / 26 right, three explicit cadence holds, manual 84–132
+  BPM (default 108);
+- `r4d-music-wellerman-rev2-01`: 51 source solo notes in 23 authored actions,
+  12 left / 11 right, two explicit long-note holds, manual 72–120 BPM
+  (default 96).
+
+Both packages contain richer piano/cello/timpani accompaniment with zero exact
+solo pitch/onset duplication, VSCO 2 CE violin and VCSL harmonica timbres, two
+release profiles, the moderate native-Web-Audio spatial contract, slow/default/
+fast validation renders, source locks, manifests and exact runtime allowlists.
+
+Large bundles:
+
+- `K:\Agents\R4D\Music-Performance-01\music\rev2\package\r4d-music-rondo-alla-turca-rev2-01`
+- `K:\Agents\R4D\Music-Performance-01\music\rev2\package\r4d-music-wellerman-rev2-01`
+- `K:\Agents\R4D\Music-Performance-01\music\rev2\shared\r4d-music-rev2-shared-harmonica-01`
+
+Rebuild and validate only these two packages:
+
+```powershell
+python experiments/music-performance/MUSIC-PERFORMANCE-01/music/rev2/build_remaining_packages.py
+python experiments/music-performance/MUSIC-PERFORMANCE-01/music/rev2/validate_remaining_packages.py
+```
+
+`remaining-packages-catalog.json` and `remaining-validation-report.json` are
+the concise handoff entry points. Product Builder remains the only runtime
+writer; no package in this music scope is a Review publication.

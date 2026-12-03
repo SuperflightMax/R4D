@@ -1,0 +1,53 @@
+{
+  "schema": "r4d.music-performance.baseline-comparison.v1",
+  "packageId": "r4d-music-wellerman-rev2-01",
+  "baseline": {
+    "commit": "5e8d058da6426932bb089a3afdd3832d9f1176fd",
+    "actions": 51,
+    "actionsPerSecondRange": [
+      1.73,
+      1.94
+    ],
+    "minimumIntervalMsRange": [
+      300,
+      268
+    ],
+    "peakActionsPerRollingSecond": 4,
+    "leftActions": 20,
+    "rightActions": 31,
+    "holds": 35
+  },
+  "rev2": {
+    "actions": 23,
+    "actionReductionFactor": 2.217391,
+    "leftActions": 12,
+    "rightActions": 11,
+    "leftRightDifference": 1,
+    "sameHandAdjacentTransfers": 0,
+    "holds": 2,
+    "tempoReports": [
+      {
+        "bpm": 72,
+        "durationSeconds": 40.833333,
+        "actionsPerSecond": 0.563265,
+        "minimumInterActionIntervalMs": 1250.0,
+        "peakActionsPerRollingSecond": 1
+      },
+      {
+        "bpm": 96,
+        "durationSeconds": 30.625,
+        "actionsPerSecond": 0.75102,
+        "minimumInterActionIntervalMs": 937.5,
+        "peakActionsPerRollingSecond": 2
+      },
+      {
+        "bpm": 120,
+        "durationSeconds": 24.5,
+        "actionsPerSecond": 0.938776,
+        "minimumInterActionIntervalMs": 750.0,
+        "peakActionsPerRollingSecond": 2
+      }
+    ]
+  },
+  "interpretation": "The approximately 2x overall / approximately 3x hard-burst target is comparative, not a mechanical acceptance threshold. Motif boundaries follow musical gesture and every adjacent action transfers hands."
+}

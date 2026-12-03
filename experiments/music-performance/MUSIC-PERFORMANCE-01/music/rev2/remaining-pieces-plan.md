@@ -1,49 +1,58 @@
-# Exact completion plan after slice 01
+# Rondo and Wellerman completion record
 
-The first factual handoff intentionally proves the highest-risk mechanics on
-one complete fragment before duplicating them. The following work remains for
-the same rev2 order; this is not a claim that the three-piece rev2 package is
-complete.
+This file replaces the pre-build plan from Mountain slice 01. The two music
+handoffs are complete as integration inputs; runtime integration and QA remain
+with their assigned owners.
 
 ## Rondo alla turca
 
-1. Retain the already pinned public-domain Mutopia MIDI/notation source and
-   re-check its local SHA-256 against the rev1 lock.
-2. Group ornaments and stepwise figures into 3–4-note motifs. Target 24–30
-   user actions for the current excerpt, with every first note at offset zero;
-   keep long cadence notes as explicit holds only where release control is
-   musically useful.
-3. Alternate left/right-hand lane ownership and separately mark any deliberate
-   same-hand neighbor move; no more than one action per hand at a time.
-4. Build a new event accompaniment from the source left hand, with piano,
-   cello-section pulse/sustain and restrained percussion. Run a melody-overlap
-   audit so the accompaniment cannot act as a hidden solo.
-5. Reuse the pinned CC0 violin zones for the string timbre, then compare the
-   existing CC0 harmonica audibly. Keep harmonica only if it remains a useful,
-   contrasting playable option; otherwise select a second CC0 acoustic timbre.
-6. Render and validate at 80, 104 and 132 BPM; prove identical pitch plans,
-   decoded durations, peak/RMS/headroom and cancellation behavior.
+- Package: `r4d-music-rondo-alla-turca-rev2-01`.
+- Exact notation: pinned Pianomi/Traume CC0 MIDI and PDF already rights-gated
+  in rev1.
+- The recorder-driven rev1 octave shift is removed: all 128 solo notes use the
+  exact source notation octave. No local contour edits are made. Two added
+  A5/C6 violin zones come from the same pinned VSCO 2 CE commit.
+- 53 one-quarter musical gestures replace 128 one-note actions. Runs of four
+  sixteenths remain internal, tap-relative motif timing.
+- Pattern: 27 left / 26 right, no adjacent same-hand actions, three explicit
+  cadence holds at beats 15, 31 and 47.
+- Manual tempo: 84–132 BPM, default 108, step 1. Validation points: 84, 108,
+  132 BPM.
+- Accompaniment: exact CC0 left hand plus task-authored cello spiccato,
+  sustained cello and restrained timpani. Exact solo pitch/onset matches: zero.
 
 ## Wellerman
 
-1. Retain only the exact public-domain notation already locked in rev1; no
-   lyric, vocal, modern recording or modern third-party arrangement enters the
-   package.
-2. Make phrase/syllable gestures into short 2–4-note motifs, targeting 20–26
-   user actions for the excerpt. Every motif starts from the actual tap; missed
-   motifs remain completely silent.
-3. Build a fresh task-authored event accompaniment from the public-domain
-   harmony with piano, cello-section pulse/sustain, timpani and only
-   rights-cleared CC0 percussion. It must not duplicate the solo tune.
-4. Use the same pinned CC0 violin as the required string option. Make a real
-   listening comparison before retaining harmonica as the contrasting option.
-5. Render and validate at 72, 96 and 120 BPM with the same pitch-plan,
-   headroom, decodability and no-hidden-solo checks as this slice.
+- Package: `r4d-music-wellerman-rev2-01`.
+- Exact notation: pinned public-domain Artform MusicXML; no lyric, vocal,
+  recording or modern third-party arrangement is exported.
+- 23 two-beat/phrase gestures replace 51 one-note actions. The real rest
+  between beats 29 and 33 is retained; no empty tile is invented to force a
+  numerical target.
+- Pattern: 12 left / 11 right, no adjacent same-hand actions, two explicit
+  holds at beats 33 and 35 instead of the rev1 baseline's 35 holds.
+- Manual tempo: 72–120 BPM, default 96, step 1. Validation points: 72, 96,
+  120 BPM.
+- Accompaniment: exact public-domain lower staff plus task-authored cello
+  spiccato, sustained cello and restrained timpani. Exact solo pitch/onset
+  matches: zero.
 
-## Final three-piece closure
+## Shared second timbre
 
-- package all three pieces under one rev2 catalog without touching rev1;
-- validate action counts, lane/hand constraints, motif offset zero, special
-  holds, silence-on-miss and reset cancellation;
-- run browser/mobile integration QA with the Product Builder's rev2 consumer;
-- leave musical taste/pleasure acceptance to Max, as required by the order.
+`r4d-music-rev2-shared-harmonica-01` contains 28 decoded VCSL CC0 assets:
+normal and vibrato sustains plus articulated and natural releases across seven
+root notes. The mapping is compatible with all three rev2 melodies. Product
+Builder may add this mapping/assets to Mountain without changing Mountain's
+authored events or accompaniment.
+
+## Objective closure
+
+- Both packages preserve every source solo note inside explicit authored
+  actions; misses remain silent and normal tap release cannot truncate motifs.
+- Slow/default/fast renders use one identical accompaniment/solo pitch plan;
+  BPM appears only in event timing and gates.
+- Every package audio file decodes as stereo 44.1 kHz, all render peaks retain
+  headroom, and no limiter, waveshaper, oscillator or generated tone is used.
+- Runtime allowlists exclude renders and QA-only ideal-input references.
+- Musical pleasure/taste remains Max's decision; this record is not that
+  acceptance and does not publish Review.

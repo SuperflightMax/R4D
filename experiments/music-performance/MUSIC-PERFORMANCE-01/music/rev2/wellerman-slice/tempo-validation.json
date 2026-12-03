@@ -1,0 +1,170 @@
+{
+  "schema": "r4d.music-performance.manual-tempo-validation.v1",
+  "packageId": "r4d-music-wellerman-rev2-01",
+  "scheduler": "individual event/sample scheduling",
+  "wholeMixPlaybackRateUsed": false,
+  "backgroundTempoMp3SelectionUsed": false,
+  "timeStretchUsed": false,
+  "pitchFormula": "2 ** ((targetMidi - sampleRootMidi) / 12); BPM is absent",
+  "reports": [
+    {
+      "bpm": 72,
+      "secondsPerBeat": 0.833333333,
+      "renderedDurationSeconds": 43.633333,
+      "accompanimentPitchPlanSha256": "1a51109d77fe3466911de8686fd0bc45f757b298623cd9f7fb219a28c0c7a7b8",
+      "accompaniment": {
+        "wav": "renders/accompaniment-72bpm.wav",
+        "wavSha256": "7d0710b805486cf879f26d898d701ae5d962bef620a88eee2b3e9ffa6ecccb22",
+        "mp3": "renders/accompaniment-72bpm.mp3",
+        "mp3Sha256": "c0cfd2a049581dc75308c5c3d37e4237e3c5b080287242e10e2855e3637a8809",
+        "levels": {
+          "preMasterPeak": 0.33992639,
+          "preMasterPeakDbfs": -9.372,
+          "staticMasterGain": 1.0,
+          "finalPeak": 0.33992639,
+          "finalPeakDbfs": -9.372,
+          "rms": 0.02848166,
+          "limiterOrWaveshaperUsed": false
+        }
+      },
+      "timbres": {
+        "vsco2ce-solo-violin-rev2": {
+          "pitchPlanSha256": "dfa4e57a0db35b897678a2819fbe8871c356ee41c003ad3e1686cb5d5c76b0c3",
+          "maximumAbsoluteSampleShiftSemitones": 2,
+          "referenceMp3": "qa-reference-only/ideal-input-vsco2ce-solo-violin-rev2-72bpm-not-for-runtime.mp3",
+          "referenceMp3Sha256": "4c7cc0b645b28af1fa116fa32f703aea3a7a0ae879b3c73a09a428f484b17ae2",
+          "levels": {
+            "preMasterPeak": 0.43047702,
+            "preMasterPeakDbfs": -7.321,
+            "staticMasterGain": 1.0,
+            "finalPeak": 0.43047702,
+            "finalPeakDbfs": -7.321,
+            "rms": 0.03313042,
+            "limiterOrWaveshaperUsed": false
+          }
+        },
+        "vcsl-hohner-special20-c-rev2": {
+          "pitchPlanSha256": "fd92fa5624976872b7c9ca93439bb26c3f97caad501f6ce67e59687a99fb2838",
+          "maximumAbsoluteSampleShiftSemitones": 3,
+          "referenceMp3": "qa-reference-only/ideal-input-vcsl-hohner-special20-c-rev2-72bpm-not-for-runtime.mp3",
+          "referenceMp3Sha256": "1a8be3c611b46059ad798de4f2d6ec095c5602864d7446d1b5f498a53a6aab29",
+          "levels": {
+            "preMasterPeak": 0.40171108,
+            "preMasterPeakDbfs": -7.922,
+            "staticMasterGain": 1.0,
+            "finalPeak": 0.40171108,
+            "finalPeakDbfs": -7.922,
+            "rms": 0.0600852,
+            "limiterOrWaveshaperUsed": false
+          }
+        }
+      }
+    },
+    {
+      "bpm": 96,
+      "secondsPerBeat": 0.625,
+      "renderedDurationSeconds": 33.425011,
+      "accompanimentPitchPlanSha256": "1a51109d77fe3466911de8686fd0bc45f757b298623cd9f7fb219a28c0c7a7b8",
+      "accompaniment": {
+        "wav": "renders/accompaniment-96bpm.wav",
+        "wavSha256": "68fb9d7d729513fe95644db419acb07591d0c5a9cd576b8846061239da41b171",
+        "mp3": "renders/accompaniment-96bpm.mp3",
+        "mp3Sha256": "2331e46923a3dd43e34c2ae0f66b97ccdeaaeddd19640a2291021711e6358567",
+        "levels": {
+          "preMasterPeak": 0.3485091,
+          "preMasterPeakDbfs": -9.156,
+          "staticMasterGain": 1.0,
+          "finalPeak": 0.3485091,
+          "finalPeakDbfs": -9.156,
+          "rms": 0.03170124,
+          "limiterOrWaveshaperUsed": false
+        }
+      },
+      "timbres": {
+        "vsco2ce-solo-violin-rev2": {
+          "pitchPlanSha256": "dfa4e57a0db35b897678a2819fbe8871c356ee41c003ad3e1686cb5d5c76b0c3",
+          "maximumAbsoluteSampleShiftSemitones": 2,
+          "referenceMp3": "qa-reference-only/ideal-input-vsco2ce-solo-violin-rev2-96bpm-not-for-runtime.mp3",
+          "referenceMp3Sha256": "50e4810ba1fa7ce1e9babe2ebf82ee3b4d937d9213e37e1caeb1d70ed3978de9",
+          "levels": {
+            "preMasterPeak": 0.43817282,
+            "preMasterPeakDbfs": -7.167,
+            "staticMasterGain": 1.0,
+            "finalPeak": 0.43817282,
+            "finalPeakDbfs": -7.167,
+            "rms": 0.03707177,
+            "limiterOrWaveshaperUsed": false
+          }
+        },
+        "vcsl-hohner-special20-c-rev2": {
+          "pitchPlanSha256": "fd92fa5624976872b7c9ca93439bb26c3f97caad501f6ce67e59687a99fb2838",
+          "maximumAbsoluteSampleShiftSemitones": 3,
+          "referenceMp3": "qa-reference-only/ideal-input-vcsl-hohner-special20-c-rev2-96bpm-not-for-runtime.mp3",
+          "referenceMp3Sha256": "99edda9c83b8ba9ab03bdf59753658f144037e181318876f4f1f2b5cf0b510e3",
+          "levels": {
+            "preMasterPeak": 0.43748406,
+            "preMasterPeakDbfs": -7.181,
+            "staticMasterGain": 1.0,
+            "finalPeak": 0.43748406,
+            "finalPeakDbfs": -7.181,
+            "rms": 0.06232149,
+            "limiterOrWaveshaperUsed": false
+          }
+        }
+      }
+    },
+    {
+      "bpm": 120,
+      "secondsPerBeat": 0.5,
+      "renderedDurationSeconds": 27.3,
+      "accompanimentPitchPlanSha256": "1a51109d77fe3466911de8686fd0bc45f757b298623cd9f7fb219a28c0c7a7b8",
+      "accompaniment": {
+        "wav": "renders/accompaniment-120bpm.wav",
+        "wavSha256": "24fc41126a5dce2b4cd4f2ff67244d2d060d0212d2fb7056da1ea569257ab04c",
+        "mp3": "renders/accompaniment-120bpm.mp3",
+        "mp3Sha256": "523a77f56eabd17510dee1454cee8cb3c9bd53661cebc26a6f036e99090428fe",
+        "levels": {
+          "preMasterPeak": 0.34302497,
+          "preMasterPeakDbfs": -9.293,
+          "staticMasterGain": 1.0,
+          "finalPeak": 0.34302497,
+          "finalPeakDbfs": -9.293,
+          "rms": 0.03491967,
+          "limiterOrWaveshaperUsed": false
+        }
+      },
+      "timbres": {
+        "vsco2ce-solo-violin-rev2": {
+          "pitchPlanSha256": "dfa4e57a0db35b897678a2819fbe8871c356ee41c003ad3e1686cb5d5c76b0c3",
+          "maximumAbsoluteSampleShiftSemitones": 2,
+          "referenceMp3": "qa-reference-only/ideal-input-vsco2ce-solo-violin-rev2-120bpm-not-for-runtime.mp3",
+          "referenceMp3Sha256": "f894d86140e4c12e56f378fd0dc8e0f50bfc7676f6c28246ae502516fb02968f",
+          "levels": {
+            "preMasterPeak": 0.42973781,
+            "preMasterPeakDbfs": -7.336,
+            "staticMasterGain": 1.0,
+            "finalPeak": 0.42973781,
+            "finalPeakDbfs": -7.336,
+            "rms": 0.04063777,
+            "limiterOrWaveshaperUsed": false
+          }
+        },
+        "vcsl-hohner-special20-c-rev2": {
+          "pitchPlanSha256": "fd92fa5624976872b7c9ca93439bb26c3f97caad501f6ce67e59687a99fb2838",
+          "maximumAbsoluteSampleShiftSemitones": 3,
+          "referenceMp3": "qa-reference-only/ideal-input-vcsl-hohner-special20-c-rev2-120bpm-not-for-runtime.mp3",
+          "referenceMp3Sha256": "e6682fc075309a864caddcc1ceeeaf075a93ac40037030760664087877cebc0e",
+          "levels": {
+            "preMasterPeak": 0.40066013,
+            "preMasterPeakDbfs": -7.944,
+            "staticMasterGain": 1.0,
+            "finalPeak": 0.40066013,
+            "finalPeakDbfs": -7.944,
+            "rms": 0.06396961,
+            "limiterOrWaveshaperUsed": false
+          }
+        }
+      }
+    }
+  ]
+}
