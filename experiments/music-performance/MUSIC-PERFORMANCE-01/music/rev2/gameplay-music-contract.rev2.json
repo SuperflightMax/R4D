@@ -1,0 +1,56 @@
+{
+  "schema": "r4d.music-performance.gameplay-music.rev2-draft",
+  "status": "music-builder factual handoff; Product Builder integration required",
+  "canonicalOrderCommit": "7e7b9d3b8938c6b55084053cefe2e44fe543ade8",
+  "packageId": "r4d-music-mountain-king-rev2-slice-01",
+  "tempo": {
+    "mode": "event-scheduled",
+    "minimumBpm": 72,
+    "maximumBpm": 132,
+    "defaultBpm": 96,
+    "stepBpm": 1,
+    "selectedBeforeAttempt": true,
+    "fixedDuringAttempt": true,
+    "changesPitch": false,
+    "forbiddenImplementations": [
+      "switching between pre-rendered tempo MP3 files",
+      "changing whole-mix playbackRate",
+      "unverified time-stretch"
+    ]
+  },
+  "actionSemantics": {
+    "oneTileIsOneScoredAction": true,
+    "normalTap": {
+      "firstAttackRelativeToActualTriggerSeconds": 0,
+      "internalAttacks": "declared offsetBeats multiplied by 60/BPM, relative to actual trigger",
+      "quantizedToAccompaniment": false,
+      "pointerReleaseChangesDuration": false
+    },
+    "specialHold": {
+      "mustBeExplicitlyMarked": true,
+      "pointerReleaseEndsVoice": true
+    },
+    "miss": {
+      "playsNotes": false,
+      "queuesNotes": false,
+      "catchUp": false
+    },
+    "stopOrReset": {
+      "cancelsFutureMotifNotes": true,
+      "cancelsFutureAccompanimentEvents": true
+    }
+  },
+  "layoutContract": {
+    "lanes": [1, 2, 3, 4],
+    "leftHandLanes": [1, 2],
+    "rightHandLanes": [3, 4],
+    "maximumSimultaneousActions": 2,
+    "maximumPerHand": 1
+  },
+  "dataFiles": {
+    "motifs": "mountain-king-slice/motif-events.json",
+    "accompaniment": "mountain-king-slice/accompaniment-events.json",
+    "instruments": "mountain-king-slice/instrument-map.json"
+  },
+  "integrationNote": "Do not retrofit this into runtime contract v2 by treating motifs as autoplay. Product Builder must consume each action as a user-triggered unit and use its actual input timestamp as motif time zero."
+}

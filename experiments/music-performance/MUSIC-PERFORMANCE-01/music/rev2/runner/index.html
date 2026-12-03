@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mountain King rev2 event/motif slice</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #10151b; color: #eef4f8; }
+    body { max-width: 760px; margin: 0 auto; padding: 24px; }
+    h1 { font-size: 1.45rem; margin-bottom: .35rem; }
+    .note { color: #b7c8d6; line-height: 1.45; }
+    .panel { background: #18212b; border: 1px solid #344553; border-radius: 14px; padding: 18px; margin: 18px 0; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    label { display: grid; gap: 6px; min-width: 240px; }
+    input[type=range] { width: 100%; }
+    button { min-height: 48px; border: 0; border-radius: 10px; padding: 0 18px; font-weight: 700; cursor: pointer; }
+    #start { background: #7bd389; color: #0a2210; }
+    #stop { background: #ec7a7a; color: #290a0a; }
+    #trigger { width: 100%; min-height: 132px; font-size: 1.25rem; background: #83b9ff; color: #071b35; touch-action: none; }
+    #trigger.hold { background: #efbd68; color: #2e1d00; }
+    #miss { background: #657483; color: white; }
+    code { color: #f2cf83; }
+    #status, #current { min-height: 1.4em; }
+  </style>
+</head>
+<body>
+  <h1>Mountain King — rev2 factual slice</h1>
+  <p class="note">Real CC0 violin + event-scheduled accompaniment. This runner never autoplays the solo. A tap starts only the declared motif; an explicit hold alone follows pointer release.</p>
+
+  <section class="panel">
+    <label>Manual tempo: <strong><span id="bpmValue">96</span> BPM</strong>
+      <input id="bpm" type="range" min="72" max="132" step="1" value="96">
+    </label>
+    <div class="row" style="margin-top: 14px">
+      <button id="start">Start attempt</button>
+      <button id="stop" disabled>Stop / reset</button>
+    </div>
+    <p id="status">Loading real sample buffers…</p>
+  </section>
+
+  <section class="panel">
+    <p id="current">No active attempt.</p>
+    <button id="trigger" disabled>Tap / Space</button>
+    <div class="row" style="margin-top: 12px">
+      <button id="miss" disabled>Miss current (silent)</button>
+    </div>
+  </section>
+
+  <p class="note">Controls: Space = current action. A normal motif ignores key/pointer release. A gold <code>HOLD</code> action releases on keyup/pointerup. Stop cancels all scheduled Web Audio sources. QA reference renders in this package are separate, explicitly non-runtime files.</p>
+  <script src="app.js"></script>
+</body>
+</html>

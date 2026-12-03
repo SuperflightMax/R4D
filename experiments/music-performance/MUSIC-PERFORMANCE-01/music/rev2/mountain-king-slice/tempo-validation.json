@@ -1,0 +1,126 @@
+{
+  "schema": "r4d.music-performance.manual-tempo-validation.v1",
+  "packageId": "r4d-music-mountain-king-rev2-slice-01",
+  "scheduler": "individual event/sample scheduling",
+  "wholeMixPlaybackRateUsed": false,
+  "backgroundTempoMp3SelectionUsed": false,
+  "timeStretchUsed": false,
+  "pitchFormula": "2 ** ((targetMidi - sampleRootMidi) / 12); BPM is absent",
+  "pitchPlanSha256IdenticalAcrossTempos": true,
+  "reports": [
+    {
+      "bpm": 72,
+      "secondsPerBeat": 0.833333333,
+      "renderedDurationSeconds": 42.8,
+      "expectedLastBeatSeconds": 39.625,
+      "actionSpacingSeconds": 1.666667,
+      "pitchPlanSha256": "6aa3233d72b2a062628eeace8eddfb9e8071cc43b28f70ba1936e0f3c9d73482",
+      "pitchPlanDependsOnBpm": false,
+      "accompaniment": {
+        "wav": "renders/accompaniment-72bpm.wav",
+        "wavSha256": "ef16aac5e32193f3e7068e487ff2160cfdb11b532e1de61348db914173092656",
+        "mp3": "renders/accompaniment-72bpm.mp3",
+        "mp3Sha256": "7248cf44d7746b86536b3a284f9fb4a5b050d45c78d31a1eef0c35852cd0b6d0",
+        "levels": {
+          "preMasterPeak": 0.33446905,
+          "preMasterPeakDbfs": -9.513,
+          "staticMasterGain": 1.0,
+          "finalPeak": 0.33446905,
+          "finalPeakDbfs": -9.513,
+          "rms": 0.06254032,
+          "limiterOrWaveshaperUsed": false
+        }
+      },
+      "idealInputReference": {
+        "runtimeAllowed": false,
+        "mp3": "qa-reference-only/ideal-input-reference-72bpm-not-for-runtime.mp3",
+        "mp3Sha256": "5be8a75b07343b1a221ae50918cac113f305a482ea8c6fc2654fc77309e6db89",
+        "levels": {
+          "preMasterPeak": 0.45834202,
+          "preMasterPeakDbfs": -6.776,
+          "staticMasterGain": 1.0,
+          "finalPeak": 0.45834202,
+          "finalPeakDbfs": -6.776,
+          "rms": 0.07291584,
+          "limiterOrWaveshaperUsed": false
+        }
+      }
+    },
+    {
+      "bpm": 96,
+      "secondsPerBeat": 0.625,
+      "renderedDurationSeconds": 32.8,
+      "expectedLastBeatSeconds": 29.71875,
+      "actionSpacingSeconds": 1.25,
+      "pitchPlanSha256": "6aa3233d72b2a062628eeace8eddfb9e8071cc43b28f70ba1936e0f3c9d73482",
+      "pitchPlanDependsOnBpm": false,
+      "accompaniment": {
+        "wav": "renders/accompaniment-96bpm.wav",
+        "wavSha256": "d3f907837d0ed7088db81c50281540326d778a0cf535c43a2f43f91ebddca004",
+        "mp3": "renders/accompaniment-96bpm.mp3",
+        "mp3Sha256": "fea673733eb89100cd2d8d29ddffc10f276d374c929345f0078fd95468465874",
+        "levels": {
+          "preMasterPeak": 0.33446905,
+          "preMasterPeakDbfs": -9.513,
+          "staticMasterGain": 1.0,
+          "finalPeak": 0.33446905,
+          "finalPeakDbfs": -9.513,
+          "rms": 0.06754399,
+          "limiterOrWaveshaperUsed": false
+        }
+      },
+      "idealInputReference": {
+        "runtimeAllowed": false,
+        "mp3": "qa-reference-only/ideal-input-reference-96bpm-not-for-runtime.mp3",
+        "mp3Sha256": "9cb586ec6188f0578c5f637c03c92593344eef9ae11ed9ddd7de78fa41e6a063",
+        "levels": {
+          "preMasterPeak": 0.45459279,
+          "preMasterPeakDbfs": -6.848,
+          "staticMasterGain": 1.0,
+          "finalPeak": 0.45459279,
+          "finalPeakDbfs": -6.848,
+          "rms": 0.07819825,
+          "limiterOrWaveshaperUsed": false
+        }
+      }
+    },
+    {
+      "bpm": 120,
+      "secondsPerBeat": 0.5,
+      "renderedDurationSeconds": 26.8,
+      "expectedLastBeatSeconds": 23.775,
+      "actionSpacingSeconds": 1.0,
+      "pitchPlanSha256": "6aa3233d72b2a062628eeace8eddfb9e8071cc43b28f70ba1936e0f3c9d73482",
+      "pitchPlanDependsOnBpm": false,
+      "accompaniment": {
+        "wav": "renders/accompaniment-120bpm.wav",
+        "wavSha256": "404b6b7a43e112a034fb82fbb00089d277bb99c67a861a0f2dbcb7957e3fda18",
+        "mp3": "renders/accompaniment-120bpm.mp3",
+        "mp3Sha256": "110bb2240c57e100cc6f9f0476ee819a156fe305a3da141436d94221d20b5063",
+        "levels": {
+          "preMasterPeak": 0.34281892,
+          "preMasterPeakDbfs": -9.299,
+          "staticMasterGain": 1.0,
+          "finalPeak": 0.34281892,
+          "finalPeakDbfs": -9.299,
+          "rms": 0.07199809,
+          "limiterOrWaveshaperUsed": false
+        }
+      },
+      "idealInputReference": {
+        "runtimeAllowed": false,
+        "mp3": "qa-reference-only/ideal-input-reference-120bpm-not-for-runtime.mp3",
+        "mp3Sha256": "cef33f909cc04be5d195f54bebc4767fa42216d0c77b83212d0bc548dd6425db",
+        "levels": {
+          "preMasterPeak": 0.47255984,
+          "preMasterPeakDbfs": -6.511,
+          "staticMasterGain": 1.0,
+          "finalPeak": 0.47255984,
+          "finalPeakDbfs": -6.511,
+          "rms": 0.08357602,
+          "limiterOrWaveshaperUsed": false
+        }
+      }
+    }
+  ]
+}
