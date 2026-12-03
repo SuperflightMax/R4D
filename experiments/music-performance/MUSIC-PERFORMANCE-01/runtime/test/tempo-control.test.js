@@ -26,6 +26,7 @@ test("v001 fixed assets do not pretend to provide manual BPM", () => {
 test("manual BPM contract requires one real pitch-preserving audio path", () => {
   assert.equal(validateManualTempoCapability(capability).defaultBpm, 84);
   assert.equal(snapManualBpm(91, capability), 92);
+  assert.equal(resolveTempoControl({ manualTempo: capability }, { tempoBpm: 108 }).bpm, 108);
   assert.throws(
     () => validateManualTempoCapability({ ...capability, preservesPitch: false }),
     /preserve pitch/,

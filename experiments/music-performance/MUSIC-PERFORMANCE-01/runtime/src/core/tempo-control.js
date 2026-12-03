@@ -17,7 +17,7 @@ export function resolveTempoControl(manifest, selectedFixedTempo) {
   return Object.freeze({
     manualAvailable: true,
     reason: null,
-    bpm: capability.defaultBpm,
+    bpm: snapManualBpm(selectedFixedTempo?.tempoBpm ?? capability.defaultBpm, capability),
     fixedTempoId: null,
     ...capability,
   });

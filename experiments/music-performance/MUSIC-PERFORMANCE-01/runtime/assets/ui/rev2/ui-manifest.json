@@ -1,0 +1,236 @@
+{
+  "schema": "r4d.music-performance.ui-runtime.rev2",
+  "designCommit": "dea5d05e363b13ef4100fd7cd021c72ae19454e8",
+  "sampling": "nearest-neighbor",
+  "alphaTrimThreshold": 16,
+  "master": {
+    "file": "observatory-screen-master.png",
+    "sha256": "7921871007fe02642ed684719edb6f77aca64f5dabe94a5f88994a9c918ed4e7",
+    "width": 941,
+    "height": 1672
+  },
+  "atlas": {
+    "file": "observatory-state-atlas.png",
+    "sha256": "e13485d8f580046d1b01ecadec81780f421efff1e850b035aac78c3898ce3d90",
+    "width": 1144,
+    "height": 1375
+  },
+  "sprites": [
+    {
+      "id": "short-normal",
+      "file": "sprites/short-normal.png",
+      "sha256": "d6f4438c23d0053dfddd858baf49f0467c690c8f1cb8be5c8b279437db2960a8",
+      "width": 177,
+      "height": 139,
+      "trim": {
+        "x": 54,
+        "y": 319,
+        "width": 177,
+        "height": 139
+      },
+      "origin": {
+        "x": 89,
+        "y": 139,
+        "mode": "bottom"
+      }
+    },
+    {
+      "id": "short-down",
+      "file": "sprites/short-down.png",
+      "sha256": "cdd19fc651f154bccd3d6d89c3e224bdc9f5d519cdf6cdf38ee47a2c1c5eae9a",
+      "width": 183,
+      "height": 173,
+      "trim": {
+        "x": 54,
+        "y": 285,
+        "width": 183,
+        "height": 173
+      },
+      "origin": {
+        "x": 89,
+        "y": 173,
+        "mode": "bottom"
+      }
+    },
+    {
+      "id": "hold-normal",
+      "file": "sprites/hold-normal.png",
+      "sha256": "f197945135c12e9c801cf63cb01997623a3dce3299671dcad997a9e45bd0db34",
+      "width": 178,
+      "height": 373,
+      "trim": {
+        "x": 55,
+        "y": 85,
+        "width": 178,
+        "height": 373
+      },
+      "origin": {
+        "x": 88,
+        "y": 373,
+        "mode": "bottom"
+      }
+    },
+    {
+      "id": "hold-active",
+      "file": "sprites/hold-active.png",
+      "sha256": "9a13cce155e2f1f02f0155cc8f6cb5c60f0892189e96cb9be3973de1016a3bc1",
+      "width": 184,
+      "height": 364,
+      "trim": {
+        "x": 50,
+        "y": 94,
+        "width": 184,
+        "height": 364
+      },
+      "origin": {
+        "x": 93,
+        "y": 364,
+        "mode": "bottom"
+      }
+    },
+    {
+      "id": "hold-release",
+      "file": "sprites/hold-release.png",
+      "sha256": "c62b269006d5096c0e8c2f22296ebef835596a3ef89abb668b8f889864ffa705",
+      "width": 200,
+      "height": 381,
+      "trim": {
+        "x": 33,
+        "y": 0,
+        "width": 200,
+        "height": 381
+      },
+      "origin": {
+        "x": 110,
+        "y": 229.0,
+        "mode": "center"
+      }
+    },
+    {
+      "id": "success-consumed",
+      "file": "sprites/success-consumed.png",
+      "sha256": "b46bf52d30e6635d7d5b26374829603eed20a12c281b28b0787b0075cc5bd0bf",
+      "width": 189,
+      "height": 372,
+      "trim": {
+        "x": 49,
+        "y": 0,
+        "width": 189,
+        "height": 372
+      },
+      "origin": {
+        "x": 94,
+        "y": 229.0,
+        "mode": "center"
+      }
+    },
+    {
+      "id": "short-miss",
+      "file": "sprites/short-miss.png",
+      "sha256": "6ac45984dc02de8c33f6b8e16719515a3ce7546f3f4c7d7e900b7a35a8102b87",
+      "width": 180,
+      "height": 441,
+      "trim": {
+        "x": 53,
+        "y": 0,
+        "width": 180,
+        "height": 441
+      },
+      "origin": {
+        "x": 90,
+        "y": 229.0,
+        "mode": "center"
+      }
+    },
+    {
+      "id": "empty-tap",
+      "file": "sprites/empty-tap.png",
+      "sha256": "05e8fc5ff13120569ac89dbde3f7e2ce238a2debc0947525e5904277d07460af",
+      "width": 142,
+      "height": 358,
+      "trim": {
+        "x": 72,
+        "y": 0,
+        "width": 142,
+        "height": 358
+      },
+      "origin": {
+        "x": 71,
+        "y": 229.0,
+        "mode": "center"
+      }
+    },
+    {
+      "id": "contact-left",
+      "file": "sprites/contact-left.png",
+      "sha256": "5372e04d8271b88f31d4770fd55854db0227be157b8fbe5a2f55c87fdb4e5f28",
+      "width": 93,
+      "height": 175,
+      "trim": {
+        "x": 55,
+        "y": 151,
+        "width": 93,
+        "height": 175
+      },
+      "origin": {
+        "x": 88,
+        "y": 79.0,
+        "mode": "center"
+      }
+    },
+    {
+      "id": "contact-right",
+      "file": "sprites/contact-right.png",
+      "sha256": "c507b4a99d0fb31334a4f87d7a0d6e302768e5d0cd1dc8c8f248700bf37ea13f",
+      "width": 108,
+      "height": 174,
+      "trim": {
+        "x": 113,
+        "y": 152,
+        "width": 108,
+        "height": 174
+      },
+      "origin": {
+        "x": 30,
+        "y": 78.0,
+        "mode": "center"
+      }
+    },
+    {
+      "id": "contact-two-finger",
+      "file": "sprites/contact-two-finger.png",
+      "sha256": "c3804054e21707646849c72feb55ca1dbc1933d34725eb9ede908f50b22ee1aa",
+      "width": 246,
+      "height": 323,
+      "trim": {
+        "x": 8,
+        "y": 0,
+        "width": 246,
+        "height": 323
+      },
+      "origin": {
+        "x": 135,
+        "y": 230.0,
+        "mode": "center"
+      }
+    },
+    {
+      "id": "interrupted-sigil",
+      "file": "sprites/interrupted-sigil.png",
+      "sha256": "29a6fbb56321ea72edb71c3365099d5a8987b2cb893ab873442fa20366bb877c",
+      "width": 247,
+      "height": 256,
+      "trim": {
+        "x": 20,
+        "y": 97,
+        "width": 247,
+        "height": 256
+      },
+      "origin": {
+        "x": 123,
+        "y": 133.0,
+        "mode": "center"
+      }
+    }
+  ]
+}

@@ -2,32 +2,23 @@
   "catalogVersion": 2,
   "packages": [
     {
-      "id": "r4d-music-mountain-king-rev1",
-      "title": "В пещере горного короля",
-      "manifest": "./assets/audio/r4d-music-mountain-king-rev1/manifest.json",
-      "manifestSha256": "c4a72653f6607a1ecde0dcdfb2d8401bd34d299d6aea5ce4a6b8d9cc62584aa5",
-      "defaultTempoId": "tempo-104",
+      "id": "r4d-music-mountain-king-rev2-slice-01",
+      "title": "В пещере горного короля · rev2",
+      "manifest": "./assets/audio/r4d-music-mountain-king-rev2-slice-01/manifest.json",
+      "manifestSha256": "18ad00fb63d559973e106db5ebaa1f584918ada53b20b09284f1ff4d47dc9c95",
+      "defaultTempoId": "manual-event-timeline",
       "tempoOptions": [
         {
-          "id": "tempo-104",
-          "label": "Основной · 104 BPM",
-          "tempoBpm": 104
-        },
-        {
-          "id": "tempo-120",
-          "label": "Быстрее · 120 BPM",
-          "tempoBpm": 120
+          "id": "manual-event-timeline",
+          "label": "Событийный transport",
+          "tempoBpm": 96
         }
       ],
-      "defaultTimbreId": "vcsl-baroque-alto-recorder-rev1",
+      "defaultTimbreId": "vsco2ce-solo-violin",
       "timbreOptions": [
         {
-          "id": "vcsl-baroque-alto-recorder-rev1",
-          "label": "VCSL Baroque Alto Recorder"
-        },
-        {
-          "id": "vcsl-hohner-special20-c-rev1",
-          "label": "VCSL Hohner Special 20 C Harmonica"
+          "id": "vsco2ce-solo-violin",
+          "label": "VSCO 2 CE Solo Violin"
         }
       ],
       "defaultReleaseId": "natural",
@@ -40,7 +31,17 @@
           "id": "natural",
           "label": "Мягкое"
         }
-      ]
+      ],
+      "manualTempo": {
+        "audioStrategy": "event-timeline",
+        "preservesPitch": true,
+        "accompanimentFollowsBpm": true,
+        "soloFollowsBpm": true,
+        "minBpm": 72,
+        "maxBpm": 132,
+        "stepBpm": 1,
+        "defaultBpm": 96
+      }
     },
     {
       "id": "r4d-music-rondo-alla-turca-rev1",

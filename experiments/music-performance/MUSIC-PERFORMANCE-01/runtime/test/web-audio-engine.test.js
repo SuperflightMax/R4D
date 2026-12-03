@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { createHash, webcrypto } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 
 import { WebAudioMusicEngine } from "../src/audio/web-audio-engine.js";
 import { makePackage } from "./fixtures.js";
@@ -129,6 +132,77 @@ test("note-on uses only prepared buffers and performs no fetch or decode", async
     );
     assert.equal(fetchCount, fetchesAfterPrepare);
     assert.equal(context.decodeCount, decodesAfterPrepare);
+  } finally {
+    if (previousLocation === undefined) delete globalThis.location;
+    else Object.defineProperty(globalThis, "location", { configurable: true, value: previousLocation });
+  }
+});
+
+test("rev2 event timeline prepares every sample before play and stays offline on note-on", async () => {
+  const runtimeRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+  const packagePath = "assets/audio/r4d-music-mountain-king-rev2-slice-01";
+  const catalog = JSON.parse(fs.readFileSync(path.join(runtimeRoot, "package-catalog.json"), "utf8"));
+  const entry = catalog.packages.find((item) => item.id === "r4d-music-mountain-king-rev2-slice-01");
+  const context = new FakeAudioContext();
+  let fetchCount = 0;
+  const engine = new WebAudioMusicEngine({
+    contextFactory: () => context,
+    cryptoImpl: webcrypto,
+    fetchImpl: async (url) => {
+      fetchCount += 1;
+      const pathname = decodeURIComponent(new URL(url).pathname).replace(/^\//, "");
+      const filename = path.join(runtimeRoot, ...pathname.split("/"));
+      const bytes = fs.existsSync(filename) ? fs.readFileSync(filename) : null;
+      return {
+        ok: Boolean(bytes),
+        status: bytes ? 200 : 404,
+        arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
+      };
+    },
+  });
+  const previousLocation = globalThis.location;
+  Object.defineProperty(globalThis, "location", {
+    configurable: true,
+    value: new URL("https://runtime.test/index.html"),
+  });
+
+  try {
+    await engine.activate();
+    const manifest = await engine.preparePackage(entry, {
+      tempoId: "manual-event-timeline",
+      manualBpm: 96,
+      timbreId: "vsco2ce-solo-violin",
+      releaseId: "natural",
+    });
+    const fetchesAfterPrepare = fetchCount;
+    const decodesAfterPrepare = context.decodeCount;
+    const firstNote = manifest.authoredActions[0].notes[0];
+
+    engine.startAccompaniment(1);
+    engine.noteOn(
+      {
+        id: "mk-action-01-note-01",
+        actionId: "mk-action-01",
+        midi: firstNote.midi,
+        articulation: firstNote.articulation,
+        velocity: firstNote.velocity,
+        durationSeconds: firstNote.durationBeats * 60 / 96,
+      },
+      9,
+      1.2,
+    );
+
+    assert.equal(fetchesAfterPrepare, 40);
+    assert.equal(decodesAfterPrepare, 36);
+    assert.equal(fetchCount, fetchesAfterPrepare);
+    assert.equal(context.decodeCount, decodesAfterPrepare);
+    assert.equal(context.startedSources.filter((item) => item.type === "start").length, 185);
+    assert.equal(engine.preparedOptions.tempo.tempoBpm, 96);
+    assert.equal(manifest.authoredActions.length, 24);
+    assert.equal(manifest.authoredActions.flatMap((action) => action.notes).length, 76);
+    assert.ok(manifest.id.startsWith("r4d-music-mountain-king-rev2"));
+    assert.ok(fs.existsSync(path.join(runtimeRoot, packagePath, "manifest.json")));
+    engine.stopAll(1.3, "reset");
   } finally {
     if (previousLocation === undefined) delete globalThis.location;
     else Object.defineProperty(globalThis, "location", { configurable: true, value: previousLocation });

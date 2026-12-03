@@ -56,7 +56,71 @@ export function createEasyPerformancePlan(
   return validatePerformancePlan(plan);
 }
 
-export function validatePerformancePlan(plan) {
+export function createAuthoredPerformancePlan(
+  manifest,
+  { leadBeats = 4, missWindowBeats = 1.05 } = {},
+) {
+  assertPositive(leadBeats, "leadBeats");
+  assertPositive(missWindowBeats, "missWindowBeats");
+  if (!Array.isArray(manifest.authoredActions) || manifest.authoredActions.length === 0) {
+    throw new PerformanceEventError("authored performance plan requires actions");
+  }
+
+  const actions = manifest.authoredActions.map((authored, actionIndex) => {
+    if (!Number.isInteger(authored.lane) || authored.lane < 1 || authored.lane > 4) {
+      throw new PerformanceEventError(`${authored.id} authored lane must be in 1..4`);
+    }
+    const lane = authored.lane - 1;
+    const expectedHand = lane < 2 ? "left" : "right";
+    if (authored.hand !== expectedHand) {
+      throw new PerformanceEventError(`${authored.id} authored lane and hand disagree`);
+    }
+    const notes = authored.notes.map((note, noteIndex) =>
+      Object.freeze({
+        sourceId: `${authored.id}-note-${String(noteIndex + 1).padStart(2, "0")}`,
+        noteName: note.note,
+        offsetBeats: note.offsetBeats,
+        durationBeats: note.durationBeats,
+        midi: note.midi,
+        kind: note.articulation === "hold" ? "hold" : "short",
+        articulation: note.articulation,
+        velocity: note.velocity,
+        gain: 1,
+      }),
+    );
+    const kind = authored.type;
+    const durationBeats = kind === "hold" ? notes[0].durationBeats : null;
+    return Object.freeze({
+      id: authored.id,
+      beat: authored.expectedBeat,
+      kind,
+      authoredLane: authored.lane,
+      hand: authored.hand,
+      lane,
+      scoreUnits: authored.scoreUnits,
+      triggerTiming: authored.triggerTiming,
+      missBehavior: authored.missBehavior,
+      durationBeats,
+      musicalDurationBeats: Math.max(...notes.map((note) => note.offsetBeats + note.durationBeats)),
+      notes: Object.freeze(notes),
+      spawnBeat: authored.expectedBeat - leadBeats,
+      deadlineBeat: authored.expectedBeat + missWindowBeats,
+      expectedEndBeat: authored.expectedBeat + (durationBeats ?? 0),
+      authoredIndex: actionIndex,
+    });
+  });
+  const plan = Object.freeze({
+    contractVersion: PERFORMANCE_EVENT_CONTRACT_VERSION,
+    sourcePackageId: manifest.id,
+    patternId: manifest.patternId ?? "authored-rev2",
+    difficulty: "easy",
+    sourceNoteCount: actions.flatMap((action) => action.notes).length,
+    actions: Object.freeze(actions),
+  });
+  return validatePerformancePlan(plan, { allowAuthoredPattern: true });
+}
+
+export function validatePerformancePlan(plan, { allowAuthoredPattern = false } = {}) {
   if (!plan || typeof plan !== "object" || Array.isArray(plan)) {
     throw new PerformanceEventError("performance plan must be an object");
   }
@@ -66,7 +130,7 @@ export function validatePerformancePlan(plan) {
   if (typeof plan.sourcePackageId !== "string" || !plan.sourcePackageId) {
     throw new PerformanceEventError("sourcePackageId is required");
   }
-  if (plan.patternId !== EASY_PATTERN_ID || plan.difficulty !== "easy") {
+  if ((!allowAuthoredPattern && plan.patternId !== EASY_PATTERN_ID) || plan.difficulty !== "easy") {
     throw new PerformanceEventError("rev2 first slice requires the deterministic easy pattern");
   }
   if (!Array.isArray(plan.actions) || plan.actions.length === 0) {
@@ -281,6 +345,12 @@ function validateAction(action) {
     }
     if (action.kind === "hold" ? note.kind !== "hold" : note.kind !== "short") {
       throw new PerformanceEventError(`${action.id} source note kind disagrees with action kind`);
+    }
+    if (note.velocity !== undefined && (!Number.isFinite(note.velocity) || note.velocity <= 0 || note.velocity > 1)) {
+      throw new PerformanceEventError(`${action.id} note velocity is invalid`);
+    }
+    if (note.articulation !== undefined && !["short", "hold"].includes(note.articulation)) {
+      throw new PerformanceEventError(`${action.id} note articulation is invalid`);
     }
     previousOffset = note.offsetBeats;
   }

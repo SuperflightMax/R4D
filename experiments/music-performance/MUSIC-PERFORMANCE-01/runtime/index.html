@@ -28,7 +28,7 @@
         </label>
 
         <div class="settings-grid" aria-label="Настройки исполнения">
-          <label class="setting-field" for="tempo-select">
+          <label class="setting-field" id="fixed-tempo-field" for="tempo-select">
             <span>Музыкальный темп</span>
             <select id="tempo-select" disabled></select>
           </label>
@@ -47,7 +47,13 @@
         </div>
         <label class="tempo-contract" for="manual-tempo-input">
           <span><strong>Ручной BPM</strong><output id="manual-tempo-value">—</output></span>
-          <input id="manual-tempo-input" type="range" min="60" max="140" step="1" disabled />
+          <input id="manual-tempo-input" type="range" min="60" max="140" step="1" list="manual-tempo-marks" disabled />
+          <datalist id="manual-tempo-marks">
+            <option value="72"></option>
+            <option value="96"></option>
+            <option value="120"></option>
+            <option value="132"></option>
+          </datalist>
           <small id="manual-tempo-status">Ждём rev2 music handoff с реальным изменением темпа без смены высоты.</small>
         </label>
         <label class="switch-field" for="spatial-fx-input">

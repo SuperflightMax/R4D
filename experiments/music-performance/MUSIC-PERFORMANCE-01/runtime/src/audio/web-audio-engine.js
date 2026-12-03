@@ -1,4 +1,11 @@
 import { selectPackageOptions, validateMusicPackage } from "../core/music-package.js";
+import { buildAccompanimentSchedule, playbackRateForMidi, selectNearestSample } from "../core/event-timeline.js";
+import {
+  rev2SampleZones,
+  validateRev2HandoffData,
+  validateRev2RuntimeManifest,
+} from "../core/rev2-package.js";
+import { snapManualBpm } from "../core/tempo-control.js";
 
 const MASTER_HEADROOM_GAIN = 0.82;
 const ACCOMPANIMENT_BUS_GAIN = 0.82;
@@ -92,13 +99,23 @@ export class WebAudioMusicEngine {
 
   async preparePackage(catalogEntry, selection) {
     if (!this.#context) throw new Error("activate AudioContext before preparing a package");
-    const preparedKey = `${catalogEntry.id}:${selection.tempoId}:${selection.timbreId}:${selection.releaseId}`;
+    const preparedKey = `${catalogEntry.id}:${selection.tempoId}:${selection.manualBpm ?? "fixed"}:${selection.timbreId}:${selection.releaseId}`;
     if (this.#prepared?.key === preparedKey) return this.#prepared.manifest;
 
     this.stopAll(this.#context.currentTime, "song_change");
     const manifestUrl = this.#sameOriginUrl(catalogEntry.manifest, globalThis.location?.href);
     const manifestBytes = await this.#fetchBytes(manifestUrl, catalogEntry.manifestSha256, "manifest");
-    const manifest = validateMusicPackage(JSON.parse(new TextDecoder().decode(manifestBytes)));
+    const manifestSource = JSON.parse(new TextDecoder().decode(manifestBytes));
+    if (manifestSource.contractVersion === 3) {
+      return this.#prepareRev2Package({
+        catalogEntry,
+        selection,
+        preparedKey,
+        manifestUrl,
+        manifestSource,
+      });
+    }
+    const manifest = validateMusicPackage(manifestSource);
     if (manifest.id !== catalogEntry.id) {
       throw new Error(`catalog id ${catalogEntry.id} does not match manifest id ${manifest.id}`);
     }
@@ -127,6 +144,7 @@ export class WebAudioMusicEngine {
     }
 
     this.#prepared = Object.freeze({
+      mode: "fixed-audio",
       key: preparedKey,
       entry: catalogEntry,
       manifest,
@@ -135,12 +153,93 @@ export class WebAudioMusicEngine {
       sampleBuffers,
       releaseBuffers,
     });
+    applyOutputGains(this.#graph, {
+      master: MASTER_HEADROOM_GAIN,
+      accompaniment: ACCOMPANIMENT_BUS_GAIN,
+      solo: SOLO_DRY_BUS_GAIN,
+      spatialFx: this.#spatialFx,
+      when: this.#context.currentTime,
+    });
     return manifest;
+  }
+
+  async #prepareRev2Package({ catalogEntry, selection, preparedKey, manifestUrl, manifestSource }) {
+    const manifest = validateRev2RuntimeManifest(manifestSource);
+    if (manifest.id !== catalogEntry.id) {
+      throw new Error(`catalog id ${catalogEntry.id} does not match manifest id ${manifest.id}`);
+    }
+    const data = {};
+    for (const [name, reference] of Object.entries(manifest.data)) {
+      const url = this.#sameOriginUrl(reference.url, manifestUrl);
+      const bytes = await this.#fetchBytes(url, reference.sha256, `rev2-${name}`);
+      data[name] = JSON.parse(new TextDecoder().decode(bytes));
+    }
+    const handoff = validateRev2HandoffData(manifest, data);
+    const bpm = snapManualBpm(selection.manualBpm ?? manifest.manualTempo.defaultBpm, manifest.manualTempo);
+    const releaseId = selection.releaseId;
+    const releaseProfile = handoff.instruments.releaseProfiles[releaseId];
+    if (!releaseProfile) throw new Error(`unknown rev2 release profile ${releaseId}`);
+    const timbre = catalogEntry.timbreOptions.find((option) => option.id === selection.timbreId);
+    if (!timbre) throw new Error(`unknown rev2 timbre ${selection.timbreId}`);
+
+    const sampleBuffers = new Map();
+    for (const zone of rev2SampleZones(handoff.instruments)) {
+      const sampleUrl = this.#sameOriginUrl(`./${zone.assetPath}`, manifestUrl);
+      const bytes = await this.#fetchBytes(sampleUrl, zone.sha256, "rev2-sample");
+      sampleBuffers.set(zone.assetPath, await this.#decode(bytes, `sample:${zone.assetPath}`));
+    }
+    const runtimeManifest = Object.freeze({
+      ...manifest,
+      patternId: "mountain-king-authored-rev2",
+      authoredActions: handoff.actions.actions,
+    });
+    const options = Object.freeze({
+      tempo: Object.freeze({
+        id: "manual-event-timeline",
+        label: `Ручной · ${bpm} BPM`,
+        tempoBpm: bpm,
+        mode: "event-timeline",
+      }),
+      timbre: Object.freeze({ id: timbre.id, label: timbre.label }),
+      release: Object.freeze({
+        id: releaseId,
+        label: catalogEntry.releaseOptions.find((option) => option.id === releaseId)?.label ?? releaseId,
+        gainRampSeconds: releaseProfile.gainRampSeconds,
+        releaseSampleGain: 0,
+        samples: Object.freeze([]),
+      }),
+    });
+    this.#prepared = Object.freeze({
+      mode: "event-timeline",
+      key: preparedKey,
+      entry: catalogEntry,
+      manifest: runtimeManifest,
+      options,
+      actions: handoff.actions,
+      accompaniment: handoff.accompaniment,
+      instruments: handoff.instruments,
+      accompanimentSchedule: buildAccompanimentSchedule(handoff.accompaniment, handoff.instruments, bpm),
+      sampleBuffers,
+      releaseBuffers: new Map(),
+    });
+    const gains = handoff.accompaniment.recommendedRuntime;
+    applyOutputGains(this.#graph, {
+      master: gains.masterGain,
+      accompaniment: gains.accompanimentBusGain,
+      solo: gains.soloBusGain,
+      spatialFx: this.#spatialFx,
+      when: this.#context.currentTime,
+    });
+    return runtimeManifest;
   }
 
   startAccompaniment(when) {
     this.#assertPrepared();
     this.#stopAccompaniment(this.#context.currentTime, "restart");
+    if (this.#prepared.mode === "event-timeline") {
+      this.#startTimelineAccompaniment(when);
+      return;
+    }
     const { accompaniment } = this.#prepared.options.tempo;
     const source = this.#context.createBufferSource();
     const gain = this.#context.createGain();
@@ -162,6 +261,7 @@ export class WebAudioMusicEngine {
 
   noteOn(event, pointerId, when = this.#context.currentTime) {
     this.#assertPrepared();
+    if (this.#prepared.mode === "event-timeline") return this.#timelineNoteOn(event, pointerId, when);
     const sample = selectSample(this.#prepared.options.timbre.samples, event.midi, event.kind);
     if (!sample) throw new Error(`no prepared sample for MIDI ${event.midi}`);
     const source = this.#context.createBufferSource();
@@ -241,6 +341,79 @@ export class WebAudioMusicEngine {
     this.#diagnostics?.record("voices_all_stopped", { active_voice_ids: activeVoiceIds, reason });
   }
 
+  #startTimelineAccompaniment(when) {
+    const startAt = Math.max(when, this.#context.currentTime);
+    const voices = new Set();
+    for (const event of this.#prepared.accompanimentSchedule) {
+      const source = this.#context.createBufferSource();
+      const gain = this.#context.createGain();
+      const panner = this.#context.createStereoPanner();
+      source.buffer = this.#prepared.sampleBuffers.get(event.assetPath);
+      source.playbackRate.value = event.playbackRate;
+      gain.gain.value = event.gain;
+      panner.pan.value = event.pan;
+      source.connect(gain).connect(panner).connect(this.#graph.accompanimentBus);
+      const attackAt = startAt + event.attackSeconds;
+      const releaseAt = attackAt + event.durationSeconds;
+      const voice = { source, gain, event };
+      voices.add(voice);
+      source.onended = () => voices.delete(voice);
+      source.start(attackAt);
+      scheduleNaturalEnd(source, gain, releaseAt, event.releaseSeconds);
+    }
+    this.#accompaniment = { mode: "event-timeline", voices };
+    this.#diagnostics?.record("resource_ready", {
+      resource_id: `accompaniment:event-timeline:${this.#prepared.options.tempo.tempoBpm}`,
+      kind: "accompaniment-event-timeline",
+      decoded: true,
+      scheduled_events: this.#prepared.accompanimentSchedule.length,
+    });
+  }
+
+  #timelineNoteOn(event, pointerId, when) {
+    const role = event.articulation === "hold" ? "soloHold" : "soloShort";
+    const sample = selectNearestSample(this.#prepared.instruments.roles[role], event.midi);
+    const source = this.#context.createBufferSource();
+    const gain = this.#context.createGain();
+    source.buffer = this.#prepared.sampleBuffers.get(sample.assetPath);
+    source.playbackRate.value = playbackRateForMidi(event.midi, sample.rootMidi);
+    gain.gain.value = event.velocity ?? event.gain ?? 1;
+    source.connect(gain);
+    gain.connect(this.#graph.soloDryBus);
+    gain.connect(this.#graph.wetSend);
+
+    const voiceId = `${event.id}:${pointerId}:${this.#voiceCounter++}`;
+    const startAt = Math.max(when, this.#context.currentTime);
+    const voice = {
+      source,
+      gain,
+      released: false,
+      midi: event.midi,
+      pointerId,
+      noteId: event.id,
+      actionId: event.actionId ?? event.id,
+    };
+    this.#voices.set(voiceId, voice);
+    source.onended = () => this.#voices.delete(voiceId);
+    this.#diagnostics?.record("voice_start_request", {
+      voice_id: voiceId,
+      pointer_id: pointerId,
+      note_id: event.id,
+      action_id: event.actionId ?? event.id,
+      midi: event.midi,
+      articulation: event.articulation,
+      velocity: event.velocity,
+      scheduled_audio_s: startAt,
+      method: "AudioBufferSourceNode.start",
+    });
+    source.start(startAt);
+    if (event.articulation !== "hold") {
+      const releaseAt = startAt + event.durationSeconds;
+      scheduleNaturalEnd(source, gain, releaseAt, this.#prepared.options.release.gainRampSeconds);
+    }
+    return voiceId;
+  }
+
   async #fetchBytes(url, expectedSha256, kind) {
     this.#diagnostics?.record("resource_request_start", { resource_id: url, kind });
     const response = await this.#fetch(url, { cache: "no-store" });
@@ -271,6 +444,13 @@ export class WebAudioMusicEngine {
 
   #stopAccompaniment(when, reason) {
     if (!this.#accompaniment) return;
+    if (this.#accompaniment.mode === "event-timeline") {
+      const stopAt = Math.max(when, this.#context.currentTime);
+      for (const voice of this.#accompaniment.voices) releaseVoice(voice, stopAt, 0.04);
+      this.#accompaniment.voices.clear();
+      this.#accompaniment = null;
+      return;
+    }
     const { source, gain } = this.#accompaniment;
     const stopAt = Math.max(when, this.#context.currentTime);
     gain.gain.cancelScheduledValues(stopAt);
@@ -329,7 +509,14 @@ function createOutputGraph(context, spatialFx) {
   reflectionB.output.connect(wetReturn);
   wetReturn.connect(master);
   master.connect(context.destination);
-  const graph = { master, accompanimentBus, soloDryBus, wetSend, wetReturn };
+  const graph = {
+    master,
+    accompanimentBus,
+    soloDryBus,
+    wetSend,
+    wetReturn,
+    baseSoloGain: SOLO_DRY_BUS_GAIN,
+  };
   setSpatialMix(graph, spatialFx, context.currentTime);
   return graph;
 }
@@ -350,8 +537,15 @@ function createReflection(context, { delaySeconds, cutoffHz, q, pan, gain }) {
 }
 
 function setSpatialMix(graph, enabled, when) {
-  setLinearGain(graph.soloDryBus.gain, enabled ? SOLO_DRY_BUS_GAIN * 0.9 : SOLO_DRY_BUS_GAIN, when);
+  setLinearGain(graph.soloDryBus.gain, enabled ? graph.baseSoloGain * 0.9 : graph.baseSoloGain, when);
   setLinearGain(graph.wetReturn.gain, enabled ? 0.92 : 0, when);
+}
+
+function applyOutputGains(graph, { master, accompaniment, solo, spatialFx, when }) {
+  graph.baseSoloGain = solo;
+  setLinearGain(graph.master.gain, master, when);
+  setLinearGain(graph.accompanimentBus.gain, accompaniment, when);
+  setSpatialMix(graph, spatialFx, when);
 }
 
 function setLinearGain(parameter, value, when) {
@@ -389,6 +583,16 @@ function releaseVoice(voice, when, releaseSeconds) {
     voice.source.stop(when + releaseSeconds + 0.02);
   } catch {
     // The source can finish naturally before a release reaches it.
+  }
+}
+
+function scheduleNaturalEnd(source, gain, when, releaseSeconds) {
+  gain.gain.setValueAtTime(Math.max(gain.gain.value, 0.0001), when);
+  gain.gain.exponentialRampToValueAtTime(0.0001, when + releaseSeconds);
+  try {
+    source.stop(when + releaseSeconds + 0.02);
+  } catch {
+    // Short samples can end before the declared musical duration.
   }
 }
 

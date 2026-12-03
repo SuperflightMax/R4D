@@ -3,6 +3,7 @@ import fs from "node:fs";
 import test from "node:test";
 
 import {
+  createAuthoredPerformancePlan,
   createEasyPerformancePlan,
   selectNearestVisibleAction,
   validatePerformancePlan,
@@ -64,12 +65,13 @@ test("nearest desktop action uses distance, then earlier beat, then stable id", 
   assert.equal(selectNearestVisibleAction(snapshot, 0), null);
 });
 
-test("all three v001 pieces produce a bounded rev2 easy action plan", () => {
+test("remaining v001 pieces produce a bounded deterministic easy action plan", () => {
   const root = new URL("../", import.meta.url);
   const catalog = JSON.parse(fs.readFileSync(new URL("package-catalog.json", root)));
 
   for (const entry of catalog.packages) {
     const manifest = JSON.parse(fs.readFileSync(new URL(entry.manifest.replace("./", ""), root)));
+    if (manifest.contractVersion !== 2) continue;
     const plan = createEasyPerformancePlan(manifest, rev2EasyAuthoringFor(entry.id));
     const simultaneous = Map.groupBy(plan.actions, (action) => action.beat);
 
@@ -80,4 +82,31 @@ test("all three v001 pieces produce a bounded rev2 easy action plan", () => {
       entry.id,
     );
   }
+});
+
+test("authored Mountain King maps lanes once and preserves all 24 actions and 76 notes", () => {
+  const root = new URL("../", import.meta.url);
+  const manifest = JSON.parse(
+    fs.readFileSync(
+      new URL("assets/audio/r4d-music-mountain-king-rev2-slice-01/manifest.json", root),
+    ),
+  );
+  const authoredActions = JSON.parse(
+    fs.readFileSync(
+      new URL("assets/audio/r4d-music-mountain-king-rev2-slice-01/data/motif-events.json", root),
+    ),
+  ).actions;
+  const plan = createAuthoredPerformancePlan({ ...manifest, authoredActions });
+
+  assert.equal(plan.actions.length, 24);
+  assert.equal(plan.sourceNoteCount, 76);
+  assert.deepEqual(plan.actions.map((action) => action.beat), Array.from({ length: 24 }, (_, index) => index * 2));
+  assert.deepEqual(plan.actions.map((action) => action.lane), Array.from({ length: 24 }, (_, index) => [0, 2, 1, 3][index % 4]));
+  assert.deepEqual(
+    plan.actions.filter((action) => action.kind === "hold").map((action) => action.id),
+    ["mk-action-08", "mk-action-16", "mk-action-24"],
+  );
+  assert.equal(plan.actions.filter((action) => action.kind === "motif").length, 21);
+  assert.equal(plan.actions.some((action) => action.authoredLane !== action.lane + 1), false);
+  assert.equal(plan.actions.flatMap((action) => action.notes).every((note) => note.velocity > 0), true);
 });

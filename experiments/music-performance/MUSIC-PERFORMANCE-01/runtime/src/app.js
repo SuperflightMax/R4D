@@ -1,7 +1,11 @@
 import { WebAudioMusicEngine } from "./audio/web-audio-engine.js";
 import { PassiveDiagnostics } from "./core/diagnostics.js";
 import { validatePackageCatalog } from "./core/music-package.js";
-import { createEasyPerformancePlan, selectNearestVisibleAction } from "./core/performance-events.js";
+import {
+  createAuthoredPerformancePlan,
+  createEasyPerformancePlan,
+  selectNearestVisibleAction,
+} from "./core/performance-events.js";
 import { PerformanceSession } from "./core/performance-session.js";
 import { rev2EasyAuthoringFor } from "./core/rev2-authoring.js";
 import { resolveRuntimeSettings, VISUAL_SPEED_OPTIONS } from "./core/settings.js";
@@ -28,6 +32,7 @@ const elements = {
   setupStatus: document.querySelector("#setup-status"),
   packageSelect: document.querySelector("#package-select"),
   tempoSelect: document.querySelector("#tempo-select"),
+  fixedTempoField: document.querySelector("#fixed-tempo-field"),
   manualTempoInput: document.querySelector("#manual-tempo-input"),
   manualTempoValue: document.querySelector("#manual-tempo-value"),
   manualTempoStatus: document.querySelector("#manual-tempo-status"),
@@ -80,6 +85,7 @@ elements.backButton.addEventListener("click", () => showSetup("Выбери пр
 elements.playfield.addEventListener("pointerdown", handleEmptyPointerDown);
 elements.packageSelect.addEventListener("change", renderPackageOptions);
 elements.tempoSelect.addEventListener("change", renderTempoContractPreview);
+elements.manualTempoInput.addEventListener("input", renderManualTempoValue);
 document.addEventListener("keydown", handleKeyDown);
 document.addEventListener("keyup", handleKeyUp);
 document.addEventListener("visibilitychange", handleVisibilityChange);
@@ -160,7 +166,21 @@ function renderPackageOptions() {
 
 function renderTempoContractPreview() {
   const entry = selectedCatalogEntry();
+  if (entry?.manualTempo) {
+    const control = entry.manualTempo;
+    elements.fixedTempoField.hidden = true;
+    elements.manualTempoInput.disabled = false;
+    elements.manualTempoInput.min = String(control.minBpm);
+    elements.manualTempoInput.max = String(control.maxBpm);
+    elements.manualTempoInput.step = String(control.stepBpm);
+    elements.manualTempoInput.value = String(control.defaultBpm);
+    renderManualTempoValue();
+    elements.manualTempoStatus.textContent =
+      "Событийный transport: сопровождение, мотивы и визуальное время используют один BPM без смены высоты.";
+    return;
+  }
   const fixedTempo = entry?.tempoOptions.find((option) => option.id === elements.tempoSelect.value);
+  elements.fixedTempoField.hidden = false;
   elements.manualTempoInput.disabled = true;
   elements.manualTempoInput.value = String(fixedTempo?.tempoBpm ?? 100);
   elements.manualTempoValue.value = fixedTempo ? `${fixedTempo.tempoBpm} BPM · готовый asset` : "—";
@@ -168,11 +188,16 @@ function renderTempoContractPreview() {
     "Свободный BPM заблокирован до rev2 music handoff: текущие MP3 имеют только точные готовые темпы.";
 }
 
+function renderManualTempoValue() {
+  elements.manualTempoValue.value = `${elements.manualTempoInput.value} BPM · event timeline`;
+}
+
 async function prepareAndStart() {
   const entry = selectedCatalogEntry();
   if (!entry) return;
   const selection = {
     tempoId: elements.tempoSelect.value,
+    manualBpm: Number(elements.manualTempoInput.value),
     timbreId: elements.timbreSelect.value,
     releaseId: elements.releaseSelect.value,
   };
@@ -203,19 +228,26 @@ async function prepareAndStart() {
     engine.configure({ spatialFx: runtimeSettings.spatialFx });
     manifest = await engine.preparePackage(entry, selection);
     selectedOptions = engine.preparedOptions;
-    performancePlan = createEasyPerformancePlan(manifest, {
-      ...rev2EasyAuthoringFor(manifest.id),
-      leadBeats: runtimeSettings.visualSpeed.leadBeats,
-      missWindowBeats: MISS_WINDOW_BEATS,
-    });
+    performancePlan = manifest.authoredActions
+      ? createAuthoredPerformancePlan(manifest, {
+          leadBeats: runtimeSettings.visualSpeed.leadBeats,
+          missWindowBeats: MISS_WINDOW_BEATS,
+        })
+      : createEasyPerformancePlan(manifest, {
+          ...rev2EasyAuthoringFor(manifest.id),
+          leadBeats: runtimeSettings.visualSpeed.leadBeats,
+          missWindowBeats: MISS_WINDOW_BEATS,
+        });
     layout = performancePlan.actions;
     const tempoControl = resolveTempoControl(manifest, selectedOptions.tempo);
-    elements.manualTempoValue.value = `${tempoControl.bpm} BPM · готовый asset`;
+    elements.manualTempoValue.value = `${tempoControl.bpm} BPM · ${tempoControl.manualAvailable ? "event timeline" : "готовый asset"}`;
     diagnostics.record("layout_snapshot", {
       snapshot: layout.map((event) => ({
         action_id: event.id,
         kind: event.kind,
         source_note_ids: event.notes.map((note) => note.sourceId),
+        note_count: event.notes.length,
+        authored_lane: event.authoredLane ?? null,
         hand: event.hand,
         column: event.lane,
         expected_transport_s: (event.beat * 60) / selectedOptions.tempo.tempoBpm,
@@ -277,8 +309,8 @@ function buildNoteElements() {
     tile.dataset.kind = event.kind;
     tile.dataset.lane = event.lane;
     tile.dataset.state = "pending";
+    tile.dataset.noteCount = String(event.notes.length);
     tile.style.setProperty("--lane", event.lane);
-    tile.style.height = `${event.kind === "hold" ? Math.min(190, 52 + event.durationBeats * 38) : 52}px`;
     if (event.kind === "hold") {
       const tail = document.createElement("span");
       tail.className = "note-tail";
@@ -486,7 +518,7 @@ function renderFrame() {
 
 function renderSnapshot(snapshot) {
   const playfieldHeight = elements.playfield.clientHeight;
-  const targetY = Math.max(120, playfieldHeight - 152);
+  const targetY = Math.max(120, playfieldHeight * 0.71);
 
   for (const note of snapshot.notes) {
     const tile = noteElements.get(note.id);
@@ -494,7 +526,7 @@ function renderSnapshot(snapshot) {
     tile.dataset.state = note.state;
     const travelBeats = note.beat - note.spawnBeat;
     const spawnY = -tile.offsetHeight - 12;
-    const targetTop = targetY - (tile.offsetHeight - 26);
+    const targetTop = targetY - tile.offsetHeight;
     const pixelsPerBeat = (targetTop - spawnY) / travelBeats;
     const y = targetTop + (snapshot.beat - note.beat) * pixelsPerBeat;
     tile.style.setProperty("--note-y", `${y}px`);

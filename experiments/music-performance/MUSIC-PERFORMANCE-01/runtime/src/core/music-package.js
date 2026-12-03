@@ -1,3 +1,5 @@
+import { validateManualTempoCapability } from "./tempo-control.js";
+
 export const MUSIC_PACKAGE_CONTRACT_VERSION = 2;
 export const PACKAGE_CATALOG_VERSION = 2;
 
@@ -34,6 +36,7 @@ export function validatePackageCatalog(value) {
         "timbreOptions",
         "defaultReleaseId",
         "releaseOptions",
+        "manualTempo",
       ],
       path,
     );
@@ -51,6 +54,7 @@ export function validatePackageCatalog(value) {
     assertOptionExists(timbreOptions, entry.defaultTimbreId, `${path}.defaultTimbreId`);
     assertOptionExists(releaseOptions, entry.defaultReleaseId, `${path}.defaultReleaseId`);
 
+    const manualTempo = entry.manualTempo ? validateManualTempoCapability(entry.manualTempo) : null;
     return Object.freeze({
       id: entry.id,
       title: entry.title,
@@ -62,6 +66,7 @@ export function validatePackageCatalog(value) {
       timbreOptions,
       defaultReleaseId: entry.defaultReleaseId,
       releaseOptions,
+      ...(manualTempo ? { manualTempo } : {}),
     });
   });
 

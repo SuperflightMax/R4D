@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 import { createDeterministicLayout } from "../src/core/layout.js";
 import { validateMusicPackage, validatePackageCatalog } from "../src/core/music-package.js";
-import { createEasyPerformancePlan } from "../src/core/performance-events.js";
+import { createAuthoredPerformancePlan, createEasyPerformancePlan } from "../src/core/performance-events.js";
 import { rev2EasyAuthoringFor } from "../src/core/rev2-authoring.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -13,11 +13,13 @@ const report = [];
 
 for (const entry of catalog.packages) {
   const manifestPath = path.resolve(root, entry.manifest.replace(/^\.\//, ""));
-  const manifest = validateMusicPackage(readJson(manifestPath));
-  const v1 = createDeterministicLayout(manifest.events);
-  const rev2 = createEasyPerformancePlan(manifest, rev2EasyAuthoringFor(manifest.id)).actions;
+  const source = readJson(manifestPath);
+  const { manifest, v1, rev2, tempos } =
+    source.contractVersion === 3
+      ? analyzeAuthoredRev2(source, manifestPath)
+      : analyzeDerivedRev2(validateMusicPackage(source));
 
-  for (const tempo of manifest.tempoOptions) {
+  for (const tempo of tempos) {
     report.push({
       packageId: manifest.id,
       tempoBpm: tempo.tempoBpm,
@@ -33,6 +35,30 @@ for (const entry of catalog.packages) {
 }
 
 console.log(JSON.stringify(report, null, 2));
+
+function analyzeAuthoredRev2(manifest, manifestPath) {
+  const actionsReference = manifest.data.actions.url.replace(/^\.\//, "");
+  const actions = readJson(path.resolve(path.dirname(manifestPath), actionsReference)).actions;
+  const authored = createAuthoredPerformancePlan({ ...manifest, authoredActions: actions }).actions;
+  const v1Manifest = validateMusicPackage(
+    readJson(path.resolve(root, "assets/audio/r4d-music-mountain-king-rev1/manifest.json")),
+  );
+  return {
+    manifest,
+    v1: createDeterministicLayout(v1Manifest.events),
+    rev2: authored,
+    tempos: [72, 96, 120].map((tempoBpm) => ({ tempoBpm })),
+  };
+}
+
+function analyzeDerivedRev2(manifest) {
+  return {
+    manifest,
+    v1: createDeterministicLayout(manifest.events),
+    rev2: createEasyPerformancePlan(manifest, rev2EasyAuthoringFor(manifest.id)).actions,
+    tempos: manifest.tempoOptions,
+  };
+}
 
 function measure(actions, durationBeats, bpm) {
   const secondsPerBeat = 60 / bpm;
