@@ -1,0 +1,90 @@
+{
+  "schema": "music-performance.rev2.qa-baseline-summary.v1",
+  "date": "2026-12-03",
+  "rev2_canon_commit": "7e7b9d3b8938c6b55084053cefe2e44fe543ade8",
+  "candidate_status": "NOT_TESTED_NO_REV2_CANDIDATE",
+  "v001_source": {
+    "candidate_commit": "1c56e05157f1c743a2282fe5a3afe6effc6542ae",
+    "windows_checkout_runtime_tree_sha256": "53ad5dd8937c844d780b69ec04888e39fd31dbafd3eb4721c67e7c6ceda08803",
+    "git_archive_runtime_tree_sha256": "79f799b942db932f5afa552860096b41fb386f30a00cd4b870a30913754ca042",
+    "runtime_file_count": 170,
+    "baseline_sha256": "32eb8d5e89e67447a707c314f46b0bcea48cf4bb697a97bdef96f402c8cf01aa"
+  },
+  "baseline": [
+    {
+      "package_id": "r4d-music-mountain-king-rev1",
+      "tempos": [
+        {"bpm": 104, "actions_per_second": 2.744444, "min_interval_s": 0.288462, "median_interval_s": 0.288462, "densest_1s": 4},
+        {"bpm": 120, "actions_per_second": 3.166667, "min_interval_s": 0.25, "median_interval_s": 0.25, "densest_1s": 5}
+      ],
+      "actions": 76,
+      "holds": 14,
+      "simultaneous_groups": 0,
+      "hand_actions": {"left": 48, "right": 28},
+      "lane_counts": [12, 36, 17, 11]
+    },
+    {
+      "package_id": "r4d-music-rondo-alla-turca-rev1",
+      "tempos": [
+        {"bpm": 120, "actions_per_second": 4.830189, "min_interval_s": 0.125, "median_interval_s": 0.125, "densest_1s": 9},
+        {"bpm": 132, "actions_per_second": 5.313208, "min_interval_s": 0.113636, "median_interval_s": 0.113636, "densest_1s": 9}
+      ],
+      "actions": 128,
+      "holds": 8,
+      "simultaneous_groups": 0,
+      "hand_actions": {"left": 31, "right": 97},
+      "lane_counts": [1, 30, 61, 36]
+    },
+    {
+      "package_id": "r4d-music-wellerman-rev1",
+      "tempos": [
+        {"bpm": 100, "actions_per_second": 1.734694, "min_interval_s": 0.3, "median_interval_s": 0.6, "densest_1s": 4},
+        {"bpm": 112, "actions_per_second": 1.942857, "min_interval_s": 0.267857, "median_interval_s": 0.535714, "densest_1s": 4}
+      ],
+      "actions": 51,
+      "holds": 35,
+      "simultaneous_groups": 0,
+      "hand_actions": {"left": 20, "right": 31},
+      "lane_counts": [8, 12, 24, 7]
+    }
+  ],
+  "comparison": {
+    "overall_direction": "approximately 2x relief versus v001 at explicit BPM",
+    "hard_place_direction": "approximately 3x relief versus v001 densest/fastest same-hand places",
+    "automatic_playability_pass": false,
+    "status": "REFERENCE_ONLY_NOT_A_UNIVERSAL_HUMAN_NORM"
+  },
+  "harness": {
+    "positive_contract_checks": 15,
+    "negative_mutations": 11,
+    "selftest_status": "SELFTEST_PASS",
+    "selftest_sha256": "354549cc522b0a5a704e3cf72914089929eea14ef2a60f9de6fdc1cb4076dc13",
+    "covered": [
+      "tap-relative motif timing and no catch-up",
+      "no auto-solo with external signal evidence",
+      "short musical duration independent of input release",
+      "explicit hold release",
+      "reset cancellation of future motif notes",
+      "deterministic four-lane two-thumb layout",
+      "keyboard 1-4 with key-repeat rejection",
+      "manual BPM timing and pitch at three or more points per song",
+      "no fetch/decode after actionable input",
+      "generated-art provenance and runtime hashes",
+      "exact public v002 identity and resources"
+    ],
+    "tool_sha256": {
+      "v001_baseline.mjs": "41ca14e4155c611babc833766bffe315fca58409ddb264e0ffe388ab3306f5bf",
+      "rev2_contract_check.py": "d51ffcd3b54ce32f8496ce7ea43e9a7ab6c5f288b2f141a78c7f1f9c623d1915",
+      "compare_easy_pattern.py": "e4385875ef01c13732ee7a693f5209237bfc23b96ff614ee344cee077e85fd2b",
+      "selftest.py": "fc02d882210f028204b15e0499e6cbc665afb6b29b1b7663a385886e34bee5a0"
+    }
+  },
+  "limitations": [
+    "no rev2 candidate, runtime package or public v002 was tested",
+    "synthetic selftest validates the checker only",
+    "automated metrics and simulated inputs do not establish human two-thumb playability",
+    "physical phone, wired output, human comfort and real background/foreground remain future evidence",
+    "music quality, generated-art quality and Max enjoyment are not automated verdicts",
+    "concurrent Builder product changes were preserved and not included in QA scope"
+  ]
+}

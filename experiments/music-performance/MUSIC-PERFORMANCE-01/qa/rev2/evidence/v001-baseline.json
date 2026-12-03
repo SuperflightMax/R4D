@@ -1,0 +1,2870 @@
+{
+  "schema": "music-performance.rev2.v001-baseline.v1",
+  "generated_at_utc": "2026-12-03T17:42:39.395Z",
+  "rev2_canon_commit": "7e7b9d3b8938c6b55084053cefe2e44fe543ade8",
+  "source": {
+    "candidate_commit": "1c56e05157f1c743a2282fe5a3afe6effc6542ae",
+    "runtime_tree_sha256": "53ad5dd8937c844d780b69ec04888e39fd31dbafd3eb4721c67e7c6ceda08803",
+    "git_archive_runtime_tree_sha256": "79f799b942db932f5afa552860096b41fb386f30a00cd4b870a30913754ca042",
+    "runtime_file_count": 170,
+    "runtime_total_bytes": 12969131,
+    "byte_source": "git archive of exact v001 commit; independent Windows checkout identity retained separately",
+    "working_head_runtime_diff": "NOT_READ_OR_REQUIRED",
+    "layout_source_sha256": "7bf14fb2eff8f494b710d6ddd5622f52579119757b67d080bef621b66fcd47aa"
+  },
+  "definitions": {
+    "action": "one v001 manifest event after deterministic four-lane layout",
+    "onset_interval": "time between adjacent distinct action onset beats",
+    "repetition": "adjacent actions assigned to the same hand and same lane",
+    "transfer": "adjacent actions assigned to the same hand but its other lane",
+    "simultaneous_group": "two actions at the same onset beat; each action is counted",
+    "hard_window": "descriptive densest inclusive one-second window, not a human limit"
+  },
+  "comparison_guidance": {
+    "status": "REFERENCE_ONLY_NOT_A_UNIVERSAL_HUMAN_NORM",
+    "easy_pattern_goal": "compare candidate action frequency and intervals with v001; approximately 2x relief is a correction direction",
+    "hard_place_goal": "compare candidate densest windows and fastest same-hand gaps with v001; approximately 3x relief is a correction direction",
+    "prohibited_inference": "these ratios and automated taps do not establish human mobile playability"
+  },
+  "packages": [
+    {
+      "id": "r4d-music-mountain-king-rev1",
+      "title": "В пещере горного короля",
+      "manifest_checkout_sha256": "c4a72653f6607a1ecde0dcdfb2d8401bd34d299d6aea5ce4a6b8d9cc62584aa5",
+      "manifest_git_blob_sha256": "798f2c58464bd87b66bdc129d75dcba71ed11844a6dfd1022612a9b4771057e9",
+      "event_count": 76,
+      "duration_beats": 48,
+      "lane_counts": {
+        "0": 12,
+        "1": 36,
+        "2": 17,
+        "3": 11
+      },
+      "layout_sha256": "1a6d1fa6bb582cfd2fb0545eac8a570f385bfd2bb6fc6adc9c7671dea918d528",
+      "tempo_metrics": [
+        {
+          "bpm": 104,
+          "duration_s": 27.692308,
+          "action_count": 76,
+          "onset_group_count": 76,
+          "action_rate_per_s": 2.744444,
+          "onset_interval_s": {
+            "count": 75,
+            "min": 0.288462,
+            "p10": 0.288462,
+            "p25": 0.288462,
+            "median": 0.288462,
+            "p75": 0.288462,
+            "p90": 0.576923,
+            "max": 1.153846
+          },
+          "simultaneous_group_count": 0,
+          "simultaneous_groups": [],
+          "hold_count": 14,
+          "hold_duration_s": {
+            "count": 14,
+            "min": 0.576923,
+            "p10": 0.576923,
+            "p25": 0.576923,
+            "median": 0.576923,
+            "p75": 0.576923,
+            "p90": 1.153846,
+            "max": 1.153846
+          },
+          "holds": [
+            {
+              "event_id": "solo-007",
+              "lane": 1,
+              "hand": "left",
+              "beat": 3,
+              "duration_beats": 1,
+              "duration_s": 0.576923
+            },
+            {
+              "event_id": "solo-010",
+              "lane": 1,
+              "hand": "left",
+              "beat": 5,
+              "duration_beats": 1,
+              "duration_s": 0.576923
+            },
+            {
+              "event_id": "solo-013",
+              "lane": 1,
+              "hand": "left",
+              "beat": 7,
+              "duration_beats": 1,
+              "duration_s": 0.576923
+            },
+            {
+              "event_id": "solo-026",
+              "lane": 2,
+              "hand": "right",
+              "beat": 14,
+              "duration_beats": 2,
+              "duration_s": 1.153846
+            },
+            {
+              "event_id": "solo-033",
+              "lane": 1,
+              "hand": "left",
+              "beat": 19,
+              "duration_beats": 1,
+              "duration_s": 0.576923
+            },
+            {
+              "event_id": "solo-036",
+              "lane": 1,
+              "hand": "left",
+              "beat": 21,
+              "duration_beats": 1,
+              "duration_s": 0.576923
+            },
+            {
+              "event_id": "solo-039",
+              "lane": 1,
+              "hand": "left",
+              "beat": 23,
+              "duration_beats": 1,
+              "duration_s": 0.576923
+            },
+            {
+              "event_id": "solo-052",
+              "lane": 2,
+              "hand": "right",
+              "beat": 30,
+              "duration_beats": 2,
+              "duration_s": 1.153846
+            },
+            {
+              "event_id": "solo-059",
+              "lane": 3,
+              "hand": "right",
+              "beat": 35,
+              "duration_beats": 1,
+              "duration_s": 0.576923
+            },
+            {
+              "event_id": "solo-062",
+              "lane": 3,
+              "hand": "right",
+              "beat": 37,
+              "duration_beats": 1,
+              "duration_s": 0.576923
+            },
+            {
+              "event_id": "solo-065",
+              "lane": 3,
+              "hand": "right",
+              "beat": 39,
+              "duration_beats": 1,
+              "duration_s": 0.576923
+            },
+            {
+              "event_id": "solo-072",
+              "lane": 3,
+              "hand": "right",
+              "beat": 43,
+              "duration_beats": 1,
+              "duration_s": 0.576923
+            },
+            {
+              "event_id": "solo-075",
+              "lane": 3,
+              "hand": "right",
+              "beat": 45,
+              "duration_beats": 1,
+              "duration_s": 0.576923
+            },
+            {
+              "event_id": "solo-076",
+              "lane": 3,
+              "hand": "right",
+              "beat": 46,
+              "duration_beats": 2,
+              "duration_s": 1.153846
+            }
+          ],
+          "hands": {
+            "left": {
+              "action_count": 48,
+              "gap_s": {
+                "count": 47,
+                "min": 0.288462,
+                "p10": 0.288462,
+                "p25": 0.288462,
+                "median": 0.288462,
+                "p75": 0.288462,
+                "p90": 0.692308,
+                "max": 4.615385
+              },
+              "same_lane_repetition_count": 32,
+              "adjacent_lane_transfer_count": 15,
+              "fastest_repetitions": [
+                {
+                  "from": "solo-001",
+                  "to": "solo-002",
+                  "from_lane": 0,
+                  "to_lane": 0,
+                  "gap_s": 0.288462
+                },
+                {
+                  "from": "solo-003",
+                  "to": "solo-004",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.288462
+                },
+                {
+                  "from": "solo-004",
+                  "to": "solo-005",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.288462
+                },
+                {
+                  "from": "solo-005",
+                  "to": "solo-006",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.288462
+                },
+                {
+                  "from": "solo-006",
+                  "to": "solo-007",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.288462
+                }
+              ],
+              "fastest_transfers": [
+                {
+                  "from": "solo-002",
+                  "to": "solo-003",
+                  "from_lane": 0,
+                  "to_lane": 1,
+                  "gap_s": 0.288462
+                },
+                {
+                  "from": "solo-008",
+                  "to": "solo-009",
+                  "from_lane": 1,
+                  "to_lane": 0,
+                  "gap_s": 0.288462
+                },
+                {
+                  "from": "solo-009",
+                  "to": "solo-010",
+                  "from_lane": 0,
+                  "to_lane": 1,
+                  "gap_s": 0.288462
+                },
+                {
+                  "from": "solo-011",
+                  "to": "solo-012",
+                  "from_lane": 1,
+                  "to_lane": 0,
+                  "gap_s": 0.288462
+                },
+                {
+                  "from": "solo-012",
+                  "to": "solo-013",
+                  "from_lane": 0,
+                  "to_lane": 1,
+                  "gap_s": 0.288462
+                }
+              ],
+              "densest_1s": {
+                "count": 4,
+                "start_s": 0,
+                "end_s": 0.865385,
+                "event_ids": [
+                  "solo-001",
+                  "solo-002",
+                  "solo-003",
+                  "solo-004"
+                ]
+              }
+            },
+            "right": {
+              "action_count": 28,
+              "gap_s": {
+                "count": 27,
+                "min": 0.288462,
+                "p10": 0.288462,
+                "p25": 0.288462,
+                "median": 0.288462,
+                "p75": 0.576923,
+                "p90": 1.153846,
+                "max": 7.788462
+              },
+              "same_lane_repetition_count": 14,
+              "adjacent_lane_transfer_count": 13,
+              "fastest_repetitions": [
+                {
+                  "from": "solo-021",
+                  "to": "solo-022",
+                  "from_lane": 2,
+                  "to_lane": 2,
+                  "gap_s": 0.288462
+                },
+                {
+                  "from": "solo-047",
+                  "to": "solo-048",
+                  "from_lane": 2,
+                  "to_lane": 2,
+                  "gap_s": 0.288462
+                },
+                {
+                  "from": "solo-054",
+                  "to": "solo-055",
+                  "from_lane": 2,
+                  "to_lane": 2,
+                  "gap_s": 0.288462
+                },
+                {
+                  "from": "solo-055",
+                  "to": "solo-056",
+                  "from_lane": 2,
+                  "to_lane": 2,
+                  "gap_s": 0.288462
+                },
+                {
+                  "from": "solo-067",
+                  "to": "solo-068",
+                  "from_lane": 2,
+                  "to_lane": 2,
+                  "gap_s": 0.288462
+                }
+              ],
+              "fastest_transfers": [
+                {
+                  "from": "solo-056",
+                  "to": "solo-057",
+                  "from_lane": 2,
+                  "to_lane": 3,
+                  "gap_s": 0.288462
+                },
+                {
+                  "from": "solo-057",
+                  "to": "solo-058",
+                  "from_lane": 3,
+                  "to_lane": 2,
+                  "gap_s": 0.288462
+                },
+                {
+                  "from": "solo-058",
+                  "to": "solo-059",
+                  "from_lane": 2,
+                  "to_lane": 3,
+                  "gap_s": 0.288462
+                },
+                {
+                  "from": "solo-060",
+                  "to": "solo-061",
+                  "from_lane": 3,
+                  "to_lane": 2,
+                  "gap_s": 0.288462
+                },
+                {
+                  "from": "solo-061",
+                  "to": "solo-062",
+                  "from_lane": 2,
+                  "to_lane": 3,
+                  "gap_s": 0.288462
+                }
+              ],
+              "densest_1s": {
+                "count": 4,
+                "start_s": 18.75,
+                "end_s": 19.615385,
+                "event_ids": [
+                  "solo-054",
+                  "solo-055",
+                  "solo-056",
+                  "solo-057"
+                ]
+              }
+            }
+          },
+          "densest_1s_all_actions": {
+            "count": 4,
+            "start_s": 0,
+            "end_s": 0.865385,
+            "event_ids": [
+              "solo-001",
+              "solo-002",
+              "solo-003",
+              "solo-004"
+            ]
+          },
+          "hard_windows_1s": [
+            {
+              "start_beat": 0,
+              "start_s": 0,
+              "action_count": 4,
+              "onset_count": 4,
+              "event_ids": [
+                "solo-001",
+                "solo-002",
+                "solo-003",
+                "solo-004"
+              ]
+            },
+            {
+              "start_beat": 0.5,
+              "start_s": 0.288462,
+              "action_count": 4,
+              "onset_count": 4,
+              "event_ids": [
+                "solo-002",
+                "solo-003",
+                "solo-004",
+                "solo-005"
+              ]
+            },
+            {
+              "start_beat": 1,
+              "start_s": 0.576923,
+              "action_count": 4,
+              "onset_count": 4,
+              "event_ids": [
+                "solo-003",
+                "solo-004",
+                "solo-005",
+                "solo-006"
+              ]
+            },
+            {
+              "start_beat": 1.5,
+              "start_s": 0.865385,
+              "action_count": 4,
+              "onset_count": 4,
+              "event_ids": [
+                "solo-004",
+                "solo-005",
+                "solo-006",
+                "solo-007"
+              ]
+            },
+            {
+              "start_beat": 8,
+              "start_s": 4.615385,
+              "action_count": 4,
+              "onset_count": 4,
+              "event_ids": [
+                "solo-014",
+                "solo-015",
+                "solo-016",
+                "solo-017"
+              ]
+            }
+          ]
+        },
+        {
+          "bpm": 120,
+          "duration_s": 24,
+          "action_count": 76,
+          "onset_group_count": 76,
+          "action_rate_per_s": 3.166667,
+          "onset_interval_s": {
+            "count": 75,
+            "min": 0.25,
+            "p10": 0.25,
+            "p25": 0.25,
+            "median": 0.25,
+            "p75": 0.25,
+            "p90": 0.5,
+            "max": 1
+          },
+          "simultaneous_group_count": 0,
+          "simultaneous_groups": [],
+          "hold_count": 14,
+          "hold_duration_s": {
+            "count": 14,
+            "min": 0.5,
+            "p10": 0.5,
+            "p25": 0.5,
+            "median": 0.5,
+            "p75": 0.5,
+            "p90": 1,
+            "max": 1
+          },
+          "holds": [
+            {
+              "event_id": "solo-007",
+              "lane": 1,
+              "hand": "left",
+              "beat": 3,
+              "duration_beats": 1,
+              "duration_s": 0.5
+            },
+            {
+              "event_id": "solo-010",
+              "lane": 1,
+              "hand": "left",
+              "beat": 5,
+              "duration_beats": 1,
+              "duration_s": 0.5
+            },
+            {
+              "event_id": "solo-013",
+              "lane": 1,
+              "hand": "left",
+              "beat": 7,
+              "duration_beats": 1,
+              "duration_s": 0.5
+            },
+            {
+              "event_id": "solo-026",
+              "lane": 2,
+              "hand": "right",
+              "beat": 14,
+              "duration_beats": 2,
+              "duration_s": 1
+            },
+            {
+              "event_id": "solo-033",
+              "lane": 1,
+              "hand": "left",
+              "beat": 19,
+              "duration_beats": 1,
+              "duration_s": 0.5
+            },
+            {
+              "event_id": "solo-036",
+              "lane": 1,
+              "hand": "left",
+              "beat": 21,
+              "duration_beats": 1,
+              "duration_s": 0.5
+            },
+            {
+              "event_id": "solo-039",
+              "lane": 1,
+              "hand": "left",
+              "beat": 23,
+              "duration_beats": 1,
+              "duration_s": 0.5
+            },
+            {
+              "event_id": "solo-052",
+              "lane": 2,
+              "hand": "right",
+              "beat": 30,
+              "duration_beats": 2,
+              "duration_s": 1
+            },
+            {
+              "event_id": "solo-059",
+              "lane": 3,
+              "hand": "right",
+              "beat": 35,
+              "duration_beats": 1,
+              "duration_s": 0.5
+            },
+            {
+              "event_id": "solo-062",
+              "lane": 3,
+              "hand": "right",
+              "beat": 37,
+              "duration_beats": 1,
+              "duration_s": 0.5
+            },
+            {
+              "event_id": "solo-065",
+              "lane": 3,
+              "hand": "right",
+              "beat": 39,
+              "duration_beats": 1,
+              "duration_s": 0.5
+            },
+            {
+              "event_id": "solo-072",
+              "lane": 3,
+              "hand": "right",
+              "beat": 43,
+              "duration_beats": 1,
+              "duration_s": 0.5
+            },
+            {
+              "event_id": "solo-075",
+              "lane": 3,
+              "hand": "right",
+              "beat": 45,
+              "duration_beats": 1,
+              "duration_s": 0.5
+            },
+            {
+              "event_id": "solo-076",
+              "lane": 3,
+              "hand": "right",
+              "beat": 46,
+              "duration_beats": 2,
+              "duration_s": 1
+            }
+          ],
+          "hands": {
+            "left": {
+              "action_count": 48,
+              "gap_s": {
+                "count": 47,
+                "min": 0.25,
+                "p10": 0.25,
+                "p25": 0.25,
+                "median": 0.25,
+                "p75": 0.25,
+                "p90": 0.6,
+                "max": 4
+              },
+              "same_lane_repetition_count": 32,
+              "adjacent_lane_transfer_count": 15,
+              "fastest_repetitions": [
+                {
+                  "from": "solo-001",
+                  "to": "solo-002",
+                  "from_lane": 0,
+                  "to_lane": 0,
+                  "gap_s": 0.25
+                },
+                {
+                  "from": "solo-003",
+                  "to": "solo-004",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.25
+                },
+                {
+                  "from": "solo-004",
+                  "to": "solo-005",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.25
+                },
+                {
+                  "from": "solo-005",
+                  "to": "solo-006",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.25
+                },
+                {
+                  "from": "solo-006",
+                  "to": "solo-007",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.25
+                }
+              ],
+              "fastest_transfers": [
+                {
+                  "from": "solo-002",
+                  "to": "solo-003",
+                  "from_lane": 0,
+                  "to_lane": 1,
+                  "gap_s": 0.25
+                },
+                {
+                  "from": "solo-008",
+                  "to": "solo-009",
+                  "from_lane": 1,
+                  "to_lane": 0,
+                  "gap_s": 0.25
+                },
+                {
+                  "from": "solo-009",
+                  "to": "solo-010",
+                  "from_lane": 0,
+                  "to_lane": 1,
+                  "gap_s": 0.25
+                },
+                {
+                  "from": "solo-011",
+                  "to": "solo-012",
+                  "from_lane": 1,
+                  "to_lane": 0,
+                  "gap_s": 0.25
+                },
+                {
+                  "from": "solo-012",
+                  "to": "solo-013",
+                  "from_lane": 0,
+                  "to_lane": 1,
+                  "gap_s": 0.25
+                }
+              ],
+              "densest_1s": {
+                "count": 5,
+                "start_s": 0,
+                "end_s": 1,
+                "event_ids": [
+                  "solo-001",
+                  "solo-002",
+                  "solo-003",
+                  "solo-004",
+                  "solo-005"
+                ]
+              }
+            },
+            "right": {
+              "action_count": 28,
+              "gap_s": {
+                "count": 27,
+                "min": 0.25,
+                "p10": 0.25,
+                "p25": 0.25,
+                "median": 0.25,
+                "p75": 0.5,
+                "p90": 1,
+                "max": 6.75
+              },
+              "same_lane_repetition_count": 14,
+              "adjacent_lane_transfer_count": 13,
+              "fastest_repetitions": [
+                {
+                  "from": "solo-021",
+                  "to": "solo-022",
+                  "from_lane": 2,
+                  "to_lane": 2,
+                  "gap_s": 0.25
+                },
+                {
+                  "from": "solo-047",
+                  "to": "solo-048",
+                  "from_lane": 2,
+                  "to_lane": 2,
+                  "gap_s": 0.25
+                },
+                {
+                  "from": "solo-054",
+                  "to": "solo-055",
+                  "from_lane": 2,
+                  "to_lane": 2,
+                  "gap_s": 0.25
+                },
+                {
+                  "from": "solo-055",
+                  "to": "solo-056",
+                  "from_lane": 2,
+                  "to_lane": 2,
+                  "gap_s": 0.25
+                },
+                {
+                  "from": "solo-067",
+                  "to": "solo-068",
+                  "from_lane": 2,
+                  "to_lane": 2,
+                  "gap_s": 0.25
+                }
+              ],
+              "fastest_transfers": [
+                {
+                  "from": "solo-056",
+                  "to": "solo-057",
+                  "from_lane": 2,
+                  "to_lane": 3,
+                  "gap_s": 0.25
+                },
+                {
+                  "from": "solo-057",
+                  "to": "solo-058",
+                  "from_lane": 3,
+                  "to_lane": 2,
+                  "gap_s": 0.25
+                },
+                {
+                  "from": "solo-058",
+                  "to": "solo-059",
+                  "from_lane": 2,
+                  "to_lane": 3,
+                  "gap_s": 0.25
+                },
+                {
+                  "from": "solo-060",
+                  "to": "solo-061",
+                  "from_lane": 3,
+                  "to_lane": 2,
+                  "gap_s": 0.25
+                },
+                {
+                  "from": "solo-061",
+                  "to": "solo-062",
+                  "from_lane": 2,
+                  "to_lane": 3,
+                  "gap_s": 0.25
+                }
+              ],
+              "densest_1s": {
+                "count": 5,
+                "start_s": 16.25,
+                "end_s": 17.25,
+                "event_ids": [
+                  "solo-054",
+                  "solo-055",
+                  "solo-056",
+                  "solo-057",
+                  "solo-058"
+                ]
+              }
+            }
+          },
+          "densest_1s_all_actions": {
+            "count": 5,
+            "start_s": 0,
+            "end_s": 1,
+            "event_ids": [
+              "solo-001",
+              "solo-002",
+              "solo-003",
+              "solo-004",
+              "solo-005"
+            ]
+          },
+          "hard_windows_1s": [
+            {
+              "start_beat": 0,
+              "start_s": 0,
+              "action_count": 5,
+              "onset_count": 5,
+              "event_ids": [
+                "solo-001",
+                "solo-002",
+                "solo-003",
+                "solo-004",
+                "solo-005"
+              ]
+            },
+            {
+              "start_beat": 0.5,
+              "start_s": 0.25,
+              "action_count": 5,
+              "onset_count": 5,
+              "event_ids": [
+                "solo-002",
+                "solo-003",
+                "solo-004",
+                "solo-005",
+                "solo-006"
+              ]
+            },
+            {
+              "start_beat": 1,
+              "start_s": 0.5,
+              "action_count": 5,
+              "onset_count": 5,
+              "event_ids": [
+                "solo-003",
+                "solo-004",
+                "solo-005",
+                "solo-006",
+                "solo-007"
+              ]
+            },
+            {
+              "start_beat": 8,
+              "start_s": 4,
+              "action_count": 5,
+              "onset_count": 5,
+              "event_ids": [
+                "solo-014",
+                "solo-015",
+                "solo-016",
+                "solo-017",
+                "solo-018"
+              ]
+            },
+            {
+              "start_beat": 8.5,
+              "start_s": 4.25,
+              "action_count": 5,
+              "onset_count": 5,
+              "event_ids": [
+                "solo-015",
+                "solo-016",
+                "solo-017",
+                "solo-018",
+                "solo-019"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4d-music-rondo-alla-turca-rev1",
+      "title": "Rondo alla turca",
+      "manifest_checkout_sha256": "483ed22c6b29bd1a361d888a4e3f7a863cd5b4ea2fd837f146a3745e242f2fb1",
+      "manifest_git_blob_sha256": "e7fe0803756c50a4f61bc4d89b160e5ca4bcd2c5b07f79c4b83b6ea0107927ab",
+      "event_count": 128,
+      "duration_beats": 53,
+      "lane_counts": {
+        "0": 1,
+        "1": 30,
+        "2": 61,
+        "3": 36
+      },
+      "layout_sha256": "4903b2a55603111990dc91df4c710a9b916235f7af8a013a83129a55eb436411",
+      "tempo_metrics": [
+        {
+          "bpm": 120,
+          "duration_s": 26.5,
+          "action_count": 128,
+          "onset_group_count": 128,
+          "action_rate_per_s": 4.830189,
+          "onset_interval_s": {
+            "count": 127,
+            "min": 0.125,
+            "p10": 0.125,
+            "p25": 0.125,
+            "median": 0.125,
+            "p75": 0.25,
+            "p90": 0.3125,
+            "max": 0.5
+          },
+          "simultaneous_group_count": 0,
+          "simultaneous_groups": [],
+          "hold_count": 8,
+          "hold_duration_s": {
+            "count": 8,
+            "min": 0.498959,
+            "p10": 0.498959,
+            "p25": 0.498959,
+            "median": 0.498959,
+            "p75": 0.498959,
+            "p90": 0.498959,
+            "max": 0.498959
+          },
+          "holds": [
+            {
+              "event_id": "solo-023",
+              "lane": 3,
+              "hand": "right",
+              "beat": 7,
+              "duration_beats": 0.997917,
+              "duration_s": 0.498959
+            },
+            {
+              "event_id": "solo-038",
+              "lane": 2,
+              "hand": "right",
+              "beat": 15,
+              "duration_beats": 0.997917,
+              "duration_s": 0.498959
+            },
+            {
+              "event_id": "solo-061",
+              "lane": 3,
+              "hand": "right",
+              "beat": 23,
+              "duration_beats": 0.997917,
+              "duration_s": 0.498959
+            },
+            {
+              "event_id": "solo-076",
+              "lane": 2,
+              "hand": "right",
+              "beat": 31,
+              "duration_beats": 0.997917,
+              "duration_s": 0.498959
+            },
+            {
+              "event_id": "solo-085",
+              "lane": 2,
+              "hand": "right",
+              "beat": 35,
+              "duration_beats": 0.997917,
+              "duration_s": 0.498959
+            },
+            {
+              "event_id": "solo-095",
+              "lane": 2,
+              "hand": "right",
+              "beat": 39,
+              "duration_beats": 0.997917,
+              "duration_s": 0.498959
+            },
+            {
+              "event_id": "solo-104",
+              "lane": 1,
+              "hand": "left",
+              "beat": 43,
+              "duration_beats": 0.997917,
+              "duration_s": 0.498959
+            },
+            {
+              "event_id": "solo-114",
+              "lane": 1,
+              "hand": "left",
+              "beat": 47,
+              "duration_beats": 0.997917,
+              "duration_s": 0.498959
+            }
+          ],
+          "hands": {
+            "left": {
+              "action_count": 31,
+              "gap_s": {
+                "count": 30,
+                "min": 0.125,
+                "p10": 0.125,
+                "p25": 0.125,
+                "median": 0.125,
+                "p75": 0.59375,
+                "p90": 1.4625,
+                "max": 8.375
+              },
+              "same_lane_repetition_count": 28,
+              "adjacent_lane_transfer_count": 2,
+              "fastest_repetitions": [
+                {
+                  "from": "solo-001",
+                  "to": "solo-002",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.125
+                },
+                {
+                  "from": "solo-002",
+                  "to": "solo-003",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.125
+                },
+                {
+                  "from": "solo-003",
+                  "to": "solo-004",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.125
+                },
+                {
+                  "from": "solo-004",
+                  "to": "solo-005",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.125
+                },
+                {
+                  "from": "solo-007",
+                  "to": "solo-008",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.125
+                }
+              ],
+              "fastest_transfers": [
+                {
+                  "from": "solo-086",
+                  "to": "solo-096",
+                  "from_lane": 0,
+                  "to_lane": 1,
+                  "gap_s": 2.25
+                },
+                {
+                  "from": "solo-047",
+                  "to": "solo-086",
+                  "from_lane": 1,
+                  "to_lane": 0,
+                  "gap_s": 8.375
+                }
+              ],
+              "densest_1s": {
+                "count": 6,
+                "start_s": 23.375,
+                "end_s": 24.375,
+                "event_ids": [
+                  "solo-113",
+                  "solo-114",
+                  "solo-115",
+                  "solo-116",
+                  "solo-117",
+                  "solo-118"
+                ]
+              }
+            },
+            "right": {
+              "action_count": 97,
+              "gap_s": {
+                "count": 96,
+                "min": 0.125,
+                "p10": 0.125,
+                "p25": 0.125,
+                "median": 0.25,
+                "p75": 0.25,
+                "p90": 0.5,
+                "max": 1.75
+              },
+              "same_lane_repetition_count": 72,
+              "adjacent_lane_transfer_count": 24,
+              "fastest_repetitions": [
+                {
+                  "from": "solo-011",
+                  "to": "solo-012",
+                  "from_lane": 2,
+                  "to_lane": 2,
+                  "gap_s": 0.125
+                },
+                {
+                  "from": "solo-012",
+                  "to": "solo-013",
+                  "from_lane": 2,
+                  "to_lane": 2,
+                  "gap_s": 0.125
+                },
+                {
+                  "from": "solo-013",
+                  "to": "solo-014",
+                  "from_lane": 2,
+                  "to_lane": 2,
+                  "gap_s": 0.125
+                },
+                {
+                  "from": "solo-015",
+                  "to": "solo-016",
+                  "from_lane": 3,
+                  "to_lane": 3,
+                  "gap_s": 0.125
+                },
+                {
+                  "from": "solo-018",
+                  "to": "solo-019",
+                  "from_lane": 3,
+                  "to_lane": 3,
+                  "gap_s": 0.125
+                }
+              ],
+              "fastest_transfers": [
+                {
+                  "from": "solo-014",
+                  "to": "solo-015",
+                  "from_lane": 2,
+                  "to_lane": 3,
+                  "gap_s": 0.125
+                },
+                {
+                  "from": "solo-016",
+                  "to": "solo-017",
+                  "from_lane": 3,
+                  "to_lane": 2,
+                  "gap_s": 0.125
+                },
+                {
+                  "from": "solo-017",
+                  "to": "solo-018",
+                  "from_lane": 2,
+                  "to_lane": 3,
+                  "gap_s": 0.125
+                },
+                {
+                  "from": "solo-020",
+                  "to": "solo-021",
+                  "from_lane": 3,
+                  "to_lane": 2,
+                  "gap_s": 0.125
+                },
+                {
+                  "from": "solo-021",
+                  "to": "solo-022",
+                  "from_lane": 2,
+                  "to_lane": 3,
+                  "gap_s": 0.125
+                }
+              ],
+              "densest_1s": {
+                "count": 9,
+                "start_s": 2,
+                "end_s": 3,
+                "event_ids": [
+                  "solo-011",
+                  "solo-012",
+                  "solo-013",
+                  "solo-014",
+                  "solo-015",
+                  "solo-016",
+                  "solo-017",
+                  "solo-018",
+                  "solo-019"
+                ]
+              }
+            }
+          },
+          "densest_1s_all_actions": {
+            "count": 9,
+            "start_s": 2,
+            "end_s": 3,
+            "event_ids": [
+              "solo-011",
+              "solo-012",
+              "solo-013",
+              "solo-014",
+              "solo-015",
+              "solo-016",
+              "solo-017",
+              "solo-018",
+              "solo-019"
+            ]
+          },
+          "hard_windows_1s": [
+            {
+              "start_beat": 4,
+              "start_s": 2,
+              "action_count": 9,
+              "onset_count": 9,
+              "event_ids": [
+                "solo-011",
+                "solo-012",
+                "solo-013",
+                "solo-014",
+                "solo-015",
+                "solo-016",
+                "solo-017",
+                "solo-018",
+                "solo-019"
+              ]
+            },
+            {
+              "start_beat": 4.25,
+              "start_s": 2.125,
+              "action_count": 9,
+              "onset_count": 9,
+              "event_ids": [
+                "solo-012",
+                "solo-013",
+                "solo-014",
+                "solo-015",
+                "solo-016",
+                "solo-017",
+                "solo-018",
+                "solo-019",
+                "solo-020"
+              ]
+            },
+            {
+              "start_beat": 4.5,
+              "start_s": 2.25,
+              "action_count": 9,
+              "onset_count": 9,
+              "event_ids": [
+                "solo-013",
+                "solo-014",
+                "solo-015",
+                "solo-016",
+                "solo-017",
+                "solo-018",
+                "solo-019",
+                "solo-020",
+                "solo-021"
+              ]
+            },
+            {
+              "start_beat": 4.75,
+              "start_s": 2.375,
+              "action_count": 9,
+              "onset_count": 9,
+              "event_ids": [
+                "solo-014",
+                "solo-015",
+                "solo-016",
+                "solo-017",
+                "solo-018",
+                "solo-019",
+                "solo-020",
+                "solo-021",
+                "solo-022"
+              ]
+            },
+            {
+              "start_beat": 5,
+              "start_s": 2.5,
+              "action_count": 9,
+              "onset_count": 9,
+              "event_ids": [
+                "solo-015",
+                "solo-016",
+                "solo-017",
+                "solo-018",
+                "solo-019",
+                "solo-020",
+                "solo-021",
+                "solo-022",
+                "solo-023"
+              ]
+            }
+          ]
+        },
+        {
+          "bpm": 132,
+          "duration_s": 24.090909,
+          "action_count": 128,
+          "onset_group_count": 128,
+          "action_rate_per_s": 5.313208,
+          "onset_interval_s": {
+            "count": 127,
+            "min": 0.113636,
+            "p10": 0.113636,
+            "p25": 0.113636,
+            "median": 0.113636,
+            "p75": 0.227273,
+            "p90": 0.284091,
+            "max": 0.454545
+          },
+          "simultaneous_group_count": 0,
+          "simultaneous_groups": [],
+          "hold_count": 8,
+          "hold_duration_s": {
+            "count": 8,
+            "min": 0.453599,
+            "p10": 0.453599,
+            "p25": 0.453599,
+            "median": 0.453599,
+            "p75": 0.453599,
+            "p90": 0.453599,
+            "max": 0.453599
+          },
+          "holds": [
+            {
+              "event_id": "solo-023",
+              "lane": 3,
+              "hand": "right",
+              "beat": 7,
+              "duration_beats": 0.997917,
+              "duration_s": 0.453599
+            },
+            {
+              "event_id": "solo-038",
+              "lane": 2,
+              "hand": "right",
+              "beat": 15,
+              "duration_beats": 0.997917,
+              "duration_s": 0.453599
+            },
+            {
+              "event_id": "solo-061",
+              "lane": 3,
+              "hand": "right",
+              "beat": 23,
+              "duration_beats": 0.997917,
+              "duration_s": 0.453599
+            },
+            {
+              "event_id": "solo-076",
+              "lane": 2,
+              "hand": "right",
+              "beat": 31,
+              "duration_beats": 0.997917,
+              "duration_s": 0.453599
+            },
+            {
+              "event_id": "solo-085",
+              "lane": 2,
+              "hand": "right",
+              "beat": 35,
+              "duration_beats": 0.997917,
+              "duration_s": 0.453599
+            },
+            {
+              "event_id": "solo-095",
+              "lane": 2,
+              "hand": "right",
+              "beat": 39,
+              "duration_beats": 0.997917,
+              "duration_s": 0.453599
+            },
+            {
+              "event_id": "solo-104",
+              "lane": 1,
+              "hand": "left",
+              "beat": 43,
+              "duration_beats": 0.997917,
+              "duration_s": 0.453599
+            },
+            {
+              "event_id": "solo-114",
+              "lane": 1,
+              "hand": "left",
+              "beat": 47,
+              "duration_beats": 0.997917,
+              "duration_s": 0.453599
+            }
+          ],
+          "hands": {
+            "left": {
+              "action_count": 31,
+              "gap_s": {
+                "count": 30,
+                "min": 0.113636,
+                "p10": 0.113636,
+                "p25": 0.113636,
+                "median": 0.113636,
+                "p75": 0.539773,
+                "p90": 1.329545,
+                "max": 7.613636
+              },
+              "same_lane_repetition_count": 28,
+              "adjacent_lane_transfer_count": 2,
+              "fastest_repetitions": [
+                {
+                  "from": "solo-001",
+                  "to": "solo-002",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.113636
+                },
+                {
+                  "from": "solo-002",
+                  "to": "solo-003",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.113636
+                },
+                {
+                  "from": "solo-003",
+                  "to": "solo-004",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.113636
+                },
+                {
+                  "from": "solo-004",
+                  "to": "solo-005",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.113636
+                },
+                {
+                  "from": "solo-007",
+                  "to": "solo-008",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.113636
+                }
+              ],
+              "fastest_transfers": [
+                {
+                  "from": "solo-086",
+                  "to": "solo-096",
+                  "from_lane": 0,
+                  "to_lane": 1,
+                  "gap_s": 2.045455
+                },
+                {
+                  "from": "solo-047",
+                  "to": "solo-086",
+                  "from_lane": 1,
+                  "to_lane": 0,
+                  "gap_s": 7.613636
+                }
+              ],
+              "densest_1s": {
+                "count": 6,
+                "start_s": 21.25,
+                "end_s": 22.159091,
+                "event_ids": [
+                  "solo-113",
+                  "solo-114",
+                  "solo-115",
+                  "solo-116",
+                  "solo-117",
+                  "solo-118"
+                ]
+              }
+            },
+            "right": {
+              "action_count": 97,
+              "gap_s": {
+                "count": 96,
+                "min": 0.113636,
+                "p10": 0.113636,
+                "p25": 0.113636,
+                "median": 0.227273,
+                "p75": 0.227273,
+                "p90": 0.454545,
+                "max": 1.590909
+              },
+              "same_lane_repetition_count": 72,
+              "adjacent_lane_transfer_count": 24,
+              "fastest_repetitions": [
+                {
+                  "from": "solo-011",
+                  "to": "solo-012",
+                  "from_lane": 2,
+                  "to_lane": 2,
+                  "gap_s": 0.113636
+                },
+                {
+                  "from": "solo-012",
+                  "to": "solo-013",
+                  "from_lane": 2,
+                  "to_lane": 2,
+                  "gap_s": 0.113636
+                },
+                {
+                  "from": "solo-013",
+                  "to": "solo-014",
+                  "from_lane": 2,
+                  "to_lane": 2,
+                  "gap_s": 0.113636
+                },
+                {
+                  "from": "solo-015",
+                  "to": "solo-016",
+                  "from_lane": 3,
+                  "to_lane": 3,
+                  "gap_s": 0.113636
+                },
+                {
+                  "from": "solo-018",
+                  "to": "solo-019",
+                  "from_lane": 3,
+                  "to_lane": 3,
+                  "gap_s": 0.113636
+                }
+              ],
+              "fastest_transfers": [
+                {
+                  "from": "solo-014",
+                  "to": "solo-015",
+                  "from_lane": 2,
+                  "to_lane": 3,
+                  "gap_s": 0.113636
+                },
+                {
+                  "from": "solo-016",
+                  "to": "solo-017",
+                  "from_lane": 3,
+                  "to_lane": 2,
+                  "gap_s": 0.113636
+                },
+                {
+                  "from": "solo-017",
+                  "to": "solo-018",
+                  "from_lane": 2,
+                  "to_lane": 3,
+                  "gap_s": 0.113636
+                },
+                {
+                  "from": "solo-020",
+                  "to": "solo-021",
+                  "from_lane": 3,
+                  "to_lane": 2,
+                  "gap_s": 0.113636
+                },
+                {
+                  "from": "solo-021",
+                  "to": "solo-022",
+                  "from_lane": 2,
+                  "to_lane": 3,
+                  "gap_s": 0.113636
+                }
+              ],
+              "densest_1s": {
+                "count": 9,
+                "start_s": 1.818182,
+                "end_s": 2.727273,
+                "event_ids": [
+                  "solo-011",
+                  "solo-012",
+                  "solo-013",
+                  "solo-014",
+                  "solo-015",
+                  "solo-016",
+                  "solo-017",
+                  "solo-018",
+                  "solo-019"
+                ]
+              }
+            }
+          },
+          "densest_1s_all_actions": {
+            "count": 9,
+            "start_s": 1.818182,
+            "end_s": 2.727273,
+            "event_ids": [
+              "solo-011",
+              "solo-012",
+              "solo-013",
+              "solo-014",
+              "solo-015",
+              "solo-016",
+              "solo-017",
+              "solo-018",
+              "solo-019"
+            ]
+          },
+          "hard_windows_1s": [
+            {
+              "start_beat": 4,
+              "start_s": 1.818182,
+              "action_count": 9,
+              "onset_count": 9,
+              "event_ids": [
+                "solo-011",
+                "solo-012",
+                "solo-013",
+                "solo-014",
+                "solo-015",
+                "solo-016",
+                "solo-017",
+                "solo-018",
+                "solo-019"
+              ]
+            },
+            {
+              "start_beat": 4.25,
+              "start_s": 1.931818,
+              "action_count": 9,
+              "onset_count": 9,
+              "event_ids": [
+                "solo-012",
+                "solo-013",
+                "solo-014",
+                "solo-015",
+                "solo-016",
+                "solo-017",
+                "solo-018",
+                "solo-019",
+                "solo-020"
+              ]
+            },
+            {
+              "start_beat": 4.5,
+              "start_s": 2.045455,
+              "action_count": 9,
+              "onset_count": 9,
+              "event_ids": [
+                "solo-013",
+                "solo-014",
+                "solo-015",
+                "solo-016",
+                "solo-017",
+                "solo-018",
+                "solo-019",
+                "solo-020",
+                "solo-021"
+              ]
+            },
+            {
+              "start_beat": 4.75,
+              "start_s": 2.159091,
+              "action_count": 9,
+              "onset_count": 9,
+              "event_ids": [
+                "solo-014",
+                "solo-015",
+                "solo-016",
+                "solo-017",
+                "solo-018",
+                "solo-019",
+                "solo-020",
+                "solo-021",
+                "solo-022"
+              ]
+            },
+            {
+              "start_beat": 5,
+              "start_s": 2.272727,
+              "action_count": 9,
+              "onset_count": 9,
+              "event_ids": [
+                "solo-015",
+                "solo-016",
+                "solo-017",
+                "solo-018",
+                "solo-019",
+                "solo-020",
+                "solo-021",
+                "solo-022",
+                "solo-023"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4d-music-wellerman-rev1",
+      "title": "Wellerman",
+      "manifest_checkout_sha256": "71262164442247461e95b181e1d769a2f67d02d6b3b0ba46cf7b121e0deba87d",
+      "manifest_git_blob_sha256": "a83660bb76eedab3ae25582d968166b3a9cc06f4c1428509fb4bc17394537ed6",
+      "event_count": 51,
+      "duration_beats": 49,
+      "lane_counts": {
+        "0": 8,
+        "1": 12,
+        "2": 24,
+        "3": 7
+      },
+      "layout_sha256": "99db81890329da16bfb54440f98255ca79cac8cf18a8564c47f6927f50e90636",
+      "tempo_metrics": [
+        {
+          "bpm": 100,
+          "duration_s": 29.4,
+          "action_count": 51,
+          "onset_group_count": 51,
+          "action_rate_per_s": 1.734694,
+          "onset_interval_s": {
+            "count": 50,
+            "min": 0.3,
+            "p10": 0.3,
+            "p25": 0.3,
+            "median": 0.6,
+            "p75": 0.6,
+            "p90": 0.6,
+            "max": 2.4
+          },
+          "simultaneous_group_count": 0,
+          "simultaneous_groups": [],
+          "hold_count": 35,
+          "hold_duration_s": {
+            "count": 35,
+            "min": 0.6,
+            "p10": 0.6,
+            "p25": 0.6,
+            "median": 0.6,
+            "p75": 0.6,
+            "p90": 0.9,
+            "max": 2.4
+          },
+          "holds": [
+            {
+              "event_id": "solo-001",
+              "lane": 2,
+              "hand": "right",
+              "beat": 0,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-002",
+              "lane": 0,
+              "hand": "left",
+              "beat": 1,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-005",
+              "lane": 0,
+              "hand": "left",
+              "beat": 3,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-006",
+              "lane": 1,
+              "hand": "left",
+              "beat": 4,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-007",
+              "lane": 2,
+              "hand": "right",
+              "beat": 5,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-008",
+              "lane": 2,
+              "hand": "right",
+              "beat": 6,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-009",
+              "lane": 2,
+              "hand": "right",
+              "beat": 7,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-010",
+              "lane": 2,
+              "hand": "right",
+              "beat": 8,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-011",
+              "lane": 2,
+              "hand": "right",
+              "beat": 9,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-014",
+              "lane": 1,
+              "hand": "left",
+              "beat": 11,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-019",
+              "lane": 2,
+              "hand": "right",
+              "beat": 14,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-020",
+              "lane": 2,
+              "hand": "right",
+              "beat": 15,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-021",
+              "lane": 2,
+              "hand": "right",
+              "beat": 16,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-022",
+              "lane": 0,
+              "hand": "left",
+              "beat": 17,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-023",
+              "lane": 0,
+              "hand": "left",
+              "beat": 18,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-024",
+              "lane": 0,
+              "hand": "left",
+              "beat": 19,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-025",
+              "lane": 1,
+              "hand": "left",
+              "beat": 20,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-026",
+              "lane": 2,
+              "hand": "right",
+              "beat": 21,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-027",
+              "lane": 2,
+              "hand": "right",
+              "beat": 22,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-028",
+              "lane": 2,
+              "hand": "right",
+              "beat": 23,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-029",
+              "lane": 2,
+              "hand": "right",
+              "beat": 24,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-030",
+              "lane": 2,
+              "hand": "right",
+              "beat": 25,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-031",
+              "lane": 1,
+              "hand": "left",
+              "beat": 26,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-034",
+              "lane": 1,
+              "hand": "left",
+              "beat": 28,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-035",
+              "lane": 0,
+              "hand": "left",
+              "beat": 29,
+              "duration_beats": 4,
+              "duration_s": 2.4
+            },
+            {
+              "event_id": "solo-036",
+              "lane": 3,
+              "hand": "right",
+              "beat": 33,
+              "duration_beats": 2,
+              "duration_s": 1.2
+            },
+            {
+              "event_id": "solo-037",
+              "lane": 3,
+              "hand": "right",
+              "beat": 35,
+              "duration_beats": 1.5,
+              "duration_s": 0.9
+            },
+            {
+              "event_id": "solo-041",
+              "lane": 2,
+              "hand": "right",
+              "beat": 38,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-042",
+              "lane": 2,
+              "hand": "right",
+              "beat": 39,
+              "duration_beats": 1.5,
+              "duration_s": 0.9
+            },
+            {
+              "event_id": "solo-044",
+              "lane": 2,
+              "hand": "right",
+              "beat": 41,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-045",
+              "lane": 1,
+              "hand": "left",
+              "beat": 42,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-048",
+              "lane": 2,
+              "hand": "right",
+              "beat": 44,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-049",
+              "lane": 3,
+              "hand": "right",
+              "beat": 45,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-050",
+              "lane": 2,
+              "hand": "right",
+              "beat": 46,
+              "duration_beats": 1,
+              "duration_s": 0.6
+            },
+            {
+              "event_id": "solo-051",
+              "lane": 2,
+              "hand": "right",
+              "beat": 47,
+              "duration_beats": 2,
+              "duration_s": 1.2
+            }
+          ],
+          "hands": {
+            "left": {
+              "action_count": 20,
+              "gap_s": {
+                "count": 19,
+                "min": 0.3,
+                "p10": 0.3,
+                "p25": 0.3,
+                "median": 0.6,
+                "p75": 0.6,
+                "p90": 3.6,
+                "max": 7.8
+              },
+              "same_lane_repetition_count": 14,
+              "adjacent_lane_transfer_count": 5,
+              "fastest_repetitions": [
+                {
+                  "from": "solo-003",
+                  "to": "solo-004",
+                  "from_lane": 0,
+                  "to_lane": 0,
+                  "gap_s": 0.3
+                },
+                {
+                  "from": "solo-004",
+                  "to": "solo-005",
+                  "from_lane": 0,
+                  "to_lane": 0,
+                  "gap_s": 0.3
+                },
+                {
+                  "from": "solo-012",
+                  "to": "solo-013",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.3
+                },
+                {
+                  "from": "solo-013",
+                  "to": "solo-014",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.3
+                },
+                {
+                  "from": "solo-032",
+                  "to": "solo-033",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.3
+                }
+              ],
+              "fastest_transfers": [
+                {
+                  "from": "solo-005",
+                  "to": "solo-006",
+                  "from_lane": 0,
+                  "to_lane": 1,
+                  "gap_s": 0.6
+                },
+                {
+                  "from": "solo-024",
+                  "to": "solo-025",
+                  "from_lane": 0,
+                  "to_lane": 1,
+                  "gap_s": 0.6
+                },
+                {
+                  "from": "solo-034",
+                  "to": "solo-035",
+                  "from_lane": 1,
+                  "to_lane": 0,
+                  "gap_s": 0.6
+                },
+                {
+                  "from": "solo-014",
+                  "to": "solo-022",
+                  "from_lane": 1,
+                  "to_lane": 0,
+                  "gap_s": 3.6
+                },
+                {
+                  "from": "solo-035",
+                  "to": "solo-045",
+                  "from_lane": 0,
+                  "to_lane": 1,
+                  "gap_s": 7.8
+                }
+              ],
+              "densest_1s": {
+                "count": 3,
+                "start_s": 0.6,
+                "end_s": 1.5,
+                "event_ids": [
+                  "solo-002",
+                  "solo-003",
+                  "solo-004"
+                ]
+              }
+            },
+            "right": {
+              "action_count": 31,
+              "gap_s": {
+                "count": 30,
+                "min": 0.3,
+                "p10": 0.3,
+                "p25": 0.375,
+                "median": 0.6,
+                "p75": 0.825,
+                "p90": 1.92,
+                "max": 4.8
+              },
+              "same_lane_repetition_count": 22,
+              "adjacent_lane_transfer_count": 8,
+              "fastest_repetitions": [
+                {
+                  "from": "solo-015",
+                  "to": "solo-016",
+                  "from_lane": 2,
+                  "to_lane": 2,
+                  "gap_s": 0.3
+                },
+                {
+                  "from": "solo-017",
+                  "to": "solo-018",
+                  "from_lane": 3,
+                  "to_lane": 3,
+                  "gap_s": 0.3
+                },
+                {
+                  "from": "solo-039",
+                  "to": "solo-040",
+                  "from_lane": 3,
+                  "to_lane": 3,
+                  "gap_s": 0.3
+                },
+                {
+                  "from": "solo-043",
+                  "to": "solo-044",
+                  "from_lane": 2,
+                  "to_lane": 2,
+                  "gap_s": 0.3
+                },
+                {
+                  "from": "solo-007",
+                  "to": "solo-008",
+                  "from_lane": 2,
+                  "to_lane": 2,
+                  "gap_s": 0.6
+                }
+              ],
+              "fastest_transfers": [
+                {
+                  "from": "solo-016",
+                  "to": "solo-017",
+                  "from_lane": 2,
+                  "to_lane": 3,
+                  "gap_s": 0.3
+                },
+                {
+                  "from": "solo-018",
+                  "to": "solo-019",
+                  "from_lane": 3,
+                  "to_lane": 2,
+                  "gap_s": 0.3
+                },
+                {
+                  "from": "solo-038",
+                  "to": "solo-039",
+                  "from_lane": 2,
+                  "to_lane": 3,
+                  "gap_s": 0.3
+                },
+                {
+                  "from": "solo-040",
+                  "to": "solo-041",
+                  "from_lane": 3,
+                  "to_lane": 2,
+                  "gap_s": 0.3
+                },
+                {
+                  "from": "solo-048",
+                  "to": "solo-049",
+                  "from_lane": 2,
+                  "to_lane": 3,
+                  "gap_s": 0.6
+                }
+              ],
+              "densest_1s": {
+                "count": 4,
+                "start_s": 7.2,
+                "end_s": 8.1,
+                "event_ids": [
+                  "solo-015",
+                  "solo-016",
+                  "solo-017",
+                  "solo-018"
+                ]
+              }
+            }
+          },
+          "densest_1s_all_actions": {
+            "count": 4,
+            "start_s": 7.2,
+            "end_s": 8.1,
+            "event_ids": [
+              "solo-015",
+              "solo-016",
+              "solo-017",
+              "solo-018"
+            ]
+          },
+          "hard_windows_1s": [
+            {
+              "start_beat": 12,
+              "start_s": 7.2,
+              "action_count": 4,
+              "onset_count": 4,
+              "event_ids": [
+                "solo-015",
+                "solo-016",
+                "solo-017",
+                "solo-018"
+              ]
+            },
+            {
+              "start_beat": 12.5,
+              "start_s": 7.5,
+              "action_count": 4,
+              "onset_count": 4,
+              "event_ids": [
+                "solo-016",
+                "solo-017",
+                "solo-018",
+                "solo-019"
+              ]
+            },
+            {
+              "start_beat": 36.5,
+              "start_s": 21.9,
+              "action_count": 4,
+              "onset_count": 4,
+              "event_ids": [
+                "solo-038",
+                "solo-039",
+                "solo-040",
+                "solo-041"
+              ]
+            },
+            {
+              "start_beat": 1,
+              "start_s": 0.6,
+              "action_count": 3,
+              "onset_count": 3,
+              "event_ids": [
+                "solo-002",
+                "solo-003",
+                "solo-004"
+              ]
+            },
+            {
+              "start_beat": 2,
+              "start_s": 1.2,
+              "action_count": 3,
+              "onset_count": 3,
+              "event_ids": [
+                "solo-003",
+                "solo-004",
+                "solo-005"
+              ]
+            }
+          ]
+        },
+        {
+          "bpm": 112,
+          "duration_s": 26.25,
+          "action_count": 51,
+          "onset_group_count": 51,
+          "action_rate_per_s": 1.942857,
+          "onset_interval_s": {
+            "count": 50,
+            "min": 0.267857,
+            "p10": 0.267857,
+            "p25": 0.267857,
+            "median": 0.535714,
+            "p75": 0.535714,
+            "p90": 0.535714,
+            "max": 2.142857
+          },
+          "simultaneous_group_count": 0,
+          "simultaneous_groups": [],
+          "hold_count": 35,
+          "hold_duration_s": {
+            "count": 35,
+            "min": 0.535714,
+            "p10": 0.535714,
+            "p25": 0.535714,
+            "median": 0.535714,
+            "p75": 0.535714,
+            "p90": 0.803571,
+            "max": 2.142857
+          },
+          "holds": [
+            {
+              "event_id": "solo-001",
+              "lane": 2,
+              "hand": "right",
+              "beat": 0,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-002",
+              "lane": 0,
+              "hand": "left",
+              "beat": 1,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-005",
+              "lane": 0,
+              "hand": "left",
+              "beat": 3,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-006",
+              "lane": 1,
+              "hand": "left",
+              "beat": 4,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-007",
+              "lane": 2,
+              "hand": "right",
+              "beat": 5,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-008",
+              "lane": 2,
+              "hand": "right",
+              "beat": 6,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-009",
+              "lane": 2,
+              "hand": "right",
+              "beat": 7,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-010",
+              "lane": 2,
+              "hand": "right",
+              "beat": 8,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-011",
+              "lane": 2,
+              "hand": "right",
+              "beat": 9,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-014",
+              "lane": 1,
+              "hand": "left",
+              "beat": 11,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-019",
+              "lane": 2,
+              "hand": "right",
+              "beat": 14,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-020",
+              "lane": 2,
+              "hand": "right",
+              "beat": 15,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-021",
+              "lane": 2,
+              "hand": "right",
+              "beat": 16,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-022",
+              "lane": 0,
+              "hand": "left",
+              "beat": 17,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-023",
+              "lane": 0,
+              "hand": "left",
+              "beat": 18,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-024",
+              "lane": 0,
+              "hand": "left",
+              "beat": 19,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-025",
+              "lane": 1,
+              "hand": "left",
+              "beat": 20,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-026",
+              "lane": 2,
+              "hand": "right",
+              "beat": 21,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-027",
+              "lane": 2,
+              "hand": "right",
+              "beat": 22,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-028",
+              "lane": 2,
+              "hand": "right",
+              "beat": 23,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-029",
+              "lane": 2,
+              "hand": "right",
+              "beat": 24,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-030",
+              "lane": 2,
+              "hand": "right",
+              "beat": 25,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-031",
+              "lane": 1,
+              "hand": "left",
+              "beat": 26,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-034",
+              "lane": 1,
+              "hand": "left",
+              "beat": 28,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-035",
+              "lane": 0,
+              "hand": "left",
+              "beat": 29,
+              "duration_beats": 4,
+              "duration_s": 2.142857
+            },
+            {
+              "event_id": "solo-036",
+              "lane": 3,
+              "hand": "right",
+              "beat": 33,
+              "duration_beats": 2,
+              "duration_s": 1.071429
+            },
+            {
+              "event_id": "solo-037",
+              "lane": 3,
+              "hand": "right",
+              "beat": 35,
+              "duration_beats": 1.5,
+              "duration_s": 0.803571
+            },
+            {
+              "event_id": "solo-041",
+              "lane": 2,
+              "hand": "right",
+              "beat": 38,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-042",
+              "lane": 2,
+              "hand": "right",
+              "beat": 39,
+              "duration_beats": 1.5,
+              "duration_s": 0.803571
+            },
+            {
+              "event_id": "solo-044",
+              "lane": 2,
+              "hand": "right",
+              "beat": 41,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-045",
+              "lane": 1,
+              "hand": "left",
+              "beat": 42,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-048",
+              "lane": 2,
+              "hand": "right",
+              "beat": 44,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-049",
+              "lane": 3,
+              "hand": "right",
+              "beat": 45,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-050",
+              "lane": 2,
+              "hand": "right",
+              "beat": 46,
+              "duration_beats": 1,
+              "duration_s": 0.535714
+            },
+            {
+              "event_id": "solo-051",
+              "lane": 2,
+              "hand": "right",
+              "beat": 47,
+              "duration_beats": 2,
+              "duration_s": 1.071429
+            }
+          ],
+          "hands": {
+            "left": {
+              "action_count": 20,
+              "gap_s": {
+                "count": 19,
+                "min": 0.267857,
+                "p10": 0.267857,
+                "p25": 0.267857,
+                "median": 0.535714,
+                "p75": 0.535714,
+                "p90": 3.214286,
+                "max": 6.964286
+              },
+              "same_lane_repetition_count": 14,
+              "adjacent_lane_transfer_count": 5,
+              "fastest_repetitions": [
+                {
+                  "from": "solo-003",
+                  "to": "solo-004",
+                  "from_lane": 0,
+                  "to_lane": 0,
+                  "gap_s": 0.267857
+                },
+                {
+                  "from": "solo-004",
+                  "to": "solo-005",
+                  "from_lane": 0,
+                  "to_lane": 0,
+                  "gap_s": 0.267857
+                },
+                {
+                  "from": "solo-012",
+                  "to": "solo-013",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.267857
+                },
+                {
+                  "from": "solo-013",
+                  "to": "solo-014",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.267857
+                },
+                {
+                  "from": "solo-032",
+                  "to": "solo-033",
+                  "from_lane": 1,
+                  "to_lane": 1,
+                  "gap_s": 0.267857
+                }
+              ],
+              "fastest_transfers": [
+                {
+                  "from": "solo-005",
+                  "to": "solo-006",
+                  "from_lane": 0,
+                  "to_lane": 1,
+                  "gap_s": 0.535714
+                },
+                {
+                  "from": "solo-024",
+                  "to": "solo-025",
+                  "from_lane": 0,
+                  "to_lane": 1,
+                  "gap_s": 0.535714
+                },
+                {
+                  "from": "solo-034",
+                  "to": "solo-035",
+                  "from_lane": 1,
+                  "to_lane": 0,
+                  "gap_s": 0.535714
+                },
+                {
+                  "from": "solo-014",
+                  "to": "solo-022",
+                  "from_lane": 1,
+                  "to_lane": 0,
+                  "gap_s": 3.214286
+                },
+                {
+                  "from": "solo-035",
+                  "to": "solo-045",
+                  "from_lane": 0,
+                  "to_lane": 1,
+                  "gap_s": 6.964286
+                }
+              ],
+              "densest_1s": {
+                "count": 3,
+                "start_s": 0.535714,
+                "end_s": 1.339286,
+                "event_ids": [
+                  "solo-002",
+                  "solo-003",
+                  "solo-004"
+                ]
+              }
+            },
+            "right": {
+              "action_count": 31,
+              "gap_s": {
+                "count": 30,
+                "min": 0.267857,
+                "p10": 0.267857,
+                "p25": 0.334821,
+                "median": 0.535714,
+                "p75": 0.736607,
+                "p90": 1.714286,
+                "max": 4.285714
+              },
+              "same_lane_repetition_count": 22,
+              "adjacent_lane_transfer_count": 8,
+              "fastest_repetitions": [
+                {
+                  "from": "solo-015",
+                  "to": "solo-016",
+                  "from_lane": 2,
+                  "to_lane": 2,
+                  "gap_s": 0.267857
+                },
+                {
+                  "from": "solo-017",
+                  "to": "solo-018",
+                  "from_lane": 3,
+                  "to_lane": 3,
+                  "gap_s": 0.267857
+                },
+                {
+                  "from": "solo-039",
+                  "to": "solo-040",
+                  "from_lane": 3,
+                  "to_lane": 3,
+                  "gap_s": 0.267857
+                },
+                {
+                  "from": "solo-043",
+                  "to": "solo-044",
+                  "from_lane": 2,
+                  "to_lane": 2,
+                  "gap_s": 0.267857
+                },
+                {
+                  "from": "solo-007",
+                  "to": "solo-008",
+                  "from_lane": 2,
+                  "to_lane": 2,
+                  "gap_s": 0.535714
+                }
+              ],
+              "fastest_transfers": [
+                {
+                  "from": "solo-016",
+                  "to": "solo-017",
+                  "from_lane": 2,
+                  "to_lane": 3,
+                  "gap_s": 0.267857
+                },
+                {
+                  "from": "solo-018",
+                  "to": "solo-019",
+                  "from_lane": 3,
+                  "to_lane": 2,
+                  "gap_s": 0.267857
+                },
+                {
+                  "from": "solo-038",
+                  "to": "solo-039",
+                  "from_lane": 2,
+                  "to_lane": 3,
+                  "gap_s": 0.267857
+                },
+                {
+                  "from": "solo-040",
+                  "to": "solo-041",
+                  "from_lane": 3,
+                  "to_lane": 2,
+                  "gap_s": 0.267857
+                },
+                {
+                  "from": "solo-048",
+                  "to": "solo-049",
+                  "from_lane": 2,
+                  "to_lane": 3,
+                  "gap_s": 0.535714
+                }
+              ],
+              "densest_1s": {
+                "count": 4,
+                "start_s": 6.428571,
+                "end_s": 7.232143,
+                "event_ids": [
+                  "solo-015",
+                  "solo-016",
+                  "solo-017",
+                  "solo-018"
+                ]
+              }
+            }
+          },
+          "densest_1s_all_actions": {
+            "count": 4,
+            "start_s": 6.428571,
+            "end_s": 7.232143,
+            "event_ids": [
+              "solo-015",
+              "solo-016",
+              "solo-017",
+              "solo-018"
+            ]
+          },
+          "hard_windows_1s": [
+            {
+              "start_beat": 12,
+              "start_s": 6.428571,
+              "action_count": 4,
+              "onset_count": 4,
+              "event_ids": [
+                "solo-015",
+                "solo-016",
+                "solo-017",
+                "solo-018"
+              ]
+            },
+            {
+              "start_beat": 12.5,
+              "start_s": 6.696429,
+              "action_count": 4,
+              "onset_count": 4,
+              "event_ids": [
+                "solo-016",
+                "solo-017",
+                "solo-018",
+                "solo-019"
+              ]
+            },
+            {
+              "start_beat": 36.5,
+              "start_s": 19.553571,
+              "action_count": 4,
+              "onset_count": 4,
+              "event_ids": [
+                "solo-038",
+                "solo-039",
+                "solo-040",
+                "solo-041"
+              ]
+            },
+            {
+              "start_beat": 1,
+              "start_s": 0.535714,
+              "action_count": 3,
+              "onset_count": 3,
+              "event_ids": [
+                "solo-002",
+                "solo-003",
+                "solo-004"
+              ]
+            },
+            {
+              "start_beat": 2,
+              "start_s": 1.071429,
+              "action_count": 3,
+              "onset_count": 3,
+              "event_ids": [
+                "solo-003",
+                "solo-004",
+                "solo-005"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
