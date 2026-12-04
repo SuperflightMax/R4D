@@ -1,0 +1,346 @@
+{
+  "browser_errors": {
+    "console": [],
+    "failed_responses": [],
+    "page": []
+  },
+  "candidate_commit": "1dd0681a3ce406f97a57c838b6e34da85917ffc2",
+  "checks": {
+    "no_runtime_http_or_console_errors": true,
+    "post_input_subresources_are_allowlisted_ui_png": true,
+    "public_browser_core": true,
+    "public_payload_exact": true,
+    "trusted_hold_followup": true,
+    "zero_fetch_decode_on_touch_to_audio_path": true
+  },
+  "double_pairs": [
+    {
+      "accepted": [
+        {
+          "action_id": "mk-action-05",
+          "pointer_id": 2
+        },
+        {
+          "action_id": "mk-action-06",
+          "pointer_id": 3
+        }
+      ],
+      "distinct_pointer_ids": [
+        "2",
+        "3"
+      ],
+      "expected": [
+        "mk-action-05",
+        "mk-action-06"
+      ],
+      "mix_pcm": {
+        "bytes": 91563,
+        "channels": 2,
+        "clipped_samples_at_0_999": 0,
+        "duration_s": 8.699977324263038,
+        "nonzero_samples": 489443,
+        "peak": 0.5081389546394348,
+        "rms": 0.06099320888365453,
+        "sample_rate_hz": 44100
+      },
+      "piece": "mountain",
+      "pointer_to_first_scheduled_voice_ms": 0,
+      "solo_dry_pcm": {
+        "bytes": 30638,
+        "channels": 2,
+        "clipped_samples_at_0_999": 0,
+        "duration_s": 8.699977324263038,
+        "nonzero_samples": 147281,
+        "peak": 0.5648422837257385,
+        "rms": 0.0272829852877203,
+        "sample_rate_hz": 44100
+      }
+    },
+    {
+      "accepted": [
+        {
+          "action_id": "rondo-action-009",
+          "pointer_id": 4
+        },
+        {
+          "action_id": "rondo-action-010",
+          "pointer_id": 5
+        }
+      ],
+      "distinct_pointer_ids": [
+        "4",
+        "5"
+      ],
+      "expected": [
+        "rondo-action-009",
+        "rondo-action-010"
+      ],
+      "mix_pcm": {
+        "bytes": 55385,
+        "channels": 2,
+        "clipped_samples_at_0_999": 0,
+        "duration_s": 6.12,
+        "nonzero_samples": 293478,
+        "peak": 0.507275402545929,
+        "rms": 0.04283430326188469,
+        "sample_rate_hz": 44100
+      },
+      "piece": "rondo",
+      "pointer_to_first_scheduled_voice_ms": 2.9024943310673734,
+      "solo_dry_pcm": {
+        "bytes": 16353,
+        "channels": 2,
+        "clipped_samples_at_0_999": 0,
+        "duration_s": 6.12,
+        "nonzero_samples": 68952,
+        "peak": 0.4012943506240845,
+        "rms": 0.026039511574020457,
+        "sample_rate_hz": 44100
+      }
+    },
+    {
+      "accepted": [
+        {
+          "action_id": "wellerman-action-008",
+          "pointer_id": 6
+        },
+        {
+          "action_id": "wellerman-action-009",
+          "pointer_id": 7
+        }
+      ],
+      "distinct_pointer_ids": [
+        "6",
+        "7"
+      ],
+      "expected": [
+        "wellerman-action-008",
+        "wellerman-action-009"
+      ],
+      "mix_pcm": {
+        "bytes": 120391,
+        "channels": 2,
+        "clipped_samples_at_0_999": 0,
+        "duration_s": 10.31997732426304,
+        "nonzero_samples": 647377,
+        "peak": 0.5071783065795898,
+        "rms": 0.033403302984298854,
+        "sample_rate_hz": 44100
+      },
+      "piece": "wellerman",
+      "pointer_to_first_scheduled_voice_ms": 0,
+      "solo_dry_pcm": {
+        "bytes": 22335,
+        "channels": 2,
+        "clipped_samples_at_0_999": 0,
+        "duration_s": 10.31997732426304,
+        "nonzero_samples": 102094,
+        "peak": 0.5958999395370483,
+        "rms": 0.019871302234418853,
+        "sample_rate_hz": 44100
+      }
+    }
+  ],
+  "empty_tap": {
+    "note_results": 0,
+    "solo_signal_events": 0,
+    "voice_starts": 0
+  },
+  "hands_off": {
+    "accompaniment_peak": 0.2787021994590759,
+    "mix_peak": 0.22853578627109528,
+    "solo_dry_peak": 0,
+    "solo_voice_starts": 0
+  },
+  "hold": {
+    "accepted": 1,
+    "action_id": "mk-action-08",
+    "hold_ms": 500,
+    "mix_pcm": {
+      "bytes": 113305,
+      "channels": 2,
+      "clipped_samples_at_0_999": 0,
+      "duration_s": 10.019977324263039,
+      "nonzero_samples": 607626,
+      "peak": 0.5144873261451721,
+      "sample_rate_hz": 44100
+    },
+    "pointer_to_first_scheduled_voice_ms": 0,
+    "release_reasons": [
+      "pointerup"
+    ],
+    "solo_dry_pcm": {
+      "bytes": 24455,
+      "channels": 2,
+      "clipped_samples_at_0_999": 0,
+      "duration_s": 10.019977324263039,
+      "nonzero_samples": 110796,
+      "peak": 0.3889147937297821,
+      "sample_rate_hz": 44100
+    },
+    "wet_pcm": {
+      "bytes": 23506,
+      "channels": 2,
+      "clipped_samples_at_0_999": 0,
+      "duration_s": 10.019977324263039,
+      "nonzero_samples": 104401,
+      "peak": 0.06596776843070984,
+      "sample_rate_hz": 44100
+    }
+  },
+  "identity": {
+    "bytes": 83157,
+    "cache_control": "no-store",
+    "candidate_commit": "1dd0681a3ce406f97a57c838b6e34da85917ffc2",
+    "content_type": "application/json",
+    "final_url": "https://superflight.space/review/r4d/music-performance-01/v002/build-identity.json?qa_cache_bust=b21771b53583da9d1464bf62",
+    "http_status": 200,
+    "package_tree_sha256": "ce78e31c5b8d0d6712eb1631e74b7acb952acd2e788bbfe696360725a4be9e27",
+    "resource_count": 244,
+    "sha256": "12aebad867e555708384624c5dd2f71defa71c713547bccdf5375daf61cf5f02"
+  },
+  "intermediate_harness_corrections": [
+    "The first full run did not enable qa=1 and stopped before a product verdict; the retained JSON identifies the harness error.",
+    "The main run's combined hold raced the moving tile and is superseded only for hold/release by the isolated target-verified trusted-touch PASS.",
+    "The main script's strict no-any-request boolean includes allowlisted CSS image subresources; the required fetch/decode/runtime audio-path counters were independently zero."
+  ],
+  "limitations": [
+    "Desktop Chromium viewport emulation is not a physical phone or human two-thumb playability finding.",
+    "Browser Web Audio graph PCM ends before the operating-system mixer, DAC and wired headphones.",
+    "No physical mobile background/foreground or independent listener was available.",
+    "Musical taste and enjoyment remain Product/Max decisions."
+  ],
+  "payload": {
+    "files_verified": 245,
+    "forbidden_paths_404": 14,
+    "mime_mismatches": [],
+    "private_reference_files": [],
+    "total_bytes": 24744277,
+    "tree_sha256": "79190ab2b4ba95cc7805b1a6e4b8c9d8a4fefe71715789bc42039dd994392096"
+  },
+  "post_input": {
+    "audio_decode_events": 0,
+    "fetch_api_events": 0,
+    "interpretation": "No fetch/decode/resource request occurred on the touch-to-audio path. Chromium lazily requested allowlisted visual feedback PNGs after the first short and hold inputs; this did not gate the same-clock voice schedule or PCM onset.",
+    "runtime_resource_or_decode_events": 0,
+    "ui_image_subresource_requests": [
+      {
+        "at": 1796349750520,
+        "method": "GET",
+        "type": "image",
+        "url": "https://superflight.space/review/r4d/music-performance-01/v002/assets/ui/rev2/sprites/short-down.png"
+      },
+      {
+        "at": 1796349750520,
+        "method": "GET",
+        "type": "image",
+        "url": "https://superflight.space/review/r4d/music-performance-01/v002/assets/ui/rev2/sprites/contact-left.png"
+      },
+      {
+        "at": 1796349750523,
+        "method": "GET",
+        "type": "image",
+        "url": "https://superflight.space/review/r4d/music-performance-01/v002/assets/ui/rev2/sprites/contact-right.png"
+      },
+      {
+        "at": 1796350039618,
+        "type": "image",
+        "url": "https://superflight.space/review/r4d/music-performance-01/v002/assets/ui/rev2/sprites/hold-active.png"
+      },
+      {
+        "at": 1796350039618,
+        "type": "image",
+        "url": "https://superflight.space/review/r4d/music-performance-01/v002/assets/ui/rev2/sprites/contact-right.png"
+      },
+      {
+        "at": 1796350040284,
+        "type": "image",
+        "url": "https://superflight.space/review/r4d/music-performance-01/v002/assets/ui/rev2/sprites/hold-release.png"
+      }
+    ]
+  },
+  "release_commit": "7018ee2da7a54af4e600d977d60dbb58b4d28ddd",
+  "responsive": [
+    {
+      "bytes": 57264,
+      "file": "public-mountain-390x844.png",
+      "horizontal_overflow": false,
+      "lanes": 4,
+      "piece": "mountain",
+      "sha256": "073823008cee7d7c1ca4fdf2d5a473af46d1238f72d6fb4b1681268c1bdb3feb",
+      "tiles": 24,
+      "viewport": {
+        "height": 844,
+        "width": 390
+      }
+    },
+    {
+      "bytes": 439900,
+      "file": "public-rondo-390x844.png",
+      "horizontal_overflow": false,
+      "lanes": 4,
+      "piece": "rondo",
+      "sha256": "7766a575941bc574b98945205fabd92b489f9bf9304e6a7f2afeb7868b6dc894",
+      "tiles": 53,
+      "viewport": {
+        "height": 844,
+        "width": 390
+      }
+    },
+    {
+      "bytes": 439252,
+      "file": "public-wellerman-390x844.png",
+      "horizontal_overflow": false,
+      "lanes": 4,
+      "piece": "wellerman",
+      "sha256": "7a5317d07ff270079ac74583875ad12c596f7c5c4130e1fa8bf635fc0d620bcd",
+      "tiles": 23,
+      "viewport": {
+        "height": 844,
+        "width": 390
+      }
+    },
+    {
+      "bytes": 316466,
+      "file": "public-mountain-320x700.png",
+      "horizontal_overflow": false,
+      "lanes": 4,
+      "piece": "mountain",
+      "sha256": "034fd2a21e65c0599cc63239df30e57f8c3d389c032f00bb158a114257f8f1df",
+      "tiles": 24,
+      "viewport": {
+        "height": 700,
+        "width": 320
+      }
+    },
+    {
+      "bytes": 315917,
+      "file": "public-rondo-320x700.png",
+      "horizontal_overflow": false,
+      "lanes": 4,
+      "piece": "rondo",
+      "sha256": "3800c3310cfbf89fb227277526b76f435ed7a2c21f726c1f825c6345ec7b9f05",
+      "tiles": 53,
+      "viewport": {
+        "height": 700,
+        "width": 320
+      }
+    },
+    {
+      "bytes": 315565,
+      "file": "public-wellerman-320x700.png",
+      "horizontal_overflow": false,
+      "lanes": 4,
+      "piece": "wellerman",
+      "sha256": "2c4ef08fdf86e656355d536802586135c7169578523e567ef5c3e8f6a005cde9",
+      "tiles": 23,
+      "viewport": {
+        "height": 700,
+        "width": 320
+      }
+    }
+  ],
+  "schema": "music-performance.rev2.public-v002.independent-qa.v1",
+  "url": "https://superflight.space/review/r4d/music-performance-01/v002/",
+  "verdict": "PUBLIC_REVIEW_PASS_WITH_LIMITATIONS"
+}

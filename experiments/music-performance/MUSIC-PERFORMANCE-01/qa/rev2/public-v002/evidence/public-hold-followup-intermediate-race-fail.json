@@ -1,0 +1,96 @@
+{
+  "schema": "music-performance.rev2.public-v002.hold-followup.v1",
+  "candidate_commit": "1dd0681a3ce406f97a57c838b6e34da85917ffc2",
+  "cache_busted_url": "https://superflight.space/review/r4d/music-performance-01/v002/?qa_cache_bust=hold-1796349917985&qa=1&qa_candidate=1dd0681a3ce406f97a57c838b6e34da85917ffc2&qa_tree_sha256=ce78e31c5b8d0d6712eb1631e74b7acb952acd2e788bbfe696360725a4be9e27&qa_run_id=public-v002-hold",
+  "input": {
+    "action_id": "mk-action-08",
+    "hold_ms": 450,
+    "pointer_events": [
+      {
+        "event": "pointerdown",
+        "perf_ms": 28487.69999998808,
+        "audio_s": 27.3124716553288,
+        "pointer_id": 1,
+        "pointer_type": "mouse",
+        "trusted": true,
+        "note_id": null,
+        "target": "performance-header"
+      },
+      {
+        "event": "pointerup",
+        "perf_ms": 28953.5,
+        "audio_s": 27.78267573696145,
+        "pointer_id": 1,
+        "pointer_type": "mouse",
+        "trusted": true,
+        "note_id": null,
+        "target": "performance-header"
+      }
+    ]
+  },
+  "accepted": [],
+  "releases": [],
+  "pointer_to_first_scheduled_voice_ms": null,
+  "post_input_fetches_before_qa_decode": [],
+  "post_input_decodes_before_qa_decode": [],
+  "post_input_runtime_resource_or_decode": [],
+  "post_input_network_requests": [],
+  "capture": {
+    "sizes": {
+      "mix": 95743,
+      "accompaniment": 95743,
+      "soloDry": 3399,
+      "wet": 3399
+    },
+    "peaks": {
+      "mix": 0.22853578627109528,
+      "accompaniment": 0.2787021994590759,
+      "soloDry": 0,
+      "wet": 0
+    },
+    "pcm": {
+      "mix": {
+        "bytes": 95743,
+        "duration_s": 8.879977324263038,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "peak": 0.2820146083831787,
+        "nonzero_samples": 513320,
+        "clipped_samples_at_0_999": 0
+      },
+      "soloDry": {
+        "bytes": 3399,
+        "duration_s": 8.879977324263038,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "peak": 2.108508094298938e-34,
+        "nonzero_samples": 0,
+        "clipped_samples_at_0_999": 0
+      },
+      "wet": {
+        "bytes": 3399,
+        "duration_s": 8.879977324263038,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "peak": 2.108508094298938e-34,
+        "nonzero_samples": 0,
+        "clipped_samples_at_0_999": 0
+      }
+    }
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "response": []
+  },
+  "checks": {
+    "accepted": false,
+    "trusted_down_up": true,
+    "explicit_release": false,
+    "nonzero_solo_pcm": false,
+    "zero_fetch_decode_on_audio_path": true,
+    "no_clipping": true,
+    "no_browser_errors": true
+  },
+  "verdict": "FAIL"
+}
