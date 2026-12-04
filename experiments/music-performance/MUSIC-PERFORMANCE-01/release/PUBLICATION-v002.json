@@ -1,0 +1,114 @@
+{
+  "schema": "r4d.music-performance.publication.v2",
+  "status": "PUBLISHED_REVIEW_PUBLIC_QA_PENDING",
+  "go": "MUSIC-REV2-REVIEW-RELEASE-1DD0681-ONCE",
+  "canonical_commit": "7e7b9d3b8938c6b55084053cefe2e44fe543ade8",
+  "candidate_commit": "1dd0681a3ce406f97a57c838b6e34da85917ffc2",
+  "candidate_git_tree": "bf7f4f9d5fcc2defbff3a2ab564c8740813a6d2a",
+  "candidate_runtime_tree_sha256": "ce78e31c5b8d0d6712eb1631e74b7acb952acd2e788bbfe696360725a4be9e27",
+  "candidate_git_archive_runtime_tree_sha256": "d7d997920d90622832a30dbdaed4b3d298ad94336b2c241b97a7a742c7adbbd0",
+  "independent_qa_commit": "1831ff2ad36e566652f5c4aa0907716df52678ca",
+  "independent_qa_verdict": "PASS_WITH_LIMITATIONS",
+  "url": "https://superflight.space/review/r4d/music-performance-01/v002/",
+  "release_root": "/srv/superflight-review/releases/music-performance-01-v002",
+  "leaf": "review/r4d/music-performance-01/v002/",
+  "backup": "/opt/superflight-studio/backups/review-music-performance-01-v002",
+  "rollback": "sudo python3 /opt/superflight-studio/backups/review-music-performance-01-v002/rollback.py",
+  "previous_root": "/srv/superflight-review/releases/ho-tp-03-rev2-wall-v002-20946704",
+  "previous_manifest_sha256": "b4442ac939c9e5c723e71c1fd08120360cdf18d9eca57a413f9413af59d7e4e5",
+  "baseline_tree_sha256": "a9a29c3f42247eeb392cadc270f93776c9f3e7b81a50eaaf90078a6f102db2de",
+  "public_file_count": 245,
+  "public_total_bytes": 24744277,
+  "public_payload_tree_sha256": "79190ab2b4ba95cc7805b1a6e4b8c9d8a4fefe71715789bc42039dd994392096",
+  "build_identity_sha256": "12aebad867e555708384624c5dd2f71defa71c713547bccdf5375daf61cf5f02",
+  "payload_tar_sha256": "75623db62f0285e73586acc62f56ab1ac2da2c20a79bb15ec9cbc5042a80c9b5",
+  "public_payload_manifest_sha256": "730b88415e39ac8a379b660d96eb4c2d3b3186fcfa854636c6e5cba3850748cf",
+  "release_manifest_sha256": "f65fd1f773129b6a4d58837882de92d4f7b968beec40fafa4a9998bacad07ad1",
+  "release_tree_sha256": "61cd6c680ceebaf569fe0dfd2b2415576ba86d8a807573b3254c154f91489ea4",
+  "state_sha256": "706e9a2ee86e422a8f9b9b26a05f772099890ca29c1fc3ef149302d03412e1b1",
+  "published_receipt_sha256": "c286537f19ce0b9debb2e6cb0bc12c28998f0f562722af48b750314de34fc5e8",
+  "rollback_script_sha256": "d2a7989f730e00798ab19c1665010ccddf31e130273d4cf57c206ca5d871dea0",
+  "previous_snippet_sha256": "38f9004068bc7ba3c496ead5e4c2dee3576d8c10a314ec3b332cf97b24a4f61d",
+  "published_snippet_sha256": "a0e150a0540cedaea7c47c6f435c895b241759b90000abaf3fed023eaa55ea63",
+  "published_at_utc": "2026-12-04T01:33:44.299064+00:00",
+  "allowlist": {
+    "policy": "entry/module/CSS/package-runtime reachability; exact three rev2 packages only",
+    "manifest": "PUBLIC-PAYLOAD-MANIFEST-v002.json",
+    "mime_by_suffix": {
+      ".css": "text/css",
+      ".html": "text/html",
+      ".js": "application/javascript",
+      ".json": "application/json",
+      ".mp3": "audio/mpeg",
+      ".png": "image/png"
+    },
+    "runtime": {
+      "files": 19,
+      "bytes": 241135,
+      "tree_sha256": "b40f1bdf1825f4a9edd18517f35075b485ad02ea4ac6a996dd9f1574ffcc7548"
+    },
+    "audio": {
+      "files": 215,
+      "bytes": 21739496,
+      "tree_sha256": "43d8bcc556ab51b8ae6b9f98d9aa12215360f2c646dd5c490c757e501ef7a026"
+    },
+    "ui": {
+      "files": 11,
+      "bytes": 2763646,
+      "tree_sha256": "342f4ed857268fadafd76fe604eb407bc6fb49cf51c26f6632e32d49839e3bf5"
+    }
+  },
+  "entry_files": {
+    "index.html": {
+      "bytes": 6306,
+      "sha256": "eefd3a5345783d9df2ba331a4907f313ba85a9937143e328a9539dda292c0e06"
+    },
+    "build-identity.json": {
+      "bytes": 83157,
+      "sha256": "12aebad867e555708384624c5dd2f71defa71c713547bccdf5375daf61cf5f02"
+    },
+    "credits.json": {
+      "bytes": 2491,
+      "sha256": "c8e24b6a3363dc03015ab80b131ac24df34eadd5402eaa8a9f9b48704d5a788e"
+    },
+    "package-catalog.json": {
+      "bytes": 4059,
+      "sha256": "143df2a48ca05415ecb4874c3984bbed98eca4f9984af6eb3e022b2f2a0493c1"
+    },
+    "styles.css": {
+      "bytes": 16778,
+      "sha256": "ccbd73f6de20cd6a4a7060c6e966aa4efccb81bf25cca6c7066853d51738863b"
+    }
+  },
+  "whole_review_tree": {
+    "files": 1482,
+    "bytes": 265583136,
+    "preserved_files": 1237,
+    "added_files": 245,
+    "changed_existing_files": 0
+  },
+  "public_check": {
+    "status": "EXACT_PUBLIC_BYTES_VERIFIED",
+    "declared_resources_verified": 244,
+    "excluded_paths_404": 12,
+    "localhost_references": 0,
+    "https_host": "superflight.space",
+    "browser_viewports": [
+      "390x844",
+      "320x700"
+    ],
+    "browser_packages": [
+      "r4d-music-mountain-king-rev2-slice-01",
+      "r4d-music-rondo-alla-turca-rev2-01",
+      "r4d-music-wellerman-rev2-01"
+    ],
+    "browser_console_errors": 0
+  },
+  "pending": [
+    "independent public URL/resource/mobile-load QA",
+    "physical phone with wired headphones and independent listener",
+    "real mobile background/foreground",
+    "hardware latency boundary when a common-clock capture path is available",
+    "Max taste and enjoyment review"
+  ]
+}
