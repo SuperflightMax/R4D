@@ -1,0 +1,121 @@
+
+> r4d-music-performance-01-runtime@0.1.0 integration-check
+> node scripts/integrate-rev2-three-packages.mjs --check && pwsh -NoProfile -File scripts/integrate-rev2-ui.ps1 -Check
+
+{
+  "status": "PASS",
+  "mode": "check",
+  "musicCommit": "61d6831df2a75501637d6de51ff4f60efba26937",
+  "sharedTimbre": {
+    "id": "r4d-music-rev2-shared-harmonica-01",
+    "manifestSha256": "d1aa85fb717fb1ae71a7c252035b4b17a8551a3cd42448c925a6aad18ea776f9",
+    "audioAssets": 28
+  },
+  "packages": [
+    {
+      "id": "r4d-music-mountain-king-rev2-slice-01",
+      "sourceManifestSha256": "e5c169c5a9a4f47b0bc0183c891ad2cc33bcae555f44c7d54f627ccbb5c5e129",
+      "runtimeAllowlistSha256": null,
+      "generatedManifestSha256": "5387a0245256729cd6de0ee5d0caebacc6947976f799616209a355496ca4bed9",
+      "runtimeFiles": 68,
+      "runtimeAudioFiles": 64,
+      "actions": 24,
+      "notes": 76,
+      "holds": [
+        "mk-action-08",
+        "mk-action-16",
+        "mk-action-24"
+      ],
+      "hands": {
+        "left": 12,
+        "right": 12
+      },
+      "manualTempo": {
+        "audioStrategy": "event-timeline",
+        "preservesPitch": true,
+        "accompanimentFollowsBpm": true,
+        "soloFollowsBpm": true,
+        "minBpm": 72,
+        "maxBpm": 132,
+        "stepBpm": 1,
+        "defaultBpm": 96
+      },
+      "timbres": [
+        "vsco2ce-solo-violin-rev2",
+        "vcsl-hohner-special20-c-rev2"
+      ]
+    },
+    {
+      "id": "r4d-music-rondo-alla-turca-rev2-01",
+      "sourceManifestSha256": "6a887b0fcd7420f83b75538d2bd3f356e26f60953a99ebdd41ce73658da5c3a3",
+      "runtimeAllowlistSha256": "84cf509e452114250d287b9ddef51836ad0a6db8852d1b9eb8e7805c1918cffc",
+      "generatedManifestSha256": "434a423471f148149487f5e49ddd1d2f4bc2244832c9c71c4a608daa5eafd750",
+      "runtimeFiles": 72,
+      "runtimeAudioFiles": 68,
+      "actions": 53,
+      "notes": 128,
+      "holds": [
+        "rondo-action-016",
+        "rondo-action-032",
+        "rondo-action-048"
+      ],
+      "hands": {
+        "left": 27,
+        "right": 26
+      },
+      "manualTempo": {
+        "audioStrategy": "event-timeline",
+        "preservesPitch": true,
+        "accompanimentFollowsBpm": true,
+        "soloFollowsBpm": true,
+        "minBpm": 84,
+        "maxBpm": 132,
+        "stepBpm": 1,
+        "defaultBpm": 108
+      },
+      "timbres": [
+        "vsco2ce-solo-violin-rev2",
+        "vcsl-hohner-special20-c-rev2"
+      ]
+    },
+    {
+      "id": "r4d-music-wellerman-rev2-01",
+      "sourceManifestSha256": "3022bb3a40daf7c4cb136e5d85471b3d5bc4c7f6a82687b1fec836ca419ba7b7",
+      "runtimeAllowlistSha256": "262b2a4ad1e29bc403966316c6885c89425eaf52c9a19b678db41e9e8534e9a2",
+      "generatedManifestSha256": "361014724cac29531098f622ab4fbcf6099ae2a2efd29f42a75662c8f47aadc8",
+      "runtimeFiles": 72,
+      "runtimeAudioFiles": 68,
+      "actions": 23,
+      "notes": 51,
+      "holds": [
+        "wellerman-action-016",
+        "wellerman-action-017"
+      ],
+      "hands": {
+        "left": 12,
+        "right": 11
+      },
+      "manualTempo": {
+        "audioStrategy": "event-timeline",
+        "preservesPitch": true,
+        "accompanimentFollowsBpm": true,
+        "soloFollowsBpm": true,
+        "minBpm": 72,
+        "maxBpm": 120,
+        "stepBpm": 1,
+        "defaultBpm": 96
+      },
+      "timbres": [
+        "vsco2ce-solo-violin-rev2",
+        "vcsl-hohner-special20-c-rev2"
+      ]
+    }
+  ]
+}
+{
+  "status": "PASS",
+  "mode": "check",
+  "masterSha256": "7921871007fe02642ed684719edb6f77aca64f5dabe94a5f88994a9c918ed4e7",
+  "atlasSha256": "e13485d8f580046d1b01ecadec81780f421efff1e850b035aac78c3898ce3d90",
+  "sprites": 12
+}

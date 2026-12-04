@@ -1,0 +1,43 @@
+
+> r4d-music-performance-01-runtime@0.1.0 test
+> node --test
+
+✔ slow / default / fast BPM changes timing without changing pitch plans for all three pieces (36.3419ms)
+✔ sample playback rate depends only on MIDI distance, not transport BPM (0.3555ms)
+✔ test\fixtures.js (76.7467ms)
+✔ layout is repeatable regardless of source event order (28.4545ms)
+✔ two simultaneous notes use different thumbs (0.8696ms)
+✔ layout rejects a third simultaneous finger (1.5106ms)
+✔ layout rejects a new required note while both thumbs hold (0.7455ms)
+✔ music package validation returns a stable chronological event contract (7.8796ms)
+✔ every tempo accompaniment must explicitly exclude the solo melody (0.9562ms)
+✔ contract rejects external assets and uncovered pitches (0.7009ms)
+✔ catalog pins every manifest with SHA-256 (1.2117ms)
+✔ easy plan is deterministic, covers every source note once and alternates singleton hands (5.144ms)
+✔ motif is one action with ordered internal attacks and explicit holds remain pointer-controlled (0.9034ms)
+✔ nearest desktop action uses distance, then earlier beat, then stable id (0.4009ms)
+✔ remaining v001 pieces produce a bounded deterministic easy action plan (1.7153ms)
+✔ all authored rev2 packages project losslessly into complete two-thumb product charts (9.0964ms)
+✔ a missed tile stays silent and the next selected tile plays itself (10.1118ms)
+✔ two pointers own independent voices and releasing one does not cut the other (18.4739ms)
+✔ a held voice survives its tile deadline until its pointer releases (0.7412ms)
+✔ stop releases session state and stops accompaniment exactly once (0.8084ms)
+✔ short release frees the contact without cutting its musical voice (0.6767ms)
+✔ motif attacks are scheduled from the real tap without catch-up (1.7518ms)
+✔ all three rev2 manifests pin only the exact runtime allowlists (152.19ms)
+✔ all three rev2 handoffs preserve the exact authored action and note traces (12.5308ms)
+✔ summary reports median absolute attacks and readable hold-duration facts (4.5464ms)
+✔ v001 fixed assets do not pretend to provide manual BPM (4.0346ms)
+✔ manual BPM contract requires one real pitch-preserving audio path (1.7372ms)
+✔ transport position follows only the audio clock (2.5498ms)
+✔ stopped transport freezes and restart gets a fresh origin (0.5195ms)
+✔ note-on uses only prepared buffers and performs no fetch or decode (15.3838ms)
+✔ all rev2 pieces prepare both timbres and releases before play and stay offline on note-on (885.5204ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1372.3052

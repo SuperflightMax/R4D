@@ -13,7 +13,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 
-EXPECTED_COMMIT = "43a419271cd04862dd27ab01fe892317fb2be350"
+EXPECTED_COMMIT = "1dd0681a3ce406f97a57c838b6e34da85917ffc2"
 EXPECTED = {
     "r4d-music-mountain-king-rev2-slice-01": {
         "slug": "mountain-king-slice",

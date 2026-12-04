@@ -1,5 +1,5 @@
 async (page) => {
-  const evidence = "E:/R4D/music-performance-01/experiments/music-performance/MUSIC-PERFORMANCE-01/qa/rev2/evidence/43a419271cd04862dd27ab01fe892317fb2be350";
+  const evidence = "E:/R4D/music-performance-01/experiments/music-performance/MUSIC-PERFORMANCE-01/qa/rev2/evidence/1dd0681a3ce406f97a57c838b6e34da85917ffc2";
   await page.locator("#setup-view").waitFor({ state: "visible" });
   await page.locator("#package-select").selectOption("r4d-music-mountain-king-rev2-slice-01");
   await page.locator("#manual-tempo-input").fill("132");
@@ -62,7 +62,7 @@ async (page) => {
   const lastWet = after.filter((row) => row.wet >= threshold).at(-1)?.audio_s ?? null;
   const result = {
     schema: "music-performance.rev2.hold-release-envelope.v1",
-    candidate_commit: "43a419271cd04862dd27ab01fe892317fb2be350",
+    candidate_commit: "1dd0681a3ce406f97a57c838b6e34da85917ffc2",
     action_id: "mk-action-08",
     release_method: "trusted CDP touchCancel",
     threshold,

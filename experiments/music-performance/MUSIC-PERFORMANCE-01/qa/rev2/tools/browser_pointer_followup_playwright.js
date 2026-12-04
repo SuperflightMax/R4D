@@ -1,5 +1,5 @@
 async (page) => {
-  const evidence = "E:/R4D/music-performance-01/experiments/music-performance/MUSIC-PERFORMANCE-01/qa/rev2/evidence/43a419271cd04862dd27ab01fe892317fb2be350";
+  const evidence = "E:/R4D/music-performance-01/experiments/music-performance/MUSIC-PERFORMANCE-01/qa/rev2/evidence/1dd0681a3ce406f97a57c838b6e34da85917ffc2";
   const packages = {
     rondo: { id: "r4d-music-rondo-alla-turca-rev2-01", bpm: 132, hold: "rondo-action-016" },
     wellerman: { id: "r4d-music-wellerman-rev2-01", bpm: 120, hold: "wellerman-action-016" },
@@ -57,7 +57,7 @@ async (page) => {
   }
   const result = {
     schema: "music-performance.rev2.pointer-followup.v1",
-    candidate_commit: "43a419271cd04862dd27ab01fe892317fb2be350",
+    candidate_commit: "1dd0681a3ce406f97a57c838b6e34da85917ffc2",
     cases: [],
   };
 

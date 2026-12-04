@@ -1,0 +1,1260 @@
+{
+  "schema": "music-performance.rev2.browser-product-chart.v1",
+  "candidate_commit": "1dd0681a3ce406f97a57c838b6e34da85917ffc2",
+  "first_gesture": {
+    "context_state_before_start": "not-created",
+    "context_state_after_trusted_start": "running",
+    "context_state_after_first_tile": "running",
+    "trusted_start_pointer": true,
+    "trusted_tile_pointer": true,
+    "post_tile_input_fetches": [],
+    "post_tile_input_decodes": []
+  },
+  "cases": [
+    {
+      "piece": "mountain",
+      "package_id": "r4d-music-mountain-king-rev2-slice-01",
+      "bpm": 72,
+      "tempo_level": "slow",
+      "context_state_before_start_gesture": "running",
+      "context_state_after_start_gesture": "running",
+      "played_action_ids": [
+        "mk-action-01",
+        "mk-action-02",
+        "mk-action-03",
+        "mk-action-04",
+        "mk-action-05",
+        "mk-action-06",
+        "mk-action-07",
+        "mk-action-08"
+      ],
+      "repeat_transfer_action_ids": [
+        "mk-action-01",
+        "mk-action-02",
+        "mk-action-03"
+      ],
+      "bounded_burst_action_ids": [
+        "mk-action-04",
+        "mk-action-05",
+        "mk-action-06",
+        "mk-action-07"
+      ],
+      "exact_double_action_ids": [
+        "mk-action-05",
+        "mk-action-06"
+      ],
+      "exact_double_accepted": [
+        {
+          "action_id": "mk-action-05",
+          "pointer_id": 31
+        },
+        {
+          "action_id": "mk-action-06",
+          "pointer_id": 32
+        }
+      ],
+      "distinct_double_pointer_ids": [
+        "31",
+        "32"
+      ],
+      "accepted_action_ids": [
+        "mk-action-01",
+        "mk-action-02",
+        "mk-action-03",
+        "mk-action-04",
+        "mk-action-05",
+        "mk-action-06",
+        "mk-action-07",
+        "mk-action-08"
+      ],
+      "hold_action_id": "mk-action-08",
+      "hold_mode": "cancel",
+      "release_requests_before_hold_case": 0,
+      "hold_release_requests": [
+        {
+          "schema": "mpqa.trace.v1",
+          "run_id": "independent-1dd0681",
+          "seq": 343,
+          "event": "voice_release_request",
+          "perf_ms": 1052873.800000012,
+          "audio_s": 1043.3509297052153,
+          "context_id": "ctx-1",
+          "data": {
+            "voice_id": "mk-action-08/mk-action-08-note-01:33:448",
+            "pointer_id": 33,
+            "note_id": "mk-action-08/mk-action-08-note-01",
+            "action_id": "mk-action-08",
+            "reason": "pointercancel",
+            "release_audio_s": 1043.3509297052153
+          }
+        }
+      ],
+      "post_input_fetches": [],
+      "post_input_decodes": [],
+      "pointer_to_first_solo_schedule_ms": null,
+      "capture": {
+        "sizes": {
+          "mix": 193565,
+          "accompaniment": 140885,
+          "soloDry": 182462,
+          "wet": 181507
+        },
+        "peaks": {
+          "mix": 0.4190707206726074,
+          "accompaniment": 0.2878003716468811,
+          "soloDry": 0.3737701177597046,
+          "wet": 0.08628855645656586
+        }
+      },
+      "pointer_events": [
+        {
+          "event": "pointerdown",
+          "perf_ms": 1039640.3000000119,
+          "audio_s": 1030.1213605442176,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "start-button"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1039640.9000000358,
+          "audio_s": 1030.1213605442176,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "start-button"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1042138.5,
+          "audio_s": 1032.6117006802722,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1042179,
+          "audio_s": 1032.6610430839003,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1042180,
+          "audio_s": 1032.6610430839003,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1043774,
+          "audio_s": 1034.2516099773243,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1043805.5,
+          "audio_s": 1034.2806349206348,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1043806.4000000358,
+          "audio_s": 1034.2806349206348,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1045438.1000000238,
+          "audio_s": 1035.917641723356,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1045465.6000000238,
+          "audio_s": 1035.9408616780045,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1045466.3000000119,
+          "audio_s": 1035.9408616780045,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1047138.2000000477,
+          "audio_s": 1037.6156009070294,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1047176,
+          "audio_s": 1037.6504308390022,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1047177.5,
+          "audio_s": 1037.6504308390022,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1048838.1000000238,
+          "audio_s": 1039.313560090703,
+          "pointer_id": 31,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1048839.7000000477,
+          "audio_s": 1039.322267573696,
+          "pointer_id": 32,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1049005.4000000358,
+          "audio_s": 1039.4819047619048,
+          "pointer_id": 31,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1049005.5,
+          "audio_s": 1039.4819047619048,
+          "pointer_id": 31,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1049005.6000000238,
+          "audio_s": 1039.4819047619048,
+          "pointer_id": 32,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1049005.7000000477,
+          "audio_s": 1039.4819047619048,
+          "pointer_id": 32,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1050439.2000000477,
+          "audio_s": 1040.9157369614513,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1050473.800000012,
+          "audio_s": 1040.9505668934241,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1050474.6000000238,
+          "audio_s": 1040.9505668934241,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1052523,
+          "audio_s": 1043.0026303854875,
+          "pointer_id": 33,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointercancel",
+          "perf_ms": 1052873.7000000477,
+          "audio_s": 1043.3509297052153,
+          "pointer_id": 33,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1052873.9000000358,
+          "audio_s": 1043.3509297052153,
+          "pointer_id": 33,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        }
+      ]
+    },
+    {
+      "piece": "rondo",
+      "package_id": "r4d-music-rondo-alla-turca-rev2-01",
+      "bpm": 108,
+      "tempo_level": "default",
+      "context_state_before_start_gesture": "running",
+      "context_state_after_start_gesture": "running",
+      "played_action_ids": [
+        "rondo-action-001",
+        "rondo-action-002",
+        "rondo-action-003",
+        "rondo-action-007",
+        "rondo-action-008",
+        "rondo-action-009",
+        "rondo-action-010",
+        "rondo-action-011",
+        "rondo-action-012",
+        "rondo-action-017",
+        "rondo-action-016"
+      ],
+      "repeat_transfer_action_ids": [
+        "rondo-action-001",
+        "rondo-action-002",
+        "rondo-action-003"
+      ],
+      "bounded_burst_action_ids": [
+        "rondo-action-007",
+        "rondo-action-008",
+        "rondo-action-009",
+        "rondo-action-010",
+        "rondo-action-011",
+        "rondo-action-012"
+      ],
+      "exact_double_action_ids": [
+        "rondo-action-009",
+        "rondo-action-010"
+      ],
+      "exact_double_accepted": [
+        {
+          "action_id": "rondo-action-009",
+          "pointer_id": 34
+        },
+        {
+          "action_id": "rondo-action-010",
+          "pointer_id": 35
+        }
+      ],
+      "distinct_double_pointer_ids": [
+        "34",
+        "35"
+      ],
+      "accepted_action_ids": [
+        "rondo-action-001",
+        "rondo-action-002",
+        "rondo-action-003",
+        "rondo-action-007",
+        "rondo-action-008",
+        "rondo-action-009",
+        "rondo-action-010",
+        "rondo-action-011",
+        "rondo-action-012",
+        "rondo-action-016",
+        "rondo-action-017"
+      ],
+      "hold_action_id": "rondo-action-016",
+      "hold_mode": "independent-release",
+      "release_requests_before_hold_case": 0,
+      "hold_release_requests": [
+        {
+          "schema": "mpqa.trace.v1",
+          "run_id": "independent-1dd0681",
+          "seq": 368,
+          "event": "voice_release_request",
+          "perf_ms": 1066574.800000012,
+          "audio_s": 1057.0507029478458,
+          "context_id": "ctx-1",
+          "data": {
+            "voice_id": "rondo-action-016/rondo-action-016-note-01:36:471",
+            "pointer_id": 36,
+            "note_id": "rondo-action-016/rondo-action-016-note-01",
+            "action_id": "rondo-action-016",
+            "reason": "pointerup",
+            "release_audio_s": 1057.0507029478458
+          }
+        }
+      ],
+      "post_input_fetches": [],
+      "post_input_decodes": [],
+      "pointer_to_first_solo_schedule_ms": null,
+      "capture": {
+        "sizes": {
+          "mix": 166224,
+          "accompaniment": 133217,
+          "soloDry": 114188,
+          "wet": 111029
+        },
+        "peaks": {
+          "mix": 0.3749375343322754,
+          "accompaniment": 0.31240805983543396,
+          "soloDry": 0.31879982352256775,
+          "wet": 0.06526319682598114
+        }
+      },
+      "pointer_events": [
+        {
+          "event": "pointerdown",
+          "perf_ms": 1055175.5,
+          "audio_s": 1045.6526077097506,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "start-button"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1055176.1000000238,
+          "audio_s": 1045.6526077097506,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "start-button"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1057424.5,
+          "audio_s": 1047.9020408163265,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1057458.2000000477,
+          "audio_s": 1047.9368707482993,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1057459,
+          "audio_s": 1047.9426757369615,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1057959.800000012,
+          "audio_s": 1048.4390022675736,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1058000.2000000477,
+          "audio_s": 1048.4825396825397,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1058001,
+          "audio_s": 1048.4825396825397,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1058524.800000012,
+          "audio_s": 1049.0020861678004,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1058563.7000000477,
+          "audio_s": 1049.0427210884354,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1058565.1000000238,
+          "audio_s": 1049.0427210884354,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1060708.4000000358,
+          "audio_s": 1051.181859410431,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1060744.1000000238,
+          "audio_s": 1051.2224943310657,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1060744.9000000358,
+          "audio_s": 1051.2224943310657,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1061307.6000000238,
+          "audio_s": 1051.7826757369614,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1061341.300000012,
+          "audio_s": 1051.8204081632653,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1061342.1000000238,
+          "audio_s": 1051.8204081632653,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1061891.1000000238,
+          "audio_s": 1052.3718820861677,
+          "pointer_id": 34,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1061892.5,
+          "audio_s": 1052.3718820861677,
+          "pointer_id": 35,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1062071,
+          "audio_s": 1052.5460317460318,
+          "pointer_id": 34,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1062071.1000000238,
+          "audio_s": 1052.5489342403628,
+          "pointer_id": 34,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1062071.2000000477,
+          "audio_s": 1052.5489342403628,
+          "pointer_id": 35,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1062071.300000012,
+          "audio_s": 1052.5489342403628,
+          "pointer_id": 35,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1062924.9000000358,
+          "audio_s": 1053.4022675736962,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1062965.7000000477,
+          "audio_s": 1053.44,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1062967.2000000477,
+          "audio_s": 1053.44,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1063577.6000000238,
+          "audio_s": 1054.0524263038549,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1063614.6000000238,
+          "audio_s": 1054.0901587301587,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1063615.4000000358,
+          "audio_s": 1054.0901587301587,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1065991.9000000358,
+          "audio_s": 1056.4702040816326,
+          "pointer_id": 36,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1066325.800000012,
+          "audio_s": 1056.8010884353741,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1066358.9000000358,
+          "audio_s": 1056.838820861678,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1066359.7000000477,
+          "audio_s": 1056.841723356009,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1066574.7000000477,
+          "audio_s": 1057.0507029478458,
+          "pointer_id": 36,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1066574.800000012,
+          "audio_s": 1057.0507029478458,
+          "pointer_id": 36,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        }
+      ]
+    },
+    {
+      "piece": "wellerman",
+      "package_id": "r4d-music-wellerman-rev2-01",
+      "bpm": 120,
+      "tempo_level": "fast",
+      "context_state_before_start_gesture": "running",
+      "context_state_after_start_gesture": "running",
+      "played_action_ids": [
+        "wellerman-action-001",
+        "wellerman-action-002",
+        "wellerman-action-003",
+        "wellerman-action-006",
+        "wellerman-action-007",
+        "wellerman-action-008",
+        "wellerman-action-009",
+        "wellerman-action-010",
+        "wellerman-action-011",
+        "wellerman-action-016"
+      ],
+      "repeat_transfer_action_ids": [
+        "wellerman-action-001",
+        "wellerman-action-002",
+        "wellerman-action-003"
+      ],
+      "bounded_burst_action_ids": [
+        "wellerman-action-006",
+        "wellerman-action-007",
+        "wellerman-action-008",
+        "wellerman-action-009",
+        "wellerman-action-010",
+        "wellerman-action-011"
+      ],
+      "exact_double_action_ids": [
+        "wellerman-action-008",
+        "wellerman-action-009"
+      ],
+      "exact_double_accepted": [
+        {
+          "action_id": "wellerman-action-008",
+          "pointer_id": 37
+        },
+        {
+          "action_id": "wellerman-action-009",
+          "pointer_id": 38
+        }
+      ],
+      "distinct_double_pointer_ids": [
+        "37",
+        "38"
+      ],
+      "accepted_action_ids": [
+        "wellerman-action-001",
+        "wellerman-action-002",
+        "wellerman-action-003",
+        "wellerman-action-006",
+        "wellerman-action-007",
+        "wellerman-action-008",
+        "wellerman-action-009",
+        "wellerman-action-010",
+        "wellerman-action-011",
+        "wellerman-action-016"
+      ],
+      "hold_action_id": "wellerman-action-016",
+      "hold_mode": "leave-release",
+      "release_requests_before_hold_case": 0,
+      "hold_release_requests": [
+        {
+          "schema": "mpqa.trace.v1",
+          "run_id": "independent-1dd0681",
+          "seq": 380,
+          "event": "voice_release_request",
+          "perf_ms": 1088176,
+          "audio_s": 1078.6510657596373,
+          "context_id": "ctx-1",
+          "data": {
+            "voice_id": "wellerman-action-016/wellerman-action-016-note-01:1:498",
+            "pointer_id": 1,
+            "note_id": "wellerman-action-016/wellerman-action-016-note-01",
+            "action_id": "wellerman-action-016",
+            "reason": "pointerup",
+            "release_audio_s": 1078.6510657596373
+          }
+        }
+      ],
+      "post_input_fetches": [],
+      "post_input_decodes": [],
+      "pointer_to_first_solo_schedule_ms": null,
+      "capture": {
+        "sizes": {
+          "mix": 301931,
+          "accompaniment": 270515,
+          "soloDry": 157555,
+          "wet": 156603
+        },
+        "peaks": {
+          "mix": 0.42276716232299805,
+          "accompaniment": 0.3762058615684509,
+          "soloDry": 0.36182987689971924,
+          "wet": 0.07944869995117188
+        }
+      },
+      "pointer_events": [
+        {
+          "event": "pointerdown",
+          "perf_ms": 1068522.800000012,
+          "audio_s": 1059.001179138322,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "start-button"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1068523.7000000477,
+          "audio_s": 1059.001179138322,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "start-button"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1070804.6000000238,
+          "audio_s": 1061.2825396825397,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1070841.800000012,
+          "audio_s": 1061.3202721088435,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1070843.300000012,
+          "audio_s": 1061.3202721088435,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1071821.4000000358,
+          "audio_s": 1062.3013151927437,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1071848.1000000238,
+          "audio_s": 1062.3245351473922,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1071848.800000012,
+          "audio_s": 1062.3303401360545,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1072804.2000000477,
+          "audio_s": 1063.282358276644,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1072838.2000000477,
+          "audio_s": 1063.3171882086167,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1072838.9000000358,
+          "audio_s": 1063.320090702948,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1075862,
+          "audio_s": 1066.3415873015872,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1075905,
+          "audio_s": 1066.3822222222223,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1075905.7000000477,
+          "audio_s": 1066.3822222222223,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1076820.9000000358,
+          "audio_s": 1067.30231292517,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1076862.800000012,
+          "audio_s": 1067.340045351474,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1076863.5,
+          "audio_s": 1067.340045351474,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1077822.1000000238,
+          "audio_s": 1068.3007709750566,
+          "pointer_id": 37,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1077824,
+          "audio_s": 1068.3007709750566,
+          "pointer_id": 38,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1077992.1000000238,
+          "audio_s": 1068.4720181405896,
+          "pointer_id": 37,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1077992.2000000477,
+          "audio_s": 1068.4720181405896,
+          "pointer_id": 37,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1077992.4000000358,
+          "audio_s": 1068.4720181405896,
+          "pointer_id": 38,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1077992.5,
+          "audio_s": 1068.4720181405896,
+          "pointer_id": 38,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1078572.1000000238,
+          "audio_s": 1069.0525170068026,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1078614,
+          "audio_s": 1069.0902494331065,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1078614.800000012,
+          "audio_s": 1069.0902494331065,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1079321.2000000477,
+          "audio_s": 1069.8013605442177,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1079362.2000000477,
+          "audio_s": 1069.8419954648525,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1079362.9000000358,
+          "audio_s": 1069.8419954648525,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "pointerdown",
+          "perf_ms": 1087521.7000000477,
+          "audio_s": 1078.0009070294784,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 1088176,
+          "audio_s": 1078.6510657596373,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 1088177.6000000238,
+          "audio_s": 1078.6510657596373,
+          "pointer_id": 1,
+          "pointer_type": "mouse",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        }
+      ]
+    }
+  ],
+  "page_errors": [],
+  "console_errors": [],
+  "limitations": [
+    "Trusted automated mouse and CDP touch input is not human two-thumb playability evidence.",
+    "MediaStreamDestination capture ends before the operating-system, DAC and wired-headphone path.",
+    "The three representative tempo levels are distributed across the three complete charts; the 18-run matrix separately covers every min/default/max point."
+  ]
+}

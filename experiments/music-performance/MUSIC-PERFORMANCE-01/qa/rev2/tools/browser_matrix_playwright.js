@@ -1,5 +1,5 @@
 async (page) => {
-  const evidence = "E:/R4D/music-performance-01/experiments/music-performance/MUSIC-PERFORMANCE-01/qa/rev2/evidence/43a419271cd04862dd27ab01fe892317fb2be350";
+  const evidence = "E:/R4D/music-performance-01/experiments/music-performance/MUSIC-PERFORMANCE-01/qa/rev2/evidence/1dd0681a3ce406f97a57c838b6e34da85917ffc2";
   const packages = [
     {
       id: "r4d-music-mountain-king-rev2-slice-01",
@@ -55,19 +55,18 @@ async (page) => {
     if (!playfield) throw new Error("playfield has no bounding box");
     const deadline = Date.now() + 10000;
     while (Date.now() < deadline) {
-      const tiles = page.locator(".note-tile:not([hidden])");
+      const tiles = page.locator('.note-tile:not([hidden])[data-state="pending"]');
       const count = await tiles.count();
       for (let index = 0; index < count; index += 1) {
         const tile = tiles.nth(index);
-        const box = await tile.boundingBox();
+        const head = tile.locator(".note-head");
+        const box = await head.boundingBox();
         if (!box) continue;
         const x = box.x + box.width / 2;
-        const y = box.y + Math.min(box.height / 2, 28);
-        if (x >= playfield.x && x <= playfield.x + playfield.width && y >= playfield.y + 4 && y <= playfield.y + playfield.height - 4) {
+        const y = box.y + box.height / 2;
+        if (x >= playfield.x + 8 && x <= playfield.x + playfield.width - 8 && y >= playfield.y + 48 && y <= playfield.y + playfield.height - 48) {
           const actionId = await tile.getAttribute("data-action-id");
-          await page.mouse.move(x, y);
-          await page.mouse.down();
-          await page.mouse.up();
+          await head.click({ force: true, delay: 24 });
           return actionId;
         }
       }
@@ -130,7 +129,9 @@ async (page) => {
         window.__MPQACapture.autoLabel = null;
       }, label);
 
-      const pointer = probe.events.find((event) => event.event === "pointerdown" && event.target?.includes?.("note-tile"));
+      const pointer = probe.events.find(
+        (event) => event.event === "pointerdown" && ["note-tile", "note-head"].some((name) => event.target?.includes?.(name)),
+      );
       const rendered = probe.events.find((event) => event.event === "solo_signal_onset" && (!pointer || event.audio_s >= pointer.audio_s));
       const runtimePointer = diagnosticsBeforeStop.find((event) => event.event === "pointerdown");
       const hit = diagnosticsBeforeStop.find((event) => event.event === "hit_resolved" && event.data.result === "note");
@@ -185,7 +186,7 @@ async (page) => {
   }
   const result = {
     schema: "music-performance.rev2.browser-matrix.v1",
-    candidate_commit: "43a419271cd04862dd27ab01fe892317fb2be350",
+    candidate_commit: "1dd0681a3ce406f97a57c838b6e34da85917ffc2",
     browser_user_agent: await page.evaluate(() => navigator.userAgent),
     secure_context: await page.evaluate(() => isSecureContext),
     runs: rows,

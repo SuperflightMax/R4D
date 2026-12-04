@@ -1,0 +1,318 @@
+{
+  "schema": "music-performance.rev2.independent-product-chart.v1",
+  "candidate_commit": "1dd0681a3ce406f97a57c838b6e34da85917ffc2",
+  "status": "PASS_PRODUCT_CHART_SCOPE",
+  "packages": [
+    {
+      "id": "r4d-music-mountain-king-rev2-slice-01",
+      "manifest_sha256": "5387a0245256729cd6de0ee5d0caebacc6947976f799616209a355496ca4bed9",
+      "pattern_id": "r4d-music-mountain-king-rev2-slice-01:two-thumb-easy-rev2-product-2",
+      "actions": 24,
+      "notes": 76,
+      "hands": {
+        "left": 12,
+        "right": 12
+      },
+      "holds": [
+        "mk-action-08",
+        "mk-action-16",
+        "mk-action-24"
+      ],
+      "alternating_transitions": 19,
+      "same_lane_repeats": [
+        {
+          "from": "mk-action-01",
+          "to": "mk-action-02",
+          "hand": "left"
+        },
+        {
+          "from": "mk-action-13",
+          "to": "mk-action-14",
+          "hand": "right"
+        }
+      ],
+      "same_hand_transfers": [
+        {
+          "from": "mk-action-02",
+          "to": "mk-action-03",
+          "hand": "left",
+          "fromLane": 1,
+          "toLane": 2
+        },
+        {
+          "from": "mk-action-12",
+          "to": "mk-action-13",
+          "hand": "right",
+          "fromLane": 4,
+          "toLane": 3
+        }
+      ],
+      "double_events": [
+        {
+          "beat": 8,
+          "actionIds": [
+            "mk-action-05",
+            "mk-action-06"
+          ]
+        }
+      ],
+      "bounded_bursts": [
+        {
+          "actionIds": [
+            "mk-action-03",
+            "mk-action-04",
+            "mk-action-05",
+            "mk-action-06"
+          ],
+          "spanBeats": 4
+        },
+        {
+          "actionIds": [
+            "mk-action-04",
+            "mk-action-05",
+            "mk-action-06",
+            "mk-action-07"
+          ],
+          "spanBeats": 4
+        },
+        {
+          "actionIds": [
+            "mk-action-05",
+            "mk-action-06",
+            "mk-action-07",
+            "mk-action-08"
+          ],
+          "spanBeats": 4
+        }
+      ],
+      "allowed_product_overrides": {
+        "mk-action-02": {
+          "lane": 1
+        },
+        "mk-action-06": {
+          "expectedBeat": 8
+        },
+        "mk-action-07": {
+          "expectedBeat": 10
+        },
+        "mk-action-08": {
+          "expectedBeat": 12
+        },
+        "mk-action-13": {
+          "lane": 3
+        }
+      },
+      "deterministic_plan": true,
+      "lossless_action_ids_and_note_fields": true
+    },
+    {
+      "id": "r4d-music-rondo-alla-turca-rev2-01",
+      "manifest_sha256": "434a423471f148149487f5e49ddd1d2f4bc2244832c9c71c4a608daa5eafd750",
+      "pattern_id": "r4d-music-rondo-alla-turca-rev2-01:two-thumb-easy-rev2-product-2",
+      "actions": 53,
+      "notes": 128,
+      "hands": {
+        "left": 27,
+        "right": 26
+      },
+      "holds": [
+        "rondo-action-016",
+        "rondo-action-032",
+        "rondo-action-048"
+      ],
+      "alternating_transitions": 48,
+      "same_lane_repeats": [
+        {
+          "from": "rondo-action-001",
+          "to": "rondo-action-002",
+          "hand": "left"
+        },
+        {
+          "from": "rondo-action-013",
+          "to": "rondo-action-014",
+          "hand": "right"
+        }
+      ],
+      "same_hand_transfers": [
+        {
+          "from": "rondo-action-002",
+          "to": "rondo-action-003",
+          "hand": "left",
+          "fromLane": 1,
+          "toLane": 2
+        },
+        {
+          "from": "rondo-action-012",
+          "to": "rondo-action-013",
+          "hand": "right",
+          "fromLane": 4,
+          "toLane": 3
+        }
+      ],
+      "double_events": [
+        {
+          "beat": 8,
+          "actionIds": [
+            "rondo-action-009",
+            "rondo-action-010"
+          ]
+        }
+      ],
+      "bounded_bursts": [
+        {
+          "actionIds": [
+            "rondo-action-007",
+            "rondo-action-008",
+            "rondo-action-009",
+            "rondo-action-010"
+          ],
+          "spanBeats": 2
+        },
+        {
+          "actionIds": [
+            "rondo-action-008",
+            "rondo-action-009",
+            "rondo-action-010",
+            "rondo-action-011"
+          ],
+          "spanBeats": 3
+        },
+        {
+          "actionIds": [
+            "rondo-action-009",
+            "rondo-action-010",
+            "rondo-action-011",
+            "rondo-action-012"
+          ],
+          "spanBeats": 3.125
+        }
+      ],
+      "allowed_product_overrides": {
+        "rondo-action-002": {
+          "lane": 1
+        },
+        "rondo-action-010": {
+          "expectedBeat": 8
+        },
+        "rondo-action-013": {
+          "lane": 3
+        }
+      },
+      "deterministic_plan": true,
+      "lossless_action_ids_and_note_fields": true
+    },
+    {
+      "id": "r4d-music-wellerman-rev2-01",
+      "manifest_sha256": "361014724cac29531098f622ab4fbcf6099ae2a2efd29f42a75662c8f47aadc8",
+      "pattern_id": "r4d-music-wellerman-rev2-01:two-thumb-easy-rev2-product-2",
+      "actions": 23,
+      "notes": 51,
+      "hands": {
+        "left": 12,
+        "right": 11
+      },
+      "holds": [
+        "wellerman-action-016",
+        "wellerman-action-017"
+      ],
+      "alternating_transitions": 18,
+      "same_lane_repeats": [
+        {
+          "from": "wellerman-action-001",
+          "to": "wellerman-action-002",
+          "hand": "left"
+        },
+        {
+          "from": "wellerman-action-013",
+          "to": "wellerman-action-014",
+          "hand": "right"
+        }
+      ],
+      "same_hand_transfers": [
+        {
+          "from": "wellerman-action-002",
+          "to": "wellerman-action-003",
+          "hand": "left",
+          "fromLane": 1,
+          "toLane": 2
+        },
+        {
+          "from": "wellerman-action-012",
+          "to": "wellerman-action-013",
+          "hand": "right",
+          "fromLane": 4,
+          "toLane": 3
+        }
+      ],
+      "double_events": [
+        {
+          "beat": 14,
+          "actionIds": [
+            "wellerman-action-008",
+            "wellerman-action-009"
+          ]
+        }
+      ],
+      "bounded_bursts": [
+        {
+          "actionIds": [
+            "wellerman-action-006",
+            "wellerman-action-007",
+            "wellerman-action-008",
+            "wellerman-action-009"
+          ],
+          "spanBeats": 4
+        },
+        {
+          "actionIds": [
+            "wellerman-action-007",
+            "wellerman-action-008",
+            "wellerman-action-009",
+            "wellerman-action-010"
+          ],
+          "spanBeats": 3.5
+        },
+        {
+          "actionIds": [
+            "wellerman-action-008",
+            "wellerman-action-009",
+            "wellerman-action-010",
+            "wellerman-action-011"
+          ],
+          "spanBeats": 3
+        }
+      ],
+      "allowed_product_overrides": {
+        "wellerman-action-002": {
+          "lane": 1
+        },
+        "wellerman-action-009": {
+          "expectedBeat": 14
+        },
+        "wellerman-action-010": {
+          "expectedBeat": 15.5
+        },
+        "wellerman-action-011": {
+          "expectedBeat": 17
+        },
+        "wellerman-action-013": {
+          "lane": 3
+        }
+      },
+      "deterministic_plan": true,
+      "lossless_action_ids_and_note_fields": true
+    }
+  ],
+  "checks": {
+    "actual_runtime_plan_loaded": true,
+    "deterministic_plan": true,
+    "predominantly_alternating_each_piece": true,
+    "same_lane_repeat_each_piece": true,
+    "same_hand_transfer_each_piece": true,
+    "explicit_hold_each_piece": true,
+    "exact_two_hand_double_each_piece": true,
+    "bounded_burst_each_piece": true,
+    "only_allowlisted_beat_lane_projection": true,
+    "source_action_and_note_identity_lossless": true
+  }
+}

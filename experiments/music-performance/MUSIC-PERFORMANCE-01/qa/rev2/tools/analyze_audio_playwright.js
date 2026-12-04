@@ -1,5 +1,5 @@
 async (page) => {
-  const evidence = "E:/R4D/music-performance-01/experiments/music-performance/MUSIC-PERFORMANCE-01/qa/rev2/evidence/43a419271cd04862dd27ab01fe892317fb2be350";
+  const evidence = "E:/R4D/music-performance-01/experiments/music-performance/MUSIC-PERFORMANCE-01/qa/rev2/evidence/1dd0681a3ce406f97a57c838b6e34da85917ffc2";
   const behaviorFiles = [
     ...["mountain", "rondo", "wellerman"].flatMap((piece) => ["mix", "accompaniment", "soloDry"].map((track) => `behavior-${piece}-hands-off-${track}.webm`)),
     ...["early", "late"].flatMap((timing) => ["mix", "soloDry"].map((track) => `behavior-mountain-${timing}-short-${track}.webm`)),
@@ -130,7 +130,7 @@ async (page) => {
   }
   const result = {
     schema: "music-performance.rev2.browser-audio-analysis.v1",
-    candidate_commit: "43a419271cd04862dd27ab01fe892317fb2be350",
+    candidate_commit: "1dd0681a3ce406f97a57c838b6e34da85917ffc2",
     decoder: "Chromium AudioContext.decodeAudioData from browser-captured WebM/Opus",
     behavior_captures: decodedBehavior,
     pitch_across_manual_bpm: pitch,
