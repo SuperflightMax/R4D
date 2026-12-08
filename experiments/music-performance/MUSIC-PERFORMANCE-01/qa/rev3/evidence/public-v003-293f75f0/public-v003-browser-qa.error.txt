@@ -1,0 +1,16 @@
+2026-12-08 13:38 Europe/Kyiv
+
+Command:
+  $env:PLAYWRIGHT_PACKAGE='E:\Caches\npm\_npx\423231821c231c73\node_modules\playwright'
+  $env:PLAYWRIGHT_EXECUTABLE='E:\Caches\playwright\chromium-1208\chrome-win64\chrome.exe'
+  $env:SCENARIO_FILE='public_v003_browser_qa_playwright.js'
+  node experiments/music-performance/MUSIC-PERFORMANCE-01/qa/rev3/tools/run_product_candidate_browser_qa.mjs
+
+Result:
+  exit code 1
+  page.evaluate: SyntaxError: Unexpected token '<', "<html>\r\r\n<h"... is not valid JSON
+  at JSON.parse while reading cache-busted v003/build-identity.json
+
+Follow-up curl showed that the identity endpoint returned nginx HTML 404, 146 bytes,
+instead of the expected JSON. Root, /listen/, and /listen/comparison/ were also 404.
+The full browser matrix was therefore not continued or represented as executed.

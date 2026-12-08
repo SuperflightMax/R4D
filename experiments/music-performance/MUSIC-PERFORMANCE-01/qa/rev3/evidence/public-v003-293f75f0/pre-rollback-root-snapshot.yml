@@ -1,0 +1,51 @@
+# Headed Chromium accessibility snapshot captured while v003 root was still reachable, before rollback.
+- main [ref=e2]:
+  - region "Сыграй мелодию сам" [ref=e3]:
+    - paragraph [ref=e4]: R4D · MUSIC PERFORMANCE 01
+    - heading "Сыграй мелодию сам" [level=1] [ref=e5]
+    - paragraph [ref=e6]: Плашки запускают сольные ноты. Сопровождение держит собственный темп и не ждёт касаний.
+    - complementary "Сравнение звука Mountain King" [ref=e7]:
+      - generic [ref=e8]: MOUNTAIN KING · CURRENT / A / B
+      - paragraph [ref=e9]:
+        - strong [ref=e10]: Основной игровой звук остаётся контрольным v002.
+        - text: Выбор ещё не сделан; сравнение содержит current, A и B.
+      - 'link "Сравнить звук Mountain King: current / A / B (откроется в новой вкладке)" [ref=e11] [cursor=pointer]':
+        - /url: ./listen/
+        - text: "Сравнить звук Mountain King: current / A / B"
+        - generic [aria-hidden] [ref=e12]: ↗
+    - generic [ref=e13]:
+      - generic [ref=e14]: Музыкальный пакет
+      - combobox "Музыкальный пакет" [ref=e15]:
+        - option "В пещере горного короля · rev2" [selected]
+        - option "Rondo alla turca · rev2"
+        - option "Wellerman · rev2"
+    - generic "Настройки исполнения" [ref=e16]:
+      - generic [ref=e17]:
+        - generic [ref=e18]: Скорость плашек
+        - combobox "Скорость плашек" [ref=e19]:
+          - option "Больше времени" [selected]
+          - option "Быстрее"
+      - generic [ref=e20]:
+        - generic [ref=e21]: Сольный тембр
+        - combobox "Сольный тембр" [ref=e22]:
+          - option "VSCO 2 CE Solo Violin" [selected]
+          - option "VCSL Hohner Special 20 C Harmonica"
+      - generic [ref=e23]:
+        - generic [ref=e24]: Отпускание
+        - combobox "Отпускание" [ref=e25]:
+          - option "Чёткое"
+          - option "Мягкое" [selected]
+    - generic [ref=e26]:
+      - generic [ref=e27]:
+        - strong [ref=e28]: Ручной BPM
+        - status [ref=e29]: 96 BPM · event timeline
+      - slider "Ручной BPM Событийный transport меняет интервалы без изменения высоты; visual warning хранится отдельно." [ref=e30]: "96"
+      - generic [ref=e31]: Событийный transport меняет интервалы без изменения высоты; visual warning хранится отдельно.
+    - generic [ref=e32]:
+      - generic [ref=e33]:
+        - strong [ref=e34]: Пространство
+        - generic [ref=e35]: Умеренный хвост, не скрывающий атаку
+      - checkbox "Пространство Умеренный хвост, не скрывающий атаку" [ref=e36]
+    - button "Подготовить и начать" [ref=e37] [cursor=pointer]
+    - status [ref=e38]: Первая команда активирует звук, проверит файлы по SHA-256 и подготовит выбранное произведение.
+    - paragraph [ref=e39]: "Десктоп: клавиши 1–4 соответствуют дорожкам. Телефонная база — касание самой плашки."

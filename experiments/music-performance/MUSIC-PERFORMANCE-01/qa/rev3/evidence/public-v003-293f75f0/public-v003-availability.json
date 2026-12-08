@@ -1,0 +1,41 @@
+{
+  "observed_at": "2026-12-08T13:39:19+02:00",
+  "cache_bust": "public-v003-postcheck-20261208",
+  "expected": {
+    "runtime_candidate": "44e98524a6e1fb685378338b520bcc2792df0fa3",
+    "runtime_subtree": "9c6e6d64709c0c0d7530361f67f855a0c47b81a4",
+    "audio_commit": "a77090630eabaac52ff322906911543e8b0ed8f1",
+    "public_tree_sha256": "293f75f02d8aa7405df058a2ad6208675fb7d0968e784f6d4a1e9490cf1f520f",
+    "build_identity_sha256": "5d177750756c189d93e14efd4ef924ad94d3d71220e7aab6986f241d70366787",
+    "files": 303,
+    "bytes": 35411563
+  },
+  "pre_rollback_observation": {
+    "at_utc": "2026-12-08T11:32:16Z",
+    "root_rendered": true,
+    "snapshot": "pre-rollback-root-snapshot.yml",
+    "note": "The setup screen and relative ./listen/ link rendered in headed Chromium. No identity or listener-frame assertion completed before rollback."
+  },
+  "current_https": {
+    "root": { "status": 404, "content_type": "text/html", "bytes": 146, "sha256": "55f7d9e99b8e2d4e0e193b2f0275501e6d9c1ebd29cadbea6a0da48a8587e3e0" },
+    "listen": { "status": 404, "content_type": "text/html", "bytes": 146, "sha256": "55f7d9e99b8e2d4e0e193b2f0275501e6d9c1ebd29cadbea6a0da48a8587e3e0" },
+    "comparison": { "status": 404, "content_type": "text/html", "bytes": 146, "sha256": "55f7d9e99b8e2d4e0e193b2f0275501e6d9c1ebd29cadbea6a0da48a8587e3e0" },
+    "build_identity": { "status": 404, "content_type": "text/html", "bytes": 146, "sha256": "55f7d9e99b8e2d4e0e193b2f0275501e6d9c1ebd29cadbea6a0da48a8587e3e0" },
+    "x_frame_options": "DENY",
+    "cache_control": "no-store"
+  },
+  "preserved_history": {
+    "v001_build_identity": { "status": 200, "bytes": 53703, "sha256": "b5cd185f145c23edc8b0bcf1c8c1184e5ddfafdcbb4cc9a77ec8334eddd2f01e" },
+    "v002_build_identity": { "status": 200, "bytes": 83157, "sha256": "12aebad867e555708384624c5dd2f71defa71c713547bccdf5375daf61cf5f02" },
+    "review_catalog": { "status": 200, "v003_mentions": 0, "v002_mentions": 2 },
+    "r4d_catalog": { "status": 200, "v003_mentions": 0, "v002_mentions": 1 }
+  },
+  "framing_signal": {
+    "independently_reproduced_on_live_v003": false,
+    "reason": "v003 was removed before the independent run reached /listen/",
+    "contemporaneous_server_policy": "X-Frame-Options: DENY is present on current v003 404 and preserved v001/v002 responses",
+    "interpretation": "consistent with the reported iframe refusal, but not promoted to an independent live-v003 reproduction"
+  },
+  "verdict": "PUBLIC_V003_FAIL",
+  "blocking_reason": "The exact public v003 deployment is no longer reachable, so identity and the required public browser/audio matrix cannot pass."
+}
