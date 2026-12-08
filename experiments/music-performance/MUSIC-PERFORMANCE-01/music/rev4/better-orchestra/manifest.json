@@ -1,0 +1,221 @@
+{
+  "manifestVersion": 1,
+  "packageId": "music-rev4-beethoven-op67-mvt1-vsco2ce-sfizz-v001",
+  "status": "TECHNICAL_COMPARISON_PACKAGE_COMPLETE_INDEPENDENT_LISTENING_REVIEW_REQUIRED_NOT_PUBLISHED",
+  "cardCommit": "8c1328ef51c7c37450987d183af2552106184f36",
+  "controlCommit": "bb547ccab468cf3392cad1865033cd57873daebe",
+  "root": "K:\\Agents\\R4D\\Music-Performance-01\\music\\rev4\\better-orchestra\\package\\music-rev4-beethoven-op67-mvt1-vsco2ce-sfizz-v001",
+  "work": {
+    "composer": "Ludwig van Beethoven",
+    "title": "Symphony No. 5 in C minor, Op. 67, movement I",
+    "sourceId": "Mutopia-2017/11/05-941",
+    "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=941",
+    "rights": "Public Domain",
+    "rightsUrl": "https://www.mutopiaproject.org/legal.html",
+    "originalMidiUrl": "https://www.mutopiaproject.org/ftp/BeethovenLv/O67/Symphony5_1/Symphony5_1.mid",
+    "originalMidiSha256": "0ce1bca911ba8e6234fd2e474a9b6da4c968c5cfe85b0cccfe7e56505df52046",
+    "sourceAnalysisPath": "K:\\Agents\\R4D\\Music-Performance-01\\music\\rev4\\beethoven-op67-mvt1-mutopia-941\\analysis\\source-midi-analysis.json",
+    "sourceAnalysisBytes": 1542271,
+    "sourceAnalysisSha256": "6a6ad3a87aba0cd8813c66a5de7451883bc89cfaa9d6186aaf0293aac4ed0473"
+  },
+  "phrase": {
+    "sourceStartTick": 99840,
+    "sourceEndTick": 113664,
+    "sourceStartSeconds": 81.25,
+    "sourceEndSeconds": 92.5,
+    "musicDurationSeconds": 11.25,
+    "renderDurationSeconds": 14.25,
+    "bars": "131-148 (same source-bar assumption as the accepted control)",
+    "tempoBpm": 192.0,
+    "timeSignature": "2/4",
+    "totalRenderedNoteOnCount": 154,
+    "featuredPart": "Violin I line rendered by solo-violin samples",
+    "featuredSourceTrackIndex": 8,
+    "featuredNoteOnCount": 41,
+    "activePartCount": 8,
+    "renderJobCount": 15,
+    "shortArticulationMaximumSeconds": 0.3125,
+    "shortArticulation": "real staccato/spiccato samples",
+    "longArticulation": "real sustain/vibrato samples"
+  },
+  "toolchain": {
+    "renderer": "sfizz_render 1.2.3 official Windows release",
+    "officialReleaseUrl": "https://github.com/sfztools/sfizz/releases/tag/1.2.3",
+    "assetUrl": "https://github.com/sfztools/sfizz/releases/download/1.2.3/sfizz-1.2.3-win64.zip",
+    "assetPath": "K:\\Agents\\R4D\\Music-Performance-01\\music\\rev4\\better-orchestra\\toolchain\\sfizz-1.2.3\\sfizz-1.2.3-win64.zip",
+    "assetBytes": 8286178,
+    "assetSha256": "7431cbe9b7f2e71a9ff4b12fbbe82c766dbf75b1eedecca627e7506cb06a9fcc",
+    "executablePath": "K:\\Agents\\R4D\\Music-Performance-01\\music\\rev4\\better-orchestra\\toolchain\\sfizz-1.2.3\\portable\\bin\\Release\\sfizz_render.exe",
+    "executableBytes": 1874432,
+    "executableSha256": "655a7a0da623bedbe67687b2d9f6fc7d257406733160e1b3bca13a09d6e496fd",
+    "authenticodeSigned": false,
+    "license": "BSD-2-Clause",
+    "licensePath": "K:\\Agents\\R4D\\Music-Performance-01\\music\\rev4\\better-orchestra\\toolchain\\sfizz-1.2.3\\LICENSE",
+    "licenseBytes": 1359,
+    "licenseSha256": "21b2105196b4e6a769cebc2534f66852c8efad3e28dbd3bbd1cc3058fba89e7d",
+    "installed": false,
+    "accountOrActivation": false,
+    "administratorRights": false,
+    "profileRoot": "K:\\Agents\\R4D\\Music-Performance-01\\music\\rev4\\better-orchestra\\profile",
+    "profileVariablesRedirected": ["HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "TEMP", "TMP"],
+    "sampleRate": 44100,
+    "quality": 10,
+    "polyphony": 128
+  },
+  "sampleLibrary": {
+    "name": "VSCO2 Community Edition",
+    "officialPage": "https://versilian-studios.com/vsco-community/",
+    "officialRepository": "https://github.com/sgossner/VSCO-2-CE",
+    "releaseUrl": "https://github.com/sgossner/VSCO-2-CE/releases/tag/1.1.0",
+    "release": "1.1.0",
+    "commit": "28092772094b2d9f1148d84cea97f4545b8c687d",
+    "license": "CC0-1.0",
+    "licensePath": "K:\\Agents\\R4D\\Music-Performance-01\\music\\rev4\\better-orchestra\\sources\\vsco2ce-1.1.0\\repo\\LICENSE",
+    "licenseBytes": 6671,
+    "licenseSha256": "4d2eef679d5faf924534bcc132646322e9a852ce50ae5616694e0b95f7b8275d",
+    "sparseCheckoutClean": true,
+    "sampleFileCount": 628,
+    "sampleBytes": 555271630,
+    "sfzFiles": [
+      {"path": "BassoonStac.sfz", "sha256": "ac3a60c007664914fedce3bb8acbc35abc42f9a1819120a142adc6e10bf59a1a"},
+      {"path": "BassoonSus.sfz", "sha256": "33c8ea87cb3163cbb38389681370d26690a62869d407eef17b6afd5b9a9ba7bb"},
+      {"path": "CelloEnsSpic.sfz", "sha256": "c77710eaa192fe334ff35e35702daad6d637c82c82cd353a210c56c3a40eb8a1"},
+      {"path": "CelloEnsSusVib.sfz", "sha256": "eee4ac5c1e07a5c1e02fe98a61ee2d20521fe2b0acdf7a047a8bf1b09d4f8148"},
+      {"path": "ClarinetStac.sfz", "sha256": "8329356d5c228589c05adb6194cfce828cab0573ccabcdadf1aa94d7fa5f3170"},
+      {"path": "ClarinetSus.sfz", "sha256": "1244e824d4c613f30cfa65086c13a762173088b17a454dc5593503fdec24d91e"},
+      {"path": "ContrabassSpic.sfz", "sha256": "0235a009e423309b757b41f4904cb000ac9e353996404820e8858ad51db7acf6"},
+      {"path": "ContrabassSusVB.sfz", "sha256": "987d80efad67eaa6f68ce96ab0672dd57553519f98a678a98c7d8bfdf52e1fa1"},
+      {"path": "FHornStac.sfz", "sha256": "6ee57aebb1a8a4ddf9b3e209b5c138b5cf80c9af74cc525fc2013100d627a74d"},
+      {"path": "FHornSus.sfz", "sha256": "f60fc92af5c95b986068bd02b91efd4a146554fe99e4e447de553a25a196d6ac"},
+      {"path": "SViolinSpic.sfz", "sha256": "c909dd0045fa8b6dc6c41bb87defa055bbaa31966263d435f5f273312bd9f2d9"},
+      {"path": "SViolinVib.sfz", "sha256": "f5548e88ca981b711a2fc591322bebbc7cfce702fd6dee12a89a54896d6497eb"},
+      {"path": "ViolaEnsSpic.sfz", "sha256": "2a1e6dbeca3682e3ee39f51b6f2366db948405e369db0940353be2f034fcc8e6"},
+      {"path": "ViolaEnsSusVib.sfz", "sha256": "c20cc0254bde2765a1508dabc7c34c69d8256bbc6f4171e84144fd3c3cf43034"},
+      {"path": "ViolinEnsSpic.sfz", "sha256": "072322425cce4271c01fdaa2512e97da78623d0869d95d9ca750eb9318e5dbb4"},
+      {"path": "ViolinEnsSusVib.sfz", "sha256": "242bde652b51c70437b6bc2ade293f08c7f81716c194ac369d18c0f4038b6ad2"}
+    ],
+    "courtesyAttribution": "Orchestral samples from VSCO2 Community Edition by Versilian Studios / Sam Gossner and Ivy Audio / Simon Dalzell, dedicated under CC0 1.0."
+  },
+  "projectFiles": [
+    {
+      "role": "render-plan-and-complete-event-project",
+      "path": "render-plan.json",
+      "bytes": 90684,
+      "sha256": "aeef5aacb38660ac06da10c9a450427c94e7f2f934097ee2abd155a6739a5ee2",
+      "contains": "15 MIDI child hashes plus all 154 note-on events, articulation assignments, gains, pans and CC11 curve"
+    },
+    {
+      "role": "render-analysis-and-child-artifact-index",
+      "path": "analysis\\render-analysis.json",
+      "bytes": 36173,
+      "sha256": "31007f68d0221af1823cf0b98dff261585ba2eaa210638ee1d15e983e38a256e",
+      "contains": "renderer, SFZ, raw WAV and log hashes plus output measurements and featured-onset checks"
+    }
+  ],
+  "control": {
+    "path": "K:\\Agents\\R4D\\Music-Performance-01\\music\\rev4\\beethoven-op67-mvt1-mutopia-941\\production\\v001\\renders\\ms-basic\\beethoven-op67-mvt1-bars131-148-full-ms-basic.wav",
+    "bytes": 5027446,
+    "sha256": "f1d0705d7e9acab419fa6dce9c24ee53c4346eb2216a7c1ed4a28fa0c384ef90",
+    "durationSeconds": 14.25,
+    "frames": 628425,
+    "sampleRate": 44100,
+    "channels": 2,
+    "encoding": "IEEE_FLOAT",
+    "bitDepth": 32,
+    "peakDbfs": -5.839,
+    "rmsDbfs": -20.788
+  },
+  "outputs": [
+    {
+      "role": "full",
+      "path": "renders\\beethoven-op67-bars131-148-vsco2ce-full.wav",
+      "bytes": 5027444,
+      "sha256": "d34fab8ac8a5dd9bf9d554bbede0a4eae1a4c58c33c6d0ccef46e1fb90c9d65b",
+      "durationSeconds": 14.25,
+      "frames": 628425,
+      "sampleRate": 44100,
+      "channels": 2,
+      "encoding": "IEEE_FLOAT",
+      "bitDepth": 32,
+      "peakDbfs": -3.356,
+      "rmsDbfs": -20.788
+    },
+    {
+      "role": "featured-solo",
+      "path": "renders\\beethoven-op67-bars131-148-vsco2ce-featured-solo.wav",
+      "bytes": 5027444,
+      "sha256": "89f283f8d9a62b3482f76b63415e35b0d9e1c1c478d7b9b16ea4339c8d363b83",
+      "durationSeconds": 14.25,
+      "frames": 628425,
+      "sampleRate": 44100,
+      "channels": 2,
+      "encoding": "IEEE_FLOAT",
+      "bitDepth": 32,
+      "peakDbfs": -5.777,
+      "rmsDbfs": -27.278
+    },
+    {
+      "role": "accompaniment",
+      "path": "renders\\beethoven-op67-bars131-148-vsco2ce-accompaniment.wav",
+      "bytes": 5027444,
+      "sha256": "e0367588e67661cbf5d8a9267a61272b11a51a09228ab549020969445d247e10",
+      "durationSeconds": 14.25,
+      "frames": 628425,
+      "sampleRate": 44100,
+      "channels": 2,
+      "encoding": "IEEE_FLOAT",
+      "bitDepth": 32,
+      "peakDbfs": -4.337,
+      "rmsDbfs": -21.861
+    }
+  ],
+  "mixAndValidation": {
+    "method": "Real VSCO2 CE samples rendered per part/articulation by sfizz; fixed gain and equal-power pan; one global RMS-match scale; no limiter, compressor, normalization effect or synthetic reverb.",
+    "loudnessComparisonMethod": "full-band stereo RMS, not BS.1770/LUFS",
+    "controlRmsDbfs": -20.788,
+    "candidateRmsDbfs": -20.788,
+    "globalScale": 6.244933165,
+    "scaleReason": "rms-match",
+    "peakCeilingDbfs": -3.0,
+    "candidatePeakDbfs": -3.356,
+    "allExpectedFeaturedOnsetsPresent": true,
+    "expectedFeaturedOnsets": 41,
+    "presentFeaturedOnsets": 41,
+    "minimumFeaturedOnsetWindowRmsDbfs": -32.274,
+    "fullEqualsSoloPlusAccompanimentResidualPeak": 5.4016709327697754e-8,
+    "fullEqualsSoloPlusAccompanimentResidualRms": 3.281408056407305e-9
+  },
+  "repoTools": [
+    {
+      "path": "experiments/music-performance/MUSIC-PERFORMANCE-01/music/rev4/better-orchestra/build_vsco2ce_slice.py",
+      "bytes": 10938,
+      "sha256": "d1dbbcb9fa5f4cd831990424ada031637e0d92de3dc34c63662a41f87fe09768"
+    },
+    {
+      "path": "experiments/music-performance/MUSIC-PERFORMANCE-01/music/rev4/better-orchestra/render_vsco2ce_package.py",
+      "bytes": 15151,
+      "sha256": "8f9e322cb1aed1d8013b94d3e615a6a26b340a6012725339b8d2d4c4c05c6208"
+    }
+  ],
+  "excludedRoutes": [
+    {
+      "name": "BBC Symphony Orchestra Discover",
+      "used": false,
+      "reason": "Official supported installation requires the Spitfire Audio App and login, outside this run's no-account/no-install boundary.",
+      "officialDocumentation": "https://support.spitfireaudio.com/en/articles/11815297-how-do-i-install-bbc-symphony-orchestra-discover"
+    },
+    {
+      "name": "Muse Sounds",
+      "used": false,
+      "reason": "Official Windows installation uses Muse Hub, outside this run's no-install boundary; MuseScore Portable was not rerun.",
+      "officialDocumentation": "https://handbook.musescore.org/sound-and-playback/musesounds"
+    }
+  ],
+  "limitations": [
+    "Technical richness and validation do not establish Max's musical preference; independent listening review remains required.",
+    "VSCO2 CE is a compact CC0 community library, not BBCSO Discover, Muse Sounds or a commercial scoring-stage library.",
+    "No room effect was added; the comparison deliberately isolates source timbre, articulation, expression, balance and pan.",
+    "The sfizz upstream repository is archived; exact release and hashes are pinned for reproducibility.",
+    "The package is local only and has not been integrated into runtime or published for Review."
+  ]
+}
