@@ -12,6 +12,12 @@ MP4: K:\Agents\R4D\Live-Disco-01\versions\v006\exports\live-disco-v006.mp4, SHA-
 
 Следующий шаг только CTO → существующий Visual QA exact v006; затем отдельное техническое продолжение на публикацию. QA Builder не запускал; v006/каталог/production не публиковал. Hardcoded v005 publisher не запускался.
 
+## Подготовка публикации v006
+
+Выдача CANDIDATE-V006.md уже commit/push b337fe60. Зафиксированные MP4/source/lighting/config не менялись; их входные SHA повторно совпали. Подготовлены отдельные review-v006.html / publish-review-v006.py / RELEASE-SPEC-V006.template.json и exact трёхфайловый пакет в K:\Agents\R4D\Live-Disco-01\versions\v006\review-package\; архив/хеши и порядок — RELEASE-PREP-V006.md. Локальный dry-run на текущих GET-копиях каталогов обновил три существующие карточки, сохранив остальной HTML; пакет/ссылки/хеши проверены. Старые v005 templates не менялись.
+
+WAIT_FOR_QA_AND_CTO_TECHNICAL_CONTINUE. Удалённых записей, загрузок, root switch/reload, --activate и публикации v006 не было. STATE/MAX-REVIEW/QA остаются у CTO.
+
 ---
 
 История Builder v005:
