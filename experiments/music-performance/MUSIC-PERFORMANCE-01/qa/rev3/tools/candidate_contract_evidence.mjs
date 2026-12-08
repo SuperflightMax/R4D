@@ -11,7 +11,7 @@ import { defaultPackageSettings } from "../../../runtime/src/core/settings-store
 import { AudioClockTransport } from "../../../runtime/src/core/transport.js";
 import { FakeAudio, makePackage } from "../../../runtime/test/fixtures.js";
 
-const candidate = "089fbda617b62453b50b8a1ba4561bafc30b6800";
+const candidate = process.env.QA_CANDIDATE ?? "089fbda617b62453b50b8a1ba4561bafc30b6800";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const runtime = path.resolve(here, "../../../runtime");
 const output = path.resolve(here, `../evidence/${candidate}/candidate-contract-evidence.json`);
