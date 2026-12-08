@@ -1,0 +1,91 @@
+{
+  "schema": "r4d.music-performance.rev3.public-v006-preload-postcheck.v1",
+  "verdict": "PUBLIC_V006_PRELOAD_FAIL",
+  "public_url": "https://superflight.space/review/r4d/music-performance-01/v006/",
+  "candidate_commit": "014b175ad6be90e13676d351ecb5b6085067d959",
+  "runtime_tree": "e8a8566b2cf9696a9568099e4f868ee7787d394b",
+  "independent_candidate_qa": "48508e1aa4ae85d9bd6fd89aec37e0d3050d8a3d",
+  "identity": {
+    "bytes": 112337,
+    "sha256": "d7abac067c33e513c336f1d1be2765351741c6b46a8c2cad7e3dcac296061112",
+    "exact": true
+  },
+  "payload": {
+    "manifest_sha256": "e585c9766c468d8c833f03c9e60424530b61baf9920523c74eb8c765b3fe1410",
+    "checked": 303,
+    "passed": 303,
+    "bytes": 35418426,
+    "tree_sha256": "0a114b5d0c17ae73c4fc7c1c8d37f60c4ad0f10103e28c7f21b8edf9eb664e86",
+    "self_consistent": true,
+    "runtime_contract_complete": false
+  },
+  "preload_contract": {
+    "candidate_expected_ui_images": 13,
+    "published_ui_images": 11,
+    "missing": [
+      {
+        "path": "assets/ui/rev2/sprites/success-consumed.png",
+        "candidate_bytes": 81061,
+        "candidate_sha256": "b46bf52d30e6635d7d5b26374829603eed20a12c281b28b0787b0075cc5bd0bf",
+        "public_status": 404
+      },
+      {
+        "path": "assets/ui/rev2/sprites/contact-two-finger.png",
+        "candidate_bytes": 41026,
+        "candidate_sha256": "c3804054e21707646849c72feb55ca1dbc1933d34725eb9ede908f50b22ee1aa",
+        "public_status": 404
+      }
+    ]
+  },
+  "headed_touch_runs": [
+    {
+      "viewport": "360x640",
+      "natural_swipes_to_start": 1,
+      "start_target_css_px": "320x58",
+      "trusted_start_pointerdown": true,
+      "performance_started": false,
+      "setup_status": "Не удалось подготовить пакет: UI images were not prepared: The source image cannot be decoded.",
+      "http_404": 2,
+      "page_errors": 1,
+      "console_errors": 2
+    },
+    {
+      "viewport": "320x568",
+      "natural_swipes_to_start": 1,
+      "start_target_css_px": "280x58",
+      "trusted_start_pointerdown": true,
+      "performance_started": false,
+      "setup_status": "Не удалось подготовить пакет: UI images were not prepared: The source image cannot be decoded.",
+      "http_404": 2,
+      "page_errors": 1,
+      "console_errors": 2
+    }
+  ],
+  "static_public_observations": {
+    "game_package_options": 3,
+    "action_counts": {
+      "mountain_king": 24,
+      "rondo_alla_turca": 53,
+      "wellerman": 23
+    },
+    "a_b_game_options": 0,
+    "game_sound": "current selected by Max; unchanged v002 control",
+    "listener_status": 200,
+    "catalogs_point_to_v006": true,
+    "v005_v004_v002_identities_unchanged": true
+  },
+  "blocked_by_entry_failure": [
+    "ui_resources_ready(13)",
+    "transport start",
+    "motif/contact/miss/empty/hold/release",
+    "post-input network and audio fetch/decode interval",
+    "trusted plaque PCM",
+    "pause/continue flow",
+    "runtime start of all three works"
+  ],
+  "limitations": [
+    "Headed desktop Chromium Android/touch emulation, not a physical Android phone.",
+    "No wired-headphone, acoustic-output, or physical DAC-latency observation.",
+    "Server-side release-manifest, full-release-tree, and published-snippet hashes are not public leaf resources."
+  ]
+}

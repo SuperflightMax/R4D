@@ -1,0 +1,1656 @@
+{
+  "schema": "r4d.music-performance.rev3.android-touch-candidate-gate.v2",
+  "candidate_commit": "014b175ad6be90e13676d351ecb5b6085067d959",
+  "runtime_tree": "e8a8566b2cf9696a9568099e4f868ee7787d394b",
+  "profile": "320x568",
+  "root_url": "https://superflight.space/review/r4d/music-performance-01/v006/",
+  "input_contract": "raw trusted Chromium touch events; no programmatic scroll, DOM click, locator click, scrollIntoView, or locator auto-scroll",
+  "initial": {
+    "label": "initial",
+    "viewport": {
+      "width": 320,
+      "height": 568,
+      "visual_height": 568
+    },
+    "document_scroll_y": 0,
+    "document_scroll_height": 568,
+    "target": {
+      "selector": "#start-button",
+      "rect": {
+        "left": 20,
+        "right": 300,
+        "top": 901.078125,
+        "bottom": 959.078125,
+        "width": 280,
+        "height": 58
+      },
+      "fully_inside_viewport": false,
+      "center_hit": null,
+      "center_hits_target": false,
+      "disabled": false
+    },
+    "ancestors": [
+      {
+        "element": "button#start-button.primary-action",
+        "scroll_top": 0,
+        "scroll_height": 58,
+        "client_height": 58,
+        "overflow_y": "visible",
+        "touch_action": "manipulation",
+        "overscroll_behavior_y": "auto"
+      },
+      {
+        "element": "section#setup-view.setup-card",
+        "scroll_top": 0,
+        "scroll_height": 1140,
+        "client_height": 568,
+        "overflow_y": "auto",
+        "touch_action": "pan-y",
+        "overscroll_behavior_y": "contain"
+      },
+      {
+        "element": "main#app.app-shell",
+        "scroll_top": 0,
+        "scroll_height": 568,
+        "client_height": 568,
+        "overflow_y": "visible",
+        "touch_action": "auto",
+        "overscroll_behavior_y": "auto"
+      },
+      {
+        "element": "body",
+        "scroll_top": 0,
+        "scroll_height": 568,
+        "client_height": 568,
+        "overflow_y": "hidden",
+        "touch_action": "auto",
+        "overscroll_behavior_y": "none"
+      },
+      {
+        "element": "html",
+        "scroll_top": 0,
+        "scroll_height": 568,
+        "client_height": 568,
+        "overflow_y": "visible",
+        "touch_action": "auto",
+        "overscroll_behavior_y": "none"
+      }
+    ],
+    "touch_trace": {
+      "events": [],
+      "pointerEvents": [],
+      "preventDefaultCalls": []
+    }
+  },
+  "start_reachability": {
+    "observations": [
+      {
+        "label": "start-initial",
+        "viewport": {
+          "width": 320,
+          "height": 568,
+          "visual_height": 568
+        },
+        "document_scroll_y": 0,
+        "document_scroll_height": 568,
+        "target": {
+          "selector": "#start-button",
+          "rect": {
+            "left": 20,
+            "right": 300,
+            "top": 901.078125,
+            "bottom": 959.078125,
+            "width": 280,
+            "height": 58
+          },
+          "fully_inside_viewport": false,
+          "center_hit": null,
+          "center_hits_target": false,
+          "disabled": false
+        },
+        "ancestors": [
+          {
+            "element": "button#start-button.primary-action",
+            "scroll_top": 0,
+            "scroll_height": 58,
+            "client_height": 58,
+            "overflow_y": "visible",
+            "touch_action": "manipulation",
+            "overscroll_behavior_y": "auto"
+          },
+          {
+            "element": "section#setup-view.setup-card",
+            "scroll_top": 0,
+            "scroll_height": 1140,
+            "client_height": 568,
+            "overflow_y": "auto",
+            "touch_action": "pan-y",
+            "overscroll_behavior_y": "contain"
+          },
+          {
+            "element": "main#app.app-shell",
+            "scroll_top": 0,
+            "scroll_height": 568,
+            "client_height": 568,
+            "overflow_y": "visible",
+            "touch_action": "auto",
+            "overscroll_behavior_y": "auto"
+          },
+          {
+            "element": "body",
+            "scroll_top": 0,
+            "scroll_height": 568,
+            "client_height": 568,
+            "overflow_y": "hidden",
+            "touch_action": "auto",
+            "overscroll_behavior_y": "none"
+          },
+          {
+            "element": "html",
+            "scroll_top": 0,
+            "scroll_height": 568,
+            "client_height": 568,
+            "overflow_y": "visible",
+            "touch_action": "auto",
+            "overscroll_behavior_y": "none"
+          }
+        ],
+        "touch_trace": {
+          "events": [],
+          "pointerEvents": [],
+          "preventDefaultCalls": []
+        }
+      },
+      {
+        "label": "start-after-swipe-1",
+        "viewport": {
+          "width": 320,
+          "height": 568,
+          "visual_height": 568
+        },
+        "document_scroll_y": 0,
+        "document_scroll_height": 568,
+        "target": {
+          "selector": "#start-button",
+          "rect": {
+            "left": 20,
+            "right": 300,
+            "top": 329.078125,
+            "bottom": 387.078125,
+            "width": 280,
+            "height": 58
+          },
+          "fully_inside_viewport": true,
+          "center_hit": "start-button",
+          "center_hits_target": true,
+          "disabled": false
+        },
+        "ancestors": [
+          {
+            "element": "button#start-button.primary-action",
+            "scroll_top": 0,
+            "scroll_height": 58,
+            "client_height": 58,
+            "overflow_y": "visible",
+            "touch_action": "manipulation",
+            "overscroll_behavior_y": "auto"
+          },
+          {
+            "element": "section#setup-view.setup-card",
+            "scroll_top": 572,
+            "scroll_height": 1140,
+            "client_height": 568,
+            "overflow_y": "auto",
+            "touch_action": "pan-y",
+            "overscroll_behavior_y": "contain"
+          },
+          {
+            "element": "main#app.app-shell",
+            "scroll_top": 0,
+            "scroll_height": 568,
+            "client_height": 568,
+            "overflow_y": "visible",
+            "touch_action": "auto",
+            "overscroll_behavior_y": "auto"
+          },
+          {
+            "element": "body",
+            "scroll_top": 0,
+            "scroll_height": 568,
+            "client_height": 568,
+            "overflow_y": "hidden",
+            "touch_action": "auto",
+            "overscroll_behavior_y": "none"
+          },
+          {
+            "element": "html",
+            "scroll_top": 0,
+            "scroll_height": 568,
+            "client_height": 568,
+            "overflow_y": "visible",
+            "touch_action": "auto",
+            "overscroll_behavior_y": "none"
+          }
+        ],
+        "touch_trace": {
+          "events": [
+            {
+              "type": "touchstart",
+              "trusted": true,
+              "cancelable": true,
+              "default_prevented": false,
+              "target": "timbre-select",
+              "touches": 1,
+              "time_ms": 1488.0999999940395
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": true,
+              "default_prevented": false,
+              "target": "timbre-select",
+              "touches": 1,
+              "time_ms": 1519.7999999821186
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "timbre-select",
+              "touches": 1,
+              "time_ms": 1571.0999999940395
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "timbre-select",
+              "touches": 1,
+              "time_ms": 1653
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "timbre-select",
+              "touches": 1,
+              "time_ms": 1703.8999999761581
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "timbre-select",
+              "touches": 1,
+              "time_ms": 1752.2999999821186
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "timbre-select",
+              "touches": 1,
+              "time_ms": 1785.7999999821186
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "timbre-select",
+              "touches": 1,
+              "time_ms": 1836.3999999761581
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "timbre-select",
+              "touches": 1,
+              "time_ms": 1869.699999988079
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "timbre-select",
+              "touches": 1,
+              "time_ms": 1902.5
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "timbre-select",
+              "touches": 1,
+              "time_ms": 1952.5
+            },
+            {
+              "type": "touchend",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "timbre-select",
+              "touches": 0,
+              "time_ms": 1952.699999988079
+            }
+          ],
+          "pointerEvents": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "pointer_type": "touch",
+              "target": "timbre-select",
+              "event_time_ms": 1473.199999988079,
+              "time_ms": 1487.5999999940395
+            }
+          ],
+          "preventDefaultCalls": []
+        }
+      }
+    ],
+    "swipes": [
+      {
+        "label": "start-swipe-1",
+        "x": 300,
+        "from_y": 498,
+        "to_y": 100,
+        "before": {
+          "label": "start-swipe-1-before",
+          "viewport": {
+            "width": 320,
+            "height": 568,
+            "visual_height": 568
+          },
+          "document_scroll_y": 0,
+          "document_scroll_height": 568,
+          "target": {
+            "selector": "#start-button",
+            "rect": {
+              "left": 20,
+              "right": 300,
+              "top": 901.078125,
+              "bottom": 959.078125,
+              "width": 280,
+              "height": 58
+            },
+            "fully_inside_viewport": false,
+            "center_hit": null,
+            "center_hits_target": false,
+            "disabled": false
+          },
+          "ancestors": [
+            {
+              "element": "button#start-button.primary-action",
+              "scroll_top": 0,
+              "scroll_height": 58,
+              "client_height": 58,
+              "overflow_y": "visible",
+              "touch_action": "manipulation",
+              "overscroll_behavior_y": "auto"
+            },
+            {
+              "element": "section#setup-view.setup-card",
+              "scroll_top": 0,
+              "scroll_height": 1140,
+              "client_height": 568,
+              "overflow_y": "auto",
+              "touch_action": "pan-y",
+              "overscroll_behavior_y": "contain"
+            },
+            {
+              "element": "main#app.app-shell",
+              "scroll_top": 0,
+              "scroll_height": 568,
+              "client_height": 568,
+              "overflow_y": "visible",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "auto"
+            },
+            {
+              "element": "body",
+              "scroll_top": 0,
+              "scroll_height": 568,
+              "client_height": 568,
+              "overflow_y": "hidden",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "none"
+            },
+            {
+              "element": "html",
+              "scroll_top": 0,
+              "scroll_height": 568,
+              "client_height": 568,
+              "overflow_y": "visible",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "none"
+            }
+          ],
+          "touch_trace": {
+            "events": [],
+            "pointerEvents": [],
+            "preventDefaultCalls": []
+          }
+        },
+        "after": {
+          "label": "start-swipe-1-after",
+          "viewport": {
+            "width": 320,
+            "height": 568,
+            "visual_height": 568
+          },
+          "document_scroll_y": 0,
+          "document_scroll_height": 568,
+          "target": {
+            "selector": "#start-button",
+            "rect": {
+              "left": 20,
+              "right": 300,
+              "top": 329.078125,
+              "bottom": 387.078125,
+              "width": 280,
+              "height": 58
+            },
+            "fully_inside_viewport": true,
+            "center_hit": "start-button",
+            "center_hits_target": true,
+            "disabled": false
+          },
+          "ancestors": [
+            {
+              "element": "button#start-button.primary-action",
+              "scroll_top": 0,
+              "scroll_height": 58,
+              "client_height": 58,
+              "overflow_y": "visible",
+              "touch_action": "manipulation",
+              "overscroll_behavior_y": "auto"
+            },
+            {
+              "element": "section#setup-view.setup-card",
+              "scroll_top": 572,
+              "scroll_height": 1140,
+              "client_height": 568,
+              "overflow_y": "auto",
+              "touch_action": "pan-y",
+              "overscroll_behavior_y": "contain"
+            },
+            {
+              "element": "main#app.app-shell",
+              "scroll_top": 0,
+              "scroll_height": 568,
+              "client_height": 568,
+              "overflow_y": "visible",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "auto"
+            },
+            {
+              "element": "body",
+              "scroll_top": 0,
+              "scroll_height": 568,
+              "client_height": 568,
+              "overflow_y": "hidden",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "none"
+            },
+            {
+              "element": "html",
+              "scroll_top": 0,
+              "scroll_height": 568,
+              "client_height": 568,
+              "overflow_y": "visible",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "none"
+            }
+          ],
+          "touch_trace": {
+            "events": [
+              {
+                "type": "touchstart",
+                "trusted": true,
+                "cancelable": true,
+                "default_prevented": false,
+                "target": "timbre-select",
+                "touches": 1,
+                "time_ms": 1488.0999999940395
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": true,
+                "default_prevented": false,
+                "target": "timbre-select",
+                "touches": 1,
+                "time_ms": 1519.7999999821186
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "timbre-select",
+                "touches": 1,
+                "time_ms": 1571.0999999940395
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "timbre-select",
+                "touches": 1,
+                "time_ms": 1653
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "timbre-select",
+                "touches": 1,
+                "time_ms": 1703.8999999761581
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "timbre-select",
+                "touches": 1,
+                "time_ms": 1752.2999999821186
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "timbre-select",
+                "touches": 1,
+                "time_ms": 1785.7999999821186
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "timbre-select",
+                "touches": 1,
+                "time_ms": 1836.3999999761581
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "timbre-select",
+                "touches": 1,
+                "time_ms": 1869.699999988079
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "timbre-select",
+                "touches": 1,
+                "time_ms": 1902.5
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "timbre-select",
+                "touches": 1,
+                "time_ms": 1952.5
+              },
+              {
+                "type": "touchend",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "timbre-select",
+                "touches": 0,
+                "time_ms": 1952.699999988079
+              }
+            ],
+            "pointerEvents": [
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "pointer_type": "touch",
+                "target": "timbre-select",
+                "event_time_ms": 1473.199999988079,
+                "time_ms": 1487.5999999940395
+              }
+            ],
+            "preventDefaultCalls": []
+          }
+        },
+        "trusted_touch_events_after": 12
+      }
+    ],
+    "final": {
+      "label": "start-after-swipe-1",
+      "viewport": {
+        "width": 320,
+        "height": 568,
+        "visual_height": 568
+      },
+      "document_scroll_y": 0,
+      "document_scroll_height": 568,
+      "target": {
+        "selector": "#start-button",
+        "rect": {
+          "left": 20,
+          "right": 300,
+          "top": 329.078125,
+          "bottom": 387.078125,
+          "width": 280,
+          "height": 58
+        },
+        "fully_inside_viewport": true,
+        "center_hit": "start-button",
+        "center_hits_target": true,
+        "disabled": false
+      },
+      "ancestors": [
+        {
+          "element": "button#start-button.primary-action",
+          "scroll_top": 0,
+          "scroll_height": 58,
+          "client_height": 58,
+          "overflow_y": "visible",
+          "touch_action": "manipulation",
+          "overscroll_behavior_y": "auto"
+        },
+        {
+          "element": "section#setup-view.setup-card",
+          "scroll_top": 572,
+          "scroll_height": 1140,
+          "client_height": 568,
+          "overflow_y": "auto",
+          "touch_action": "pan-y",
+          "overscroll_behavior_y": "contain"
+        },
+        {
+          "element": "main#app.app-shell",
+          "scroll_top": 0,
+          "scroll_height": 568,
+          "client_height": 568,
+          "overflow_y": "visible",
+          "touch_action": "auto",
+          "overscroll_behavior_y": "auto"
+        },
+        {
+          "element": "body",
+          "scroll_top": 0,
+          "scroll_height": 568,
+          "client_height": 568,
+          "overflow_y": "hidden",
+          "touch_action": "auto",
+          "overscroll_behavior_y": "none"
+        },
+        {
+          "element": "html",
+          "scroll_top": 0,
+          "scroll_height": 568,
+          "client_height": 568,
+          "overflow_y": "visible",
+          "touch_action": "auto",
+          "overscroll_behavior_y": "none"
+        }
+      ],
+      "touch_trace": {
+        "events": [
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "cancelable": true,
+            "default_prevented": false,
+            "target": "timbre-select",
+            "touches": 1,
+            "time_ms": 1488.0999999940395
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "cancelable": true,
+            "default_prevented": false,
+            "target": "timbre-select",
+            "touches": 1,
+            "time_ms": 1519.7999999821186
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "cancelable": false,
+            "default_prevented": false,
+            "target": "timbre-select",
+            "touches": 1,
+            "time_ms": 1571.0999999940395
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "cancelable": false,
+            "default_prevented": false,
+            "target": "timbre-select",
+            "touches": 1,
+            "time_ms": 1653
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "cancelable": false,
+            "default_prevented": false,
+            "target": "timbre-select",
+            "touches": 1,
+            "time_ms": 1703.8999999761581
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "cancelable": false,
+            "default_prevented": false,
+            "target": "timbre-select",
+            "touches": 1,
+            "time_ms": 1752.2999999821186
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "cancelable": false,
+            "default_prevented": false,
+            "target": "timbre-select",
+            "touches": 1,
+            "time_ms": 1785.7999999821186
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "cancelable": false,
+            "default_prevented": false,
+            "target": "timbre-select",
+            "touches": 1,
+            "time_ms": 1836.3999999761581
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "cancelable": false,
+            "default_prevented": false,
+            "target": "timbre-select",
+            "touches": 1,
+            "time_ms": 1869.699999988079
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "cancelable": false,
+            "default_prevented": false,
+            "target": "timbre-select",
+            "touches": 1,
+            "time_ms": 1902.5
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "cancelable": false,
+            "default_prevented": false,
+            "target": "timbre-select",
+            "touches": 1,
+            "time_ms": 1952.5
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "cancelable": false,
+            "default_prevented": false,
+            "target": "timbre-select",
+            "touches": 0,
+            "time_ms": 1952.699999988079
+          }
+        ],
+        "pointerEvents": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "pointer_type": "touch",
+            "target": "timbre-select",
+            "event_time_ms": 1473.199999988079,
+            "time_ms": 1487.5999999940395
+          }
+        ],
+        "preventDefaultCalls": []
+      }
+    }
+  },
+  "start_tap": {
+    "label": "start",
+    "x": 160,
+    "y": 358.078125,
+    "rect": {
+      "left": 20,
+      "right": 300,
+      "top": 329.078125,
+      "bottom": 387.078125,
+      "width": 280,
+      "height": 58
+    },
+    "fully_inside_viewport": true,
+    "hit_matches": true,
+    "disabled": false,
+    "contact_count_during_down": 0,
+    "touch_events": [
+      {
+        "type": "touchstart",
+        "trusted": true,
+        "cancelable": true,
+        "default_prevented": false,
+        "target": "start-button",
+        "touches": 1,
+        "time_ms": 2569.5999999940395
+      },
+      {
+        "type": "touchend",
+        "trusted": true,
+        "cancelable": true,
+        "default_prevented": false,
+        "target": "start-button",
+        "touches": 0,
+        "time_ms": 2703
+      }
+    ],
+    "pointer_events": [
+      {
+        "type": "pointerdown",
+        "trusted": true,
+        "pointer_type": "touch",
+        "target": "start-button",
+        "event_time_ms": 2554.899999976158,
+        "time_ms": 2569.5
+      },
+      {
+        "type": "pointerup",
+        "trusted": true,
+        "pointer_type": "touch",
+        "target": "start-button",
+        "event_time_ms": 2696.399999976158,
+        "time_ms": 2702.5
+      },
+      {
+        "type": "click",
+        "trusted": true,
+        "pointer_type": "touch",
+        "target": "start-button",
+        "event_time_ms": 2696.399999976158,
+        "time_ms": 2704.2999999821186
+      }
+    ]
+  },
+  "control_flow": null,
+  "audio": null,
+  "settings_contract": {
+    "package_options": [
+      {
+        "value": "r4d-music-mountain-king-rev2-slice-01",
+        "text": "В пещере горного короля · rev2"
+      },
+      {
+        "value": "r4d-music-rondo-alla-turca-rev2-01",
+        "text": "Rondo alla turca · rev2"
+      },
+      {
+        "value": "r4d-music-wellerman-rev2-01",
+        "text": "Wellerman · rev2"
+      }
+    ],
+    "selected_package": "r4d-music-mountain-king-rev2-slice-01",
+    "timbre_options": [
+      "vsco2ce-solo-violin-rev2",
+      "vcsl-hohner-special20-c-rev2"
+    ],
+    "release_options": [
+      "articulated",
+      "natural"
+    ],
+    "comparison_links": [
+      {
+        "href": "./listen/",
+        "target": "_blank",
+        "text": "Сравнить звук Mountain King: current / A / B ↗"
+      },
+      {
+        "href": "./listen/",
+        "target": "_blank",
+        "text": "Сравнить звук Mountain King: current / A / B ↗"
+      }
+    ],
+    "ab_game_options": [],
+    "manual_bpm": null
+  },
+  "packages": [],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "page_errors": [
+    "Error: UI images were not prepared: The source image cannot be decoded."
+  ],
+  "request_failures": [],
+  "responses_ge_400": [
+    {
+      "url": "https://superflight.space/review/r4d/music-performance-01/v006/assets/ui/rev2/sprites/success-consumed.png",
+      "status": 404
+    },
+    {
+      "url": "https://superflight.space/review/r4d/music-performance-01/v006/assets/ui/rev2/sprites/contact-two-finger.png",
+      "status": 404
+    }
+  ],
+  "public": null,
+  "preload": null,
+  "navigation": {
+    "url": "https://superflight.space/review/r4d/music-performance-01/v006/?qa=1&qa_candidate=014b175ad6be90e13676d351ecb5b6085067d959&qa_tree_sha256=e8a8566b2cf9696a9568099e4f868ee7787d394b&_qa_cb=320x568-main-1796743069546",
+    "status": 200,
+    "content_type": "text/html"
+  },
+  "start_failure": {
+    "setup_status": "Не удалось подготовить пакет: UI images were not prepared: The source image cannot be decoded.",
+    "start_disabled": false,
+    "performance_hidden": true,
+    "diagnostics": [
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 226,
+        "event": "resource_request_start",
+        "perf_ms": 20108.29999998212,
+        "audio_s": 17.351111111111113,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "https://superflight.space/review/r4d/music-performance-01/v006/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_E5.mp3",
+          "kind": "rev2-sample"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 227,
+        "event": "decode_start",
+        "perf_ms": 20177.79999998212,
+        "audio_s": 17.42077097505669,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_E5.mp3"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 228,
+        "event": "decode_end",
+        "perf_ms": 20180.69999998808,
+        "audio_s": 17.42077097505669,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_E5.mp3"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 229,
+        "event": "resource_ready",
+        "perf_ms": 20180.69999998808,
+        "audio_s": 17.42077097505669,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_E5.mp3",
+          "kind": "audio-buffer",
+          "decoded": true
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 230,
+        "event": "resource_request_start",
+        "perf_ms": 20180.79999998212,
+        "audio_s": 17.42077097505669,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "https://superflight.space/review/r4d/music-performance-01/v006/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_G5.mp3",
+          "kind": "rev2-sample"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 231,
+        "event": "decode_start",
+        "perf_ms": 20255.69999998808,
+        "audio_s": 17.50204081632653,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_G5.mp3"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 232,
+        "event": "decode_end",
+        "perf_ms": 20258.399999976158,
+        "audio_s": 17.50204081632653,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_G5.mp3"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 233,
+        "event": "resource_ready",
+        "perf_ms": 20258.399999976158,
+        "audio_s": 17.50204081632653,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_G5.mp3",
+          "kind": "audio-buffer",
+          "decoded": true
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 234,
+        "event": "resource_request_start",
+        "perf_ms": 20258.5,
+        "audio_s": 17.50204081632653,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "https://superflight.space/review/r4d/music-performance-01/v006/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_C6.mp3",
+          "kind": "rev2-sample"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 235,
+        "event": "decode_start",
+        "perf_ms": 20318.19999998808,
+        "audio_s": 17.560090702947846,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_C6.mp3"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 236,
+        "event": "decode_end",
+        "perf_ms": 20319.79999998212,
+        "audio_s": 17.560090702947846,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_C6.mp3"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 237,
+        "event": "resource_ready",
+        "perf_ms": 20319.899999976158,
+        "audio_s": 17.560090702947846,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_C6.mp3",
+          "kind": "audio-buffer",
+          "decoded": true
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 238,
+        "event": "resource_request_start",
+        "perf_ms": 20320,
+        "audio_s": 17.560090702947846,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "https://superflight.space/review/r4d/music-performance-01/v006/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C4.mp3",
+          "kind": "rev2-sample"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 239,
+        "event": "decode_start",
+        "perf_ms": 20381.899999976158,
+        "audio_s": 17.621043083900226,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C4.mp3"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 240,
+        "event": "decode_end",
+        "perf_ms": 20384.79999998212,
+        "audio_s": 17.632653061224488,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C4.mp3"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 241,
+        "event": "resource_ready",
+        "perf_ms": 20384.79999998212,
+        "audio_s": 17.632653061224488,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C4.mp3",
+          "kind": "audio-buffer",
+          "decoded": true
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 242,
+        "event": "resource_request_start",
+        "perf_ms": 20384.79999998212,
+        "audio_s": 17.632653061224488,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "https://superflight.space/review/r4d/music-performance-01/v006/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_E4.mp3",
+          "kind": "rev2-sample"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 243,
+        "event": "decode_start",
+        "perf_ms": 20445.5,
+        "audio_s": 17.690702947845804,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_E4.mp3"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 244,
+        "event": "decode_end",
+        "perf_ms": 20447.69999998808,
+        "audio_s": 17.690702947845804,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_E4.mp3"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 245,
+        "event": "resource_ready",
+        "perf_ms": 20447.69999998808,
+        "audio_s": 17.690702947845804,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_E4.mp3",
+          "kind": "audio-buffer",
+          "decoded": true
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 246,
+        "event": "resource_request_start",
+        "perf_ms": 20447.899999976158,
+        "audio_s": 17.690702947845804,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "https://superflight.space/review/r4d/music-performance-01/v006/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_G4.mp3",
+          "kind": "rev2-sample"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 247,
+        "event": "decode_start",
+        "perf_ms": 20759.59999999404,
+        "audio_s": 18.001269841269842,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_G4.mp3"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 248,
+        "event": "decode_end",
+        "perf_ms": 20761,
+        "audio_s": 18.001269841269842,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_G4.mp3"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 249,
+        "event": "resource_ready",
+        "perf_ms": 20761,
+        "audio_s": 18.001269841269842,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_G4.mp3",
+          "kind": "audio-buffer",
+          "decoded": true
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 250,
+        "event": "resource_request_start",
+        "perf_ms": 20761.09999999404,
+        "audio_s": 18.001269841269842,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "https://superflight.space/review/r4d/music-performance-01/v006/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C5.mp3",
+          "kind": "rev2-sample"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 251,
+        "event": "decode_start",
+        "perf_ms": 20914.69999998808,
+        "audio_s": 18.15219954648526,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C5.mp3"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 252,
+        "event": "decode_end",
+        "perf_ms": 20917.399999976158,
+        "audio_s": 18.16090702947846,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C5.mp3"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 253,
+        "event": "resource_ready",
+        "perf_ms": 20917.5,
+        "audio_s": 18.16090702947846,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C5.mp3",
+          "kind": "audio-buffer",
+          "decoded": true
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 254,
+        "event": "resource_request_start",
+        "perf_ms": 20917.5,
+        "audio_s": 18.16090702947846,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "https://superflight.space/review/r4d/music-performance-01/v006/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_E5.mp3",
+          "kind": "rev2-sample"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 255,
+        "event": "decode_start",
+        "perf_ms": 21255.399999976158,
+        "audio_s": 18.500498866213153,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_E5.mp3"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 256,
+        "event": "decode_end",
+        "perf_ms": 21257.899999976158,
+        "audio_s": 18.500498866213153,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_E5.mp3"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 257,
+        "event": "resource_ready",
+        "perf_ms": 21257.899999976158,
+        "audio_s": 18.500498866213153,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_E5.mp3",
+          "kind": "audio-buffer",
+          "decoded": true
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 258,
+        "event": "resource_request_start",
+        "perf_ms": 21258,
+        "audio_s": 18.500498866213153,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "https://superflight.space/review/r4d/music-performance-01/v006/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_G5.mp3",
+          "kind": "rev2-sample"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 259,
+        "event": "decode_start",
+        "perf_ms": 21387.399999976158,
+        "audio_s": 18.63111111111111,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_G5.mp3"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 260,
+        "event": "decode_end",
+        "perf_ms": 21390.29999998212,
+        "audio_s": 18.63111111111111,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_G5.mp3"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 261,
+        "event": "resource_ready",
+        "perf_ms": 21390.29999998212,
+        "audio_s": 18.63111111111111,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_G5.mp3",
+          "kind": "audio-buffer",
+          "decoded": true
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 262,
+        "event": "resource_request_start",
+        "perf_ms": 21390.399999976158,
+        "audio_s": 18.63111111111111,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "https://superflight.space/review/r4d/music-performance-01/v006/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C6.mp3",
+          "kind": "rev2-sample"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 263,
+        "event": "decode_start",
+        "perf_ms": 21541.899999976158,
+        "audio_s": 18.782040816326532,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C6.mp3"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 264,
+        "event": "decode_end",
+        "perf_ms": 21544.399999976158,
+        "audio_s": 18.790748299319727,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C6.mp3"
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 265,
+        "event": "resource_ready",
+        "perf_ms": 21544.399999976158,
+        "audio_s": 18.790748299319727,
+        "context_id": "ctx-1",
+        "data": {
+          "resource_id": "sample:assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C6.mp3",
+          "kind": "audio-buffer",
+          "decoded": true
+        }
+      }
+    ]
+  },
+  "touch_trace": {
+    "events": [
+      {
+        "type": "touchstart",
+        "trusted": true,
+        "cancelable": true,
+        "default_prevented": false,
+        "target": "timbre-select",
+        "touches": 1,
+        "time_ms": 1488.0999999940395
+      },
+      {
+        "type": "touchmove",
+        "trusted": true,
+        "cancelable": true,
+        "default_prevented": false,
+        "target": "timbre-select",
+        "touches": 1,
+        "time_ms": 1519.7999999821186
+      },
+      {
+        "type": "touchmove",
+        "trusted": true,
+        "cancelable": false,
+        "default_prevented": false,
+        "target": "timbre-select",
+        "touches": 1,
+        "time_ms": 1571.0999999940395
+      },
+      {
+        "type": "touchmove",
+        "trusted": true,
+        "cancelable": false,
+        "default_prevented": false,
+        "target": "timbre-select",
+        "touches": 1,
+        "time_ms": 1653
+      },
+      {
+        "type": "touchmove",
+        "trusted": true,
+        "cancelable": false,
+        "default_prevented": false,
+        "target": "timbre-select",
+        "touches": 1,
+        "time_ms": 1703.8999999761581
+      },
+      {
+        "type": "touchmove",
+        "trusted": true,
+        "cancelable": false,
+        "default_prevented": false,
+        "target": "timbre-select",
+        "touches": 1,
+        "time_ms": 1752.2999999821186
+      },
+      {
+        "type": "touchmove",
+        "trusted": true,
+        "cancelable": false,
+        "default_prevented": false,
+        "target": "timbre-select",
+        "touches": 1,
+        "time_ms": 1785.7999999821186
+      },
+      {
+        "type": "touchmove",
+        "trusted": true,
+        "cancelable": false,
+        "default_prevented": false,
+        "target": "timbre-select",
+        "touches": 1,
+        "time_ms": 1836.3999999761581
+      },
+      {
+        "type": "touchmove",
+        "trusted": true,
+        "cancelable": false,
+        "default_prevented": false,
+        "target": "timbre-select",
+        "touches": 1,
+        "time_ms": 1869.699999988079
+      },
+      {
+        "type": "touchmove",
+        "trusted": true,
+        "cancelable": false,
+        "default_prevented": false,
+        "target": "timbre-select",
+        "touches": 1,
+        "time_ms": 1902.5
+      },
+      {
+        "type": "touchmove",
+        "trusted": true,
+        "cancelable": false,
+        "default_prevented": false,
+        "target": "timbre-select",
+        "touches": 1,
+        "time_ms": 1952.5
+      },
+      {
+        "type": "touchend",
+        "trusted": true,
+        "cancelable": false,
+        "default_prevented": false,
+        "target": "timbre-select",
+        "touches": 0,
+        "time_ms": 1952.699999988079
+      },
+      {
+        "type": "touchstart",
+        "trusted": true,
+        "cancelable": true,
+        "default_prevented": false,
+        "target": "start-button",
+        "touches": 1,
+        "time_ms": 2569.5999999940395
+      },
+      {
+        "type": "touchend",
+        "trusted": true,
+        "cancelable": true,
+        "default_prevented": false,
+        "target": "start-button",
+        "touches": 0,
+        "time_ms": 2703
+      }
+    ],
+    "pointerEvents": [
+      {
+        "type": "pointerdown",
+        "trusted": true,
+        "pointer_type": "touch",
+        "target": "timbre-select",
+        "event_time_ms": 1473.199999988079,
+        "time_ms": 1487.5999999940395
+      },
+      {
+        "type": "pointerdown",
+        "trusted": true,
+        "pointer_type": "touch",
+        "target": "start-button",
+        "event_time_ms": 2554.899999976158,
+        "time_ms": 2569.5
+      },
+      {
+        "type": "pointerup",
+        "trusted": true,
+        "pointer_type": "touch",
+        "target": "start-button",
+        "event_time_ms": 2696.399999976158,
+        "time_ms": 2702.5
+      },
+      {
+        "type": "click",
+        "trusted": true,
+        "pointer_type": "touch",
+        "target": "start-button",
+        "event_time_ms": 2696.399999976158,
+        "time_ms": 2704.2999999821186
+      }
+    ],
+    "preventDefaultCalls": []
+  },
+  "assertions": {
+    "start_raw_touch_running": false,
+    "no_page_errors": false,
+    "no_console_errors": false,
+    "no_request_failures": true,
+    "no_http_errors": false
+  }
+}

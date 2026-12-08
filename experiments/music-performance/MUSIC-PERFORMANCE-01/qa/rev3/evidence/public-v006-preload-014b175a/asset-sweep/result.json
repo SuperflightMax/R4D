@@ -1,0 +1,229 @@
+{
+  "schema": "r4d.music-performance.rev3.android-touch-candidate-gate.v2",
+  "candidate_commit": "014b175ad6be90e13676d351ecb5b6085067d959",
+  "runtime_tree": "e8a8566b2cf9696a9568099e4f868ee7787d394b",
+  "profile": "public-v006-asset-sweep",
+  "root_url": "https://superflight.space/review/r4d/music-performance-01/v006/",
+  "input_contract": "raw trusted Chromium touch events; no programmatic scroll, DOM click, locator click, scrollIntoView, or locator auto-scroll",
+  "initial": {
+    "label": "initial",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "visual_height": 844
+    },
+    "document_scroll_y": 0,
+    "document_scroll_height": 844,
+    "target": {
+      "selector": "#start-button",
+      "rect": {
+        "left": 20,
+        "right": 370,
+        "top": 754.46875,
+        "bottom": 812.46875,
+        "width": 350,
+        "height": 58
+      },
+      "fully_inside_viewport": true,
+      "center_hit": "start-button",
+      "center_hits_target": true,
+      "disabled": false
+    },
+    "ancestors": [
+      {
+        "element": "button#start-button.primary-action",
+        "scroll_top": 0,
+        "scroll_height": 58,
+        "client_height": 58,
+        "overflow_y": "visible",
+        "touch_action": "manipulation",
+        "overscroll_behavior_y": "auto"
+      },
+      {
+        "element": "section#setup-view.setup-card",
+        "scroll_top": 0,
+        "scroll_height": 980,
+        "client_height": 844,
+        "overflow_y": "auto",
+        "touch_action": "pan-y",
+        "overscroll_behavior_y": "contain"
+      },
+      {
+        "element": "main#app.app-shell",
+        "scroll_top": 0,
+        "scroll_height": 844,
+        "client_height": 844,
+        "overflow_y": "visible",
+        "touch_action": "auto",
+        "overscroll_behavior_y": "auto"
+      },
+      {
+        "element": "body",
+        "scroll_top": 0,
+        "scroll_height": 844,
+        "client_height": 844,
+        "overflow_y": "hidden",
+        "touch_action": "auto",
+        "overscroll_behavior_y": "none"
+      },
+      {
+        "element": "html",
+        "scroll_top": 0,
+        "scroll_height": 844,
+        "client_height": 844,
+        "overflow_y": "visible",
+        "touch_action": "auto",
+        "overscroll_behavior_y": "none"
+      }
+    ],
+    "touch_trace": {
+      "events": [],
+      "pointerEvents": [],
+      "preventDefaultCalls": []
+    }
+  },
+  "start_reachability": null,
+  "start_tap": null,
+  "control_flow": null,
+  "audio": null,
+  "settings_contract": {
+    "package_options": [
+      {
+        "value": "r4d-music-mountain-king-rev2-slice-01",
+        "text": "В пещере горного короля · rev2"
+      },
+      {
+        "value": "r4d-music-rondo-alla-turca-rev2-01",
+        "text": "Rondo alla turca · rev2"
+      },
+      {
+        "value": "r4d-music-wellerman-rev2-01",
+        "text": "Wellerman · rev2"
+      }
+    ],
+    "selected_package": "r4d-music-mountain-king-rev2-slice-01",
+    "timbre_options": [
+      "vsco2ce-solo-violin-rev2",
+      "vcsl-hohner-special20-c-rev2"
+    ],
+    "release_options": [
+      "articulated",
+      "natural"
+    ],
+    "comparison_links": [
+      {
+        "href": "./listen/",
+        "target": "_blank",
+        "text": "Сравнить звук Mountain King: current / A / B ↗"
+      },
+      {
+        "href": "./listen/",
+        "target": "_blank",
+        "text": "Сравнить звук Mountain King: current / A / B ↗"
+      }
+    ],
+    "ab_game_options": [],
+    "manual_bpm": null
+  },
+  "packages": [],
+  "console_errors": [],
+  "page_errors": [],
+  "request_failures": [],
+  "responses_ge_400": [],
+  "public": {
+    "identity": {
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 112337,
+      "sha256": "d7abac067c33e513c336f1d1be2765351741c6b46a8c2cad7e3dcac296061112",
+      "sha_match": true,
+      "bytes_match": true,
+      "runtime_candidate_commit": "014b175ad6be90e13676d351ecb5b6085067d959",
+      "runtime_git_subtree": "e8a8566b2cf9696a9568099e4f868ee7787d394b",
+      "independent_qa_commit": "48508e1aa4ae85d9bd6fd89aec37e0d3050d8a3d",
+      "independent_qa_verdict": "ANDROID_PRELOAD_CANDIDATE_PASS_WITH_LIMITATIONS",
+      "a_b_integrated_into_game": false,
+      "game_sound": "current selected by Max; unchanged v002 control",
+      "musical_selection": "CURRENT_SELECTED_BY_MAX",
+      "runtime_listen_contract": "./listen/",
+      "candidate_match": true,
+      "runtime_tree_match": true,
+      "qa_commit_match": true
+    },
+    "resources": {
+      "checked": 303,
+      "passed": 303,
+      "failures": [],
+      "total_bytes": 35418426,
+      "tree_sha256": "0a114b5d0c17ae73c4fc7c1c8d37f60c4ad0f10103e28c7f21b8edf9eb664e86",
+      "tree_match": true
+    },
+    "listener": {
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 5348,
+      "relative_contract": "./listen/",
+      "expected_resolved_url": "https://superflight.space/review/r4d/music-performance-01/v006/listen/"
+    },
+    "catalogs": [
+      {
+        "name": "review",
+        "status": 200,
+        "content_type": "text/html",
+        "current_hrefs": [
+          "https://superflight.space/review/r4d/music-performance-01/v006/"
+        ],
+        "current_mentions": 2
+      },
+      {
+        "name": "r4d",
+        "status": 200,
+        "content_type": "text/html",
+        "current_hrefs": [
+          "https://superflight.space/review/r4d/music-performance-01/v006/"
+        ],
+        "current_mentions": 1
+      }
+    ],
+    "history": [
+      {
+        "version": "v005",
+        "root_status": 200,
+        "identity_status": 200,
+        "identity_sha256": "38d9c9e852a9c60e8f55ce5de5e1d55232d0942b5c6c093e77aafdb2f63f1426",
+        "expected_sha256": "38d9c9e852a9c60e8f55ce5de5e1d55232d0942b5c6c093e77aafdb2f63f1426",
+        "unchanged": true
+      },
+      {
+        "version": "v004",
+        "root_status": 200,
+        "identity_status": 200,
+        "identity_sha256": "6379b958ce601b099aa0f0837c479c9e62bf0bcbaf47840b77a5e924504443f7",
+        "expected_sha256": "6379b958ce601b099aa0f0837c479c9e62bf0bcbaf47840b77a5e924504443f7",
+        "unchanged": true
+      },
+      {
+        "version": "v002",
+        "root_status": 200,
+        "identity_status": 200,
+        "identity_sha256": "12aebad867e555708384624c5dd2f71defa71c713547bccdf5375daf61cf5f02",
+        "expected_sha256": "12aebad867e555708384624c5dd2f71defa71c713547bccdf5375daf61cf5f02",
+        "unchanged": true
+      }
+    ]
+  },
+  "preload": null,
+  "navigation": {
+    "url": "https://superflight.space/review/r4d/music-performance-01/v006/?qa=1&qa_candidate=014b175ad6be90e13676d351ecb5b6085067d959&qa_tree_sha256=e8a8566b2cf9696a9568099e4f868ee7787d394b&_qa_cb=public-v006-asset-sweep-main-1796742681628",
+    "status": 200,
+    "content_type": "text/html"
+  },
+  "assertions": {
+    "public_identity_exact": true,
+    "public_ab_not_integrated": true,
+    "public_listener_relative": true,
+    "public_catalogs_current": true,
+    "public_history_unchanged": true,
+    "public_payload_exact": true
+  }
+}

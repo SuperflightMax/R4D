@@ -6,12 +6,14 @@ async (page) => {
   const evidence = process.env.ANDROID_QA_EVIDENCE_DIR;
   const runPackages = process.env.ANDROID_QA_RUN_PACKAGES === "1";
   const publicMode = process.env.ANDROID_QA_PUBLIC_MODE === "1";
+  const skipPublicPreflight = process.env.ANDROID_QA_SKIP_PUBLIC_PREFLIGHT === "1";
   const verifyPublicAssets = process.env.ANDROID_QA_VERIFY_PUBLIC_ASSETS === "1";
   const expectedBuildIdentitySha = process.env.ANDROID_QA_BUILD_IDENTITY_SHA256 || null;
   const expectedBuildIdentityBytes = Number(process.env.ANDROID_QA_BUILD_IDENTITY_BYTES || "0");
   const expectedPublicTree = process.env.ANDROID_QA_PUBLIC_TREE_SHA256 || null;
   const expectedQaCommit = process.env.ANDROID_QA_INDEPENDENT_QA_COMMIT || null;
   const preloadMode = process.env.ANDROID_QA_PRELOAD_MODE === "1";
+  const assetOnly = process.env.ANDROID_QA_ASSET_ONLY === "1";
   const result = {
     schema: "r4d.music-performance.rev3.android-touch-candidate-gate.v2",
     candidate_commit: candidate,
@@ -439,10 +441,11 @@ async (page) => {
         const fetched = await fetchBytes(url, `catalog-${name}`);
         const html = new TextDecoder().decode(fetched.bytes);
         const documentCopy = new DOMParser().parseFromString(html, "text/html");
-        const hrefs = [...documentCopy.querySelectorAll('a[href*="music-performance-01/v005"]')].map((anchor) => new URL(anchor.getAttribute("href"), url).href);
-        result.catalogs.push({ name, status: fetched.response.status, content_type: fetched.response.headers.get("content-type"), v005_hrefs: [...new Set(hrefs)], v005_mentions: (html.match(/music-performance-01\/v005/gi) || []).length });
+        const hrefs = [...documentCopy.querySelectorAll("a[href]")].map((anchor) => new URL(anchor.getAttribute("href"), url).href).filter((href) => href === new URL(rootUrl).href);
+        result.catalogs.push({ name, status: fetched.response.status, content_type: fetched.response.headers.get("content-type"), current_hrefs: [...new Set(hrefs)], current_mentions: hrefs.length });
       }
       for (const spec of [
+        { version: "v005", sha256: "38d9c9e852a9c60e8f55ce5de5e1d55232d0942b5c6c093e77aafdb2f63f1426" },
         { version: "v004", sha256: "6379b958ce601b099aa0f0837c479c9e62bf0bcbaf47840b77a5e924504443f7" },
         { version: "v002", sha256: "12aebad867e555708384624c5dd2f71defa71c713547bccdf5375daf61cf5f02" },
       ]) {
@@ -459,7 +462,21 @@ async (page) => {
   result.navigation = await navigateFresh("main");
   let expectedUiImages = [];
   if (preloadMode) {
-    expectedUiImages = await page.evaluate(async () => {
+    expectedUiImages = publicMode ? [
+      "assets/ui/rev2/observatory-screen-master.png",
+      "assets/ui/rev2/sprites/short-normal.png",
+      "assets/ui/rev2/sprites/short-down.png",
+      "assets/ui/rev2/sprites/hold-normal.png",
+      "assets/ui/rev2/sprites/hold-active.png",
+      "assets/ui/rev2/sprites/hold-release.png",
+      "assets/ui/rev2/sprites/success-consumed.png",
+      "assets/ui/rev2/sprites/short-miss.png",
+      "assets/ui/rev2/sprites/empty-tap.png",
+      "assets/ui/rev2/sprites/contact-left.png",
+      "assets/ui/rev2/sprites/contact-right.png",
+      "assets/ui/rev2/sprites/contact-two-finger.png",
+      "assets/ui/rev2/sprites/interrupted-sigil.png",
+    ] : await page.evaluate(async () => {
       const response = await fetch("./assets/ui/rev2/ui-manifest.json", { cache: "no-store" });
       const manifest = await response.json();
       return [manifest.master.file, ...manifest.sprites.map((sprite) => sprite.file)].map((path) => `assets/ui/rev2/${path}`);
@@ -475,7 +492,18 @@ async (page) => {
     ab_game_options: [...document.querySelectorAll("select option")].filter((option) => /prepared|current \/ a \/ b|a · event|b · prepared/i.test(`${option.value} ${option.textContent}`)).map((option) => ({ value: option.value, text: option.textContent })),
     manual_bpm: document.querySelector("#manual-bpm-input")?.value ?? document.querySelector("#bpm-input")?.value ?? null,
   }));
-  if (publicMode) result.public = await verifyPublicDeployment();
+  if (publicMode && !skipPublicPreflight) result.public = await verifyPublicDeployment();
+  if (assetOnly) {
+    result.assertions = {
+      public_identity_exact: result.public.identity.status === 200 && result.public.identity.sha_match && result.public.identity.bytes_match && result.public.identity.candidate_match && result.public.identity.runtime_tree_match && result.public.identity.qa_commit_match,
+      public_ab_not_integrated: result.public.identity.a_b_integrated_into_game === false && result.settings_contract.ab_game_options.length === 0,
+      public_listener_relative: result.public.listener.status === 200 && result.public.listener.relative_contract === "./listen/" && result.settings_contract.comparison_links.length > 0 && result.settings_contract.comparison_links.every((link) => link.href === "./listen/"),
+      public_catalogs_current: result.public.catalogs.every((catalog) => catalog.status === 200 && catalog.current_hrefs.some((href) => href === rootUrl)),
+      public_history_unchanged: result.public.history.every((item) => item.root_status === 200 && item.identity_status === 200 && item.unchanged),
+      public_payload_exact: result.public.resources.checked === 303 && result.public.resources.passed === 303 && result.public.resources.failures.length === 0 && result.public.resources.tree_match,
+    };
+    return result;
+  }
   await page.screenshot({ path: `${evidence}/initial.png` });
 
   const requestAtStart = requests.length;
@@ -487,7 +515,25 @@ async (page) => {
     throw new Error("Start did not become a fully visible >=44x44 natural touch target within two swipes");
   }
   result.start_tap = await rawTapSelector("#start-button", "start");
-  await page.locator("#performance-view").waitFor({ state: "visible", timeout: 60000 });
+  const performanceBecameVisible = await page.locator("#performance-view").waitFor({ state: "visible", timeout: 60000 }).then(() => true, () => false);
+  if (!performanceBecameVisible) {
+    result.start_failure = await page.evaluate(() => ({
+      setup_status: document.querySelector("#setup-status")?.textContent ?? null,
+      start_disabled: document.querySelector("#start-button")?.disabled ?? null,
+      performance_hidden: document.querySelector("#performance-view")?.hidden ?? null,
+      diagnostics: window.__MPQA__?.trace?.().slice(-40) ?? [],
+    }));
+    await page.screenshot({ path: `${evidence}/start-failure.png` });
+    result.touch_trace = await page.evaluate(() => structuredClone(window.__androidCandidateTouchQA));
+    result.assertions = {
+      start_raw_touch_running: false,
+      no_page_errors: result.page_errors.length === 0,
+      no_console_errors: result.console_errors.length === 0,
+      no_request_failures: result.request_failures.length === 0,
+      no_http_errors: result.responses_ge_400.length === 0,
+    };
+    return result;
+  }
   const runningBeforeControl = await runtime();
   const postPerformanceRequestAt = requests.length;
   if (preloadMode) {
@@ -654,11 +700,11 @@ async (page) => {
     no_request_failures: result.request_failures.length === 0,
     no_http_errors: result.responses_ge_400.length === 0,
   };
-  if (publicMode) {
+  if (publicMode && !skipPublicPreflight) {
     result.assertions.public_identity_exact = result.public.identity.status === 200 && result.public.identity.sha_match && result.public.identity.bytes_match && result.public.identity.candidate_match && result.public.identity.runtime_tree_match && result.public.identity.qa_commit_match;
     result.assertions.public_ab_not_integrated = result.public.identity.a_b_integrated_into_game === false && result.settings_contract.ab_game_options.length === 0;
     result.assertions.public_listener_relative = result.public.listener.status === 200 && result.public.listener.relative_contract === "./listen/" && result.settings_contract.comparison_links.length > 0 && result.settings_contract.comparison_links.every((link) => link.href === "./listen/");
-    result.assertions.public_catalogs_current_v005 = result.public.catalogs.every((catalog) => catalog.status === 200 && catalog.v005_hrefs.some((href) => href === rootUrl));
+    result.assertions.public_catalogs_current = result.public.catalogs.every((catalog) => catalog.status === 200 && catalog.current_hrefs.some((href) => href === rootUrl));
     result.assertions.public_history_unchanged = result.public.history.every((item) => item.root_status === 200 && item.identity_status === 200 && item.unchanged);
     if (verifyPublicAssets) result.assertions.public_payload_exact = result.public.resources.checked === 303 && result.public.resources.passed === 303 && result.public.resources.failures.length === 0 && result.public.resources.tree_match;
   }
