@@ -1,0 +1,397 @@
+async (page) => {
+  const candidate = process.env.ANDROID_QA_CANDIDATE || "09ddae6dd6a5a5a57dc4dd012a2042df194f8d97";
+  const runtimeTree = process.env.ANDROID_QA_RUNTIME_TREE || "819c3d91b60226bd3c53e7b02434514a3fa2979e";
+  const rootUrl = process.env.ANDROID_QA_ROOT_URL || "http://127.0.0.1:8891/";
+  const profile = process.env.ANDROID_QA_PROFILE || "360x640";
+  const evidence = process.env.ANDROID_QA_EVIDENCE_DIR;
+  const runPackages = process.env.ANDROID_QA_RUN_PACKAGES === "1";
+  const result = {
+    schema: "r4d.music-performance.rev3.android-touch-candidate-gate.v2",
+    candidate_commit: candidate,
+    runtime_tree: runtimeTree,
+    profile,
+    root_url: rootUrl,
+    input_contract: "raw trusted Chromium touch events; no programmatic scroll, DOM click, locator click, scrollIntoView, or locator auto-scroll",
+    initial: null,
+    start_reachability: null,
+    start_tap: null,
+    control_flow: null,
+    audio: null,
+    settings_contract: null,
+    packages: [],
+    console_errors: [],
+    page_errors: [],
+    request_failures: [],
+    responses_ge_400: [],
+  };
+
+  if (!evidence) throw new Error("ANDROID_QA_EVIDENCE_DIR is required");
+  page.setDefaultTimeout(60000);
+  const requests = [];
+  page.on("console", (message) => { if (message.type() === "error") result.console_errors.push(message.text()); });
+  page.on("pageerror", (error) => result.page_errors.push(String(error)));
+  page.on("request", (request) => requests.push({ url: request.url(), method: request.method(), type: request.resourceType() }));
+  page.on("requestfailed", (request) => result.request_failures.push({ url: request.url(), error: request.failure()?.errorText ?? null }));
+  page.on("response", (response) => { if (response.status() >= 400) result.responses_ge_400.push({ url: response.url(), status: response.status() }); });
+
+  await page.addInitScript({ path: "E:/R4D/music-performance-01/experiments/music-performance/MUSIC-PERFORMANCE-01/qa/tools/browser-probe-rev1.js" });
+  await page.addInitScript(() => {
+    window.__androidCandidateTouchQA = { events: [], pointerEvents: [], preventDefaultCalls: [] };
+    const originalPreventDefault = Event.prototype.preventDefault;
+    Event.prototype.preventDefault = function patchedPreventDefault() {
+      if (this.type.startsWith("touch")) {
+        window.__androidCandidateTouchQA?.preventDefaultCalls.push({
+          type: this.type,
+          trusted: this.isTrusted,
+          target: this.target?.id || this.target?.className || this.target?.tagName || null,
+          time_ms: performance.now(),
+        });
+      }
+      return originalPreventDefault.call(this);
+    };
+    for (const type of ["touchstart", "touchmove", "touchend", "touchcancel"]) {
+      window.addEventListener(type, (event) => queueMicrotask(() => {
+        window.__androidCandidateTouchQA?.events.push({
+          type,
+          trusted: event.isTrusted,
+          cancelable: event.cancelable,
+          default_prevented: event.defaultPrevented,
+          target: event.target?.id || event.target?.className || event.target?.tagName || null,
+          touches: event.touches.length,
+          time_ms: performance.now(),
+        });
+      }), { passive: true, capture: true });
+    }
+    for (const type of ["pointerdown", "pointerup", "click"]) {
+      window.addEventListener(type, (event) => queueMicrotask(() => {
+        window.__androidCandidateTouchQA?.pointerEvents.push({
+          type,
+          trusted: event.isTrusted,
+          pointer_type: event.pointerType || null,
+          target: event.target?.id || event.target?.className || event.target?.tagName || null,
+          event_time_ms: event.timeStamp,
+          time_ms: performance.now(),
+        });
+      }), { passive: true, capture: true });
+    }
+  });
+
+  const cdp = await page.context().newCDPSession(page);
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const runtime = () => page.evaluate(() => window.__MPQA__.snapshot("rev3-runtime"));
+  const runtimeVisual = () => page.evaluate(() => ({
+    snapshot: window.__MPQA__.snapshot("rev3-runtime"),
+    tiles: [...document.querySelectorAll(".note-tile:not([hidden])")].map((tile) => {
+      const rect = tile.getBoundingClientRect();
+      return {
+        action_id: tile.dataset.actionId,
+        state: tile.dataset.state,
+        left: rect.left,
+        top: rect.top,
+        width: rect.width,
+        height: rect.height,
+      };
+    }),
+  }));
+
+  async function rawSwipe(label, x, fromY, toY, steps = 10) {
+    const before = await metrics(`${label}-before`);
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ id: 1, x, y: fromY, radiusX: 8, radiusY: 8, force: 1 }] });
+    for (let step = 1; step <= steps; step += 1) {
+      const y = fromY + ((toY - fromY) * step) / steps;
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ id: 1, x, y, radiusX: 8, radiusY: 8, force: 1 }] });
+      await sleep(24);
+    }
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await sleep(420);
+    const after = await metrics(`${label}-after`);
+    return {
+      label, x, from_y: fromY, to_y: toY, before, after,
+      trusted_touch_events_after: after.touch_trace.events.filter((event) => event.trusted).length,
+    };
+  }
+
+  async function rawTapSelector(selector, label) {
+    const traceAt = await page.evaluate(() => ({
+      touch: window.__androidCandidateTouchQA.events.length,
+      pointer: window.__androidCandidateTouchQA.pointerEvents.length,
+    }));
+    const target = await page.evaluate((selector) => {
+      const element = document.querySelector(selector);
+      const rect = element?.getBoundingClientRect();
+      if (!element || !rect) return null;
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const hit = x >= 0 && x <= innerWidth && y >= 0 && y <= innerHeight ? document.elementFromPoint(x, y) : null;
+      return {
+        x, y,
+        rect: { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height },
+        fully_inside_viewport: rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.bottom <= innerHeight,
+        hit_matches: Boolean(hit?.closest?.(selector)),
+        disabled: Boolean(element.disabled),
+      };
+    }, selector);
+    if (!target?.fully_inside_viewport || !target.hit_matches || target.disabled) throw new Error(`${label} is not a naturally hittable enabled touch target`);
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ id: 2, x: target.x, y: target.y, radiusX: 8, radiusY: 8, force: 1 }] });
+    await sleep(80);
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await sleep(120);
+    const trace = await page.evaluate((at) => ({
+      touch_events: window.__androidCandidateTouchQA.events.slice(at.touch),
+      pointer_events: window.__androidCandidateTouchQA.pointerEvents.slice(at.pointer),
+    }), traceAt);
+    return { label, ...target, ...trace };
+  }
+
+  async function waitForHittablePendingTile(timeoutMs = 20000) {
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() < deadline) {
+      const tile = await page.evaluate(() => {
+        for (const candidate of document.querySelectorAll('.note-tile:not([hidden])[data-state="pending"]')) {
+          const rect = candidate.getBoundingClientRect();
+          const x = rect.left + rect.width / 2;
+          const y = rect.top + rect.height / 2;
+          const hit = x >= 0 && x <= innerWidth && y >= 0 && y <= innerHeight ? document.elementFromPoint(x, y) : null;
+          if (hit?.closest?.(".note-tile") === candidate) return { action_id: candidate.dataset.actionId, x, y };
+        }
+        return null;
+      });
+      if (tile) return tile;
+      await sleep(40);
+    }
+    throw new Error("No naturally hittable pending note tile appeared");
+  }
+
+  async function metrics(label, selector = "#start-button") {
+    return page.evaluate(({ label, selector }) => {
+      const element = document.querySelector(selector);
+      const rect = element?.getBoundingClientRect();
+      const describe = (item) => {
+        const style = getComputedStyle(item);
+        return {
+          element: `${item.tagName.toLowerCase()}${item.id ? `#${item.id}` : ""}${item.className && typeof item.className === "string" ? `.${item.className.trim().replace(/\s+/g, ".")}` : ""}`,
+          scroll_top: item.scrollTop,
+          scroll_height: item.scrollHeight,
+          client_height: item.clientHeight,
+          overflow_y: style.overflowY,
+          touch_action: style.touchAction,
+          overscroll_behavior_y: style.overscrollBehaviorY,
+        };
+      };
+      const ancestors = [];
+      for (let item = element; item; item = item.parentElement) ancestors.push(describe(item));
+      let hit = null;
+      if (rect) {
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        if (x >= 0 && x <= innerWidth && y >= 0 && y <= innerHeight) hit = document.elementFromPoint(x, y);
+      }
+      return {
+        label,
+        viewport: { width: innerWidth, height: innerHeight, visual_height: visualViewport?.height ?? null },
+        document_scroll_y: scrollY,
+        document_scroll_height: document.scrollingElement?.scrollHeight ?? null,
+        target: rect ? {
+          selector,
+          rect: { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height },
+          fully_inside_viewport: rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.bottom <= innerHeight,
+          center_hit: hit?.id || hit?.className || hit?.tagName || null,
+          center_hits_target: Boolean(hit?.closest?.(selector)),
+          disabled: Boolean(element.disabled),
+        } : null,
+        ancestors,
+        touch_trace: structuredClone(window.__androidCandidateTouchQA),
+      };
+    }, { label, selector });
+  }
+
+  async function naturallyReach(selector, maxSwipes, prefix) {
+    const observations = [await metrics(`${prefix}-initial`, selector)];
+    const swipes = [];
+    for (let index = 0; index < maxSwipes && !observations.at(-1).target.fully_inside_viewport; index += 1) {
+      const viewport = observations.at(-1).viewport;
+      const swipe = await rawSwipe(`${prefix}-swipe-${index + 1}`, viewport.width - 20, viewport.height - 70, 100);
+      swipes.push(swipe);
+      observations.push(await metrics(`${prefix}-after-swipe-${index + 1}`, selector));
+    }
+    return { observations, swipes, final: observations.at(-1) };
+  }
+
+  async function navigateFresh(suffix) {
+    const url = new URL(rootUrl);
+    url.searchParams.set("qa", "1");
+    url.searchParams.set("qa_candidate", candidate);
+    url.searchParams.set("qa_tree_sha256", runtimeTree);
+    url.searchParams.set("_qa_cb", `${profile}-${suffix}-${Date.now()}`);
+    await page.goto(url.href, { waitUntil: "networkidle" });
+    await page.waitForFunction(() => !document.querySelector("#start-button")?.disabled);
+  }
+
+  async function saveCapture(label, filename) {
+    const downloadPromise = page.waitForEvent("download");
+    await page.evaluate(({ label }) => window.__MPQACapture.downloadCapture(label, "mix"), { label });
+    const download = await downloadPromise;
+    const path = `${evidence}/${filename}`;
+    await download.saveAs(path);
+    return path;
+  }
+
+  async function decodeCapture(path) {
+    await page.evaluate(() => {
+      let input = document.querySelector("#qa-android-capture");
+      if (!input) { input = document.createElement("input"); input.type = "file"; input.id = "qa-android-capture"; input.hidden = true; document.body.append(input); }
+    });
+    await page.locator("#qa-android-capture").setInputFiles(path);
+    return page.evaluate(async () => {
+      const file = document.querySelector("#qa-android-capture").files[0];
+      const bytes = await file.arrayBuffer();
+      const context = new AudioContext();
+      const buffer = await context.decodeAudioData(bytes.slice(0));
+      let peak = 0, sumSquares = 0, samples = 0, nonzero = 0;
+      for (let channel = 0; channel < buffer.numberOfChannels; channel += 1) {
+        for (const value of buffer.getChannelData(channel)) { const absolute = Math.abs(value); peak = Math.max(peak, absolute); sumSquares += value * value; samples += 1; if (absolute > 1e-7) nonzero += 1; }
+      }
+      await context.close();
+      return { bytes: file.size, duration_s: buffer.duration, sample_rate_hz: buffer.sampleRate, channels: buffer.numberOfChannels, peak, rms: Math.sqrt(sumSquares / Math.max(samples, 1)), nonzero_samples: nonzero };
+    });
+  }
+
+  await navigateFresh("main");
+  result.initial = await metrics("initial");
+  result.settings_contract = await page.evaluate(() => ({
+    package_options: [...document.querySelectorAll("#package-select option")].map((option) => ({ value: option.value, text: option.textContent })),
+    selected_package: document.querySelector("#package-select").value,
+    timbre_options: [...document.querySelectorAll("#timbre-select option")].map((option) => option.value),
+    release_options: [...document.querySelectorAll("#release-select option")].map((option) => option.value),
+    comparison_links: [...document.querySelectorAll("a.sound-comparison-link")].map((anchor) => ({ href: anchor.getAttribute("href"), target: anchor.target, text: anchor.textContent.trim() })),
+    ab_game_options: [...document.querySelectorAll("select option")].filter((option) => /prepared|current \/ a \/ b|a · event|b · prepared/i.test(`${option.value} ${option.textContent}`)).map((option) => ({ value: option.value, text: option.textContent })),
+    manual_bpm: document.querySelector("#manual-bpm-input")?.value ?? document.querySelector("#bpm-input")?.value ?? null,
+  }));
+  await page.screenshot({ path: `${evidence}/initial.png` });
+
+  const requestAtStart = requests.length;
+  result.start_reachability = await naturallyReach("#start-button", 2, "start");
+  await page.screenshot({ path: `${evidence}/start-reached.png` });
+  const finalStart = result.start_reachability.final.target;
+  if (!finalStart.fully_inside_viewport || !finalStart.center_hits_target || finalStart.rect.width < 44 || finalStart.rect.height < 44) {
+    throw new Error("Start did not become a fully visible >=44x44 natural touch target within two swipes");
+  }
+  result.start_tap = await rawTapSelector("#start-button", "start");
+  await page.locator("#performance-view").waitFor({ state: "visible", timeout: 60000 });
+  const runningBeforeControl = await runtime();
+  await page.screenshot({ path: `${evidence}/after-start.png` });
+
+  const launcherTap = await rawTapSelector("#control-launcher", "control-launcher");
+  await page.locator("#control-overlay").waitFor({ state: "visible" });
+  const pausedOne = await runtimeVisual();
+  await sleep(500);
+  const pausedTwo = await runtimeVisual();
+  await page.screenshot({ path: `${evidence}/paused-control.png` });
+  const continueReach = await naturallyReach("#continue-button", 2, "continue");
+  const continueTap = await rawTapSelector("#continue-button", "continue");
+  await page.locator("#control-overlay").waitFor({ state: "hidden" });
+  const resumedImmediate = await runtime();
+  await sleep(420);
+  const resumedLater = await runtime();
+  await page.screenshot({ path: `${evidence}/after-continue.png` });
+
+  const captureLabel = `android-${profile}-current-music-note`;
+  await page.waitForFunction(() => window.__MPQA__.snapshot("rev3-runtime").session.beat >= 0, null, { timeout: 15000 });
+  const noteTarget = await waitForHittablePendingTile();
+  const probeAt = await page.evaluate(() => window.__MPQACapture.events.length);
+  await page.evaluate((label) => {
+    for (const name of Object.keys(window.__MPQACapture.peaks)) window.__MPQACapture.peaks[name] = 0;
+    window.__MPQACapture.startCapture(label);
+  }, captureLabel);
+  const noteTap = await rawTapSelector(`.note-tile[data-action-id="${noteTarget.action_id}"]`, "note-tile");
+  await sleep(1400);
+  const captureSizes = await page.evaluate((label) => window.__MPQACapture.stopCapture(label), captureLabel);
+  const capturePeaks = await page.evaluate(() => ({ ...window.__MPQACapture.peaks }));
+  const captureTrace = await page.evaluate((at) => window.__MPQACapture.events.slice(at), probeAt);
+  const capturePath = await saveCapture(captureLabel, `${profile}-current-music-mix.webm`);
+  const decoded = await decodeCapture(capturePath);
+  const afterAudio = await runtime();
+
+  result.control_flow = {
+    launcher_tap: launcherTap,
+    running_before_control: { status: runningBeforeControl.session.status, beat: runningBeforeControl.session.beat, logical_s: runningBeforeControl.session.logicalSeconds },
+    paused_one: { status: pausedOne.snapshot.session.status, beat: pausedOne.snapshot.session.beat, logical_s: pausedOne.snapshot.session.logicalSeconds, tiles: pausedOne.tiles },
+    paused_two: { status: pausedTwo.snapshot.session.status, beat: pausedTwo.snapshot.session.beat, logical_s: pausedTwo.snapshot.session.logicalSeconds, tiles: pausedTwo.tiles },
+    continue_reachability: continueReach,
+    continue_tap: continueTap,
+    resumed_immediate: { status: resumedImmediate.session.status, beat: resumedImmediate.session.beat, logical_s: resumedImmediate.session.logicalSeconds },
+    resumed_later: { status: resumedLater.session.status, beat: resumedLater.session.beat, logical_s: resumedLater.session.logicalSeconds },
+    after_audio: { status: afterAudio.session.status, beat: afterAudio.session.beat, logical_s: afterAudio.session.logicalSeconds },
+    overlay_hidden_after_continue: await page.locator("#control-overlay").isHidden(),
+  };
+  const notePointerDown = noteTap.pointer_events.find((event) => event.type === "pointerdown");
+  const firstSourceStart = captureTrace.find((event) => event.event === "buffer_source_start");
+  result.audio = {
+    note_target: noteTarget,
+    note_tap: noteTap,
+    scheduling_correlation: {
+      pointerdown_event_ms: notePointerDown?.event_time_ms ?? null,
+      first_buffer_source_start_perf_ms: firstSourceStart?.perf_ms ?? null,
+      scheduler_delta_ms: notePointerDown && firstSourceStart ? firstSourceStart.perf_ms - notePointerDown.event_time_ms : null,
+      scope: "same browser performance clock; source scheduling plus captured PCM, not physical DAC latency",
+    },
+    capture_sizes: captureSizes,
+    capture_peaks: capturePeaks,
+    decoded,
+    trace: captureTrace,
+  };
+  result.requests_after_start = requests.slice(requestAtStart);
+
+  if (runPackages) {
+    const packages = [
+      { id: "r4d-music-mountain-king-rev2-slice-01", actions: 24 },
+      { id: "r4d-music-rondo-alla-turca-rev2-01", actions: 53 },
+      { id: "r4d-music-wellerman-rev2-01", actions: 23 },
+    ];
+    for (const spec of packages) {
+      await navigateFresh(`package-${spec.actions}`);
+      await page.locator("#package-select").selectOption(spec.id);
+      const reach = await naturallyReach("#start-button", 2, `package-${spec.actions}-start`);
+      const tap = await rawTapSelector("#start-button", `package-${spec.actions}-start`);
+      await page.locator("#performance-view").waitFor({ state: "visible", timeout: 60000 });
+      const snapshot = await runtime();
+      result.packages.push({
+        package_id: spec.id,
+        expected_actions: spec.actions,
+        selected_via: "Playwright selectOption for package switching only; Start used raw trusted touch",
+        reachability: reach,
+        tap,
+        status: snapshot.session.status,
+        action_count: snapshot.layout.actions.length,
+        tile_count: await page.locator(".note-tile").count(),
+        title: await page.locator("#performance-title").textContent(),
+      });
+    }
+  }
+
+  result.touch_trace = await page.evaluate(() => structuredClone(window.__androidCandidateTouchQA));
+  result.assertions = {
+    initial_document_scroll_y_zero: result.initial.document_scroll_y === 0,
+    start_within_two_swipes: result.start_reachability.swipes.length <= 2 && result.start_reachability.final.target.fully_inside_viewport,
+    start_min_44: finalStart.rect.width >= 44 && finalStart.rect.height >= 44,
+    start_raw_touch_running: runningBeforeControl.session.status === "running",
+    control_tap_has_no_move: !launcherTap.touch_events.some((event) => event.type === "touchmove"),
+    control_paused: pausedOne.snapshot.session.status === "paused" && pausedTwo.snapshot.session.status === "paused",
+    pause_clock_frozen: pausedOne.snapshot.session.beat === pausedTwo.snapshot.session.beat && pausedOne.snapshot.session.logicalSeconds === pausedTwo.snapshot.session.logicalSeconds,
+    pause_tiles_frozen: JSON.stringify(pausedOne.tiles) === JSON.stringify(pausedTwo.tiles),
+    continue_running: resumedImmediate.session.status === "running" && resumedLater.session.status === "running",
+    continue_no_reset: resumedImmediate.session.beat >= pausedTwo.snapshot.session.beat && resumedImmediate.session.beat - pausedTwo.snapshot.session.beat < 0.5,
+    continue_advances: resumedLater.session.beat > resumedImmediate.session.beat,
+    overlay_closed: result.control_flow.overlay_hidden_after_continue,
+    note_pointerdown_trusted: noteTap.pointer_events.some((event) => event.type === "pointerdown" && event.trusted && event.pointer_type === "touch"),
+    note_on_solo_pcm_nonzero: capturePeaks.soloDry > 0 && decoded.peak > 0 && decoded.nonzero_samples > 0,
+    no_fetch_decode_after_note_input: !captureTrace.some((event) => ["fetch_start", "decode_start"].includes(event.event)),
+    no_ab_game_options: result.settings_contract.ab_game_options.length === 0,
+    touch_events_trusted: result.touch_trace.events.length > 0 && result.touch_trace.events.every((event) => event.trusted),
+    no_page_errors: result.page_errors.length === 0,
+    no_console_errors: result.console_errors.length === 0,
+    no_request_failures: result.request_failures.length === 0,
+    no_http_errors: result.responses_ge_400.length === 0,
+  };
+  return result;
+}

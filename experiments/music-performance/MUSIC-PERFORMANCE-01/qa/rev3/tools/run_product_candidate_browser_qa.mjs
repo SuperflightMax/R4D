@@ -34,7 +34,12 @@ try {
   if (process.env.QA_RESULT_FILE) {
     fs.writeFileSync(path.resolve(process.env.QA_RESULT_FILE), `${JSON.stringify(result, null, 2)}\n`, "utf8");
   }
-  console.log(JSON.stringify({ status: "PASS", result }, null, 2));
+  console.log(JSON.stringify({
+    status: "PASS",
+    result: process.env.QA_RESULT_FILE
+      ? { result_file: path.resolve(process.env.QA_RESULT_FILE) }
+      : result,
+  }, null, 2));
 } finally {
   await browser.close();
 }
