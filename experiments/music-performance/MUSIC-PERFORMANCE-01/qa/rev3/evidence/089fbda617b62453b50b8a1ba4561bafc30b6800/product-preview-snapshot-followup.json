@@ -1,0 +1,56 @@
+{
+  "schema": "r4d.music-performance.rev3.preview-snapshot-followup.v1",
+  "candidate_commit": "089fbda617b62453b50b8a1ba4561bafc30b6800",
+  "page_errors": [],
+  "console_errors": [],
+  "preview": {
+    "beat_before": -4.674684807256236,
+    "beat_after_wall_wait": -4.674684807256236,
+    "logical_before": -2.9216780045351474,
+    "logical_after_wall_wait": -2.9216780045351474,
+    "capture_sizes": {
+      "mix": 18357,
+      "accompaniment": 18357,
+      "soloDry": 583,
+      "wet": 583
+    },
+    "peaks": {
+      "mix": 0.2138112634420395,
+      "accompaniment": 0.26074543595314026,
+      "soloDry": 0,
+      "wet": 0
+    },
+    "trace": [
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 277,
+        "event": "preview_start",
+        "perf_ms": 2438.800000011921,
+        "audio_s": 2.1304308390022677,
+        "context_id": "ctx-1",
+        "data": {
+          "kind": "accompaniment",
+          "scheduled_sources": 26,
+          "separate_transport": true
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 278,
+        "event": "preview_stop",
+        "perf_ms": 3873.300000011921,
+        "audio_s": 3.561360544217687,
+        "context_id": "ctx-1",
+        "data": {
+          "separate_transport": true
+        }
+      }
+    ]
+  },
+  "cross_package_snapshot": {
+    "feedback": "Несовместимо: Снимок относится к другому музыкальному пакету. Действующие настройки сохранены.",
+    "apply_disabled": true
+  }
+}
