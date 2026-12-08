@@ -1,0 +1,45 @@
+{
+  "baseline_v003_tree_sha256": "293f75f02d8aa7405df058a2ad6208675fb7d0968e784f6d4a1e9490cf1f520f",
+  "candidate_v004_tree_sha256": "f36321d146cc7774662fd749b8f403df0409d9bccacdbb9f2031b96acf25cbf6",
+  "v003_files": 303,
+  "v004_files": 303,
+  "unchanged_files": 300,
+  "changed_files": [
+    {
+      "path": "build-identity.json",
+      "v003_bytes": 111580,
+      "v003_sha256": "5d177750756c189d93e14efd4ef924ad94d3d71220e7aab6986f241d70366787",
+      "v004_bytes": 111814,
+      "v004_sha256": "6379b958ce601b099aa0f0837c479c9e62bf0bcbaf47840b77a5e924504443f7",
+      "classification": "release identity metadata"
+    },
+    {
+      "path": "listen/index.html",
+      "v003_bytes": 1296,
+      "v003_sha256": "608efec88261393d5fc0e45b9923181dbb179bfc757426bb154bb238552ae1db",
+      "v004_bytes": 5348,
+      "v004_sha256": "9a27449a7ef064437e701d3ce6881abcf5e870aecf2ad2d75c1d9795bd808621",
+      "classification": "intended direct-listener remediation"
+    },
+    {
+      "path": "listen/package-manifest.json",
+      "v003_bytes": 19265,
+      "v003_sha256": "35b6980c72eb59320f955dc37bb80f2195ba0422cfe140610f0e6bd95dd51cab",
+      "v004_bytes": 19420,
+      "v004_sha256": "a99a66cb3f173a86b8f0ee53ff0ada9981f68cd2b9a869107ea29270588479da",
+      "classification": "listener remediation metadata: ../../ back target, no-iframe shell, v003 supersession"
+    }
+  ],
+  "original_comparison_index": {
+    "path": "listen/comparison/index.html",
+    "v003_sha256": "b2caf340580f348a922e7c5d21328dfc0941a588e89c6a2dfc7d947708aba7d3",
+    "v004_sha256": "b2caf340580f348a922e7c5d21328dfc0941a588e89c6a2dfc7d947708aba7d3",
+    "byte_exact": true
+  },
+  "adapted_listener_entry": {
+    "iframe_count": 0,
+    "base_href": "./comparison/",
+    "back_href": "../../",
+    "controls_rendered_in_main_frame": true
+  }
+}

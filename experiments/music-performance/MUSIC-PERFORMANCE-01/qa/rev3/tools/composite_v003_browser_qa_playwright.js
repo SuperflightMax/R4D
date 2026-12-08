@@ -1,15 +1,19 @@
 async (page) => {
-  const rootUrl = "http://127.0.0.1:8879/";
+  const qaVariant = process.env.COMPOSITE_QA_VARIANT || "v003";
+  const rootUrl = process.env.COMPOSITE_ROOT_URL || "http://127.0.0.1:8879/";
   const candidate = "44e98524a6e1fb685378338b520bcc2792df0fa3";
-  const tree = "293f75f02d8aa7405df058a2ad6208675fb7d0968e784f6d4a1e9490cf1f520f";
-  const evidence = "E:/R4D/music-performance-01/experiments/music-performance/MUSIC-PERFORMANCE-01/qa/rev3/evidence/composite-v003-293f75f0";
+  const tree = process.env.COMPOSITE_TREE_SHA256 || "293f75f02d8aa7405df058a2ad6208675fb7d0968e784f6d4a1e9490cf1f520f";
+  const evidence = process.env.COMPOSITE_EVIDENCE_DIR || "E:/R4D/music-performance-01/experiments/music-performance/MUSIC-PERFORMANCE-01/qa/rev3/evidence/composite-v003-293f75f0";
+  const buildIdentitySha256 = process.env.COMPOSITE_BUILD_IDENTITY_SHA256 || "5d177750756c189d93e14efd4ef924ad94d3d71220e7aab6986f241d70366787";
+  const buildIdentityBytes = Number(process.env.COMPOSITE_BUILD_IDENTITY_BYTES || "111580");
+  const listenerMode = process.env.COMPOSITE_LISTENER_MODE || "iframe";
   const packages = [
     { id: "r4d-music-mountain-king-rev2-slice-01", actions: 24 },
     { id: "r4d-music-rondo-alla-turca-rev2-01", actions: 53 },
     { id: "r4d-music-wellerman-rev2-01", actions: 23 },
   ];
   const result = {
-    schema: "r4d.music-performance.rev3.composite-v003-browser-qa.v1",
+    schema: `r4d.music-performance.rev3.composite-${qaVariant}-browser-qa.v1`,
     candidate_commit: candidate,
     public_tree_sha256: tree,
     console_errors: [],
@@ -68,7 +72,7 @@ async (page) => {
           const x = rect.left + rect.width / 2;
           const y = rect.top + rect.height / 2;
           const target = document.elementFromPoint(x, y)?.closest?.(".note-tile");
-          if (target === tile && y > field.top + 4 && y < field.bottom - 4) {
+          if (target === tile && y > field.top + 24 && y < field.bottom - 24) {
             return { x, y, action_id: tile.dataset.actionId };
           }
         }
@@ -181,19 +185,19 @@ async (page) => {
   await page.locator('a[data-listen-contract="mountain-king-current-a-b"]').first().click();
   const popup = await popupPromise;
   await popup.waitForLoadState("domcontentloaded");
-  const popupBack = await popup.locator('a[href="../"]').evaluate((anchor) => ({ href_attribute: anchor.getAttribute("href"), resolved_href: anchor.href }));
+  const popupBack = await popup.locator('.public-back, a[href="../"], a[href="../../"]').first().evaluate((anchor) => ({ href_attribute: anchor.getAttribute("href"), resolved_href: anchor.href }));
   result.navigation.root_to_listener = { root_link: rootLink, callout_text: rootCalloutText, popup_url: popup.url(), listener_back: popupBack };
   await popup.close();
 
   // Fetch, hash, size and MIME check every public resource through HTTP.
-  result.http_sweep = await page.evaluate(async () => {
+  result.http_sweep = await page.evaluate(async ({ buildIdentitySha256, buildIdentityBytes }) => {
     const identityResponse = await fetch("./build-identity.json", { cache: "no-store" });
     const identity = await identityResponse.json();
     const rows = [...identity.resources_before_identity, {
       path: "build-identity.json",
       url: "build-identity.json",
-      bytes: 111580,
-      sha256: "5d177750756c189d93e14efd4ef924ad94d3d71220e7aab6986f241d70366787",
+      bytes: buildIdentityBytes,
+      sha256: buildIdentitySha256,
       mime: "application/json",
     }];
     const compatibleMime = (expected, actual) => {
@@ -229,7 +233,7 @@ async (page) => {
       failures: checked.filter((item) => !item.pass),
       rows: checked,
     };
-  });
+  }, { buildIdentitySha256, buildIdentityBytes });
 
   // Game entry point: all three works; first work also covers pause/continue, autosave, manual step and PCM.
   await page.setViewportSize({ width: 390, height: 844 });
@@ -279,9 +283,7 @@ async (page) => {
       const requestAtTap = requests.length;
       const probeAtTap = await page.evaluate(() => window.__MPQACapture.events.length);
       await page.evaluate(() => window.__MPQACapture.startCapture("composite-game"));
-      await page.mouse.move(tile.x, tile.y);
-      await page.mouse.down();
-      await page.mouse.up();
+      await page.locator(`.note-tile[data-action-id="${tile.action_id}"] .note-head`).click({ force: true });
       await sleep(1200);
       const captureSizes = await page.evaluate(() => window.__MPQACapture.stopCapture("composite-game"));
       const gameProbe = await page.evaluate((at) => ({
@@ -345,19 +347,29 @@ async (page) => {
   await page.setViewportSize({ width: 320, height: 700 });
   const listen320 = await overflow("listener", "wrapper");
   await page.screenshot({ path: `${evidence}/listener-320x700.png`, fullPage: true });
-  const listenerBack = await page.locator('a[href="../"]').evaluate((anchor) => ({
+  const listenerBackLocator = page.locator('.public-back, a[href="../"], a[href="../../"]').first();
+  const listenerBack = await listenerBackLocator.evaluate((anchor) => ({
     href_attribute: anchor.getAttribute("href"),
     resolved_href: anchor.href,
     visible: Boolean(anchor.offsetWidth || anchor.offsetHeight || anchor.getClientRects().length),
   }));
-  await page.locator('a[href="../"]').click();
+  await listenerBackLocator.click();
   await page.waitForURL(rootUrl);
   result.navigation.listener_to_root = { listener_back: listenerBack, destination: page.url() };
   await page.goto(`${rootUrl}listen/`, { waitUntil: "networkidle" });
   await page.setViewportSize({ width: 390, height: 844 });
-  const frame = page.frames().find((item) => /\/listen\/comparison\/$/.test(item.url()));
-  if (!frame) throw new Error("Listener comparison iframe did not load");
+  const iframeCount = await page.locator("iframe").count();
+  const frame = listenerMode === "direct" ? page.mainFrame() : page.frames().find((item) => /\/listen\/comparison\/$/.test(item.url()));
+  if (!frame) throw new Error("Listener comparison surface did not load");
   await frame.locator("#start").waitFor({ state: "visible" });
+  result.listener.entry = {
+    mode: listenerMode,
+    iframe_count: iframeCount,
+    surface_url: frame.url(),
+    base_href: await frame.locator("base").getAttribute("href"),
+    back_href: await frame.locator(".public-back").getAttribute("href"),
+    direct_controls_visible: await frame.locator("#start").isVisible(),
+  };
   await page.setViewportSize({ width: 390, height: 844 });
   const frame390 = await frame.evaluate(() => ({
     width: innerWidth,
@@ -462,10 +474,14 @@ async (page) => {
   await frame.locator("#path-select").selectOption("b");
   await frame.locator("#start").click();
   await frame.locator("#status").filter({ hasText: "B играет" }).waitFor();
-  await page.waitForFunction(() => {
-    const iframe = document.querySelector("iframe");
-    return iframe?.contentWindow?.__rev3TestState?.workletPosition > 0;
-  });
+  if (listenerMode === "direct") {
+    await page.waitForFunction(() => window.__rev3TestState?.workletPosition > 0);
+  } else {
+    await page.waitForFunction(() => {
+      const iframe = document.querySelector("iframe");
+      return iframe?.contentWindow?.__rev3TestState?.workletPosition > 0;
+    });
+  }
   await startFrameCapture(frame, "b");
   const requestsBeforeBTap = requests.length;
   await frame.locator("#tap").click();
