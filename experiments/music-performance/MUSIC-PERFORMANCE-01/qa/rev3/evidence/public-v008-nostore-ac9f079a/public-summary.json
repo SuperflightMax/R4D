@@ -1,0 +1,70 @@
+{
+  "schema": "r4d.music-performance.rev3.public-v008-nostore-summary.v1",
+  "verdict": "PUBLIC_V008_NOSTORE_PASS_WITH_LIMITATIONS",
+  "url": "https://superflight.space/review/r4d/music-performance-01/v008/",
+  "candidate_commit": "ac9f079a3feabc39a09d5b5bdb02b54d55a32aab",
+  "runtime_tree": "6aab085a3ac31b04beeb60297d5c8d07e8af232f",
+  "candidate_qa_commit": "ba514c7029f0a9af9a552d7d23de0be7e4934916",
+  "identity": {
+    "bytes": 113695,
+    "sha256": "ac82dcf8b0d685ec577e5c0d7dd04b1aad71ae74f8af14696911d3e6418503e4",
+    "status": 200,
+    "cache_control": "no-store"
+  },
+  "payload": {
+    "files_passed": 305,
+    "files_checked": 305,
+    "bytes": 35543417,
+    "tree_sha256": "b3481df87a399feada65b583c4ba97006943b6c969a3549a6f4ca1b3f189070f",
+    "mime_hash_size_failures": 0,
+    "forbidden_references": 0
+  },
+  "profiles": [
+    {
+      "viewport": "360x640",
+      "assertions": "37/37",
+      "natural_start_swipes": 1,
+      "start_target_css_px": [320, 58],
+      "ui_png_200_no_store": 13,
+      "ui_sources": { "data_png": 12, "master_blob": 1, "atlas": 0 },
+      "pre_transport_internal_blob_events": 1,
+      "post_input_requests_any_scheme": 0,
+      "post_input_http": 0,
+      "post_input_fetch_decode": 0,
+      "pcm_peak": 0.470989,
+      "solo_dry_peak": 0.21755,
+      "nonzero_samples": 153248,
+      "pointerdown_to_source_start_same_clock_ms": 42.2,
+      "packages": [24, 53, 23],
+      "errors": 0
+    },
+    {
+      "viewport": "320x568",
+      "assertions": "37/37",
+      "natural_start_swipes": 2,
+      "start_target_css_px": [280, 58],
+      "ui_png_200_no_store": 13,
+      "ui_sources": { "data_png": 12, "master_blob": 1, "atlas": 0 },
+      "pre_transport_internal_blob_events": 1,
+      "post_input_requests_any_scheme": 0,
+      "post_input_http": 0,
+      "post_input_fetch_decode": 0,
+      "pcm_peak": 0.393318,
+      "solo_dry_peak": 0.199207,
+      "nonzero_samples": 153246,
+      "pointerdown_to_source_start_same_clock_ms": 31.7,
+      "packages": [24, 53, 23],
+      "errors": 0
+    }
+  ],
+  "history": {
+    "current_catalog_version": "v008",
+    "unchanged_identity_versions": ["v001", "v002", "v004", "v005", "v006", "v007"],
+    "listener_status": 200
+  },
+  "limitations": [
+    "Headed desktop Chromium Android/touch emulation is not a physical Android device.",
+    "Browser PCM and same-clock scheduling do not prove wired-headphone audibility or physical DAC latency.",
+    "Musical taste remains Max's scope."
+  ]
+}

@@ -461,7 +461,7 @@ async (page) => {
         .map((value) => value.toString(16).padStart(2, "0")).join("");
       const fetchBytes = async (url, suffix) => {
         const target = new URL(url);
-        target.searchParams.set("_qa_cb", `public-v005-android-${suffix}-${Date.now()}`);
+        target.searchParams.set("_qa_cb", `public-${candidate.slice(0, 8)}-android-${suffix}-${Date.now()}`);
         const response = await fetch(target, { cache: "no-store" });
         const bytes = await response.arrayBuffer();
         return { response, bytes, url: target.href };
@@ -494,7 +494,7 @@ async (page) => {
           runtime_tree_match: identity.runtime_git_subtree === runtimeTree,
           qa_commit_match: identity.independent_qa_commit === expectedQaCommit,
         },
-        resources: { checked: 0, passed: 0, failures: [], preload: [], total_bytes: null, tree_sha256: null, tree_match: null },
+        resources: { checked: 0, passed: 0, failures: [], forbidden_references: [], preload: [], total_bytes: null, tree_sha256: null, tree_match: null },
         listener: null,
         catalogs: [],
         history: [],
@@ -513,6 +513,11 @@ async (page) => {
             const fetched = await fetchBytes(new URL(row.url, rootUrl), `resource-${start + offset}`);
             const actualSha = await sha256(fetched.bytes);
             const contentType = String(fetched.response.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+            const textLike = /^(?:text\/|application\/(?:json|javascript))/.test(row.mime);
+            const text = textLike ? new TextDecoder().decode(fetched.bytes) : "";
+            const forbiddenReferences = textLike
+              ? [...new Set(text.match(/localhost|127\.0\.0\.1|file:\/\/|[EK]:[\\/]|(?:^|[^0-9])(?:10\.(?:\d{1,3}\.){2}\d{1,3}|192\.168\.\d{1,3}\.\d{1,3})/gim) ?? [])]
+              : [];
             return {
               path: row.path,
               status: fetched.response.status,
@@ -522,6 +527,7 @@ async (page) => {
               expected_sha256: row.sha256,
               content_type: contentType,
               expected_mime: row.mime,
+              forbidden_references: forbiddenReferences,
               pass: fetched.response.status === 200 && fetched.bytes.byteLength === row.bytes && actualSha === row.sha256 && contentType === row.mime,
             };
           })));
@@ -533,6 +539,7 @@ async (page) => {
           checked: checked.length,
           passed: checked.filter((row) => row.pass).length,
           failures: checked.filter((row) => !row.pass),
+          forbidden_references: checked.flatMap((row) => row.forbidden_references.map((match) => ({ path: row.path, match }))),
           preload: checked.filter((row) => publicUiPreloadPaths.includes(row.path)),
           total_bytes: checked.reduce((sum, row) => sum + row.bytes, 0),
           tree_sha256: treeSha,
@@ -554,7 +561,7 @@ async (page) => {
         const documentCopy = new DOMParser().parseFromString(html, "text/html");
         const hrefs = [...documentCopy.querySelectorAll("a[href]")].map((anchor) => new URL(anchor.getAttribute("href"), url).href).filter((href) => href === new URL(rootUrl).href);
         const failedHistory = {};
-        for (const version of ["v006", "v005"]) {
+        for (const version of ["v007", "v006", "v005"]) {
           const historyLink = [...documentCopy.querySelectorAll("a[href]")].find((anchor) => new URL(anchor.getAttribute("href"), url).href === `https://superflight.space/review/r4d/music-performance-01/${version}/`);
           const cardText = historyLink?.closest("article")?.textContent?.replace(/\s+/g, " ").trim() ?? "";
           failedHistory[version] = { found: Boolean(historyLink), text: cardText, labeled_failed: /Public QA FAIL/i.test(cardText) };
@@ -562,10 +569,12 @@ async (page) => {
         result.catalogs.push({ name, status: fetched.response.status, content_type: fetched.response.headers.get("content-type"), current_hrefs: [...new Set(hrefs)], current_mentions: hrefs.length, failed_history: failedHistory });
       }
       for (const spec of [
+        { version: "v007", sha256: "57eb9750a4e1bf5735282e25a675588d2f4d0e7fefd3cee4d0edea707cd14a2a" },
         { version: "v006", sha256: "d7abac067c33e513c336f1d1be2765351741c6b46a8c2cad7e3dcac296061112" },
         { version: "v005", sha256: "38d9c9e852a9c60e8f55ce5de5e1d55232d0942b5c6c093e77aafdb2f63f1426" },
         { version: "v004", sha256: "6379b958ce601b099aa0f0837c479c9e62bf0bcbaf47840b77a5e924504443f7" },
         { version: "v002", sha256: "12aebad867e555708384624c5dd2f71defa71c713547bccdf5375daf61cf5f02" },
+        { version: "v001", sha256: "b5cd185f145c23edc8b0bcf1c8c1184e5ddfafdcbb4cc9a77ec8334eddd2f01e" },
       ]) {
         const base = `https://superflight.space/review/r4d/music-performance-01/${spec.version}/`;
         const rootFetch = await fetchBytes(base, `${spec.version}-root`);
@@ -606,8 +615,11 @@ async (page) => {
       public_listener_relative: result.public.listener.status === 200 && result.public.listener.relative_contract === "./listen/" && result.settings_contract.comparison_links.length > 0 && result.settings_contract.comparison_links.every((link) => link.href === "./listen/"),
       public_catalogs_current: result.public.catalogs.every((catalog) => catalog.status === 200 && catalog.current_hrefs.some((href) => href === rootUrl)),
       public_history_unchanged: result.public.history.every((item) => item.root_status === 200 && item.identity_status === 200 && item.unchanged),
-      public_failed_history_labeled: result.public.catalogs.find((catalog) => catalog.name === "r4d")?.failed_history.v006.labeled_failed === true
+      public_failed_history_labeled: result.public.catalogs.find((catalog) => catalog.name === "r4d")?.failed_history.v007.labeled_failed === true
+        && result.public.catalogs.find((catalog) => catalog.name === "r4d")?.failed_history.v006.labeled_failed === true
         && result.public.catalogs.find((catalog) => catalog.name === "r4d")?.failed_history.v005.labeled_failed === true,
+      public_https: rootUrl.startsWith("https://"),
+      public_no_forbidden_refs: result.public.resources.forbidden_references.length === 0,
       public_payload_exact: result.public.resources.checked === expectedPublicFiles && result.public.resources.passed === expectedPublicFiles && result.public.resources.failures.length === 0 && result.public.resources.tree_match,
     };
     return result;
@@ -814,9 +826,21 @@ async (page) => {
     for (const spec of packages) {
       await navigateFresh(`package-${spec.actions}`);
       await page.locator("#package-select").selectOption(spec.id);
+      await page.waitForFunction(() => !document.querySelector("#start-button")?.disabled);
       const reach = await naturallyReach("#start-button", 2, `package-${spec.actions}-start`);
       const tap = await rawTapSelector("#start-button", `package-${spec.actions}-start`);
-      await page.locator("#performance-view").waitFor({ state: "visible", timeout: 60000 });
+      const visible = await page.locator("#performance-view").waitFor({ state: "visible", timeout: 120000 }).then(() => true, () => false);
+      if (!visible) {
+        const failure = await page.evaluate(() => ({
+          setup_status: document.querySelector("#setup-status")?.textContent ?? null,
+          start_disabled: document.querySelector("#start-button")?.disabled ?? null,
+          selected_package: document.querySelector("#package-select")?.value ?? null,
+          diagnostics: window.__MPQA__?.trace?.().slice(-60) ?? [],
+        }));
+        await page.screenshot({ path: `${evidence}/package-${spec.actions}-start-failure.png` });
+        result.packages.push({ package_id: spec.id, expected_actions: spec.actions, reachability: reach, tap, status: "start-timeout", failure });
+        break;
+      }
       await sleep(1200);
       const snapshot = await runtime();
       await page.waitForLoadState("networkidle");
@@ -859,6 +883,10 @@ async (page) => {
     no_request_failures: result.user_flow_error_counts.request_failures === 0,
     no_http_errors: result.user_flow_error_counts.http_errors === 0,
   };
+  if (runPackages) {
+    result.assertions.all_packages_24_53_23 = result.packages.length === 3
+      && result.packages.every((item) => item.status === "running" && item.action_count === item.expected_actions && item.tile_count === item.expected_actions);
+  }
   if (publicMode && !skipPublicPreflight) {
     result.assertions.public_identity_exact = result.public.identity.status === 200 && result.public.identity.sha_match && result.public.identity.bytes_match && result.public.identity.candidate_match && result.public.identity.runtime_tree_match && result.public.identity.qa_commit_match;
     result.assertions.public_ui_preload_contract_exact = result.public.identity.runtime_ui_preload_contract_complete === true && result.public.identity.runtime_ui_preload_contract_match;
@@ -866,8 +894,11 @@ async (page) => {
     result.assertions.public_listener_relative = result.public.listener.status === 200 && result.public.listener.relative_contract === "./listen/" && result.settings_contract.comparison_links.length > 0 && result.settings_contract.comparison_links.every((link) => link.href === "./listen/");
     result.assertions.public_catalogs_current = result.public.catalogs.every((catalog) => catalog.status === 200 && catalog.current_hrefs.some((href) => href === rootUrl));
     result.assertions.public_history_unchanged = result.public.history.every((item) => item.root_status === 200 && item.identity_status === 200 && item.unchanged);
-    result.assertions.public_failed_history_labeled = result.public.catalogs.find((catalog) => catalog.name === "r4d")?.failed_history.v006.labeled_failed === true
+    result.assertions.public_failed_history_labeled = result.public.catalogs.find((catalog) => catalog.name === "r4d")?.failed_history.v007.labeled_failed === true
+      && result.public.catalogs.find((catalog) => catalog.name === "r4d")?.failed_history.v006.labeled_failed === true
       && result.public.catalogs.find((catalog) => catalog.name === "r4d")?.failed_history.v005.labeled_failed === true;
+    result.assertions.public_https = rootUrl.startsWith("https://");
+    result.assertions.public_no_forbidden_refs = result.public.resources.forbidden_references.length === 0;
     if (verifyPublicAssets) result.assertions.public_payload_exact = result.public.resources.checked === expectedPublicFiles && result.public.resources.passed === expectedPublicFiles && result.public.resources.failures.length === 0 && result.public.resources.tree_match;
   }
   if (preloadMode) {
