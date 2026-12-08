@@ -83,6 +83,54 @@ export class ManualStepRecorder {
   }
 }
 
+export function projectManualStepVisual(snapshot, { hitLinePercent = 71 } = {}) {
+  if (!snapshot || !Array.isArray(snapshot.notes) || !Number.isFinite(snapshot.beat)) {
+    throw new TypeError("manual-step projection requires a session snapshot");
+  }
+  const guidePercent = clamp(Number(hitLinePercent), 55, 82);
+  const notes = snapshot.notes
+    .filter((note) => {
+      const resolvedAndGone = !["active", "pending"].includes(note.state)
+        && snapshot.beat > note.deadlineBeat + 1.1;
+      return snapshot.beat >= note.spawnBeat && !resolvedAndGone;
+    })
+    .map((note) => {
+      const travelBeats = Math.max(0.01, note.beat - note.spawnBeat);
+      const yPercent = clamp(
+        guidePercent + ((snapshot.beat - note.beat) / travelBeats) * guidePercent,
+        -8,
+        108,
+      );
+      const holdSpanPercent = note.kind === "hold"
+        ? clamp((Math.max(0.01, note.durationBeats ?? 0) / travelBeats) * guidePercent, 12, 46)
+        : 0;
+      return Object.freeze({
+        id: note.id,
+        lane: note.lane,
+        hand: note.hand,
+        kind: note.kind,
+        state: note.state,
+        noteCount: note.notes.length,
+        pointerId: note.pointerId,
+        yPercent,
+        holdSpanPercent,
+      });
+    });
+  const contacts = notes
+    .filter((note) => note.pointerId !== null)
+    .map((note) => Object.freeze({
+      actionId: note.id,
+      lane: note.lane,
+      hand: note.hand,
+      pointerId: String(note.pointerId),
+    }));
+  return Object.freeze({
+    guidePercent,
+    notes: Object.freeze(notes),
+    contacts: Object.freeze(contacts),
+  });
+}
+
 export const MANUAL_STEP_LOG_CATEGORIES = Object.freeze([
   "INPUT",
   "STEP",
@@ -93,3 +141,8 @@ export const MANUAL_STEP_LOG_CATEGORIES = Object.freeze([
 ]);
 
 const LOG_CATEGORIES = new Set(MANUAL_STEP_LOG_CATEGORIES);
+
+function clamp(value, min, max) {
+  if (!Number.isFinite(value)) return min;
+  return Math.min(max, Math.max(min, value));
+}

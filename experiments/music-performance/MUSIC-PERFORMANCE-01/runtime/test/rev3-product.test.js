@@ -10,7 +10,7 @@ import {
   layoutIdentity,
   v002ControlIdentity,
 } from "../src/core/configurable-layout.js";
-import { ManualStepRecorder } from "../src/core/manual-step.js";
+import { ManualStepRecorder, projectManualStepVisual } from "../src/core/manual-step.js";
 import { createEasyPerformancePlan } from "../src/core/performance-events.js";
 import { PerformanceSession } from "../src/core/performance-session.js";
 import { validateRev2HandoffData, validateRev2RuntimeManifest } from "../src/core/rev2-package.js";
@@ -101,6 +101,41 @@ test("manual stepping advances the same transport while two contacts remain inde
   assert.equal(session.snapshot(audio.time).activePointerCount, 0);
 });
 
+test("manual-step mini-field projection follows live plaques and two independent contacts", () => {
+  const { audio, session, layout } = makeSession({
+    events: [
+      { id: "left", beat: 2, durationBeats: 4, midi: 55, kind: "hold" },
+      { id: "right", beat: 2, durationBeats: 4, midi: 67, kind: "hold" },
+    ],
+  });
+  audio.time = 1;
+  session.pause("manual-step", audio.time);
+  session.enterStepMode(audio.time);
+  session.stepBy(1, audio.time);
+  const atBeatTwo = session.snapshot(audio.time);
+  const left = atBeatTwo.notes.find((note) => note.notes.some((source) => source.sourceId === "left"));
+  const right = atBeatTwo.notes.find((note) => note.notes.some((source) => source.sourceId === "right"));
+  session.press(left.id, "touch:left", audio.time);
+  session.press(right.id, "touch:right", audio.time);
+
+  const before = projectManualStepVisual(session.snapshot(audio.time), { hitLinePercent: 68 });
+  assert.equal(before.guidePercent, 68);
+  assert.equal(before.contacts.length, 2);
+  assert.deepEqual(before.contacts.map((contact) => contact.pointerId).sort(), ["touch:left", "touch:right"]);
+  assert.ok(before.notes.some((note) => note.id === left.id && note.kind === "hold" && note.state === "active"));
+  assert.ok(before.notes.some((note) => note.id === right.id && note.kind === "hold" && note.state === "active"));
+
+  session.stepBy(0.25, audio.time);
+  const after = projectManualStepVisual(session.snapshot(audio.time), { hitLinePercent: 68 });
+  assert.equal(after.contacts.length, 2);
+  assert.ok(after.notes.find((note) => note.id === left.id).yPercent > before.notes.find((note) => note.id === left.id).yPercent);
+  session.release("touch:left", audio.time, "pointerup");
+  assert.deepEqual(projectManualStepVisual(session.snapshot(audio.time)).contacts.map((contact) => contact.pointerId), ["touch:right"]);
+  session.release("touch:right", audio.time, "pointercancel");
+  assert.equal(projectManualStepVisual(session.snapshot(audio.time)).contacts.length, 0);
+  assert.equal(layout.length, 2);
+});
+
 test("manual-step recorder does not synthesize input while stepping or replay selection", () => {
   const recorder = new ManualStepRecorder();
   const snapshot = { logicalSeconds: 1, beat: 2 };
@@ -177,6 +212,45 @@ test("all three custom layouts are deterministic, source-conserving and environm
     assert.equal(layoutIdentity(entry.id, settings.layoutRules, first.plan.actions), first.identity, entry.id);
     assert.equal(first.identity, createConfigurablePerformancePlan(runtimeManifest, settings, { leadBeats: 7 }).identity, `${entry.id}: visual lead changed identity`);
   }
+});
+
+test("zero-lane drafts remain managed conflicts without mutating any applied v002 layout", () => {
+  const storage = new MemoryStorage();
+  const store = new RuntimeSettingsStore(storage);
+  for (const entry of catalog.packages) {
+    const defaults = defaultPackageSettings(entry);
+    const appliedIdentity = v002ControlIdentity(entry.id);
+    const applied = store.updatePackage(entry.id, defaults, { appliedLayoutIdentity: appliedIdentity });
+    const withInvalidDraft = store.updatePackage(entry.id, defaults, {
+      draftLayoutPreset: "custom",
+      draftLayoutRules: { ...applied.layoutRules, enabledLanes: [] },
+    });
+    assert.equal(withInvalidDraft.appliedLayoutIdentity, appliedIdentity, entry.id);
+    assert.deepEqual(withInvalidDraft.layoutRules.enabledLanes, [1, 2, 3, 4], entry.id);
+    assert.deepEqual(withInvalidDraft.draftLayoutRules.enabledLanes, [], entry.id);
+    assert.throws(
+      () => createConfigurablePerformancePlan(loadRuntimeManifest(entry.id), {
+        ...withInvalidDraft,
+        layoutPreset: "custom",
+        layoutRules: withInvalidDraft.draftLayoutRules,
+      }, { leadBeats: 4 }),
+      /Должна быть включена хотя бы одна дорожка 1–4/,
+      entry.id,
+    );
+    const reopened = new RuntimeSettingsStore(storage).package(entry.id, defaults);
+    assert.equal(reopened.appliedLayoutIdentity, appliedIdentity, entry.id);
+    assert.deepEqual(reopened.draftLayoutRules.enabledLanes, [], entry.id);
+  }
+});
+
+test("narrow control shell contains long layout identities and manual-step visual layers", () => {
+  const css = fs.readFileSync(path.join(runtimeRoot, "styles.css"), "utf8");
+  const html = fs.readFileSync(path.join(runtimeRoot, "index.html"), "utf8");
+  assert.match(css, /\.control-tab-panel > \*, \.layout-facts > div \{ min-width: 0; max-width: 100%; \}/);
+  assert.match(css, /\.layout-conflict, \.layout-conflict \*, \.layout-facts, \.layout-facts \*, \.layout-state \{[\s\S]*overflow-wrap: anywhere;/);
+  assert.match(html, /id="qa-mini-notes"/);
+  assert.match(html, /id="qa-mini-contacts"/);
+  assert.match(html, /id="qa-mini-guide"/);
 });
 
 test("transport pause, BPM replan and manual advance preserve position explicitly", () => {

@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#101530" />
     <title>Music Performance 01</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?rev=3-product-fix-1" />
   </head>
   <body>
     <main class="app-shell" id="app">
@@ -223,7 +223,15 @@
                 <div class="scope-row"><span class="scope-badge qa">ДИАГНОСТИКА</span><span id="qa-mode-state">intentional-pause</span></div>
                 <button class="primary-action compact" id="qa-enter-button" type="button">Включить manual step</button>
                 <div id="qa-step-workspace" hidden>
-                  <div class="qa-mini-field" id="qa-mini-field" aria-label="Обычный hit-test четырёх дорожек"><button data-qa-lane="0">1</button><button data-qa-lane="1">2</button><button data-qa-lane="2">3</button><button data-qa-lane="3">4</button></div>
+                  <div class="qa-mini-field" id="qa-mini-field" aria-label="Обычный hit-test четырёх дорожек с текущими плашками и контактами">
+                    <div class="qa-mini-guide" id="qa-mini-guide" aria-hidden="true"></div>
+                    <div class="qa-mini-notes" id="qa-mini-notes" aria-hidden="true"></div>
+                    <div class="qa-mini-contacts" id="qa-mini-contacts" aria-hidden="true"></div>
+                    <button data-qa-lane="0" aria-label="Диагностическое касание дорожки 1"><span>1</span></button>
+                    <button data-qa-lane="1" aria-label="Диагностическое касание дорожки 2"><span>2</span></button>
+                    <button data-qa-lane="2" aria-label="Диагностическое касание дорожки 3"><span>3</span></button>
+                    <button data-qa-lane="3" aria-label="Диагностическое касание дорожки 4"><span>4</span></button>
+                  </div>
                   <dl class="qa-time-grid"><div><dt>Логическое</dt><dd id="qa-logical-time">—</dd></div><div><dt>Музыкальное</dt><dd id="qa-musical-position">—</dd></div><div><dt>Следующее</dt><dd id="qa-next-event">—</dd></div></dl>
                   <div class="step-actions"><button type="button" id="qa-frame-button">+1 кадр<small>16.67 ms</small></button><label>Δt <input id="qa-delta-input" type="number" min="0.1" max="10000" step="0.1" value="100" /> ms</label><button type="button" id="qa-delta-button">Шаг Δt</button><button type="button" id="qa-next-button">След. событие</button></div>
                   <div class="qa-held" id="qa-held-contacts">Контактов нет</div>
@@ -260,6 +268,6 @@
       </section>
     </main>
 
-    <script type="module" src="./src/app.js?rev=3-product-2"></script>
+    <script type="module" src="./src/app.js?rev=3-product-fix-1"></script>
   </body>
 </html>

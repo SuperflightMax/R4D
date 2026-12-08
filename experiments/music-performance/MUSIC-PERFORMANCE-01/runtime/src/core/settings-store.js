@@ -235,7 +235,7 @@ export function validatePackageSettings(value) {
     draftLayoutRules:
       value.draftLayoutRules === null || value.draftLayoutRules === undefined
         ? null
-        : validateLayoutRules(value.draftLayoutRules),
+        : validateLayoutRules(value.draftLayoutRules, { allowEmptyLanes: true }),
     customSetName: text(value.customSetName ?? "Мой набор", "customSetName").slice(0, 40),
     timbreId: text(value.timbreId, "timbreId"),
     releaseId: text(value.releaseId, "releaseId"),
@@ -246,10 +246,10 @@ export function validatePackageSettings(value) {
   });
 }
 
-function validateLayoutRules(rules) {
+function validateLayoutRules(rules, { allowEmptyLanes = false } = {}) {
   record(rules, "layout rules");
   const enabledLanes = [...new Set(rules.enabledLanes ?? [])].map(Number).sort((a, b) => a - b);
-  if (!enabledLanes.length || enabledLanes.some((lane) => !Number.isInteger(lane) || lane < 1 || lane > 4)) {
+  if ((!allowEmptyLanes && !enabledLanes.length) || enabledLanes.some((lane) => !Number.isInteger(lane) || lane < 1 || lane > 4)) {
     throw new Error("Должна быть включена хотя бы одна дорожка 1–4");
   }
   return Object.freeze({

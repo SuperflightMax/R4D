@@ -6,7 +6,7 @@ import {
   v002ControlIdentity,
 } from "./core/configurable-layout.js?rev=3-product-1";
 import { PassiveDiagnostics } from "./core/diagnostics.js?rev=3-product-1";
-import { ManualStepRecorder } from "./core/manual-step.js?rev=3-product-1";
+import { ManualStepRecorder, projectManualStepVisual } from "./core/manual-step.js?rev=3-product-fix-1";
 import { validatePackageCatalog } from "./core/music-package.js";
 import { createAuthoredPerformancePlan, selectNearestVisibleAction } from "./core/performance-events.js";
 import { PerformanceSession } from "./core/performance-session.js?rev=3-product-1";
@@ -14,14 +14,14 @@ import {
   DEFAULT_LAYOUT_RULES,
   defaultPackageSettings,
   RuntimeSettingsStore,
-} from "./core/settings-store.js?rev=3-product-1";
+} from "./core/settings-store.js?rev=3-product-fix-1";
 import { VISUAL_SPEED_OPTIONS } from "./core/settings.js";
 import { buildPerformanceSummary } from "./core/summary.js?rev=3-product-1";
 import { AudioClockTransport } from "./core/transport.js?rev=3-product-1";
 
 const MISS_WINDOW_BEATS = 1.05;
 const START_SAFETY_SECONDS = 0.08;
-const LAYOUT_VERSION = "music-performance-rev3-product-1";
+const LAYOUT_VERSION = "music-performance-rev3-product-fix-1";
 const KEYBOARD_LANES = Object.freeze({
   Digit1: 0,
   Digit2: 1,
@@ -66,7 +66,8 @@ const elements = Object.fromEntries(
     "snapshot-validate-button", "snapshot-apply-button", "snapshot-feedback", "control-timbre",
     "control-release", "control-spatial", "solo-gain", "solo-gain-output", "accompaniment-gain",
     "accompaniment-gain-output", "preview-status", "qa-mode-state", "qa-enter-button",
-    "qa-step-workspace", "qa-mini-field", "qa-logical-time", "qa-musical-position", "qa-next-event",
+    "qa-step-workspace", "qa-mini-field", "qa-mini-guide", "qa-mini-notes", "qa-mini-contacts",
+    "qa-logical-time", "qa-musical-position", "qa-next-event",
     "qa-frame-button", "qa-delta-input", "qa-delta-button", "qa-next-button", "qa-held-contacts",
     "qa-log", "qa-reset-button", "qa-replay-button", "qa-snapshot-button", "qa-exit-button",
     "interrupted-overlay", "interrupt-continue-button", "interrupt-control-button", "summary-view",
@@ -844,12 +845,18 @@ function chooseLayoutPreset() {
 
 function handleLayoutDraftInput() {
   const rules = readLayoutRules();
-  packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), {
-    draftLayoutPreset: "custom",
-    draftLayoutRules: rules,
-  });
   elements.layoutPreset.value = "custom";
   updateLayoutDraftOutputs(rules);
+  try {
+    packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), {
+      draftLayoutPreset: "custom",
+      draftLayoutRules: rules,
+    });
+  } catch (error) {
+    latestLayoutDraft = null;
+    renderLayoutConflict([error.message]);
+    return;
+  }
   evaluateLayoutDraft();
   markAutosaved();
 }
@@ -916,14 +923,19 @@ function evaluateLayoutDraft() {
     elements.layoutFacts.innerHTML = `<div><strong>Черновик валиден</strong><br>${escapeHtml(latestLayoutDraft.identity)}</div><div>Продолжает действовать:<br><strong>${escapeHtml(currentLayoutIdentity)}</strong></div>${latestLayoutDraft.warnings.map((warning) => `<div>${escapeHtml(warning)}</div>`).join("")}`;
   } catch (error) {
     const conflicts = error instanceof LayoutConflictError ? error.conflicts : [error.message];
-    elements.layoutState.textContent = "КОНФЛИКТ · НЕ ПРИМЕНЁН";
-    elements.layoutState.className = "layout-state conflict";
-    elements.layoutConflict.hidden = false;
-    elements.layoutConflict.innerHTML = `<strong>Конфликт раскладки</strong><br>${conflicts.map(escapeHtml).join("<br>")}<br><small>Ничего не изменено автоматически. Продолжает действовать ${escapeHtml(currentLayoutIdentity)}.</small>`;
-    elements.layoutRebuildButton.hidden = false;
-    elements.layoutRebuildButton.disabled = true;
-    elements.layoutFacts.innerHTML = `<div>Факты не рассчитаны: черновик конфликтует.</div><div>Последняя рабочая: <strong>${escapeHtml(currentLayoutIdentity)}</strong></div>`;
+    renderLayoutConflict(conflicts);
   }
+  updateSnapshotIdentity();
+}
+
+function renderLayoutConflict(conflicts) {
+  elements.layoutState.textContent = "КОНФЛИКТ · НЕ ПРИМЕНЁН";
+  elements.layoutState.className = "layout-state conflict";
+  elements.layoutConflict.hidden = false;
+  elements.layoutConflict.innerHTML = `<strong>Конфликт раскладки</strong><br>${conflicts.map(escapeHtml).join("<br>")}<br><small>Ничего не изменено автоматически. Продолжает действовать ${escapeHtml(currentLayoutIdentity)}.</small>`;
+  elements.layoutRebuildButton.hidden = false;
+  elements.layoutRebuildButton.disabled = true;
+  elements.layoutFacts.innerHTML = `<div>Факты не рассчитаны: черновик конфликтует.</div><div>Последняя рабочая: <strong>${escapeHtml(currentLayoutIdentity)}</strong></div>`;
   updateSnapshotIdentity();
 }
 
@@ -989,13 +1001,19 @@ async function copySettingsSnapshot(useDraft) {
     ? { ...packageSettings, layoutPreset: packageSettings.draftLayoutPreset, layoutRules: packageSettings.draftLayoutRules ?? packageSettings.layoutRules }
     : packageSettings;
   const identity = useDraft && latestLayoutDraft ? latestLayoutDraft.identity : currentLayoutIdentity;
-  const snapshot = settingsStore.exportSnapshot({
-    name: useDraft ? `${settings.customSetName} · не применён` : settings.customSetName,
-    packageId: currentEntry.id,
-    packageManifestSha256: currentEntry.manifestSha256,
-    layoutIdentity: identity,
-    packageSettings: settings,
-  });
+  let snapshot;
+  try {
+    snapshot = settingsStore.exportSnapshot({
+      name: useDraft ? `${settings.customSetName} · не применён` : settings.customSetName,
+      packageId: currentEntry.id,
+      packageManifestSha256: currentEntry.manifestSha256,
+      layoutIdentity: identity,
+      packageSettings: settings,
+    });
+  } catch (error) {
+    elements.snapshotFeedback.textContent = `Черновик нельзя скопировать: ${error.message}. Действующие настройки сохранены.`;
+    return;
+  }
   const text = JSON.stringify(snapshot, null, 2);
   elements.snapshotImport.value = text;
   try {
@@ -1039,7 +1057,7 @@ function applyImportedSnapshot() {
 function updateSnapshotIdentity() {
   if (!currentEntry || !packageSettings) return;
   elements.snapshotIdentity.textContent = `${currentEntry.id} · ${currentLayoutIdentity} · seed ${packageSettings.layoutRules.seed}`;
-  elements.snapshotCopyDraftButton.hidden = !packageSettings.draftLayoutPreset;
+  elements.snapshotCopyDraftButton.hidden = !latestLayoutDraft;
 }
 
 function enterManualStep() {
@@ -1104,6 +1122,7 @@ function qaLanePointerUp(event, reason) {
 
 function renderManualStep(snapshot) {
   if (!snapshot) return;
+  renderManualStepField(snapshot);
   elements.qaLogicalTime.textContent = `${snapshot.logicalSeconds.toFixed(3)} s`;
   elements.qaMusicalPosition.textContent = `beat ${snapshot.beat.toFixed(3)} · ${snapshot.bpm} BPM`;
   elements.qaNextEvent.textContent = snapshot.nextMeaningfulBeat === null ? "конец" : `beat ${snapshot.nextMeaningfulBeat.toFixed(3)}`;
@@ -1126,6 +1145,40 @@ function renderManualStep(snapshot) {
     elements.qaHeldContacts.append(row);
   }
   elements.qaLog.textContent = stepRecorder.entries.slice(-5).map((entry) => `${entry.logicalSeconds.toFixed(3)} ${entry.category.padEnd(5)} ${entry.identity}`).join("\n");
+}
+
+function renderManualStepField(snapshot) {
+  const visual = projectManualStepVisual(snapshot, { hitLinePercent: globalSettings.hitLinePercent });
+  elements.qaMiniField.style.setProperty("--qa-hit-line", `${visual.guidePercent}%`);
+
+  const notes = document.createDocumentFragment();
+  for (const note of visual.notes) {
+    const plaque = document.createElement("span");
+    plaque.className = "qa-mini-plaque";
+    plaque.dataset.actionId = note.id;
+    plaque.dataset.kind = note.kind;
+    plaque.dataset.state = note.state;
+    plaque.dataset.lane = String(note.lane);
+    plaque.style.setProperty("--qa-lane", String(note.lane));
+    plaque.style.setProperty("--qa-note-y", `${note.yPercent}%`);
+    plaque.style.setProperty("--qa-hold-span", `${note.holdSpanPercent}px`);
+    plaque.textContent = note.kind === "hold" ? "H" : String(note.noteCount);
+    notes.append(plaque);
+  }
+  elements.qaMiniNotes.replaceChildren(notes);
+
+  const contacts = document.createDocumentFragment();
+  for (const contact of visual.contacts) {
+    const marker = document.createElement("span");
+    marker.className = "qa-mini-contact";
+    marker.dataset.actionId = contact.actionId;
+    marker.dataset.pointerId = contact.pointerId;
+    marker.dataset.lane = String(contact.lane);
+    marker.style.setProperty("--qa-lane", String(contact.lane));
+    marker.textContent = contact.hand === "left" ? "L" : "R";
+    contacts.append(marker);
+  }
+  elements.qaMiniContacts.replaceChildren(contacts);
 }
 
 function resetManualStepCase() {
