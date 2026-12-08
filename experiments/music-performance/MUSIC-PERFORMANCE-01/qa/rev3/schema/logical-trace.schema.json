@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://superflight.space/schemas/music-performance/rev3/logical-trace.v1.json",
+  "title": "MUSIC-PERFORMANCE-01 rev3 realtime/manual-step logical trace",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "clockMode",
+    "recordingIdentity",
+    "manualClock",
+    "logicalSpanMs",
+    "wallDurationMs",
+    "events"
+  ],
+  "properties": {
+    "schema": { "const": "r4d.music-performance.rev3.logical-trace.v1" },
+    "clockMode": { "enum": ["realtime", "manual-step"] },
+    "recordingIdentity": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "manualClock": { "type": "boolean" },
+    "logicalSpanMs": { "type": "number", "minimum": 0 },
+    "wallDurationMs": { "type": "number", "minimum": 0 },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["seq", "runId", "logicalMs", "type"],
+        "properties": {
+          "seq": { "type": "integer", "minimum": 1 },
+          "runId": { "type": "string", "minLength": 1 },
+          "logicalMs": { "type": "number", "minimum": 0 },
+          "type": {
+            "enum": [
+              "clockAdvance",
+              "contactDown",
+              "contactUp",
+              "hit",
+              "miss",
+              "attack",
+              "release",
+              "reset",
+              "replayStart",
+              "summary"
+            ]
+          },
+          "advanceMode": { "enum": ["frame", "delta", "next-event"] },
+          "actionId": { "type": "string" },
+          "pointerId": { "type": "string" },
+          "result": { "type": "string" },
+          "reason": { "type": "string" },
+          "played": { "type": "integer", "minimum": 0 },
+          "missed": { "type": "integer", "minimum": 0 },
+          "inputSynthesized": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

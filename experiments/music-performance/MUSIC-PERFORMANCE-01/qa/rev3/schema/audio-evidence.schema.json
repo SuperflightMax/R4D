@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://superflight.space/schemas/music-performance/rev3/audio-evidence.v1.json",
+  "title": "MUSIC-PERFORMANCE-01 rev3 actual browser PCM evidence",
+  "type": "object",
+  "required": ["status", "captures"],
+  "properties": {
+    "status": { "enum": ["pending-candidate", "complete"] },
+    "captures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "packageId",
+          "path",
+          "sha256",
+          "bytes",
+          "sampleRateHz",
+          "nonzeroSamples",
+          "peak",
+          "clippedSamplesAt0999",
+          "postInputFetches",
+          "postInputDecodes"
+        ],
+        "properties": {
+          "packageId": { "type": "string" },
+          "path": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "bytes": { "type": "integer", "exclusiveMinimum": 0 },
+          "sampleRateHz": { "type": "integer", "exclusiveMinimum": 0 },
+          "nonzeroSamples": { "type": "integer", "exclusiveMinimum": 0 },
+          "peak": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 0.999 },
+          "clippedSamplesAt0999": { "const": 0 },
+          "postInputFetches": { "const": 0 },
+          "postInputDecodes": { "const": 0 }
+        }
+      }
+    },
+    "bpmPitchChecks": { "type": "array" },
+    "pauseChecks": { "type": "array" }
+  }
+}

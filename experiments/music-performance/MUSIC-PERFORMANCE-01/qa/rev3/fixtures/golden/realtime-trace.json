@@ -1,0 +1,271 @@
+{
+  "clockMode": "realtime",
+  "events": [
+    {
+      "actionId": "action-early",
+      "logicalMs": 900,
+      "pointerId": "p-early",
+      "runId": "main",
+      "seq": 1,
+      "type": "contactDown"
+    },
+    {
+      "actionId": "action-early",
+      "logicalMs": 900,
+      "pointerId": "p-early",
+      "result": "early",
+      "runId": "main",
+      "seq": 2,
+      "type": "hit"
+    },
+    {
+      "actionId": "action-early",
+      "logicalMs": 900,
+      "pointerId": "p-early",
+      "runId": "main",
+      "seq": 3,
+      "type": "attack"
+    },
+    {
+      "actionId": "action-early",
+      "logicalMs": 940,
+      "pointerId": "p-early",
+      "runId": "main",
+      "seq": 4,
+      "type": "contactUp"
+    },
+    {
+      "logicalMs": 1200,
+      "result": "empty",
+      "runId": "main",
+      "seq": 5,
+      "type": "miss"
+    },
+    {
+      "actionId": "double-left",
+      "logicalMs": 2000,
+      "pointerId": "p-left",
+      "runId": "main",
+      "seq": 6,
+      "type": "contactDown"
+    },
+    {
+      "actionId": "double-left",
+      "logicalMs": 2000,
+      "pointerId": "p-left",
+      "result": "on-time",
+      "runId": "main",
+      "seq": 7,
+      "type": "hit"
+    },
+    {
+      "actionId": "double-left",
+      "logicalMs": 2000,
+      "pointerId": "p-left",
+      "runId": "main",
+      "seq": 8,
+      "type": "attack"
+    },
+    {
+      "actionId": "double-right",
+      "logicalMs": 2000,
+      "pointerId": "p-right",
+      "runId": "main",
+      "seq": 9,
+      "type": "contactDown"
+    },
+    {
+      "actionId": "double-right",
+      "logicalMs": 2000,
+      "pointerId": "p-right",
+      "result": "on-time",
+      "runId": "main",
+      "seq": 10,
+      "type": "hit"
+    },
+    {
+      "actionId": "double-right",
+      "logicalMs": 2000,
+      "pointerId": "p-right",
+      "runId": "main",
+      "seq": 11,
+      "type": "attack"
+    },
+    {
+      "actionId": "double-left",
+      "logicalMs": 2080,
+      "pointerId": "p-left",
+      "runId": "main",
+      "seq": 12,
+      "type": "contactUp"
+    },
+    {
+      "actionId": "double-right",
+      "logicalMs": 2080,
+      "pointerId": "p-right",
+      "runId": "main",
+      "seq": 13,
+      "type": "contactUp"
+    },
+    {
+      "actionId": "hold-left",
+      "logicalMs": 3000,
+      "pointerId": "hold-left",
+      "runId": "main",
+      "seq": 14,
+      "type": "contactDown"
+    },
+    {
+      "actionId": "hold-left",
+      "logicalMs": 3000,
+      "pointerId": "hold-left",
+      "result": "hold-start",
+      "runId": "main",
+      "seq": 15,
+      "type": "hit"
+    },
+    {
+      "actionId": "hold-left",
+      "logicalMs": 3000,
+      "pointerId": "hold-left",
+      "runId": "main",
+      "seq": 16,
+      "type": "attack"
+    },
+    {
+      "actionId": "hold-right",
+      "logicalMs": 3100,
+      "pointerId": "hold-right",
+      "runId": "main",
+      "seq": 17,
+      "type": "contactDown"
+    },
+    {
+      "actionId": "hold-right",
+      "logicalMs": 3100,
+      "pointerId": "hold-right",
+      "result": "hold-start",
+      "runId": "main",
+      "seq": 18,
+      "type": "hit"
+    },
+    {
+      "actionId": "hold-right",
+      "logicalMs": 3100,
+      "pointerId": "hold-right",
+      "runId": "main",
+      "seq": 19,
+      "type": "attack"
+    },
+    {
+      "actionId": "hold-right",
+      "logicalMs": 3400,
+      "pointerId": "hold-right",
+      "runId": "main",
+      "seq": 20,
+      "type": "contactUp"
+    },
+    {
+      "actionId": "hold-right",
+      "logicalMs": 3400,
+      "pointerId": "hold-right",
+      "reason": "pointerup",
+      "runId": "main",
+      "seq": 21,
+      "type": "release"
+    },
+    {
+      "actionId": "hold-left",
+      "logicalMs": 4200,
+      "pointerId": "hold-left",
+      "runId": "main",
+      "seq": 22,
+      "type": "contactUp"
+    },
+    {
+      "actionId": "hold-left",
+      "logicalMs": 4200,
+      "pointerId": "hold-left",
+      "reason": "pointerup",
+      "runId": "main",
+      "seq": 23,
+      "type": "release"
+    },
+    {
+      "actionId": "action-late",
+      "logicalMs": 5000,
+      "pointerId": "p-late",
+      "runId": "main",
+      "seq": 24,
+      "type": "contactDown"
+    },
+    {
+      "actionId": "action-late",
+      "logicalMs": 5000,
+      "pointerId": "p-late",
+      "result": "late",
+      "runId": "main",
+      "seq": 25,
+      "type": "hit"
+    },
+    {
+      "actionId": "action-late",
+      "logicalMs": 5000,
+      "pointerId": "p-late",
+      "runId": "main",
+      "seq": 26,
+      "type": "attack"
+    },
+    {
+      "actionId": "action-late",
+      "logicalMs": 5050,
+      "pointerId": "p-late",
+      "runId": "main",
+      "seq": 27,
+      "type": "contactUp"
+    },
+    {
+      "logicalMs": 5500,
+      "reason": "operator",
+      "runId": "reset-case",
+      "seq": 28,
+      "type": "reset"
+    },
+    {
+      "logicalMs": 0,
+      "runId": "replay-case",
+      "seq": 29,
+      "type": "replayStart"
+    },
+    {
+      "actionId": "boundary-action",
+      "logicalMs": 1000,
+      "pointerId": "key:Digit1",
+      "result": "boundary",
+      "runId": "replay-case",
+      "seq": 30,
+      "type": "hit"
+    },
+    {
+      "actionId": "boundary-action",
+      "logicalMs": 1000,
+      "pointerId": "key:Digit1",
+      "runId": "replay-case",
+      "seq": 31,
+      "type": "attack"
+    },
+    {
+      "logicalMs": 1200,
+      "missed": 0,
+      "played": 1,
+      "runId": "replay-case",
+      "seq": 32,
+      "type": "summary"
+    }
+  ],
+  "logicalSpanMs": 5500,
+  "manualClock": false,
+  "recordingIdentity": "73586daf5d2c4ca159c26de178812d886bacca868d5a1534581499ed93f85bec",
+  "schema": "r4d.music-performance.rev3.logical-trace.v1",
+  "wallDurationMs": 6000
+}

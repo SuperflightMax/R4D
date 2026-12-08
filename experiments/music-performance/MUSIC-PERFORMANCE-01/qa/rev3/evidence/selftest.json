@@ -1,0 +1,70 @@
+{
+  "candidate": null,
+  "cardCommit": "65f313726394d621d62d92b0ef4d05d478757695",
+  "fixtureFiles": [
+    {
+      "bytes": 80170,
+      "path": "fixtures/golden/evidence-bundle.json",
+      "sha256": "62cd8f4fdea4692dce44ebcf3b2c6c1879418152ecddc0c0393afffbd62ddded"
+    },
+    {
+      "bytes": 3204,
+      "path": "fixtures/golden/input-recording.json",
+      "sha256": "2424e2b7cdf1808b8e73096e27c1d08c0870c224c814e38b7f61a9bb80f34927"
+    },
+    {
+      "bytes": 5683,
+      "path": "fixtures/golden/realtime-trace.json",
+      "sha256": "f0de510ee27b44f3b131b14ecf198a1a7c6cb68cf5c8f09a78c21239c74047f7"
+    },
+    {
+      "bytes": 11201,
+      "path": "fixtures/golden/step-trace.json",
+      "sha256": "4e34c8ed8ecfb25e5184979f43ccdf56de94174553694e637d04d7f26cca899a"
+    }
+  ],
+  "limitations": [
+    "Synthetic fixtures validate the checker only.",
+    "No Product or music candidate existed for this preflight.",
+    "No technical or musical PASS is assigned."
+  ],
+  "pending": [
+    "exact Product candidate and complete full-song evidence exports",
+    "actual headed-browser pause/persistence/layout/manual-step runs",
+    "actual browser PCM, BPM/pitch/pause observations and post-input fetch/decode audit",
+    "three real Mountain King comparison variants with rights, hashes and mobile links",
+    "public immutable rev3 Review postcheck",
+    "optional physical phone/headphones/human playability observation when available",
+    "Max musical preference and acceptance"
+  ],
+  "schema": "r4d.music-performance.rev3.qa-preflight.v1",
+  "schemasParsed": [
+    "audio-evidence.schema.json",
+    "input-recording.schema.json",
+    "layout-export.schema.json",
+    "logical-trace.schema.json",
+    "qa-evidence-bundle.schema.json",
+    "settings-snapshot.schema.json"
+  ],
+  "selftest": {
+    "negativeCasesRejected": [
+      "pause-logical-drift",
+      "snapshot-identity-mismatch",
+      "duplicate-source-attack",
+      "hidden-auto-solo",
+      "candidate-without-actual-pcm",
+      "realtime-step-divergence"
+    ],
+    "positive": {
+      "candidatePresent": false,
+      "cardCommit": "65f313726394d621d62d92b0ef4d05d478757695",
+      "layoutRuns": 12,
+      "note": "This status is not a Product PASS, human playability finding, acoustic latency measurement, or Max music acceptance.",
+      "recordingIdentity": "73586daf5d2c4ca159c26de178812d886bacca868d5a1534581499ed93f85bec",
+      "status": "PREFLIGHT_FIXTURE_VALID"
+    },
+    "selftest": "PASS"
+  },
+  "status": "PREFLIGHT_READY",
+  "verdict": "PREFLIGHT_ONLY"
+}

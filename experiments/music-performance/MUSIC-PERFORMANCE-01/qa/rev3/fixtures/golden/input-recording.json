@@ -1,0 +1,153 @@
+{
+  "autoTap": false,
+  "coverage": [
+    "double",
+    "early",
+    "event-boundary",
+    "hold-across-steps",
+    "late",
+    "miss",
+    "replay",
+    "reset",
+    "two-held-contacts"
+  ],
+  "events": [
+    {
+      "actionId": "action-early",
+      "kind": "pointerDown",
+      "logicalMs": 900,
+      "pointerId": "p-early",
+      "runId": "main",
+      "seq": 1
+    },
+    {
+      "actionId": "action-early",
+      "kind": "pointerUp",
+      "logicalMs": 940,
+      "pointerId": "p-early",
+      "runId": "main",
+      "seq": 2
+    },
+    {
+      "kind": "emptyTap",
+      "logicalMs": 1200,
+      "runId": "main",
+      "seq": 3
+    },
+    {
+      "actionId": "double-left",
+      "kind": "pointerDown",
+      "logicalMs": 2000,
+      "pointerId": "p-left",
+      "runId": "main",
+      "seq": 4
+    },
+    {
+      "actionId": "double-right",
+      "kind": "pointerDown",
+      "logicalMs": 2000,
+      "pointerId": "p-right",
+      "runId": "main",
+      "seq": 5
+    },
+    {
+      "actionId": "double-left",
+      "kind": "pointerUp",
+      "logicalMs": 2080,
+      "pointerId": "p-left",
+      "runId": "main",
+      "seq": 6
+    },
+    {
+      "actionId": "double-right",
+      "kind": "pointerUp",
+      "logicalMs": 2080,
+      "pointerId": "p-right",
+      "runId": "main",
+      "seq": 7
+    },
+    {
+      "actionId": "hold-left",
+      "kind": "pointerDown",
+      "logicalMs": 3000,
+      "pointerId": "hold-left",
+      "runId": "main",
+      "seq": 8
+    },
+    {
+      "actionId": "hold-right",
+      "kind": "pointerDown",
+      "logicalMs": 3100,
+      "pointerId": "hold-right",
+      "runId": "main",
+      "seq": 9
+    },
+    {
+      "actionId": "hold-right",
+      "kind": "pointerUp",
+      "logicalMs": 3400,
+      "pointerId": "hold-right",
+      "runId": "main",
+      "seq": 10
+    },
+    {
+      "actionId": "hold-left",
+      "kind": "pointerUp",
+      "logicalMs": 4200,
+      "pointerId": "hold-left",
+      "runId": "main",
+      "seq": 11
+    },
+    {
+      "actionId": "action-late",
+      "kind": "pointerDown",
+      "logicalMs": 5000,
+      "pointerId": "p-late",
+      "runId": "main",
+      "seq": 12
+    },
+    {
+      "actionId": "action-late",
+      "kind": "pointerUp",
+      "logicalMs": 5050,
+      "pointerId": "p-late",
+      "runId": "main",
+      "seq": 13
+    },
+    {
+      "kind": "reset",
+      "logicalMs": 5500,
+      "runId": "reset-case",
+      "seq": 14
+    },
+    {
+      "kind": "replay",
+      "logicalMs": 0,
+      "runId": "replay-case",
+      "seq": 15
+    },
+    {
+      "actionId": "boundary-action",
+      "code": "Digit1",
+      "kind": "keyDown",
+      "logicalMs": 1000,
+      "repeat": false,
+      "runId": "replay-case",
+      "seq": 16
+    },
+    {
+      "actionId": "boundary-action",
+      "code": "Digit1",
+      "kind": "keyUp",
+      "logicalMs": 1060,
+      "runId": "replay-case",
+      "seq": 17
+    }
+  ],
+  "id": "golden-manual-input-01",
+  "identity": "73586daf5d2c4ca159c26de178812d886bacca868d5a1534581499ed93f85bec",
+  "layoutIdentity": "fixture-layout-reference",
+  "operator": "manual",
+  "schema": "r4d.music-performance.rev3.input-recording.v1",
+  "settingsSnapshotIdentity": "fixture-settings-reference"
+}

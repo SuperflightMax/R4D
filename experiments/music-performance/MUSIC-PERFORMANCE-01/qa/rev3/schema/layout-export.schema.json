@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://superflight.space/schemas/music-performance/rev3/layout-export.v1.json",
+  "title": "MUSIC-PERFORMANCE-01 rev3 layout generator export",
+  "type": "object",
+  "required": [
+    "schema",
+    "runId",
+    "packageId",
+    "algorithmVersion",
+    "durationBeats",
+    "sourceAttacks",
+    "settings",
+    "environment",
+    "actions",
+    "achievedFacts",
+    "identity"
+  ],
+  "properties": {
+    "schema": { "const": "r4d.music-performance.rev3.layout-export.v1" },
+    "runId": { "type": "string", "minLength": 1 },
+    "packageId": { "type": "string", "minLength": 1 },
+    "algorithmVersion": { "type": "string", "minLength": 1 },
+    "seed": {},
+    "durationBeats": { "type": "number", "exclusiveMinimum": 0 },
+    "sourceAttacks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["sourceAttackId", "beat", "midi", "durationBeats", "velocity", "articulation"],
+        "properties": {
+          "sourceAttackId": { "type": "string", "minLength": 1 },
+          "beat": { "type": "number", "minimum": 0 },
+          "midi": { "type": "integer", "minimum": 0, "maximum": 127 },
+          "durationBeats": { "type": "number", "exclusiveMinimum": 0 },
+          "velocity": { "type": "number", "minimum": 0, "maximum": 1 },
+          "articulation": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "settings": { "type": "object" },
+    "environment": {
+      "type": "object",
+      "required": ["bpm", "visualWarningSeconds", "hitLineRatio", "evaluationWindowMs"]
+    },
+    "actions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["actionId", "attackBeat", "hand", "lane", "kind", "sourceAttackIds", "hiddenSolo"],
+        "properties": {
+          "actionId": { "type": "string", "minLength": 1 },
+          "attackBeat": { "type": "number", "minimum": 0 },
+          "hand": { "enum": ["left", "right"] },
+          "lane": { "type": "integer", "minimum": 0, "maximum": 3 },
+          "kind": { "enum": ["short", "hold"] },
+          "holdReleaseBeat": { "type": "number", "minimum": 0 },
+          "sourceAttackIds": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "hiddenSolo": { "const": false }
+        }
+      }
+    },
+    "achievedFacts": { "type": "object" },
+    "identity": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

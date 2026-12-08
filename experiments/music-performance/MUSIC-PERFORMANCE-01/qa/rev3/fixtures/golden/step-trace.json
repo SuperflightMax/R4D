@@ -1,0 +1,527 @@
+{
+  "clockMode": "manual-step",
+  "events": [
+    {
+      "advanceMode": "frame",
+      "inputSynthesized": false,
+      "logicalMs": 900,
+      "runId": "main",
+      "seq": 1,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "action-early",
+      "logicalMs": 900,
+      "pointerId": "p-early",
+      "runId": "main",
+      "seq": 2,
+      "type": "contactDown"
+    },
+    {
+      "advanceMode": "delta",
+      "inputSynthesized": false,
+      "logicalMs": 900,
+      "runId": "main",
+      "seq": 3,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "action-early",
+      "logicalMs": 900,
+      "pointerId": "p-early",
+      "result": "early",
+      "runId": "main",
+      "seq": 4,
+      "type": "hit"
+    },
+    {
+      "advanceMode": "next-event",
+      "inputSynthesized": false,
+      "logicalMs": 900,
+      "runId": "main",
+      "seq": 5,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "action-early",
+      "logicalMs": 900,
+      "pointerId": "p-early",
+      "runId": "main",
+      "seq": 6,
+      "type": "attack"
+    },
+    {
+      "advanceMode": "frame",
+      "inputSynthesized": false,
+      "logicalMs": 940,
+      "runId": "main",
+      "seq": 7,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "action-early",
+      "logicalMs": 940,
+      "pointerId": "p-early",
+      "runId": "main",
+      "seq": 8,
+      "type": "contactUp"
+    },
+    {
+      "advanceMode": "delta",
+      "inputSynthesized": false,
+      "logicalMs": 1200,
+      "runId": "main",
+      "seq": 9,
+      "type": "clockAdvance"
+    },
+    {
+      "logicalMs": 1200,
+      "result": "empty",
+      "runId": "main",
+      "seq": 10,
+      "type": "miss"
+    },
+    {
+      "advanceMode": "next-event",
+      "inputSynthesized": false,
+      "logicalMs": 2000,
+      "runId": "main",
+      "seq": 11,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "double-left",
+      "logicalMs": 2000,
+      "pointerId": "p-left",
+      "runId": "main",
+      "seq": 12,
+      "type": "contactDown"
+    },
+    {
+      "advanceMode": "frame",
+      "inputSynthesized": false,
+      "logicalMs": 2000,
+      "runId": "main",
+      "seq": 13,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "double-left",
+      "logicalMs": 2000,
+      "pointerId": "p-left",
+      "result": "on-time",
+      "runId": "main",
+      "seq": 14,
+      "type": "hit"
+    },
+    {
+      "advanceMode": "delta",
+      "inputSynthesized": false,
+      "logicalMs": 2000,
+      "runId": "main",
+      "seq": 15,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "double-left",
+      "logicalMs": 2000,
+      "pointerId": "p-left",
+      "runId": "main",
+      "seq": 16,
+      "type": "attack"
+    },
+    {
+      "advanceMode": "next-event",
+      "inputSynthesized": false,
+      "logicalMs": 2000,
+      "runId": "main",
+      "seq": 17,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "double-right",
+      "logicalMs": 2000,
+      "pointerId": "p-right",
+      "runId": "main",
+      "seq": 18,
+      "type": "contactDown"
+    },
+    {
+      "advanceMode": "frame",
+      "inputSynthesized": false,
+      "logicalMs": 2000,
+      "runId": "main",
+      "seq": 19,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "double-right",
+      "logicalMs": 2000,
+      "pointerId": "p-right",
+      "result": "on-time",
+      "runId": "main",
+      "seq": 20,
+      "type": "hit"
+    },
+    {
+      "advanceMode": "delta",
+      "inputSynthesized": false,
+      "logicalMs": 2000,
+      "runId": "main",
+      "seq": 21,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "double-right",
+      "logicalMs": 2000,
+      "pointerId": "p-right",
+      "runId": "main",
+      "seq": 22,
+      "type": "attack"
+    },
+    {
+      "advanceMode": "next-event",
+      "inputSynthesized": false,
+      "logicalMs": 2080,
+      "runId": "main",
+      "seq": 23,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "double-left",
+      "logicalMs": 2080,
+      "pointerId": "p-left",
+      "runId": "main",
+      "seq": 24,
+      "type": "contactUp"
+    },
+    {
+      "advanceMode": "frame",
+      "inputSynthesized": false,
+      "logicalMs": 2080,
+      "runId": "main",
+      "seq": 25,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "double-right",
+      "logicalMs": 2080,
+      "pointerId": "p-right",
+      "runId": "main",
+      "seq": 26,
+      "type": "contactUp"
+    },
+    {
+      "advanceMode": "delta",
+      "inputSynthesized": false,
+      "logicalMs": 3000,
+      "runId": "main",
+      "seq": 27,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "hold-left",
+      "logicalMs": 3000,
+      "pointerId": "hold-left",
+      "runId": "main",
+      "seq": 28,
+      "type": "contactDown"
+    },
+    {
+      "advanceMode": "next-event",
+      "inputSynthesized": false,
+      "logicalMs": 3000,
+      "runId": "main",
+      "seq": 29,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "hold-left",
+      "logicalMs": 3000,
+      "pointerId": "hold-left",
+      "result": "hold-start",
+      "runId": "main",
+      "seq": 30,
+      "type": "hit"
+    },
+    {
+      "advanceMode": "frame",
+      "inputSynthesized": false,
+      "logicalMs": 3000,
+      "runId": "main",
+      "seq": 31,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "hold-left",
+      "logicalMs": 3000,
+      "pointerId": "hold-left",
+      "runId": "main",
+      "seq": 32,
+      "type": "attack"
+    },
+    {
+      "advanceMode": "delta",
+      "inputSynthesized": false,
+      "logicalMs": 3100,
+      "runId": "main",
+      "seq": 33,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "hold-right",
+      "logicalMs": 3100,
+      "pointerId": "hold-right",
+      "runId": "main",
+      "seq": 34,
+      "type": "contactDown"
+    },
+    {
+      "advanceMode": "next-event",
+      "inputSynthesized": false,
+      "logicalMs": 3100,
+      "runId": "main",
+      "seq": 35,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "hold-right",
+      "logicalMs": 3100,
+      "pointerId": "hold-right",
+      "result": "hold-start",
+      "runId": "main",
+      "seq": 36,
+      "type": "hit"
+    },
+    {
+      "advanceMode": "frame",
+      "inputSynthesized": false,
+      "logicalMs": 3100,
+      "runId": "main",
+      "seq": 37,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "hold-right",
+      "logicalMs": 3100,
+      "pointerId": "hold-right",
+      "runId": "main",
+      "seq": 38,
+      "type": "attack"
+    },
+    {
+      "advanceMode": "delta",
+      "inputSynthesized": false,
+      "logicalMs": 3400,
+      "runId": "main",
+      "seq": 39,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "hold-right",
+      "logicalMs": 3400,
+      "pointerId": "hold-right",
+      "runId": "main",
+      "seq": 40,
+      "type": "contactUp"
+    },
+    {
+      "advanceMode": "next-event",
+      "inputSynthesized": false,
+      "logicalMs": 3400,
+      "runId": "main",
+      "seq": 41,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "hold-right",
+      "logicalMs": 3400,
+      "pointerId": "hold-right",
+      "reason": "pointerup",
+      "runId": "main",
+      "seq": 42,
+      "type": "release"
+    },
+    {
+      "advanceMode": "frame",
+      "inputSynthesized": false,
+      "logicalMs": 4200,
+      "runId": "main",
+      "seq": 43,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "hold-left",
+      "logicalMs": 4200,
+      "pointerId": "hold-left",
+      "runId": "main",
+      "seq": 44,
+      "type": "contactUp"
+    },
+    {
+      "advanceMode": "delta",
+      "inputSynthesized": false,
+      "logicalMs": 4200,
+      "runId": "main",
+      "seq": 45,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "hold-left",
+      "logicalMs": 4200,
+      "pointerId": "hold-left",
+      "reason": "pointerup",
+      "runId": "main",
+      "seq": 46,
+      "type": "release"
+    },
+    {
+      "advanceMode": "next-event",
+      "inputSynthesized": false,
+      "logicalMs": 5000,
+      "runId": "main",
+      "seq": 47,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "action-late",
+      "logicalMs": 5000,
+      "pointerId": "p-late",
+      "runId": "main",
+      "seq": 48,
+      "type": "contactDown"
+    },
+    {
+      "advanceMode": "frame",
+      "inputSynthesized": false,
+      "logicalMs": 5000,
+      "runId": "main",
+      "seq": 49,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "action-late",
+      "logicalMs": 5000,
+      "pointerId": "p-late",
+      "result": "late",
+      "runId": "main",
+      "seq": 50,
+      "type": "hit"
+    },
+    {
+      "advanceMode": "delta",
+      "inputSynthesized": false,
+      "logicalMs": 5000,
+      "runId": "main",
+      "seq": 51,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "action-late",
+      "logicalMs": 5000,
+      "pointerId": "p-late",
+      "runId": "main",
+      "seq": 52,
+      "type": "attack"
+    },
+    {
+      "advanceMode": "next-event",
+      "inputSynthesized": false,
+      "logicalMs": 5050,
+      "runId": "main",
+      "seq": 53,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "action-late",
+      "logicalMs": 5050,
+      "pointerId": "p-late",
+      "runId": "main",
+      "seq": 54,
+      "type": "contactUp"
+    },
+    {
+      "advanceMode": "frame",
+      "inputSynthesized": false,
+      "logicalMs": 5500,
+      "runId": "reset-case",
+      "seq": 55,
+      "type": "clockAdvance"
+    },
+    {
+      "logicalMs": 5500,
+      "reason": "operator",
+      "runId": "reset-case",
+      "seq": 56,
+      "type": "reset"
+    },
+    {
+      "advanceMode": "delta",
+      "inputSynthesized": false,
+      "logicalMs": 0,
+      "runId": "replay-case",
+      "seq": 57,
+      "type": "clockAdvance"
+    },
+    {
+      "logicalMs": 0,
+      "runId": "replay-case",
+      "seq": 58,
+      "type": "replayStart"
+    },
+    {
+      "advanceMode": "next-event",
+      "inputSynthesized": false,
+      "logicalMs": 1000,
+      "runId": "replay-case",
+      "seq": 59,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "boundary-action",
+      "logicalMs": 1000,
+      "pointerId": "key:Digit1",
+      "result": "boundary",
+      "runId": "replay-case",
+      "seq": 60,
+      "type": "hit"
+    },
+    {
+      "advanceMode": "frame",
+      "inputSynthesized": false,
+      "logicalMs": 1000,
+      "runId": "replay-case",
+      "seq": 61,
+      "type": "clockAdvance"
+    },
+    {
+      "actionId": "boundary-action",
+      "logicalMs": 1000,
+      "pointerId": "key:Digit1",
+      "runId": "replay-case",
+      "seq": 62,
+      "type": "attack"
+    },
+    {
+      "advanceMode": "delta",
+      "inputSynthesized": false,
+      "logicalMs": 1200,
+      "runId": "replay-case",
+      "seq": 63,
+      "type": "clockAdvance"
+    },
+    {
+      "logicalMs": 1200,
+      "missed": 0,
+      "played": 1,
+      "runId": "replay-case",
+      "seq": 64,
+      "type": "summary"
+    }
+  ],
+  "logicalSpanMs": 5500,
+  "manualClock": true,
+  "recordingIdentity": "73586daf5d2c4ca159c26de178812d886bacca868d5a1534581499ed93f85bec",
+  "schema": "r4d.music-performance.rev3.logical-trace.v1",
+  "wallDurationMs": 210
+}

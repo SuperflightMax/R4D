@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://superflight.space/schemas/music-performance/rev3/settings-snapshot.v1.json",
+  "title": "MUSIC-PERFORMANCE-01 rev3 portable applied-settings snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "name",
+    "packageId",
+    "packageVersion",
+    "algorithmVersion",
+    "layoutIdentity",
+    "seed",
+    "settings",
+    "global",
+    "identity"
+  ],
+  "properties": {
+    "schema": { "const": "r4d.music-performance.rev3.settings-snapshot.v1" },
+    "name": { "type": "string", "minLength": 1 },
+    "packageId": { "type": "string", "minLength": 1 },
+    "packageVersion": { "type": "string", "minLength": 1 },
+    "algorithmVersion": { "type": "string", "minLength": 1 },
+    "layoutIdentity": { "type": "string", "minLength": 1 },
+    "seed": {},
+    "settings": { "type": "object" },
+    "global": { "type": "object" },
+    "identity": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

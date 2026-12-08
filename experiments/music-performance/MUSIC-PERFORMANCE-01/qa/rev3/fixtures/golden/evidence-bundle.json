@@ -1,0 +1,2847 @@
+{
+  "audio": {
+    "captures": [],
+    "requiredWhenCandidateExists": [
+      "actual browser PCM for all three songs",
+      "zero post-input audio fetch/decode",
+      "BPM without pitch shift",
+      "intentional pause/resume audio contract"
+    ],
+    "status": "pending-candidate"
+  },
+  "candidate": {
+    "commit": null,
+    "present": false,
+    "runtimeTreeSha256": null
+  },
+  "cardCommit": "65f313726394d621d62d92b0ef4d05d478757695",
+  "controlV002": {
+    "candidateCommit": "1dd0681a3ce406f97a57c838b6e34da85917ffc2",
+    "packages": [
+      {
+        "actions": 24,
+        "layoutIdentity": "cf2d9b04998ff55b54220d2119d62ecace7f2faf9ba3e65a1f6c1c4e52e9c779",
+        "manifestSha256": "5387a0245256729cd6de0ee5d0caebacc6947976f799616209a355496ca4bed9",
+        "packageId": "r4d-music-mountain-king-rev2-slice-01",
+        "presetMode": "frozen-exact",
+        "sourceAttacks": 76
+      },
+      {
+        "actions": 53,
+        "layoutIdentity": "ae63a3311fc8b6d93dbd2c350ee5cd9cbd030ffb00401e4c66fe1523cb911e3d",
+        "manifestSha256": "434a423471f148149487f5e49ddd1d2f4bc2244832c9c71c4a608daa5eafd750",
+        "packageId": "r4d-music-rondo-alla-turca-rev2-01",
+        "presetMode": "frozen-exact",
+        "sourceAttacks": 128
+      },
+      {
+        "actions": 23,
+        "layoutIdentity": "d92ddd109468b3a9350bd9a5d73e66910811daed4cede5d40ff0ffcd65b31944",
+        "manifestSha256": "361014724cac29531098f622ab4fbcf6099ae2a2efd29f42a75662c8f47aadc8",
+        "packageId": "r4d-music-wellerman-rev2-01",
+        "presetMode": "frozen-exact",
+        "sourceAttacks": 51
+      }
+    ],
+    "reviewUrl": "https://superflight.space/review/r4d/music-performance-01/v002/",
+    "runtimeTreeSha256": "ce78e31c5b8d0d6712eb1631e74b7acb952acd2e788bbfe696360725a4be9e27"
+  },
+  "files": {
+    "realtimeTrace": "realtime-trace.json",
+    "recording": "input-recording.json",
+    "stepTrace": "step-trace.json"
+  },
+  "fixtureKind": "synthetic-contract",
+  "layouts": {
+    "conflictAttempts": [
+      {
+        "applied": false,
+        "conflicts": [
+          "strict-alternation-requires-both-hands",
+          "allowed-lanes-only-left"
+        ],
+        "id": "mountain-impossible-one-hand-alternation",
+        "lastValidLayoutIdentity": "eb1392d4c1c54b9799d75b4b2c439bbaabad539e7d54880117b89f5767682366",
+        "pendingSettingsIdentity": "a1470249a8bc9dac4088926783c35f765b5a7a5dc10d60cdbb0389db1b71779d",
+        "status": "conflict"
+      },
+      {
+        "applied": false,
+        "conflicts": [
+          "strict-alternation-requires-both-hands",
+          "allowed-lanes-only-left"
+        ],
+        "id": "rondo-impossible-one-hand-alternation",
+        "lastValidLayoutIdentity": "a5f78850266f8a38d832fbb54451e703c1bce3ced603a4a1741428e42c9bf88d",
+        "pendingSettingsIdentity": "a1470249a8bc9dac4088926783c35f765b5a7a5dc10d60cdbb0389db1b71779d",
+        "status": "conflict"
+      },
+      {
+        "applied": false,
+        "conflicts": [
+          "strict-alternation-requires-both-hands",
+          "allowed-lanes-only-left"
+        ],
+        "id": "wellerman-impossible-one-hand-alternation",
+        "lastValidLayoutIdentity": "614adc1bdc57478cd3f6dd72a384e0abbe5a7e87e8b34adc7616e4e78caef68d",
+        "pendingSettingsIdentity": "a1470249a8bc9dac4088926783c35f765b5a7a5dc10d60cdbb0389db1b71779d",
+        "status": "conflict"
+      }
+    ],
+    "deterministicPairs": [
+      [
+        "mountain-dense",
+        "mountain-dense-repeat"
+      ],
+      [
+        "rondo-dense",
+        "rondo-dense-repeat"
+      ],
+      [
+        "wellerman-dense",
+        "wellerman-dense-repeat"
+      ]
+    ],
+    "environmentIndependencePairs": [
+      [
+        "mountain-dense",
+        "mountain-dense-env-variant"
+      ],
+      [
+        "rondo-dense",
+        "rondo-dense-env-variant"
+      ],
+      [
+        "wellerman-dense",
+        "wellerman-dense-env-variant"
+      ]
+    ],
+    "materialDifferencePairs": [
+      [
+        "mountain-dense",
+        "mountain-grouped"
+      ],
+      [
+        "rondo-dense",
+        "rondo-grouped"
+      ],
+      [
+        "wellerman-dense",
+        "wellerman-grouped"
+      ]
+    ],
+    "runs": [
+      {
+        "achievedFacts": {
+          "actionCount": 8,
+          "actionsPerSecond": 2.0,
+          "doubleCount": 1,
+          "holdCount": 1,
+          "leftActions": 4,
+          "maxSameHandRun": 1,
+          "minRepeatMs": null,
+          "minTransferMs": 500.0,
+          "repeatCount": 0,
+          "rightActions": 4,
+          "sourceAttackCount": 8,
+          "transferCount": 6
+        },
+        "actions": [
+          {
+            "actionId": "mountain-action-01",
+            "attackBeat": 0.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "mountain-source-01"
+            ]
+          },
+          {
+            "actionId": "mountain-action-02",
+            "attackBeat": 1.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "mountain-source-02"
+            ]
+          },
+          {
+            "actionId": "mountain-action-03",
+            "attackBeat": 2.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 1,
+            "sourceAttackIds": [
+              "mountain-source-03"
+            ]
+          },
+          {
+            "actionId": "mountain-action-04",
+            "attackBeat": 3.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 3,
+            "sourceAttackIds": [
+              "mountain-source-04"
+            ]
+          },
+          {
+            "actionId": "mountain-action-05",
+            "attackBeat": 4.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "mountain-source-05"
+            ]
+          },
+          {
+            "actionId": "mountain-action-06",
+            "attackBeat": 4.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "mountain-source-06"
+            ]
+          },
+          {
+            "actionId": "mountain-action-07",
+            "attackBeat": 6.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "holdReleaseBeat": 6.75,
+            "kind": "hold",
+            "lane": 1,
+            "sourceAttackIds": [
+              "mountain-source-07"
+            ]
+          },
+          {
+            "actionId": "mountain-action-08",
+            "attackBeat": 7.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 3,
+            "sourceAttackIds": [
+              "mountain-source-08"
+            ]
+          }
+        ],
+        "algorithmVersion": "fixture-layout-v1",
+        "durationBeats": 8.0,
+        "environment": {
+          "bpm": 120,
+          "evaluationWindowMs": 180,
+          "hitLineRatio": 0.72,
+          "visualWarningSeconds": 2.4
+        },
+        "identity": "eb1392d4c1c54b9799d75b4b2c439bbaabad539e7d54880117b89f5767682366",
+        "packageId": "r4d-music-mountain-king-rev2-slice-01",
+        "runId": "mountain-dense",
+        "schema": "r4d.music-performance.rev3.layout-export.v1",
+        "seed": "contract-seed-01",
+        "settings": {
+          "actionFrequencyTarget": 1.0,
+          "allowedLanes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "alternationPreference": 0.8,
+          "holdEnabled": true,
+          "laneStayPreference": 0.35,
+          "maxDoubleCount": 1,
+          "maxGroupSpanBeats": 0.0,
+          "maxHoldCount": 1,
+          "maxNotesPerGroup": 1,
+          "maxSameHandRun": 2,
+          "minRepeatMs": 300,
+          "minTransferMs": 300
+        },
+        "sourceAttacks": [
+          {
+            "articulation": "natural",
+            "beat": 0.0,
+            "durationBeats": 0.5,
+            "midi": 60,
+            "sourceAttackId": "mountain-source-01",
+            "velocity": 0.645
+          },
+          {
+            "articulation": "natural",
+            "beat": 1.0,
+            "durationBeats": 0.5,
+            "midi": 61,
+            "sourceAttackId": "mountain-source-02",
+            "velocity": 0.67
+          },
+          {
+            "articulation": "natural",
+            "beat": 2.0,
+            "durationBeats": 0.5,
+            "midi": 62,
+            "sourceAttackId": "mountain-source-03",
+            "velocity": 0.695
+          },
+          {
+            "articulation": "natural",
+            "beat": 3.0,
+            "durationBeats": 0.5,
+            "midi": 63,
+            "sourceAttackId": "mountain-source-04",
+            "velocity": 0.72
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 64,
+            "sourceAttackId": "mountain-source-05",
+            "velocity": 0.745
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 65,
+            "sourceAttackId": "mountain-source-06",
+            "velocity": 0.77
+          },
+          {
+            "articulation": "sustain",
+            "beat": 6.0,
+            "durationBeats": 1.0,
+            "midi": 66,
+            "sourceAttackId": "mountain-source-07",
+            "velocity": 0.795
+          },
+          {
+            "articulation": "natural",
+            "beat": 7.0,
+            "durationBeats": 0.5,
+            "midi": 67,
+            "sourceAttackId": "mountain-source-08",
+            "velocity": 0.82
+          }
+        ]
+      },
+      {
+        "achievedFacts": {
+          "actionCount": 8,
+          "actionsPerSecond": 2.0,
+          "doubleCount": 1,
+          "holdCount": 1,
+          "leftActions": 4,
+          "maxSameHandRun": 1,
+          "minRepeatMs": null,
+          "minTransferMs": 500.0,
+          "repeatCount": 0,
+          "rightActions": 4,
+          "sourceAttackCount": 8,
+          "transferCount": 6
+        },
+        "actions": [
+          {
+            "actionId": "mountain-action-01",
+            "attackBeat": 0.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "mountain-source-01"
+            ]
+          },
+          {
+            "actionId": "mountain-action-02",
+            "attackBeat": 1.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "mountain-source-02"
+            ]
+          },
+          {
+            "actionId": "mountain-action-03",
+            "attackBeat": 2.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 1,
+            "sourceAttackIds": [
+              "mountain-source-03"
+            ]
+          },
+          {
+            "actionId": "mountain-action-04",
+            "attackBeat": 3.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 3,
+            "sourceAttackIds": [
+              "mountain-source-04"
+            ]
+          },
+          {
+            "actionId": "mountain-action-05",
+            "attackBeat": 4.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "mountain-source-05"
+            ]
+          },
+          {
+            "actionId": "mountain-action-06",
+            "attackBeat": 4.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "mountain-source-06"
+            ]
+          },
+          {
+            "actionId": "mountain-action-07",
+            "attackBeat": 6.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "holdReleaseBeat": 6.75,
+            "kind": "hold",
+            "lane": 1,
+            "sourceAttackIds": [
+              "mountain-source-07"
+            ]
+          },
+          {
+            "actionId": "mountain-action-08",
+            "attackBeat": 7.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 3,
+            "sourceAttackIds": [
+              "mountain-source-08"
+            ]
+          }
+        ],
+        "algorithmVersion": "fixture-layout-v1",
+        "durationBeats": 8.0,
+        "environment": {
+          "bpm": 120,
+          "evaluationWindowMs": 180,
+          "hitLineRatio": 0.72,
+          "visualWarningSeconds": 2.4
+        },
+        "identity": "eb1392d4c1c54b9799d75b4b2c439bbaabad539e7d54880117b89f5767682366",
+        "packageId": "r4d-music-mountain-king-rev2-slice-01",
+        "runId": "mountain-dense-repeat",
+        "schema": "r4d.music-performance.rev3.layout-export.v1",
+        "seed": "contract-seed-01",
+        "settings": {
+          "actionFrequencyTarget": 1.0,
+          "allowedLanes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "alternationPreference": 0.8,
+          "holdEnabled": true,
+          "laneStayPreference": 0.35,
+          "maxDoubleCount": 1,
+          "maxGroupSpanBeats": 0.0,
+          "maxHoldCount": 1,
+          "maxNotesPerGroup": 1,
+          "maxSameHandRun": 2,
+          "minRepeatMs": 300,
+          "minTransferMs": 300
+        },
+        "sourceAttacks": [
+          {
+            "articulation": "natural",
+            "beat": 0.0,
+            "durationBeats": 0.5,
+            "midi": 60,
+            "sourceAttackId": "mountain-source-01",
+            "velocity": 0.645
+          },
+          {
+            "articulation": "natural",
+            "beat": 1.0,
+            "durationBeats": 0.5,
+            "midi": 61,
+            "sourceAttackId": "mountain-source-02",
+            "velocity": 0.67
+          },
+          {
+            "articulation": "natural",
+            "beat": 2.0,
+            "durationBeats": 0.5,
+            "midi": 62,
+            "sourceAttackId": "mountain-source-03",
+            "velocity": 0.695
+          },
+          {
+            "articulation": "natural",
+            "beat": 3.0,
+            "durationBeats": 0.5,
+            "midi": 63,
+            "sourceAttackId": "mountain-source-04",
+            "velocity": 0.72
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 64,
+            "sourceAttackId": "mountain-source-05",
+            "velocity": 0.745
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 65,
+            "sourceAttackId": "mountain-source-06",
+            "velocity": 0.77
+          },
+          {
+            "articulation": "sustain",
+            "beat": 6.0,
+            "durationBeats": 1.0,
+            "midi": 66,
+            "sourceAttackId": "mountain-source-07",
+            "velocity": 0.795
+          },
+          {
+            "articulation": "natural",
+            "beat": 7.0,
+            "durationBeats": 0.5,
+            "midi": 67,
+            "sourceAttackId": "mountain-source-08",
+            "velocity": 0.82
+          }
+        ]
+      },
+      {
+        "achievedFacts": {
+          "actionCount": 7,
+          "actionsPerSecond": 1.75,
+          "doubleCount": 1,
+          "holdCount": 1,
+          "leftActions": 4,
+          "maxSameHandRun": 1,
+          "minRepeatMs": 1000.0,
+          "minTransferMs": 500.0,
+          "repeatCount": 1,
+          "rightActions": 3,
+          "sourceAttackCount": 8,
+          "transferCount": 4
+        },
+        "actions": [
+          {
+            "actionId": "mountain-group-01",
+            "attackBeat": 0.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "mountain-source-01",
+              "mountain-source-02"
+            ]
+          },
+          {
+            "actionId": "mountain-group-02",
+            "attackBeat": 2.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "mountain-source-03"
+            ]
+          },
+          {
+            "actionId": "mountain-group-03",
+            "attackBeat": 3.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 1,
+            "sourceAttackIds": [
+              "mountain-source-04"
+            ]
+          },
+          {
+            "actionId": "mountain-group-04",
+            "attackBeat": 4.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "mountain-source-05"
+            ]
+          },
+          {
+            "actionId": "mountain-group-05",
+            "attackBeat": 4.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "mountain-source-06"
+            ]
+          },
+          {
+            "actionId": "mountain-group-06",
+            "attackBeat": 6.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "holdReleaseBeat": 6.75,
+            "kind": "hold",
+            "lane": 1,
+            "sourceAttackIds": [
+              "mountain-source-07"
+            ]
+          },
+          {
+            "actionId": "mountain-group-07",
+            "attackBeat": 7.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 3,
+            "sourceAttackIds": [
+              "mountain-source-08"
+            ]
+          }
+        ],
+        "algorithmVersion": "fixture-layout-v1",
+        "durationBeats": 8.0,
+        "environment": {
+          "bpm": 120,
+          "evaluationWindowMs": 180,
+          "hitLineRatio": 0.72,
+          "visualWarningSeconds": 2.4
+        },
+        "identity": "d8677373bcbde48cdf8cdc8958d8ed2e3e70633a84f637dbfefac0fb8ae239c3",
+        "packageId": "r4d-music-mountain-king-rev2-slice-01",
+        "runId": "mountain-grouped",
+        "schema": "r4d.music-performance.rev3.layout-export.v1",
+        "seed": "contract-seed-01",
+        "settings": {
+          "actionFrequencyTarget": 0.8,
+          "allowedLanes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "alternationPreference": 0.8,
+          "holdEnabled": true,
+          "laneStayPreference": 0.7,
+          "maxDoubleCount": 1,
+          "maxGroupSpanBeats": 1.0,
+          "maxHoldCount": 1,
+          "maxNotesPerGroup": 2,
+          "maxSameHandRun": 2,
+          "minRepeatMs": 300,
+          "minTransferMs": 300
+        },
+        "sourceAttacks": [
+          {
+            "articulation": "natural",
+            "beat": 0.0,
+            "durationBeats": 0.5,
+            "midi": 60,
+            "sourceAttackId": "mountain-source-01",
+            "velocity": 0.645
+          },
+          {
+            "articulation": "natural",
+            "beat": 1.0,
+            "durationBeats": 0.5,
+            "midi": 61,
+            "sourceAttackId": "mountain-source-02",
+            "velocity": 0.67
+          },
+          {
+            "articulation": "natural",
+            "beat": 2.0,
+            "durationBeats": 0.5,
+            "midi": 62,
+            "sourceAttackId": "mountain-source-03",
+            "velocity": 0.695
+          },
+          {
+            "articulation": "natural",
+            "beat": 3.0,
+            "durationBeats": 0.5,
+            "midi": 63,
+            "sourceAttackId": "mountain-source-04",
+            "velocity": 0.72
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 64,
+            "sourceAttackId": "mountain-source-05",
+            "velocity": 0.745
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 65,
+            "sourceAttackId": "mountain-source-06",
+            "velocity": 0.77
+          },
+          {
+            "articulation": "sustain",
+            "beat": 6.0,
+            "durationBeats": 1.0,
+            "midi": 66,
+            "sourceAttackId": "mountain-source-07",
+            "velocity": 0.795
+          },
+          {
+            "articulation": "natural",
+            "beat": 7.0,
+            "durationBeats": 0.5,
+            "midi": 67,
+            "sourceAttackId": "mountain-source-08",
+            "velocity": 0.82
+          }
+        ]
+      },
+      {
+        "achievedFacts": {
+          "actionCount": 8,
+          "actionsPerSecond": 1.5,
+          "doubleCount": 1,
+          "holdCount": 1,
+          "leftActions": 4,
+          "maxSameHandRun": 1,
+          "minRepeatMs": null,
+          "minTransferMs": 666.6666666666666,
+          "repeatCount": 0,
+          "rightActions": 4,
+          "sourceAttackCount": 8,
+          "transferCount": 6
+        },
+        "actions": [
+          {
+            "actionId": "mountain-action-01",
+            "attackBeat": 0.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "mountain-source-01"
+            ]
+          },
+          {
+            "actionId": "mountain-action-02",
+            "attackBeat": 1.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "mountain-source-02"
+            ]
+          },
+          {
+            "actionId": "mountain-action-03",
+            "attackBeat": 2.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 1,
+            "sourceAttackIds": [
+              "mountain-source-03"
+            ]
+          },
+          {
+            "actionId": "mountain-action-04",
+            "attackBeat": 3.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 3,
+            "sourceAttackIds": [
+              "mountain-source-04"
+            ]
+          },
+          {
+            "actionId": "mountain-action-05",
+            "attackBeat": 4.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "mountain-source-05"
+            ]
+          },
+          {
+            "actionId": "mountain-action-06",
+            "attackBeat": 4.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "mountain-source-06"
+            ]
+          },
+          {
+            "actionId": "mountain-action-07",
+            "attackBeat": 6.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "holdReleaseBeat": 6.75,
+            "kind": "hold",
+            "lane": 1,
+            "sourceAttackIds": [
+              "mountain-source-07"
+            ]
+          },
+          {
+            "actionId": "mountain-action-08",
+            "attackBeat": 7.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 3,
+            "sourceAttackIds": [
+              "mountain-source-08"
+            ]
+          }
+        ],
+        "algorithmVersion": "fixture-layout-v1",
+        "durationBeats": 8.0,
+        "environment": {
+          "bpm": 90,
+          "evaluationWindowMs": 180,
+          "hitLineRatio": 0.58,
+          "visualWarningSeconds": 3.1
+        },
+        "identity": "eb1392d4c1c54b9799d75b4b2c439bbaabad539e7d54880117b89f5767682366",
+        "packageId": "r4d-music-mountain-king-rev2-slice-01",
+        "runId": "mountain-dense-env-variant",
+        "schema": "r4d.music-performance.rev3.layout-export.v1",
+        "seed": "contract-seed-01",
+        "settings": {
+          "actionFrequencyTarget": 1.0,
+          "allowedLanes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "alternationPreference": 0.8,
+          "holdEnabled": true,
+          "laneStayPreference": 0.35,
+          "maxDoubleCount": 1,
+          "maxGroupSpanBeats": 0.0,
+          "maxHoldCount": 1,
+          "maxNotesPerGroup": 1,
+          "maxSameHandRun": 2,
+          "minRepeatMs": 300,
+          "minTransferMs": 300
+        },
+        "sourceAttacks": [
+          {
+            "articulation": "natural",
+            "beat": 0.0,
+            "durationBeats": 0.5,
+            "midi": 60,
+            "sourceAttackId": "mountain-source-01",
+            "velocity": 0.645
+          },
+          {
+            "articulation": "natural",
+            "beat": 1.0,
+            "durationBeats": 0.5,
+            "midi": 61,
+            "sourceAttackId": "mountain-source-02",
+            "velocity": 0.67
+          },
+          {
+            "articulation": "natural",
+            "beat": 2.0,
+            "durationBeats": 0.5,
+            "midi": 62,
+            "sourceAttackId": "mountain-source-03",
+            "velocity": 0.695
+          },
+          {
+            "articulation": "natural",
+            "beat": 3.0,
+            "durationBeats": 0.5,
+            "midi": 63,
+            "sourceAttackId": "mountain-source-04",
+            "velocity": 0.72
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 64,
+            "sourceAttackId": "mountain-source-05",
+            "velocity": 0.745
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 65,
+            "sourceAttackId": "mountain-source-06",
+            "velocity": 0.77
+          },
+          {
+            "articulation": "sustain",
+            "beat": 6.0,
+            "durationBeats": 1.0,
+            "midi": 66,
+            "sourceAttackId": "mountain-source-07",
+            "velocity": 0.795
+          },
+          {
+            "articulation": "natural",
+            "beat": 7.0,
+            "durationBeats": 0.5,
+            "midi": 67,
+            "sourceAttackId": "mountain-source-08",
+            "velocity": 0.82
+          }
+        ]
+      },
+      {
+        "achievedFacts": {
+          "actionCount": 8,
+          "actionsPerSecond": 2.0,
+          "doubleCount": 1,
+          "holdCount": 1,
+          "leftActions": 4,
+          "maxSameHandRun": 1,
+          "minRepeatMs": null,
+          "minTransferMs": 500.0,
+          "repeatCount": 0,
+          "rightActions": 4,
+          "sourceAttackCount": 8,
+          "transferCount": 6
+        },
+        "actions": [
+          {
+            "actionId": "rondo-action-01",
+            "attackBeat": 0.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "rondo-source-01"
+            ]
+          },
+          {
+            "actionId": "rondo-action-02",
+            "attackBeat": 1.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "rondo-source-02"
+            ]
+          },
+          {
+            "actionId": "rondo-action-03",
+            "attackBeat": 2.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 1,
+            "sourceAttackIds": [
+              "rondo-source-03"
+            ]
+          },
+          {
+            "actionId": "rondo-action-04",
+            "attackBeat": 3.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 3,
+            "sourceAttackIds": [
+              "rondo-source-04"
+            ]
+          },
+          {
+            "actionId": "rondo-action-05",
+            "attackBeat": 4.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "rondo-source-05"
+            ]
+          },
+          {
+            "actionId": "rondo-action-06",
+            "attackBeat": 4.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "rondo-source-06"
+            ]
+          },
+          {
+            "actionId": "rondo-action-07",
+            "attackBeat": 6.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "holdReleaseBeat": 6.75,
+            "kind": "hold",
+            "lane": 1,
+            "sourceAttackIds": [
+              "rondo-source-07"
+            ]
+          },
+          {
+            "actionId": "rondo-action-08",
+            "attackBeat": 7.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 3,
+            "sourceAttackIds": [
+              "rondo-source-08"
+            ]
+          }
+        ],
+        "algorithmVersion": "fixture-layout-v1",
+        "durationBeats": 8.0,
+        "environment": {
+          "bpm": 120,
+          "evaluationWindowMs": 180,
+          "hitLineRatio": 0.72,
+          "visualWarningSeconds": 2.4
+        },
+        "identity": "a5f78850266f8a38d832fbb54451e703c1bce3ced603a4a1741428e42c9bf88d",
+        "packageId": "r4d-music-rondo-alla-turca-rev2-01",
+        "runId": "rondo-dense",
+        "schema": "r4d.music-performance.rev3.layout-export.v1",
+        "seed": "contract-seed-01",
+        "settings": {
+          "actionFrequencyTarget": 1.0,
+          "allowedLanes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "alternationPreference": 0.8,
+          "holdEnabled": true,
+          "laneStayPreference": 0.35,
+          "maxDoubleCount": 1,
+          "maxGroupSpanBeats": 0.0,
+          "maxHoldCount": 1,
+          "maxNotesPerGroup": 1,
+          "maxSameHandRun": 2,
+          "minRepeatMs": 300,
+          "minTransferMs": 300
+        },
+        "sourceAttacks": [
+          {
+            "articulation": "natural",
+            "beat": 0.0,
+            "durationBeats": 0.5,
+            "midi": 60,
+            "sourceAttackId": "rondo-source-01",
+            "velocity": 0.645
+          },
+          {
+            "articulation": "natural",
+            "beat": 1.0,
+            "durationBeats": 0.5,
+            "midi": 61,
+            "sourceAttackId": "rondo-source-02",
+            "velocity": 0.67
+          },
+          {
+            "articulation": "natural",
+            "beat": 2.0,
+            "durationBeats": 0.5,
+            "midi": 62,
+            "sourceAttackId": "rondo-source-03",
+            "velocity": 0.695
+          },
+          {
+            "articulation": "natural",
+            "beat": 3.0,
+            "durationBeats": 0.5,
+            "midi": 63,
+            "sourceAttackId": "rondo-source-04",
+            "velocity": 0.72
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 64,
+            "sourceAttackId": "rondo-source-05",
+            "velocity": 0.745
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 65,
+            "sourceAttackId": "rondo-source-06",
+            "velocity": 0.77
+          },
+          {
+            "articulation": "sustain",
+            "beat": 6.0,
+            "durationBeats": 1.0,
+            "midi": 66,
+            "sourceAttackId": "rondo-source-07",
+            "velocity": 0.795
+          },
+          {
+            "articulation": "natural",
+            "beat": 7.0,
+            "durationBeats": 0.5,
+            "midi": 67,
+            "sourceAttackId": "rondo-source-08",
+            "velocity": 0.82
+          }
+        ]
+      },
+      {
+        "achievedFacts": {
+          "actionCount": 8,
+          "actionsPerSecond": 2.0,
+          "doubleCount": 1,
+          "holdCount": 1,
+          "leftActions": 4,
+          "maxSameHandRun": 1,
+          "minRepeatMs": null,
+          "minTransferMs": 500.0,
+          "repeatCount": 0,
+          "rightActions": 4,
+          "sourceAttackCount": 8,
+          "transferCount": 6
+        },
+        "actions": [
+          {
+            "actionId": "rondo-action-01",
+            "attackBeat": 0.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "rondo-source-01"
+            ]
+          },
+          {
+            "actionId": "rondo-action-02",
+            "attackBeat": 1.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "rondo-source-02"
+            ]
+          },
+          {
+            "actionId": "rondo-action-03",
+            "attackBeat": 2.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 1,
+            "sourceAttackIds": [
+              "rondo-source-03"
+            ]
+          },
+          {
+            "actionId": "rondo-action-04",
+            "attackBeat": 3.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 3,
+            "sourceAttackIds": [
+              "rondo-source-04"
+            ]
+          },
+          {
+            "actionId": "rondo-action-05",
+            "attackBeat": 4.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "rondo-source-05"
+            ]
+          },
+          {
+            "actionId": "rondo-action-06",
+            "attackBeat": 4.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "rondo-source-06"
+            ]
+          },
+          {
+            "actionId": "rondo-action-07",
+            "attackBeat": 6.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "holdReleaseBeat": 6.75,
+            "kind": "hold",
+            "lane": 1,
+            "sourceAttackIds": [
+              "rondo-source-07"
+            ]
+          },
+          {
+            "actionId": "rondo-action-08",
+            "attackBeat": 7.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 3,
+            "sourceAttackIds": [
+              "rondo-source-08"
+            ]
+          }
+        ],
+        "algorithmVersion": "fixture-layout-v1",
+        "durationBeats": 8.0,
+        "environment": {
+          "bpm": 120,
+          "evaluationWindowMs": 180,
+          "hitLineRatio": 0.72,
+          "visualWarningSeconds": 2.4
+        },
+        "identity": "a5f78850266f8a38d832fbb54451e703c1bce3ced603a4a1741428e42c9bf88d",
+        "packageId": "r4d-music-rondo-alla-turca-rev2-01",
+        "runId": "rondo-dense-repeat",
+        "schema": "r4d.music-performance.rev3.layout-export.v1",
+        "seed": "contract-seed-01",
+        "settings": {
+          "actionFrequencyTarget": 1.0,
+          "allowedLanes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "alternationPreference": 0.8,
+          "holdEnabled": true,
+          "laneStayPreference": 0.35,
+          "maxDoubleCount": 1,
+          "maxGroupSpanBeats": 0.0,
+          "maxHoldCount": 1,
+          "maxNotesPerGroup": 1,
+          "maxSameHandRun": 2,
+          "minRepeatMs": 300,
+          "minTransferMs": 300
+        },
+        "sourceAttacks": [
+          {
+            "articulation": "natural",
+            "beat": 0.0,
+            "durationBeats": 0.5,
+            "midi": 60,
+            "sourceAttackId": "rondo-source-01",
+            "velocity": 0.645
+          },
+          {
+            "articulation": "natural",
+            "beat": 1.0,
+            "durationBeats": 0.5,
+            "midi": 61,
+            "sourceAttackId": "rondo-source-02",
+            "velocity": 0.67
+          },
+          {
+            "articulation": "natural",
+            "beat": 2.0,
+            "durationBeats": 0.5,
+            "midi": 62,
+            "sourceAttackId": "rondo-source-03",
+            "velocity": 0.695
+          },
+          {
+            "articulation": "natural",
+            "beat": 3.0,
+            "durationBeats": 0.5,
+            "midi": 63,
+            "sourceAttackId": "rondo-source-04",
+            "velocity": 0.72
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 64,
+            "sourceAttackId": "rondo-source-05",
+            "velocity": 0.745
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 65,
+            "sourceAttackId": "rondo-source-06",
+            "velocity": 0.77
+          },
+          {
+            "articulation": "sustain",
+            "beat": 6.0,
+            "durationBeats": 1.0,
+            "midi": 66,
+            "sourceAttackId": "rondo-source-07",
+            "velocity": 0.795
+          },
+          {
+            "articulation": "natural",
+            "beat": 7.0,
+            "durationBeats": 0.5,
+            "midi": 67,
+            "sourceAttackId": "rondo-source-08",
+            "velocity": 0.82
+          }
+        ]
+      },
+      {
+        "achievedFacts": {
+          "actionCount": 7,
+          "actionsPerSecond": 1.75,
+          "doubleCount": 1,
+          "holdCount": 1,
+          "leftActions": 4,
+          "maxSameHandRun": 1,
+          "minRepeatMs": 1000.0,
+          "minTransferMs": 500.0,
+          "repeatCount": 1,
+          "rightActions": 3,
+          "sourceAttackCount": 8,
+          "transferCount": 4
+        },
+        "actions": [
+          {
+            "actionId": "rondo-group-01",
+            "attackBeat": 0.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "rondo-source-01",
+              "rondo-source-02"
+            ]
+          },
+          {
+            "actionId": "rondo-group-02",
+            "attackBeat": 2.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "rondo-source-03"
+            ]
+          },
+          {
+            "actionId": "rondo-group-03",
+            "attackBeat": 3.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 1,
+            "sourceAttackIds": [
+              "rondo-source-04"
+            ]
+          },
+          {
+            "actionId": "rondo-group-04",
+            "attackBeat": 4.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "rondo-source-05"
+            ]
+          },
+          {
+            "actionId": "rondo-group-05",
+            "attackBeat": 4.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "rondo-source-06"
+            ]
+          },
+          {
+            "actionId": "rondo-group-06",
+            "attackBeat": 6.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "holdReleaseBeat": 6.75,
+            "kind": "hold",
+            "lane": 1,
+            "sourceAttackIds": [
+              "rondo-source-07"
+            ]
+          },
+          {
+            "actionId": "rondo-group-07",
+            "attackBeat": 7.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 3,
+            "sourceAttackIds": [
+              "rondo-source-08"
+            ]
+          }
+        ],
+        "algorithmVersion": "fixture-layout-v1",
+        "durationBeats": 8.0,
+        "environment": {
+          "bpm": 120,
+          "evaluationWindowMs": 180,
+          "hitLineRatio": 0.72,
+          "visualWarningSeconds": 2.4
+        },
+        "identity": "2ed43c1765416f77a6df8b0599fb7f9e6e9222e6d086c9871662c7ec5e5eab4a",
+        "packageId": "r4d-music-rondo-alla-turca-rev2-01",
+        "runId": "rondo-grouped",
+        "schema": "r4d.music-performance.rev3.layout-export.v1",
+        "seed": "contract-seed-01",
+        "settings": {
+          "actionFrequencyTarget": 0.8,
+          "allowedLanes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "alternationPreference": 0.8,
+          "holdEnabled": true,
+          "laneStayPreference": 0.7,
+          "maxDoubleCount": 1,
+          "maxGroupSpanBeats": 1.0,
+          "maxHoldCount": 1,
+          "maxNotesPerGroup": 2,
+          "maxSameHandRun": 2,
+          "minRepeatMs": 300,
+          "minTransferMs": 300
+        },
+        "sourceAttacks": [
+          {
+            "articulation": "natural",
+            "beat": 0.0,
+            "durationBeats": 0.5,
+            "midi": 60,
+            "sourceAttackId": "rondo-source-01",
+            "velocity": 0.645
+          },
+          {
+            "articulation": "natural",
+            "beat": 1.0,
+            "durationBeats": 0.5,
+            "midi": 61,
+            "sourceAttackId": "rondo-source-02",
+            "velocity": 0.67
+          },
+          {
+            "articulation": "natural",
+            "beat": 2.0,
+            "durationBeats": 0.5,
+            "midi": 62,
+            "sourceAttackId": "rondo-source-03",
+            "velocity": 0.695
+          },
+          {
+            "articulation": "natural",
+            "beat": 3.0,
+            "durationBeats": 0.5,
+            "midi": 63,
+            "sourceAttackId": "rondo-source-04",
+            "velocity": 0.72
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 64,
+            "sourceAttackId": "rondo-source-05",
+            "velocity": 0.745
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 65,
+            "sourceAttackId": "rondo-source-06",
+            "velocity": 0.77
+          },
+          {
+            "articulation": "sustain",
+            "beat": 6.0,
+            "durationBeats": 1.0,
+            "midi": 66,
+            "sourceAttackId": "rondo-source-07",
+            "velocity": 0.795
+          },
+          {
+            "articulation": "natural",
+            "beat": 7.0,
+            "durationBeats": 0.5,
+            "midi": 67,
+            "sourceAttackId": "rondo-source-08",
+            "velocity": 0.82
+          }
+        ]
+      },
+      {
+        "achievedFacts": {
+          "actionCount": 8,
+          "actionsPerSecond": 1.5,
+          "doubleCount": 1,
+          "holdCount": 1,
+          "leftActions": 4,
+          "maxSameHandRun": 1,
+          "minRepeatMs": null,
+          "minTransferMs": 666.6666666666666,
+          "repeatCount": 0,
+          "rightActions": 4,
+          "sourceAttackCount": 8,
+          "transferCount": 6
+        },
+        "actions": [
+          {
+            "actionId": "rondo-action-01",
+            "attackBeat": 0.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "rondo-source-01"
+            ]
+          },
+          {
+            "actionId": "rondo-action-02",
+            "attackBeat": 1.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "rondo-source-02"
+            ]
+          },
+          {
+            "actionId": "rondo-action-03",
+            "attackBeat": 2.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 1,
+            "sourceAttackIds": [
+              "rondo-source-03"
+            ]
+          },
+          {
+            "actionId": "rondo-action-04",
+            "attackBeat": 3.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 3,
+            "sourceAttackIds": [
+              "rondo-source-04"
+            ]
+          },
+          {
+            "actionId": "rondo-action-05",
+            "attackBeat": 4.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "rondo-source-05"
+            ]
+          },
+          {
+            "actionId": "rondo-action-06",
+            "attackBeat": 4.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "rondo-source-06"
+            ]
+          },
+          {
+            "actionId": "rondo-action-07",
+            "attackBeat": 6.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "holdReleaseBeat": 6.75,
+            "kind": "hold",
+            "lane": 1,
+            "sourceAttackIds": [
+              "rondo-source-07"
+            ]
+          },
+          {
+            "actionId": "rondo-action-08",
+            "attackBeat": 7.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 3,
+            "sourceAttackIds": [
+              "rondo-source-08"
+            ]
+          }
+        ],
+        "algorithmVersion": "fixture-layout-v1",
+        "durationBeats": 8.0,
+        "environment": {
+          "bpm": 90,
+          "evaluationWindowMs": 180,
+          "hitLineRatio": 0.58,
+          "visualWarningSeconds": 3.1
+        },
+        "identity": "a5f78850266f8a38d832fbb54451e703c1bce3ced603a4a1741428e42c9bf88d",
+        "packageId": "r4d-music-rondo-alla-turca-rev2-01",
+        "runId": "rondo-dense-env-variant",
+        "schema": "r4d.music-performance.rev3.layout-export.v1",
+        "seed": "contract-seed-01",
+        "settings": {
+          "actionFrequencyTarget": 1.0,
+          "allowedLanes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "alternationPreference": 0.8,
+          "holdEnabled": true,
+          "laneStayPreference": 0.35,
+          "maxDoubleCount": 1,
+          "maxGroupSpanBeats": 0.0,
+          "maxHoldCount": 1,
+          "maxNotesPerGroup": 1,
+          "maxSameHandRun": 2,
+          "minRepeatMs": 300,
+          "minTransferMs": 300
+        },
+        "sourceAttacks": [
+          {
+            "articulation": "natural",
+            "beat": 0.0,
+            "durationBeats": 0.5,
+            "midi": 60,
+            "sourceAttackId": "rondo-source-01",
+            "velocity": 0.645
+          },
+          {
+            "articulation": "natural",
+            "beat": 1.0,
+            "durationBeats": 0.5,
+            "midi": 61,
+            "sourceAttackId": "rondo-source-02",
+            "velocity": 0.67
+          },
+          {
+            "articulation": "natural",
+            "beat": 2.0,
+            "durationBeats": 0.5,
+            "midi": 62,
+            "sourceAttackId": "rondo-source-03",
+            "velocity": 0.695
+          },
+          {
+            "articulation": "natural",
+            "beat": 3.0,
+            "durationBeats": 0.5,
+            "midi": 63,
+            "sourceAttackId": "rondo-source-04",
+            "velocity": 0.72
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 64,
+            "sourceAttackId": "rondo-source-05",
+            "velocity": 0.745
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 65,
+            "sourceAttackId": "rondo-source-06",
+            "velocity": 0.77
+          },
+          {
+            "articulation": "sustain",
+            "beat": 6.0,
+            "durationBeats": 1.0,
+            "midi": 66,
+            "sourceAttackId": "rondo-source-07",
+            "velocity": 0.795
+          },
+          {
+            "articulation": "natural",
+            "beat": 7.0,
+            "durationBeats": 0.5,
+            "midi": 67,
+            "sourceAttackId": "rondo-source-08",
+            "velocity": 0.82
+          }
+        ]
+      },
+      {
+        "achievedFacts": {
+          "actionCount": 8,
+          "actionsPerSecond": 2.0,
+          "doubleCount": 1,
+          "holdCount": 1,
+          "leftActions": 4,
+          "maxSameHandRun": 1,
+          "minRepeatMs": null,
+          "minTransferMs": 500.0,
+          "repeatCount": 0,
+          "rightActions": 4,
+          "sourceAttackCount": 8,
+          "transferCount": 6
+        },
+        "actions": [
+          {
+            "actionId": "wellerman-action-01",
+            "attackBeat": 0.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "wellerman-source-01"
+            ]
+          },
+          {
+            "actionId": "wellerman-action-02",
+            "attackBeat": 1.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "wellerman-source-02"
+            ]
+          },
+          {
+            "actionId": "wellerman-action-03",
+            "attackBeat": 2.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 1,
+            "sourceAttackIds": [
+              "wellerman-source-03"
+            ]
+          },
+          {
+            "actionId": "wellerman-action-04",
+            "attackBeat": 3.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 3,
+            "sourceAttackIds": [
+              "wellerman-source-04"
+            ]
+          },
+          {
+            "actionId": "wellerman-action-05",
+            "attackBeat": 4.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "wellerman-source-05"
+            ]
+          },
+          {
+            "actionId": "wellerman-action-06",
+            "attackBeat": 4.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "wellerman-source-06"
+            ]
+          },
+          {
+            "actionId": "wellerman-action-07",
+            "attackBeat": 6.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "holdReleaseBeat": 6.75,
+            "kind": "hold",
+            "lane": 1,
+            "sourceAttackIds": [
+              "wellerman-source-07"
+            ]
+          },
+          {
+            "actionId": "wellerman-action-08",
+            "attackBeat": 7.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 3,
+            "sourceAttackIds": [
+              "wellerman-source-08"
+            ]
+          }
+        ],
+        "algorithmVersion": "fixture-layout-v1",
+        "durationBeats": 8.0,
+        "environment": {
+          "bpm": 120,
+          "evaluationWindowMs": 180,
+          "hitLineRatio": 0.72,
+          "visualWarningSeconds": 2.4
+        },
+        "identity": "614adc1bdc57478cd3f6dd72a384e0abbe5a7e87e8b34adc7616e4e78caef68d",
+        "packageId": "r4d-music-wellerman-rev2-01",
+        "runId": "wellerman-dense",
+        "schema": "r4d.music-performance.rev3.layout-export.v1",
+        "seed": "contract-seed-01",
+        "settings": {
+          "actionFrequencyTarget": 1.0,
+          "allowedLanes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "alternationPreference": 0.8,
+          "holdEnabled": true,
+          "laneStayPreference": 0.35,
+          "maxDoubleCount": 1,
+          "maxGroupSpanBeats": 0.0,
+          "maxHoldCount": 1,
+          "maxNotesPerGroup": 1,
+          "maxSameHandRun": 2,
+          "minRepeatMs": 300,
+          "minTransferMs": 300
+        },
+        "sourceAttacks": [
+          {
+            "articulation": "natural",
+            "beat": 0.0,
+            "durationBeats": 0.5,
+            "midi": 60,
+            "sourceAttackId": "wellerman-source-01",
+            "velocity": 0.645
+          },
+          {
+            "articulation": "natural",
+            "beat": 1.0,
+            "durationBeats": 0.5,
+            "midi": 61,
+            "sourceAttackId": "wellerman-source-02",
+            "velocity": 0.67
+          },
+          {
+            "articulation": "natural",
+            "beat": 2.0,
+            "durationBeats": 0.5,
+            "midi": 62,
+            "sourceAttackId": "wellerman-source-03",
+            "velocity": 0.695
+          },
+          {
+            "articulation": "natural",
+            "beat": 3.0,
+            "durationBeats": 0.5,
+            "midi": 63,
+            "sourceAttackId": "wellerman-source-04",
+            "velocity": 0.72
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 64,
+            "sourceAttackId": "wellerman-source-05",
+            "velocity": 0.745
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 65,
+            "sourceAttackId": "wellerman-source-06",
+            "velocity": 0.77
+          },
+          {
+            "articulation": "sustain",
+            "beat": 6.0,
+            "durationBeats": 1.0,
+            "midi": 66,
+            "sourceAttackId": "wellerman-source-07",
+            "velocity": 0.795
+          },
+          {
+            "articulation": "natural",
+            "beat": 7.0,
+            "durationBeats": 0.5,
+            "midi": 67,
+            "sourceAttackId": "wellerman-source-08",
+            "velocity": 0.82
+          }
+        ]
+      },
+      {
+        "achievedFacts": {
+          "actionCount": 8,
+          "actionsPerSecond": 2.0,
+          "doubleCount": 1,
+          "holdCount": 1,
+          "leftActions": 4,
+          "maxSameHandRun": 1,
+          "minRepeatMs": null,
+          "minTransferMs": 500.0,
+          "repeatCount": 0,
+          "rightActions": 4,
+          "sourceAttackCount": 8,
+          "transferCount": 6
+        },
+        "actions": [
+          {
+            "actionId": "wellerman-action-01",
+            "attackBeat": 0.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "wellerman-source-01"
+            ]
+          },
+          {
+            "actionId": "wellerman-action-02",
+            "attackBeat": 1.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "wellerman-source-02"
+            ]
+          },
+          {
+            "actionId": "wellerman-action-03",
+            "attackBeat": 2.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 1,
+            "sourceAttackIds": [
+              "wellerman-source-03"
+            ]
+          },
+          {
+            "actionId": "wellerman-action-04",
+            "attackBeat": 3.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 3,
+            "sourceAttackIds": [
+              "wellerman-source-04"
+            ]
+          },
+          {
+            "actionId": "wellerman-action-05",
+            "attackBeat": 4.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "wellerman-source-05"
+            ]
+          },
+          {
+            "actionId": "wellerman-action-06",
+            "attackBeat": 4.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "wellerman-source-06"
+            ]
+          },
+          {
+            "actionId": "wellerman-action-07",
+            "attackBeat": 6.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "holdReleaseBeat": 6.75,
+            "kind": "hold",
+            "lane": 1,
+            "sourceAttackIds": [
+              "wellerman-source-07"
+            ]
+          },
+          {
+            "actionId": "wellerman-action-08",
+            "attackBeat": 7.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 3,
+            "sourceAttackIds": [
+              "wellerman-source-08"
+            ]
+          }
+        ],
+        "algorithmVersion": "fixture-layout-v1",
+        "durationBeats": 8.0,
+        "environment": {
+          "bpm": 120,
+          "evaluationWindowMs": 180,
+          "hitLineRatio": 0.72,
+          "visualWarningSeconds": 2.4
+        },
+        "identity": "614adc1bdc57478cd3f6dd72a384e0abbe5a7e87e8b34adc7616e4e78caef68d",
+        "packageId": "r4d-music-wellerman-rev2-01",
+        "runId": "wellerman-dense-repeat",
+        "schema": "r4d.music-performance.rev3.layout-export.v1",
+        "seed": "contract-seed-01",
+        "settings": {
+          "actionFrequencyTarget": 1.0,
+          "allowedLanes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "alternationPreference": 0.8,
+          "holdEnabled": true,
+          "laneStayPreference": 0.35,
+          "maxDoubleCount": 1,
+          "maxGroupSpanBeats": 0.0,
+          "maxHoldCount": 1,
+          "maxNotesPerGroup": 1,
+          "maxSameHandRun": 2,
+          "minRepeatMs": 300,
+          "minTransferMs": 300
+        },
+        "sourceAttacks": [
+          {
+            "articulation": "natural",
+            "beat": 0.0,
+            "durationBeats": 0.5,
+            "midi": 60,
+            "sourceAttackId": "wellerman-source-01",
+            "velocity": 0.645
+          },
+          {
+            "articulation": "natural",
+            "beat": 1.0,
+            "durationBeats": 0.5,
+            "midi": 61,
+            "sourceAttackId": "wellerman-source-02",
+            "velocity": 0.67
+          },
+          {
+            "articulation": "natural",
+            "beat": 2.0,
+            "durationBeats": 0.5,
+            "midi": 62,
+            "sourceAttackId": "wellerman-source-03",
+            "velocity": 0.695
+          },
+          {
+            "articulation": "natural",
+            "beat": 3.0,
+            "durationBeats": 0.5,
+            "midi": 63,
+            "sourceAttackId": "wellerman-source-04",
+            "velocity": 0.72
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 64,
+            "sourceAttackId": "wellerman-source-05",
+            "velocity": 0.745
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 65,
+            "sourceAttackId": "wellerman-source-06",
+            "velocity": 0.77
+          },
+          {
+            "articulation": "sustain",
+            "beat": 6.0,
+            "durationBeats": 1.0,
+            "midi": 66,
+            "sourceAttackId": "wellerman-source-07",
+            "velocity": 0.795
+          },
+          {
+            "articulation": "natural",
+            "beat": 7.0,
+            "durationBeats": 0.5,
+            "midi": 67,
+            "sourceAttackId": "wellerman-source-08",
+            "velocity": 0.82
+          }
+        ]
+      },
+      {
+        "achievedFacts": {
+          "actionCount": 7,
+          "actionsPerSecond": 1.75,
+          "doubleCount": 1,
+          "holdCount": 1,
+          "leftActions": 4,
+          "maxSameHandRun": 1,
+          "minRepeatMs": 1000.0,
+          "minTransferMs": 500.0,
+          "repeatCount": 1,
+          "rightActions": 3,
+          "sourceAttackCount": 8,
+          "transferCount": 4
+        },
+        "actions": [
+          {
+            "actionId": "wellerman-group-01",
+            "attackBeat": 0.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "wellerman-source-01",
+              "wellerman-source-02"
+            ]
+          },
+          {
+            "actionId": "wellerman-group-02",
+            "attackBeat": 2.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "wellerman-source-03"
+            ]
+          },
+          {
+            "actionId": "wellerman-group-03",
+            "attackBeat": 3.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 1,
+            "sourceAttackIds": [
+              "wellerman-source-04"
+            ]
+          },
+          {
+            "actionId": "wellerman-group-04",
+            "attackBeat": 4.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "wellerman-source-05"
+            ]
+          },
+          {
+            "actionId": "wellerman-group-05",
+            "attackBeat": 4.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "wellerman-source-06"
+            ]
+          },
+          {
+            "actionId": "wellerman-group-06",
+            "attackBeat": 6.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "holdReleaseBeat": 6.75,
+            "kind": "hold",
+            "lane": 1,
+            "sourceAttackIds": [
+              "wellerman-source-07"
+            ]
+          },
+          {
+            "actionId": "wellerman-group-07",
+            "attackBeat": 7.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 3,
+            "sourceAttackIds": [
+              "wellerman-source-08"
+            ]
+          }
+        ],
+        "algorithmVersion": "fixture-layout-v1",
+        "durationBeats": 8.0,
+        "environment": {
+          "bpm": 120,
+          "evaluationWindowMs": 180,
+          "hitLineRatio": 0.72,
+          "visualWarningSeconds": 2.4
+        },
+        "identity": "5ae55699d5a190f1246410ac103938cab6ae4f90d67aa25f0ca1d1f62a55c8fb",
+        "packageId": "r4d-music-wellerman-rev2-01",
+        "runId": "wellerman-grouped",
+        "schema": "r4d.music-performance.rev3.layout-export.v1",
+        "seed": "contract-seed-01",
+        "settings": {
+          "actionFrequencyTarget": 0.8,
+          "allowedLanes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "alternationPreference": 0.8,
+          "holdEnabled": true,
+          "laneStayPreference": 0.7,
+          "maxDoubleCount": 1,
+          "maxGroupSpanBeats": 1.0,
+          "maxHoldCount": 1,
+          "maxNotesPerGroup": 2,
+          "maxSameHandRun": 2,
+          "minRepeatMs": 300,
+          "minTransferMs": 300
+        },
+        "sourceAttacks": [
+          {
+            "articulation": "natural",
+            "beat": 0.0,
+            "durationBeats": 0.5,
+            "midi": 60,
+            "sourceAttackId": "wellerman-source-01",
+            "velocity": 0.645
+          },
+          {
+            "articulation": "natural",
+            "beat": 1.0,
+            "durationBeats": 0.5,
+            "midi": 61,
+            "sourceAttackId": "wellerman-source-02",
+            "velocity": 0.67
+          },
+          {
+            "articulation": "natural",
+            "beat": 2.0,
+            "durationBeats": 0.5,
+            "midi": 62,
+            "sourceAttackId": "wellerman-source-03",
+            "velocity": 0.695
+          },
+          {
+            "articulation": "natural",
+            "beat": 3.0,
+            "durationBeats": 0.5,
+            "midi": 63,
+            "sourceAttackId": "wellerman-source-04",
+            "velocity": 0.72
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 64,
+            "sourceAttackId": "wellerman-source-05",
+            "velocity": 0.745
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 65,
+            "sourceAttackId": "wellerman-source-06",
+            "velocity": 0.77
+          },
+          {
+            "articulation": "sustain",
+            "beat": 6.0,
+            "durationBeats": 1.0,
+            "midi": 66,
+            "sourceAttackId": "wellerman-source-07",
+            "velocity": 0.795
+          },
+          {
+            "articulation": "natural",
+            "beat": 7.0,
+            "durationBeats": 0.5,
+            "midi": 67,
+            "sourceAttackId": "wellerman-source-08",
+            "velocity": 0.82
+          }
+        ]
+      },
+      {
+        "achievedFacts": {
+          "actionCount": 8,
+          "actionsPerSecond": 1.5,
+          "doubleCount": 1,
+          "holdCount": 1,
+          "leftActions": 4,
+          "maxSameHandRun": 1,
+          "minRepeatMs": null,
+          "minTransferMs": 666.6666666666666,
+          "repeatCount": 0,
+          "rightActions": 4,
+          "sourceAttackCount": 8,
+          "transferCount": 6
+        },
+        "actions": [
+          {
+            "actionId": "wellerman-action-01",
+            "attackBeat": 0.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "wellerman-source-01"
+            ]
+          },
+          {
+            "actionId": "wellerman-action-02",
+            "attackBeat": 1.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "wellerman-source-02"
+            ]
+          },
+          {
+            "actionId": "wellerman-action-03",
+            "attackBeat": 2.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 1,
+            "sourceAttackIds": [
+              "wellerman-source-03"
+            ]
+          },
+          {
+            "actionId": "wellerman-action-04",
+            "attackBeat": 3.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 3,
+            "sourceAttackIds": [
+              "wellerman-source-04"
+            ]
+          },
+          {
+            "actionId": "wellerman-action-05",
+            "attackBeat": 4.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 0,
+            "sourceAttackIds": [
+              "wellerman-source-05"
+            ]
+          },
+          {
+            "actionId": "wellerman-action-06",
+            "attackBeat": 4.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 2,
+            "sourceAttackIds": [
+              "wellerman-source-06"
+            ]
+          },
+          {
+            "actionId": "wellerman-action-07",
+            "attackBeat": 6.0,
+            "hand": "left",
+            "hiddenSolo": false,
+            "holdReleaseBeat": 6.75,
+            "kind": "hold",
+            "lane": 1,
+            "sourceAttackIds": [
+              "wellerman-source-07"
+            ]
+          },
+          {
+            "actionId": "wellerman-action-08",
+            "attackBeat": 7.0,
+            "hand": "right",
+            "hiddenSolo": false,
+            "kind": "short",
+            "lane": 3,
+            "sourceAttackIds": [
+              "wellerman-source-08"
+            ]
+          }
+        ],
+        "algorithmVersion": "fixture-layout-v1",
+        "durationBeats": 8.0,
+        "environment": {
+          "bpm": 90,
+          "evaluationWindowMs": 180,
+          "hitLineRatio": 0.58,
+          "visualWarningSeconds": 3.1
+        },
+        "identity": "614adc1bdc57478cd3f6dd72a384e0abbe5a7e87e8b34adc7616e4e78caef68d",
+        "packageId": "r4d-music-wellerman-rev2-01",
+        "runId": "wellerman-dense-env-variant",
+        "schema": "r4d.music-performance.rev3.layout-export.v1",
+        "seed": "contract-seed-01",
+        "settings": {
+          "actionFrequencyTarget": 1.0,
+          "allowedLanes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "alternationPreference": 0.8,
+          "holdEnabled": true,
+          "laneStayPreference": 0.35,
+          "maxDoubleCount": 1,
+          "maxGroupSpanBeats": 0.0,
+          "maxHoldCount": 1,
+          "maxNotesPerGroup": 1,
+          "maxSameHandRun": 2,
+          "minRepeatMs": 300,
+          "minTransferMs": 300
+        },
+        "sourceAttacks": [
+          {
+            "articulation": "natural",
+            "beat": 0.0,
+            "durationBeats": 0.5,
+            "midi": 60,
+            "sourceAttackId": "wellerman-source-01",
+            "velocity": 0.645
+          },
+          {
+            "articulation": "natural",
+            "beat": 1.0,
+            "durationBeats": 0.5,
+            "midi": 61,
+            "sourceAttackId": "wellerman-source-02",
+            "velocity": 0.67
+          },
+          {
+            "articulation": "natural",
+            "beat": 2.0,
+            "durationBeats": 0.5,
+            "midi": 62,
+            "sourceAttackId": "wellerman-source-03",
+            "velocity": 0.695
+          },
+          {
+            "articulation": "natural",
+            "beat": 3.0,
+            "durationBeats": 0.5,
+            "midi": 63,
+            "sourceAttackId": "wellerman-source-04",
+            "velocity": 0.72
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 64,
+            "sourceAttackId": "wellerman-source-05",
+            "velocity": 0.745
+          },
+          {
+            "articulation": "natural",
+            "beat": 4.0,
+            "durationBeats": 0.5,
+            "midi": 65,
+            "sourceAttackId": "wellerman-source-06",
+            "velocity": 0.77
+          },
+          {
+            "articulation": "sustain",
+            "beat": 6.0,
+            "durationBeats": 1.0,
+            "midi": 66,
+            "sourceAttackId": "wellerman-source-07",
+            "velocity": 0.795
+          },
+          {
+            "articulation": "natural",
+            "beat": 7.0,
+            "durationBeats": 0.5,
+            "midi": 67,
+            "sourceAttackId": "wellerman-source-08",
+            "velocity": 0.82
+          }
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Synthetic fixtures exercise the checker, not a Product implementation.",
+    "Step mode is manual deterministic input replay, not autotap or a human simulator.",
+    "No actual PCM or Product candidate exists at preflight time."
+  ],
+  "pause": {
+    "intentionalCases": [
+      {
+        "afterWallWait": {
+          "deadlineMs": 2720,
+          "logicalMs": 2400,
+          "musicBeat": 3.84
+        },
+        "atContinue": {
+          "deadlineMs": 2720,
+          "logicalMs": 2400,
+          "musicBeat": 3.84
+        },
+        "before": {
+          "deadlineMs": 2720,
+          "logicalMs": 2400,
+          "musicBeat": 3.84,
+          "transportId": "game"
+        },
+        "id": "pause-during-motif",
+        "kind": "motif",
+        "preview": {
+          "gameAttackCount": 0,
+          "gameLogicalDeltaMs": 0,
+          "gameTransportState": "paused",
+          "transportId": "preview-1"
+        },
+        "resume": {
+          "backlogCount": 0,
+          "freshAttackCount": 0,
+          "repeatedAttacks": 0,
+          "sameAttempt": true,
+          "samePosition": true,
+          "stuckContacts": 0,
+          "stuckVoices": 0,
+          "timeMisses": 0,
+          "voiceContinuationCount": 1
+        },
+        "wallPauseMs": 4200
+      },
+      {
+        "afterWallWait": {
+          "deadlineMs": 5600,
+          "logicalMs": 5100,
+          "musicBeat": 8.16
+        },
+        "atContinue": {
+          "deadlineMs": 5600,
+          "logicalMs": 5100,
+          "musicBeat": 8.16
+        },
+        "before": {
+          "deadlineMs": 5600,
+          "logicalMs": 5100,
+          "musicBeat": 8.16,
+          "transportId": "game"
+        },
+        "id": "pause-during-hold",
+        "kind": "hold",
+        "preview": {
+          "gameAttackCount": 0,
+          "gameLogicalDeltaMs": 0,
+          "gameTransportState": "paused",
+          "transportId": "preview-2"
+        },
+        "resume": {
+          "backlogCount": 0,
+          "holdMissDelta": 0,
+          "holdOutcome": "interrupted-by-pause",
+          "repeatedAttacks": 0,
+          "sameAttempt": true,
+          "samePosition": true,
+          "stuckContacts": 0,
+          "stuckVoices": 0,
+          "timeMisses": 0
+        },
+        "wallPauseMs": 3600
+      }
+    ],
+    "systemBackground": {
+      "kind": "system-background",
+      "reason": "document-hidden",
+      "sharesIntentionalPauseCommand": false,
+      "uiState": "interrupted-overlay"
+    }
+  },
+  "persistence": {
+    "appliedVsPending": {
+      "appliedLayoutIdentity": "eb1392d4c1c54b9799d75b4b2c439bbaabad539e7d54880117b89f5767682366",
+      "currentAttemptUses": "eb1392d4c1c54b9799d75b4b2c439bbaabad539e7d54880117b89f5767682366",
+      "pendingRequiresRebuild": true,
+      "pendingSettingsIdentity": "08a6de536eb0759a496a8231cbaaded69867e7a4c78cb33272d808c24907b6f8"
+    },
+    "autosave": "automatic",
+    "global": {
+      "effectsLevel": 0.5,
+      "hitLineRatio": 0.72,
+      "masterGain": 0.86,
+      "visualWarningSeconds": 2.4
+    },
+    "invalidImports": [
+      {
+        "accepted": false,
+        "case": "wrong-package-version",
+        "reason": "package-version-mismatch"
+      },
+      {
+        "accepted": false,
+        "case": "wrong-algorithm-version",
+        "reason": "algorithm-version-mismatch"
+      },
+      {
+        "accepted": false,
+        "case": "tampered-identity",
+        "reason": "snapshot-identity-mismatch"
+      }
+    ],
+    "perSong": {
+      "r4d-music-mountain-king-rev2-slice-01": {
+        "accompanimentGain": 0.78,
+        "bpm": 96,
+        "layoutSet": "custom-a",
+        "soloGain": 0.9,
+        "timbre": "violin"
+      },
+      "r4d-music-rondo-alla-turca-rev2-01": {
+        "accompanimentGain": 0.74,
+        "bpm": 108,
+        "layoutSet": "v002-control",
+        "soloGain": 0.82,
+        "timbre": "harmonica"
+      },
+      "r4d-music-wellerman-rev2-01": {
+        "accompanimentGain": 0.76,
+        "bpm": 96,
+        "layoutSet": "custom-b",
+        "soloGain": 0.88,
+        "timbre": "violin"
+      }
+    },
+    "resets": [
+      {
+        "result": 96,
+        "scope": "parameter",
+        "target": "bpm"
+      },
+      {
+        "result": "defaults",
+        "scope": "set",
+        "target": "custom-a"
+      },
+      {
+        "result": "frozen-exact",
+        "scope": "v002-control",
+        "target": "r4d-music-mountain-king-rev2-slice-01"
+      },
+      {
+        "result": "restored",
+        "scope": "custom-named",
+        "target": "qa-custom-a"
+      }
+    ],
+    "saveButtonRequired": false,
+    "snapshot": {
+      "algorithmVersion": "fixture-layout-v1",
+      "global": {
+        "effectsLevel": 0.5,
+        "hitLineRatio": 0.72,
+        "masterGain": 0.86,
+        "visualWarningSeconds": 2.4
+      },
+      "identity": "642f1943c697a632a123285c8a0cec90f72178c3a434fa3665171762a008c86c",
+      "layoutIdentity": "eb1392d4c1c54b9799d75b4b2c439bbaabad539e7d54880117b89f5767682366",
+      "name": "qa-custom-a",
+      "packageId": "r4d-music-mountain-king-rev2-slice-01",
+      "packageVersion": "rev3-fixture",
+      "schema": "r4d.music-performance.rev3.settings-snapshot.v1",
+      "seed": "contract-seed-01",
+      "settings": {
+        "accompanimentGain": 0.78,
+        "bpm": 96,
+        "layoutSet": "custom-a",
+        "soloGain": 0.9,
+        "timbre": "violin"
+      }
+    },
+    "transitions": [
+      {
+        "observedGlobal": {
+          "effectsLevel": 0.5,
+          "hitLineRatio": 0.72,
+          "masterGain": 0.86,
+          "visualWarningSeconds": 2.4
+        },
+        "observedSong": {
+          "accompanimentGain": 0.78,
+          "bpm": 96,
+          "layoutSet": "custom-a",
+          "soloGain": 0.9,
+          "timbre": "violin"
+        },
+        "operation": "A",
+        "packageId": "r4d-music-mountain-king-rev2-slice-01"
+      },
+      {
+        "observedGlobal": {
+          "effectsLevel": 0.5,
+          "hitLineRatio": 0.72,
+          "masterGain": 0.86,
+          "visualWarningSeconds": 2.4
+        },
+        "observedSong": {
+          "accompanimentGain": 0.74,
+          "bpm": 108,
+          "layoutSet": "v002-control",
+          "soloGain": 0.82,
+          "timbre": "harmonica"
+        },
+        "operation": "B",
+        "packageId": "r4d-music-rondo-alla-turca-rev2-01"
+      },
+      {
+        "observedGlobal": {
+          "effectsLevel": 0.5,
+          "hitLineRatio": 0.72,
+          "masterGain": 0.86,
+          "visualWarningSeconds": 2.4
+        },
+        "observedSong": {
+          "accompanimentGain": 0.78,
+          "bpm": 96,
+          "layoutSet": "custom-a",
+          "soloGain": 0.9,
+          "timbre": "violin"
+        },
+        "operation": "A",
+        "packageId": "r4d-music-mountain-king-rev2-slice-01"
+      },
+      {
+        "observedGlobal": {
+          "effectsLevel": 0.5,
+          "hitLineRatio": 0.72,
+          "masterGain": 0.86,
+          "visualWarningSeconds": 2.4
+        },
+        "observedSong": {
+          "accompanimentGain": 0.78,
+          "bpm": 96,
+          "layoutSet": "custom-a",
+          "soloGain": 0.9,
+          "timbre": "violin"
+        },
+        "operation": "repeat",
+        "packageId": "r4d-music-mountain-king-rev2-slice-01"
+      },
+      {
+        "observedGlobal": {
+          "effectsLevel": 0.5,
+          "hitLineRatio": 0.72,
+          "masterGain": 0.86,
+          "visualWarningSeconds": 2.4
+        },
+        "observedSong": {
+          "accompanimentGain": 0.78,
+          "bpm": 96,
+          "layoutSet": "custom-a",
+          "soloGain": 0.9,
+          "timbre": "violin"
+        },
+        "operation": "reload",
+        "packageId": "r4d-music-mountain-king-rev2-slice-01"
+      }
+    ]
+  },
+  "schema": "r4d.music-performance.rev3.qa-evidence-bundle.v1",
+  "verdict": "PREFLIGHT_ONLY"
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://superflight.space/schemas/music-performance/rev3/qa-evidence-bundle.v1.json",
+  "title": "MUSIC-PERFORMANCE-01 rev3 independent QA evidence bundle",
+  "type": "object",
+  "required": [
+    "schema",
+    "cardCommit",
+    "verdict",
+    "candidate",
+    "files",
+    "controlV002",
+    "pause",
+    "persistence",
+    "layouts",
+    "audio"
+  ],
+  "properties": {
+    "schema": { "const": "r4d.music-performance.rev3.qa-evidence-bundle.v1" },
+    "cardCommit": { "const": "65f313726394d621d62d92b0ef4d05d478757695" },
+    "fixtureKind": { "enum": ["synthetic-contract", "candidate-evidence"] },
+    "verdict": { "type": "string" },
+    "candidate": {
+      "type": "object",
+      "required": ["present", "commit", "runtimeTreeSha256"],
+      "properties": {
+        "present": { "type": "boolean" },
+        "commit": { "type": ["string", "null"] },
+        "runtimeTreeSha256": { "type": ["string", "null"] }
+      }
+    },
+    "files": {
+      "type": "object",
+      "required": ["recording", "realtimeTrace", "stepTrace"]
+    },
+    "controlV002": { "type": "object" },
+    "pause": { "type": "object" },
+    "persistence": { "type": "object" },
+    "layouts": { "type": "object" },
+    "audio": { "$ref": "audio-evidence.schema.json" },
+    "limitations": { "type": "array", "items": { "type": "string" } }
+  }
+}

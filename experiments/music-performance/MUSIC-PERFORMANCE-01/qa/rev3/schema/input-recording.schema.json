@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://superflight.space/schemas/music-performance/rev3/input-recording.v1.json",
+  "title": "MUSIC-PERFORMANCE-01 rev3 manual input recording",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "identity",
+    "operator",
+    "autoTap",
+    "layoutIdentity",
+    "settingsSnapshotIdentity",
+    "coverage",
+    "events"
+  ],
+  "properties": {
+    "schema": { "const": "r4d.music-performance.rev3.input-recording.v1" },
+    "id": { "type": "string", "minLength": 1 },
+    "identity": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "operator": { "const": "manual" },
+    "autoTap": { "const": false },
+    "layoutIdentity": { "type": "string", "minLength": 1 },
+    "settingsSnapshotIdentity": { "type": "string", "minLength": 1 },
+    "coverage": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "early",
+          "late",
+          "miss",
+          "double",
+          "two-held-contacts",
+          "hold-across-steps",
+          "event-boundary",
+          "reset",
+          "replay"
+        ]
+      }
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/inputEvent" }
+    }
+  },
+  "$defs": {
+    "inputEvent": {
+      "type": "object",
+      "required": ["seq", "runId", "logicalMs", "kind"],
+      "properties": {
+        "seq": { "type": "integer", "minimum": 1 },
+        "runId": { "type": "string", "minLength": 1 },
+        "logicalMs": { "type": "number", "minimum": 0 },
+        "kind": {
+          "enum": [
+            "pointerDown",
+            "pointerUp",
+            "pointerCancel",
+            "keyDown",
+            "keyUp",
+            "emptyTap",
+            "reset",
+            "replay"
+          ]
+        },
+        "pointerId": { "type": "string" },
+        "code": { "type": "string" },
+        "actionId": { "type": "string" },
+        "repeat": { "type": "boolean" }
+      }
+    }
+  }
+}
