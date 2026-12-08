@@ -1,0 +1,5321 @@
+{
+  "schema": "r4d.music-performance.rev3.android-touch-candidate-gate.v2",
+  "candidate_commit": "014b175ad6be90e13676d351ecb5b6085067d959",
+  "runtime_tree": "e8a8566b2cf9696a9568099e4f868ee7787d394b",
+  "profile": "preload-014b175a-360x640",
+  "root_url": "http://127.0.0.1:8891/",
+  "input_contract": "raw trusted Chromium touch events; no programmatic scroll, DOM click, locator click, scrollIntoView, or locator auto-scroll",
+  "initial": {
+    "label": "initial",
+    "viewport": {
+      "width": 360,
+      "height": 640,
+      "visual_height": 640
+    },
+    "document_scroll_y": 0,
+    "document_scroll_height": 640,
+    "target": {
+      "selector": "#start-button",
+      "rect": {
+        "left": 20,
+        "right": 340,
+        "top": 870.15625,
+        "bottom": 928.15625,
+        "width": 320,
+        "height": 58
+      },
+      "fully_inside_viewport": false,
+      "center_hit": null,
+      "center_hits_target": false,
+      "disabled": false
+    },
+    "ancestors": [
+      {
+        "element": "button#start-button.primary-action",
+        "scroll_top": 0,
+        "scroll_height": 58,
+        "client_height": 58,
+        "overflow_y": "visible",
+        "touch_action": "manipulation",
+        "overscroll_behavior_y": "auto"
+      },
+      {
+        "element": "section#setup-view.setup-card",
+        "scroll_top": 0,
+        "scroll_height": 1085,
+        "client_height": 640,
+        "overflow_y": "auto",
+        "touch_action": "pan-y",
+        "overscroll_behavior_y": "contain"
+      },
+      {
+        "element": "main#app.app-shell",
+        "scroll_top": 0,
+        "scroll_height": 640,
+        "client_height": 640,
+        "overflow_y": "visible",
+        "touch_action": "auto",
+        "overscroll_behavior_y": "auto"
+      },
+      {
+        "element": "body",
+        "scroll_top": 0,
+        "scroll_height": 640,
+        "client_height": 640,
+        "overflow_y": "hidden",
+        "touch_action": "auto",
+        "overscroll_behavior_y": "none"
+      },
+      {
+        "element": "html",
+        "scroll_top": 0,
+        "scroll_height": 640,
+        "client_height": 640,
+        "overflow_y": "visible",
+        "touch_action": "auto",
+        "overscroll_behavior_y": "none"
+      }
+    ],
+    "touch_trace": {
+      "events": [],
+      "pointerEvents": [],
+      "preventDefaultCalls": []
+    }
+  },
+  "start_reachability": {
+    "observations": [
+      {
+        "label": "start-initial",
+        "viewport": {
+          "width": 360,
+          "height": 640,
+          "visual_height": 640
+        },
+        "document_scroll_y": 0,
+        "document_scroll_height": 640,
+        "target": {
+          "selector": "#start-button",
+          "rect": {
+            "left": 20,
+            "right": 340,
+            "top": 870.15625,
+            "bottom": 928.15625,
+            "width": 320,
+            "height": 58
+          },
+          "fully_inside_viewport": false,
+          "center_hit": null,
+          "center_hits_target": false,
+          "disabled": false
+        },
+        "ancestors": [
+          {
+            "element": "button#start-button.primary-action",
+            "scroll_top": 0,
+            "scroll_height": 58,
+            "client_height": 58,
+            "overflow_y": "visible",
+            "touch_action": "manipulation",
+            "overscroll_behavior_y": "auto"
+          },
+          {
+            "element": "section#setup-view.setup-card",
+            "scroll_top": 0,
+            "scroll_height": 1085,
+            "client_height": 640,
+            "overflow_y": "auto",
+            "touch_action": "pan-y",
+            "overscroll_behavior_y": "contain"
+          },
+          {
+            "element": "main#app.app-shell",
+            "scroll_top": 0,
+            "scroll_height": 640,
+            "client_height": 640,
+            "overflow_y": "visible",
+            "touch_action": "auto",
+            "overscroll_behavior_y": "auto"
+          },
+          {
+            "element": "body",
+            "scroll_top": 0,
+            "scroll_height": 640,
+            "client_height": 640,
+            "overflow_y": "hidden",
+            "touch_action": "auto",
+            "overscroll_behavior_y": "none"
+          },
+          {
+            "element": "html",
+            "scroll_top": 0,
+            "scroll_height": 640,
+            "client_height": 640,
+            "overflow_y": "visible",
+            "touch_action": "auto",
+            "overscroll_behavior_y": "none"
+          }
+        ],
+        "touch_trace": {
+          "events": [],
+          "pointerEvents": [],
+          "preventDefaultCalls": []
+        }
+      },
+      {
+        "label": "start-after-swipe-1",
+        "viewport": {
+          "width": 360,
+          "height": 640,
+          "visual_height": 640
+        },
+        "document_scroll_y": 0,
+        "document_scroll_height": 640,
+        "target": {
+          "selector": "#start-button",
+          "rect": {
+            "left": 20,
+            "right": 340,
+            "top": 425.15625,
+            "bottom": 483.15625,
+            "width": 320,
+            "height": 58
+          },
+          "fully_inside_viewport": true,
+          "center_hit": "start-button",
+          "center_hits_target": true,
+          "disabled": false
+        },
+        "ancestors": [
+          {
+            "element": "button#start-button.primary-action",
+            "scroll_top": 0,
+            "scroll_height": 58,
+            "client_height": 58,
+            "overflow_y": "visible",
+            "touch_action": "manipulation",
+            "overscroll_behavior_y": "auto"
+          },
+          {
+            "element": "section#setup-view.setup-card",
+            "scroll_top": 445,
+            "scroll_height": 1085,
+            "client_height": 640,
+            "overflow_y": "auto",
+            "touch_action": "pan-y",
+            "overscroll_behavior_y": "contain"
+          },
+          {
+            "element": "main#app.app-shell",
+            "scroll_top": 0,
+            "scroll_height": 640,
+            "client_height": 640,
+            "overflow_y": "visible",
+            "touch_action": "auto",
+            "overscroll_behavior_y": "auto"
+          },
+          {
+            "element": "body",
+            "scroll_top": 0,
+            "scroll_height": 640,
+            "client_height": 640,
+            "overflow_y": "hidden",
+            "touch_action": "auto",
+            "overscroll_behavior_y": "none"
+          },
+          {
+            "element": "html",
+            "scroll_top": 0,
+            "scroll_height": 640,
+            "client_height": 640,
+            "overflow_y": "visible",
+            "touch_action": "auto",
+            "overscroll_behavior_y": "none"
+          }
+        ],
+        "touch_trace": {
+          "events": [
+            {
+              "type": "touchstart",
+              "trusted": true,
+              "cancelable": true,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 1,
+              "time_ms": 1038.699999988079
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": true,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 1,
+              "time_ms": 1068.199999988079
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 1,
+              "time_ms": 1117.8999999761581
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 1,
+              "time_ms": 1202.2999999821186
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 1,
+              "time_ms": 1233.699999988079
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 1,
+              "time_ms": 1267.5999999940395
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 1,
+              "time_ms": 1317.5999999940395
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 1,
+              "time_ms": 1317.7999999821186
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 1,
+              "time_ms": 1417.0999999940395
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 1,
+              "time_ms": 1467.8999999761581
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 1,
+              "time_ms": 1500.199999988079
+            },
+            {
+              "type": "touchend",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 0,
+              "time_ms": 1500.3999999761581
+            }
+          ],
+          "pointerEvents": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "pointer_type": "touch",
+              "target": "setup-view",
+              "event_time_ms": 1036.2999999821186,
+              "time_ms": 1038.3999999761581
+            }
+          ],
+          "preventDefaultCalls": []
+        }
+      }
+    ],
+    "swipes": [
+      {
+        "label": "start-swipe-1",
+        "x": 340,
+        "from_y": 570,
+        "to_y": 100,
+        "before": {
+          "label": "start-swipe-1-before",
+          "viewport": {
+            "width": 360,
+            "height": 640,
+            "visual_height": 640
+          },
+          "document_scroll_y": 0,
+          "document_scroll_height": 640,
+          "target": {
+            "selector": "#start-button",
+            "rect": {
+              "left": 20,
+              "right": 340,
+              "top": 870.15625,
+              "bottom": 928.15625,
+              "width": 320,
+              "height": 58
+            },
+            "fully_inside_viewport": false,
+            "center_hit": null,
+            "center_hits_target": false,
+            "disabled": false
+          },
+          "ancestors": [
+            {
+              "element": "button#start-button.primary-action",
+              "scroll_top": 0,
+              "scroll_height": 58,
+              "client_height": 58,
+              "overflow_y": "visible",
+              "touch_action": "manipulation",
+              "overscroll_behavior_y": "auto"
+            },
+            {
+              "element": "section#setup-view.setup-card",
+              "scroll_top": 0,
+              "scroll_height": 1085,
+              "client_height": 640,
+              "overflow_y": "auto",
+              "touch_action": "pan-y",
+              "overscroll_behavior_y": "contain"
+            },
+            {
+              "element": "main#app.app-shell",
+              "scroll_top": 0,
+              "scroll_height": 640,
+              "client_height": 640,
+              "overflow_y": "visible",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "auto"
+            },
+            {
+              "element": "body",
+              "scroll_top": 0,
+              "scroll_height": 640,
+              "client_height": 640,
+              "overflow_y": "hidden",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "none"
+            },
+            {
+              "element": "html",
+              "scroll_top": 0,
+              "scroll_height": 640,
+              "client_height": 640,
+              "overflow_y": "visible",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "none"
+            }
+          ],
+          "touch_trace": {
+            "events": [],
+            "pointerEvents": [],
+            "preventDefaultCalls": []
+          }
+        },
+        "after": {
+          "label": "start-swipe-1-after",
+          "viewport": {
+            "width": 360,
+            "height": 640,
+            "visual_height": 640
+          },
+          "document_scroll_y": 0,
+          "document_scroll_height": 640,
+          "target": {
+            "selector": "#start-button",
+            "rect": {
+              "left": 20,
+              "right": 340,
+              "top": 425.15625,
+              "bottom": 483.15625,
+              "width": 320,
+              "height": 58
+            },
+            "fully_inside_viewport": true,
+            "center_hit": "start-button",
+            "center_hits_target": true,
+            "disabled": false
+          },
+          "ancestors": [
+            {
+              "element": "button#start-button.primary-action",
+              "scroll_top": 0,
+              "scroll_height": 58,
+              "client_height": 58,
+              "overflow_y": "visible",
+              "touch_action": "manipulation",
+              "overscroll_behavior_y": "auto"
+            },
+            {
+              "element": "section#setup-view.setup-card",
+              "scroll_top": 445,
+              "scroll_height": 1085,
+              "client_height": 640,
+              "overflow_y": "auto",
+              "touch_action": "pan-y",
+              "overscroll_behavior_y": "contain"
+            },
+            {
+              "element": "main#app.app-shell",
+              "scroll_top": 0,
+              "scroll_height": 640,
+              "client_height": 640,
+              "overflow_y": "visible",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "auto"
+            },
+            {
+              "element": "body",
+              "scroll_top": 0,
+              "scroll_height": 640,
+              "client_height": 640,
+              "overflow_y": "hidden",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "none"
+            },
+            {
+              "element": "html",
+              "scroll_top": 0,
+              "scroll_height": 640,
+              "client_height": 640,
+              "overflow_y": "visible",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "none"
+            }
+          ],
+          "touch_trace": {
+            "events": [
+              {
+                "type": "touchstart",
+                "trusted": true,
+                "cancelable": true,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1038.699999988079
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": true,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1068.199999988079
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1117.8999999761581
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1202.2999999821186
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1233.699999988079
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1267.5999999940395
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1317.5999999940395
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1317.7999999821186
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1417.0999999940395
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1467.8999999761581
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1500.199999988079
+              },
+              {
+                "type": "touchend",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 0,
+                "time_ms": 1500.3999999761581
+              }
+            ],
+            "pointerEvents": [
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "pointer_type": "touch",
+                "target": "setup-view",
+                "event_time_ms": 1036.2999999821186,
+                "time_ms": 1038.3999999761581
+              }
+            ],
+            "preventDefaultCalls": []
+          }
+        },
+        "trusted_touch_events_after": 12
+      }
+    ],
+    "final": {
+      "label": "start-after-swipe-1",
+      "viewport": {
+        "width": 360,
+        "height": 640,
+        "visual_height": 640
+      },
+      "document_scroll_y": 0,
+      "document_scroll_height": 640,
+      "target": {
+        "selector": "#start-button",
+        "rect": {
+          "left": 20,
+          "right": 340,
+          "top": 425.15625,
+          "bottom": 483.15625,
+          "width": 320,
+          "height": 58
+        },
+        "fully_inside_viewport": true,
+        "center_hit": "start-button",
+        "center_hits_target": true,
+        "disabled": false
+      },
+      "ancestors": [
+        {
+          "element": "button#start-button.primary-action",
+          "scroll_top": 0,
+          "scroll_height": 58,
+          "client_height": 58,
+          "overflow_y": "visible",
+          "touch_action": "manipulation",
+          "overscroll_behavior_y": "auto"
+        },
+        {
+          "element": "section#setup-view.setup-card",
+          "scroll_top": 445,
+          "scroll_height": 1085,
+          "client_height": 640,
+          "overflow_y": "auto",
+          "touch_action": "pan-y",
+          "overscroll_behavior_y": "contain"
+        },
+        {
+          "element": "main#app.app-shell",
+          "scroll_top": 0,
+          "scroll_height": 640,
+          "client_height": 640,
+          "overflow_y": "visible",
+          "touch_action": "auto",
+          "overscroll_behavior_y": "auto"
+        },
+        {
+          "element": "body",
+          "scroll_top": 0,
+          "scroll_height": 640,
+          "client_height": 640,
+          "overflow_y": "hidden",
+          "touch_action": "auto",
+          "overscroll_behavior_y": "none"
+        },
+        {
+          "element": "html",
+          "scroll_top": 0,
+          "scroll_height": 640,
+          "client_height": 640,
+          "overflow_y": "visible",
+          "touch_action": "auto",
+          "overscroll_behavior_y": "none"
+        }
+      ],
+      "touch_trace": {
+        "events": [
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "cancelable": true,
+            "default_prevented": false,
+            "target": "setup-view",
+            "touches": 1,
+            "time_ms": 1038.699999988079
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "cancelable": true,
+            "default_prevented": false,
+            "target": "setup-view",
+            "touches": 1,
+            "time_ms": 1068.199999988079
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "cancelable": false,
+            "default_prevented": false,
+            "target": "setup-view",
+            "touches": 1,
+            "time_ms": 1117.8999999761581
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "cancelable": false,
+            "default_prevented": false,
+            "target": "setup-view",
+            "touches": 1,
+            "time_ms": 1202.2999999821186
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "cancelable": false,
+            "default_prevented": false,
+            "target": "setup-view",
+            "touches": 1,
+            "time_ms": 1233.699999988079
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "cancelable": false,
+            "default_prevented": false,
+            "target": "setup-view",
+            "touches": 1,
+            "time_ms": 1267.5999999940395
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "cancelable": false,
+            "default_prevented": false,
+            "target": "setup-view",
+            "touches": 1,
+            "time_ms": 1317.5999999940395
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "cancelable": false,
+            "default_prevented": false,
+            "target": "setup-view",
+            "touches": 1,
+            "time_ms": 1317.7999999821186
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "cancelable": false,
+            "default_prevented": false,
+            "target": "setup-view",
+            "touches": 1,
+            "time_ms": 1417.0999999940395
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "cancelable": false,
+            "default_prevented": false,
+            "target": "setup-view",
+            "touches": 1,
+            "time_ms": 1467.8999999761581
+          },
+          {
+            "type": "touchmove",
+            "trusted": true,
+            "cancelable": false,
+            "default_prevented": false,
+            "target": "setup-view",
+            "touches": 1,
+            "time_ms": 1500.199999988079
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "cancelable": false,
+            "default_prevented": false,
+            "target": "setup-view",
+            "touches": 0,
+            "time_ms": 1500.3999999761581
+          }
+        ],
+        "pointerEvents": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "pointer_type": "touch",
+            "target": "setup-view",
+            "event_time_ms": 1036.2999999821186,
+            "time_ms": 1038.3999999761581
+          }
+        ],
+        "preventDefaultCalls": []
+      }
+    }
+  },
+  "start_tap": {
+    "label": "start",
+    "x": 180,
+    "y": 454.15625,
+    "rect": {
+      "left": 20,
+      "right": 340,
+      "top": 425.15625,
+      "bottom": 483.15625,
+      "width": 320,
+      "height": 58
+    },
+    "fully_inside_viewport": true,
+    "hit_matches": true,
+    "disabled": false,
+    "contact_count_during_down": 0,
+    "touch_events": [
+      {
+        "type": "touchstart",
+        "trusted": true,
+        "cancelable": true,
+        "default_prevented": false,
+        "target": "start-button",
+        "touches": 1,
+        "time_ms": 2118.2999999821186
+      },
+      {
+        "type": "touchend",
+        "trusted": true,
+        "cancelable": true,
+        "default_prevented": false,
+        "target": "start-button",
+        "touches": 0,
+        "time_ms": 2240.5999999940395
+      }
+    ],
+    "pointer_events": [
+      {
+        "type": "pointerdown",
+        "trusted": true,
+        "pointer_type": "touch",
+        "target": "start-button",
+        "event_time_ms": 2112.2999999821186,
+        "time_ms": 2118.199999988079
+      },
+      {
+        "type": "pointerup",
+        "trusted": true,
+        "pointer_type": "touch",
+        "target": "start-button",
+        "event_time_ms": 2238.7999999821186,
+        "time_ms": 2240
+      },
+      {
+        "type": "click",
+        "trusted": true,
+        "pointer_type": "touch",
+        "target": "start-button",
+        "event_time_ms": 2238.7999999821186,
+        "time_ms": 2241.7999999821186
+      }
+    ]
+  },
+  "control_flow": {
+    "launcher_tap": {
+      "label": "control-launcher",
+      "x": 321.578125,
+      "y": 54.703125,
+      "rect": {
+        "left": 294.578125,
+        "right": 348.578125,
+        "top": 25.703125,
+        "bottom": 83.703125,
+        "width": 54,
+        "height": 58
+      },
+      "fully_inside_viewport": true,
+      "hit_matches": true,
+      "disabled": false,
+      "contact_count_during_down": 0,
+      "touch_events": [
+        {
+          "type": "touchstart",
+          "trusted": true,
+          "cancelable": true,
+          "default_prevented": false,
+          "target": "I",
+          "touches": 1,
+          "time_ms": 4871.5
+        },
+        {
+          "type": "touchend",
+          "trusted": true,
+          "cancelable": true,
+          "default_prevented": false,
+          "target": "I",
+          "touches": 0,
+          "time_ms": 4970.799999982119
+        }
+      ],
+      "pointer_events": [
+        {
+          "type": "pointerdown",
+          "trusted": true,
+          "pointer_type": "touch",
+          "target": "I",
+          "event_time_ms": 4860.199999988079,
+          "time_ms": 4871.399999976158
+        },
+        {
+          "type": "pointerup",
+          "trusted": true,
+          "pointer_type": "touch",
+          "target": "I",
+          "event_time_ms": 4957.5999999940395,
+          "time_ms": 4970.5999999940395
+        },
+        {
+          "type": "click",
+          "trusted": true,
+          "pointer_type": "touch",
+          "target": "I",
+          "event_time_ms": 4957.5999999940395,
+          "time_ms": 4971.399999976158
+        }
+      ]
+    },
+    "running_before_control": {
+      "status": "running",
+      "beat": -4.767564625850341,
+      "logical_s": -2.979727891156463
+    },
+    "paused_one": {
+      "status": "paused",
+      "beat": -3.6483628117913827,
+      "logical_s": -2.2802267573696144,
+      "tiles": [
+        {
+          "action_id": "mk-action-01",
+          "state": "pending",
+          "left": 12.0625,
+          "top": 126.17037963867188,
+          "width": 80,
+          "height": 66.28125
+        }
+      ]
+    },
+    "paused_two": {
+      "status": "paused",
+      "beat": -3.6483628117913827,
+      "logical_s": -2.2802267573696144,
+      "tiles": [
+        {
+          "action_id": "mk-action-01",
+          "state": "pending",
+          "left": 12.0625,
+          "top": 126.17037963867188,
+          "width": 80,
+          "height": 66.28125
+        }
+      ]
+    },
+    "continue_reachability": {
+      "observations": [
+        {
+          "label": "continue-initial",
+          "viewport": {
+            "width": 360,
+            "height": 640,
+            "visual_height": 640
+          },
+          "document_scroll_y": 0,
+          "document_scroll_height": 640,
+          "target": {
+            "selector": "#continue-button",
+            "rect": {
+              "left": 220.90625,
+              "right": 341,
+              "top": 19.5,
+              "bottom": 63.5,
+              "width": 120.09375,
+              "height": 44
+            },
+            "fully_inside_viewport": true,
+            "center_hit": "continue-button",
+            "center_hits_target": true,
+            "disabled": false
+          },
+          "ancestors": [
+            {
+              "element": "button#continue-button.continue-action",
+              "scroll_top": 0,
+              "scroll_height": 42,
+              "client_height": 42,
+              "overflow_y": "visible",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "auto"
+            },
+            {
+              "element": "header.control-head",
+              "scroll_top": 0,
+              "scroll_height": 65,
+              "client_height": 65,
+              "overflow_y": "visible",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "auto"
+            },
+            {
+              "element": "section#control-shell.control-shell",
+              "scroll_top": 0,
+              "scroll_height": 622,
+              "client_height": 622,
+              "overflow_y": "hidden",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "auto"
+            },
+            {
+              "element": "div#control-overlay.control-overlay",
+              "scroll_top": 0,
+              "scroll_height": 640,
+              "client_height": 640,
+              "overflow_y": "visible",
+              "touch_action": "pan-y",
+              "overscroll_behavior_y": "auto"
+            },
+            {
+              "element": "section#performance-view.performance-view",
+              "scroll_top": 0,
+              "scroll_height": 640,
+              "client_height": 640,
+              "overflow_y": "visible",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "auto"
+            },
+            {
+              "element": "main#app.app-shell",
+              "scroll_top": 0,
+              "scroll_height": 640,
+              "client_height": 640,
+              "overflow_y": "visible",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "auto"
+            },
+            {
+              "element": "body",
+              "scroll_top": 0,
+              "scroll_height": 640,
+              "client_height": 640,
+              "overflow_y": "hidden",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "none"
+            },
+            {
+              "element": "html",
+              "scroll_top": 0,
+              "scroll_height": 640,
+              "client_height": 640,
+              "overflow_y": "visible",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "none"
+            }
+          ],
+          "touch_trace": {
+            "events": [
+              {
+                "type": "touchstart",
+                "trusted": true,
+                "cancelable": true,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1038.699999988079
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": true,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1068.199999988079
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1117.8999999761581
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1202.2999999821186
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1233.699999988079
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1267.5999999940395
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1317.5999999940395
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1317.7999999821186
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1417.0999999940395
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1467.8999999761581
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1500.199999988079
+              },
+              {
+                "type": "touchend",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 0,
+                "time_ms": 1500.3999999761581
+              },
+              {
+                "type": "touchstart",
+                "trusted": true,
+                "cancelable": true,
+                "default_prevented": false,
+                "target": "start-button",
+                "touches": 1,
+                "time_ms": 2118.2999999821186
+              },
+              {
+                "type": "touchend",
+                "trusted": true,
+                "cancelable": true,
+                "default_prevented": false,
+                "target": "start-button",
+                "touches": 0,
+                "time_ms": 2240.5999999940395
+              },
+              {
+                "type": "touchstart",
+                "trusted": true,
+                "cancelable": true,
+                "default_prevented": false,
+                "target": "I",
+                "touches": 1,
+                "time_ms": 4871.5
+              },
+              {
+                "type": "touchend",
+                "trusted": true,
+                "cancelable": true,
+                "default_prevented": false,
+                "target": "I",
+                "touches": 0,
+                "time_ms": 4970.799999982119
+              }
+            ],
+            "pointerEvents": [
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "pointer_type": "touch",
+                "target": "setup-view",
+                "event_time_ms": 1036.2999999821186,
+                "time_ms": 1038.3999999761581
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "pointer_type": "touch",
+                "target": "start-button",
+                "event_time_ms": 2112.2999999821186,
+                "time_ms": 2118.199999988079
+              },
+              {
+                "type": "pointerup",
+                "trusted": true,
+                "pointer_type": "touch",
+                "target": "start-button",
+                "event_time_ms": 2238.7999999821186,
+                "time_ms": 2240
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "pointer_type": "touch",
+                "target": "start-button",
+                "event_time_ms": 2238.7999999821186,
+                "time_ms": 2241.7999999821186
+              },
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "pointer_type": "touch",
+                "target": "I",
+                "event_time_ms": 4860.199999988079,
+                "time_ms": 4871.399999976158
+              },
+              {
+                "type": "pointerup",
+                "trusted": true,
+                "pointer_type": "touch",
+                "target": "I",
+                "event_time_ms": 4957.5999999940395,
+                "time_ms": 4970.5999999940395
+              },
+              {
+                "type": "click",
+                "trusted": true,
+                "pointer_type": "touch",
+                "target": "I",
+                "event_time_ms": 4957.5999999940395,
+                "time_ms": 4971.399999976158
+              }
+            ],
+            "preventDefaultCalls": []
+          }
+        }
+      ],
+      "swipes": [],
+      "final": {
+        "label": "continue-initial",
+        "viewport": {
+          "width": 360,
+          "height": 640,
+          "visual_height": 640
+        },
+        "document_scroll_y": 0,
+        "document_scroll_height": 640,
+        "target": {
+          "selector": "#continue-button",
+          "rect": {
+            "left": 220.90625,
+            "right": 341,
+            "top": 19.5,
+            "bottom": 63.5,
+            "width": 120.09375,
+            "height": 44
+          },
+          "fully_inside_viewport": true,
+          "center_hit": "continue-button",
+          "center_hits_target": true,
+          "disabled": false
+        },
+        "ancestors": [
+          {
+            "element": "button#continue-button.continue-action",
+            "scroll_top": 0,
+            "scroll_height": 42,
+            "client_height": 42,
+            "overflow_y": "visible",
+            "touch_action": "auto",
+            "overscroll_behavior_y": "auto"
+          },
+          {
+            "element": "header.control-head",
+            "scroll_top": 0,
+            "scroll_height": 65,
+            "client_height": 65,
+            "overflow_y": "visible",
+            "touch_action": "auto",
+            "overscroll_behavior_y": "auto"
+          },
+          {
+            "element": "section#control-shell.control-shell",
+            "scroll_top": 0,
+            "scroll_height": 622,
+            "client_height": 622,
+            "overflow_y": "hidden",
+            "touch_action": "auto",
+            "overscroll_behavior_y": "auto"
+          },
+          {
+            "element": "div#control-overlay.control-overlay",
+            "scroll_top": 0,
+            "scroll_height": 640,
+            "client_height": 640,
+            "overflow_y": "visible",
+            "touch_action": "pan-y",
+            "overscroll_behavior_y": "auto"
+          },
+          {
+            "element": "section#performance-view.performance-view",
+            "scroll_top": 0,
+            "scroll_height": 640,
+            "client_height": 640,
+            "overflow_y": "visible",
+            "touch_action": "auto",
+            "overscroll_behavior_y": "auto"
+          },
+          {
+            "element": "main#app.app-shell",
+            "scroll_top": 0,
+            "scroll_height": 640,
+            "client_height": 640,
+            "overflow_y": "visible",
+            "touch_action": "auto",
+            "overscroll_behavior_y": "auto"
+          },
+          {
+            "element": "body",
+            "scroll_top": 0,
+            "scroll_height": 640,
+            "client_height": 640,
+            "overflow_y": "hidden",
+            "touch_action": "auto",
+            "overscroll_behavior_y": "none"
+          },
+          {
+            "element": "html",
+            "scroll_top": 0,
+            "scroll_height": 640,
+            "client_height": 640,
+            "overflow_y": "visible",
+            "touch_action": "auto",
+            "overscroll_behavior_y": "none"
+          }
+        ],
+        "touch_trace": {
+          "events": [
+            {
+              "type": "touchstart",
+              "trusted": true,
+              "cancelable": true,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 1,
+              "time_ms": 1038.699999988079
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": true,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 1,
+              "time_ms": 1068.199999988079
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 1,
+              "time_ms": 1117.8999999761581
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 1,
+              "time_ms": 1202.2999999821186
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 1,
+              "time_ms": 1233.699999988079
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 1,
+              "time_ms": 1267.5999999940395
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 1,
+              "time_ms": 1317.5999999940395
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 1,
+              "time_ms": 1317.7999999821186
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 1,
+              "time_ms": 1417.0999999940395
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 1,
+              "time_ms": 1467.8999999761581
+            },
+            {
+              "type": "touchmove",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 1,
+              "time_ms": 1500.199999988079
+            },
+            {
+              "type": "touchend",
+              "trusted": true,
+              "cancelable": false,
+              "default_prevented": false,
+              "target": "setup-view",
+              "touches": 0,
+              "time_ms": 1500.3999999761581
+            },
+            {
+              "type": "touchstart",
+              "trusted": true,
+              "cancelable": true,
+              "default_prevented": false,
+              "target": "start-button",
+              "touches": 1,
+              "time_ms": 2118.2999999821186
+            },
+            {
+              "type": "touchend",
+              "trusted": true,
+              "cancelable": true,
+              "default_prevented": false,
+              "target": "start-button",
+              "touches": 0,
+              "time_ms": 2240.5999999940395
+            },
+            {
+              "type": "touchstart",
+              "trusted": true,
+              "cancelable": true,
+              "default_prevented": false,
+              "target": "I",
+              "touches": 1,
+              "time_ms": 4871.5
+            },
+            {
+              "type": "touchend",
+              "trusted": true,
+              "cancelable": true,
+              "default_prevented": false,
+              "target": "I",
+              "touches": 0,
+              "time_ms": 4970.799999982119
+            }
+          ],
+          "pointerEvents": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "pointer_type": "touch",
+              "target": "setup-view",
+              "event_time_ms": 1036.2999999821186,
+              "time_ms": 1038.3999999761581
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "pointer_type": "touch",
+              "target": "start-button",
+              "event_time_ms": 2112.2999999821186,
+              "time_ms": 2118.199999988079
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "pointer_type": "touch",
+              "target": "start-button",
+              "event_time_ms": 2238.7999999821186,
+              "time_ms": 2240
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "pointer_type": "touch",
+              "target": "start-button",
+              "event_time_ms": 2238.7999999821186,
+              "time_ms": 2241.7999999821186
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "pointer_type": "touch",
+              "target": "I",
+              "event_time_ms": 4860.199999988079,
+              "time_ms": 4871.399999976158
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "pointer_type": "touch",
+              "target": "I",
+              "event_time_ms": 4957.5999999940395,
+              "time_ms": 4970.5999999940395
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "pointer_type": "touch",
+              "target": "I",
+              "event_time_ms": 4957.5999999940395,
+              "time_ms": 4971.399999976158
+            }
+          ],
+          "preventDefaultCalls": []
+        }
+      }
+    },
+    "continue_tap": {
+      "label": "continue",
+      "x": 280.953125,
+      "y": 41.5,
+      "rect": {
+        "left": 220.90625,
+        "right": 341,
+        "top": 19.5,
+        "bottom": 63.5,
+        "width": 120.09375,
+        "height": 44
+      },
+      "fully_inside_viewport": true,
+      "hit_matches": true,
+      "disabled": false,
+      "contact_count_during_down": 0,
+      "touch_events": [
+        {
+          "type": "touchstart",
+          "trusted": true,
+          "cancelable": true,
+          "default_prevented": false,
+          "target": "continue-button",
+          "touches": 1,
+          "time_ms": 5951.399999976158
+        },
+        {
+          "type": "touchend",
+          "trusted": true,
+          "cancelable": true,
+          "default_prevented": false,
+          "target": "continue-button",
+          "touches": 0,
+          "time_ms": 6053.5
+        }
+      ],
+      "pointer_events": [
+        {
+          "type": "pointerdown",
+          "trusted": true,
+          "pointer_type": "touch",
+          "target": "continue-button",
+          "event_time_ms": 5936.299999982119,
+          "time_ms": 5951.299999982119
+        },
+        {
+          "type": "pointerup",
+          "trusted": true,
+          "pointer_type": "touch",
+          "target": "continue-button",
+          "event_time_ms": 6052.0999999940395,
+          "time_ms": 6053.199999988079
+        },
+        {
+          "type": "click",
+          "trusted": true,
+          "pointer_type": "touch",
+          "target": "continue-button",
+          "event_time_ms": 6052.0999999940395,
+          "time_ms": 6054.5999999940395
+        }
+      ]
+    },
+    "resumed_immediate": {
+      "status": "running",
+      "beat": -3.4068752834467113,
+      "logical_s": -2.1292970521541945
+    },
+    "resumed_later": {
+      "status": "running",
+      "beat": -2.654548752834467,
+      "logical_s": -1.6590929705215418
+    },
+    "after_audio": {
+      "status": "running",
+      "beat": 3.247963718820863,
+      "logical_s": 2.0299773242630397
+    },
+    "overlay_hidden_after_continue": true
+  },
+  "audio": {
+    "note_target": {
+      "action_id": "mk-action-01",
+      "x": 52.0625,
+      "y": 451.92999267578125
+    },
+    "note_tap": {
+      "label": "note-tile",
+      "x": 52.0625,
+      "y": 451.92999267578125,
+      "rect": {
+        "left": 12.0625,
+        "right": 92.0625,
+        "top": 418.78936767578125,
+        "bottom": 485.07061767578125,
+        "width": 80,
+        "height": 66.28125
+      },
+      "fully_inside_viewport": true,
+      "hit_matches": true,
+      "disabled": false,
+      "contact_count_during_down": 1,
+      "touch_events": [
+        {
+          "type": "touchstart",
+          "trusted": true,
+          "cancelable": true,
+          "default_prevented": false,
+          "target": "note-head",
+          "touches": 1,
+          "time_ms": 8375.09999999404
+        },
+        {
+          "type": "touchend",
+          "trusted": true,
+          "cancelable": true,
+          "default_prevented": false,
+          "target": "note-head",
+          "touches": 0,
+          "time_ms": 8512.5
+        }
+      ],
+      "pointer_events": [
+        {
+          "type": "pointerdown",
+          "trusted": true,
+          "pointer_type": "touch",
+          "target": "note-head",
+          "event_time_ms": 8364.199999988079,
+          "time_ms": 8371.399999976158
+        },
+        {
+          "type": "pointerup",
+          "trusted": true,
+          "pointer_type": "touch",
+          "target": "note-tile",
+          "event_time_ms": 8468.699999988079,
+          "time_ms": 8511.699999988079
+        },
+        {
+          "type": "click",
+          "trusted": true,
+          "pointer_type": "touch",
+          "target": "playfield",
+          "event_time_ms": 8468.699999988079,
+          "time_ms": 8514.199999988079
+        }
+      ]
+    },
+    "scheduling_correlation": {
+      "pointerdown_event_ms": 8364.199999988079,
+      "first_buffer_source_start_perf_ms": 8372.699999988079,
+      "scheduler_delta_ms": 8.5,
+      "scope": "same browser performance clock; source scheduling plus captured PCM, not physical DAC latency"
+    },
+    "capture_sizes": {
+      "mix": 27415,
+      "accompaniment": 27415,
+      "soloDry": 27415,
+      "wet": 759
+    },
+    "capture_peaks": {
+      "mix": 0.31883254647254944,
+      "accompaniment": 0.27827146649360657,
+      "soloDry": 0.21755008399486542,
+      "wet": 0
+    },
+    "decoded": {
+      "bytes": 27415,
+      "duration_s": 1.68,
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "peak": 0.46236470341682434,
+      "rms": 0.08158960265659694,
+      "nonzero_samples": 147945
+    },
+    "trace": [
+      {
+        "event": "capture_start",
+        "perf_ms": 8360.699999988079,
+        "audio_s": 6.060408163265306,
+        "label": "android-preload-014b175a-360x640-current-music-note"
+      },
+      {
+        "event": "pointerdown",
+        "perf_ms": 8371.399999976158,
+        "audio_s": 6.072018140589569,
+        "pointer_id": 6,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "note-head"
+      },
+      {
+        "event": "buffer_source_start",
+        "perf_ms": 8372.699999988079,
+        "audio_s": 6.072018140589569,
+        "source_id": "source-369",
+        "when": 6.072018140589569,
+        "duration_s": 0.8548072562358277,
+        "loop": false,
+        "playback_rate": 0.9438742995262146
+      },
+      {
+        "event": "gain_exponential_ramp",
+        "perf_ms": 8372.699999988079,
+        "audio_s": 6.072018140589569,
+        "value": 0.0001,
+        "end_time_s": 6.804518140589569
+      },
+      {
+        "event": "buffer_source_stop",
+        "perf_ms": 8372.699999988079,
+        "audio_s": 6.072018140589569,
+        "source_id": "source-369",
+        "when": 6.824518140589569,
+        "duration_s": 0.8548072562358277
+      },
+      {
+        "event": "buffer_source_start",
+        "perf_ms": 8372.799999982119,
+        "audio_s": 6.072018140589569,
+        "source_id": "source-370",
+        "when": 6.384518140589569,
+        "duration_s": 0.8548072562358277,
+        "loop": false,
+        "playback_rate": 1.0594631433486938
+      },
+      {
+        "event": "gain_exponential_ramp",
+        "perf_ms": 8372.799999982119,
+        "audio_s": 6.072018140589569,
+        "value": 0.0001,
+        "end_time_s": 7.117018140589569
+      },
+      {
+        "event": "buffer_source_stop",
+        "perf_ms": 8372.799999982119,
+        "audio_s": 6.072018140589569,
+        "source_id": "source-370",
+        "when": 7.137018140589569,
+        "duration_s": 0.8548072562358277
+      },
+      {
+        "event": "buffer_source_start",
+        "perf_ms": 8372.899999976158,
+        "audio_s": 6.072018140589569,
+        "source_id": "source-371",
+        "when": 6.697018140589569,
+        "duration_s": 0.8548072562358277,
+        "loop": false,
+        "playback_rate": 1.1224620342254639
+      },
+      {
+        "event": "gain_exponential_ramp",
+        "perf_ms": 8372.899999976158,
+        "audio_s": 6.072018140589569,
+        "value": 0.0001,
+        "end_time_s": 7.429518140589569
+      },
+      {
+        "event": "buffer_source_stop",
+        "perf_ms": 8372.899999976158,
+        "audio_s": 6.072018140589569,
+        "source_id": "source-371",
+        "when": 7.449518140589569,
+        "duration_s": 0.8548072562358277
+      },
+      {
+        "event": "buffer_source_start",
+        "perf_ms": 8373,
+        "audio_s": 6.072018140589569,
+        "source_id": "source-372",
+        "when": 7.009518140589569,
+        "duration_s": 1.6542857142857144,
+        "loop": false,
+        "playback_rate": 1
+      },
+      {
+        "event": "gain_exponential_ramp",
+        "perf_ms": 8373,
+        "audio_s": 6.072018140589569,
+        "value": 0.0001,
+        "end_time_s": 7.742018140589569
+      },
+      {
+        "event": "buffer_source_stop",
+        "perf_ms": 8373,
+        "audio_s": 6.072018140589569,
+        "source_id": "source-372",
+        "when": 7.762018140589569,
+        "duration_s": 1.6542857142857144
+      },
+      {
+        "event": "solo_signal_onset",
+        "perf_ms": 8477.5,
+        "audio_s": 6.182312925170068,
+        "peak": 0.1139189600944519
+      },
+      {
+        "event": "pointerup",
+        "perf_ms": 8511.699999988079,
+        "audio_s": 6.211337868480726,
+        "pointer_id": 6,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "note-tile"
+      },
+      {
+        "event": "lostpointercapture",
+        "perf_ms": 8512.299999982119,
+        "audio_s": 6.211337868480726,
+        "pointer_id": 6,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "note-tile"
+      },
+      {
+        "event": "solo_signal_ended",
+        "perf_ms": 9815.199999988079,
+        "audio_s": 7.514557823129252
+      },
+      {
+        "event": "capture_stop",
+        "perf_ms": 10050.399999976158,
+        "audio_s": 7.752562358276644,
+        "label": "android-preload-014b175a-360x640-current-music-note",
+        "sizes": {
+          "mix": 27415,
+          "accompaniment": 27415,
+          "soloDry": 27415,
+          "wet": 759
+        },
+        "peaks": {
+          "mix": 0.31883254647254944,
+          "accompaniment": 0.27827146649360657,
+          "soloDry": 0.21755008399486542,
+          "wet": 0
+        }
+      }
+    ],
+    "requests_after_note_input": []
+  },
+  "settings_contract": {
+    "package_options": [
+      {
+        "value": "r4d-music-mountain-king-rev2-slice-01",
+        "text": "В пещере горного короля · rev2"
+      },
+      {
+        "value": "r4d-music-rondo-alla-turca-rev2-01",
+        "text": "Rondo alla turca · rev2"
+      },
+      {
+        "value": "r4d-music-wellerman-rev2-01",
+        "text": "Wellerman · rev2"
+      }
+    ],
+    "selected_package": "r4d-music-mountain-king-rev2-slice-01",
+    "timbre_options": [
+      "vsco2ce-solo-violin-rev2",
+      "vcsl-hohner-special20-c-rev2"
+    ],
+    "release_options": [
+      "articulated",
+      "natural"
+    ],
+    "comparison_links": [
+      {
+        "href": "./listen/",
+        "target": "_blank",
+        "text": "Сравнить звук Mountain King: current / A / B ↗"
+      },
+      {
+        "href": "./listen/",
+        "target": "_blank",
+        "text": "Сравнить звук Mountain King: current / A / B ↗"
+      }
+    ],
+    "ab_game_options": [],
+    "manual_bpm": null
+  },
+  "packages": [
+    {
+      "package_id": "r4d-music-mountain-king-rev2-slice-01",
+      "expected_actions": 24,
+      "selected_via": "Playwright selectOption for package switching only; Start used raw trusted touch",
+      "reachability": {
+        "observations": [
+          {
+            "label": "package-24-start-initial",
+            "viewport": {
+              "width": 360,
+              "height": 640,
+              "visual_height": 640
+            },
+            "document_scroll_y": 0,
+            "document_scroll_height": 640,
+            "target": {
+              "selector": "#start-button",
+              "rect": {
+                "left": 20,
+                "right": 340,
+                "top": 870.15625,
+                "bottom": 928.15625,
+                "width": 320,
+                "height": 58
+              },
+              "fully_inside_viewport": false,
+              "center_hit": null,
+              "center_hits_target": false,
+              "disabled": false
+            },
+            "ancestors": [
+              {
+                "element": "button#start-button.primary-action",
+                "scroll_top": 0,
+                "scroll_height": 58,
+                "client_height": 58,
+                "overflow_y": "visible",
+                "touch_action": "manipulation",
+                "overscroll_behavior_y": "auto"
+              },
+              {
+                "element": "section#setup-view.setup-card",
+                "scroll_top": 0,
+                "scroll_height": 1061,
+                "client_height": 640,
+                "overflow_y": "auto",
+                "touch_action": "pan-y",
+                "overscroll_behavior_y": "contain"
+              },
+              {
+                "element": "main#app.app-shell",
+                "scroll_top": 0,
+                "scroll_height": 640,
+                "client_height": 640,
+                "overflow_y": "visible",
+                "touch_action": "auto",
+                "overscroll_behavior_y": "auto"
+              },
+              {
+                "element": "body",
+                "scroll_top": 0,
+                "scroll_height": 640,
+                "client_height": 640,
+                "overflow_y": "hidden",
+                "touch_action": "auto",
+                "overscroll_behavior_y": "none"
+              },
+              {
+                "element": "html",
+                "scroll_top": 0,
+                "scroll_height": 640,
+                "client_height": 640,
+                "overflow_y": "visible",
+                "touch_action": "auto",
+                "overscroll_behavior_y": "none"
+              }
+            ],
+            "touch_trace": {
+              "events": [],
+              "pointerEvents": [],
+              "preventDefaultCalls": []
+            }
+          },
+          {
+            "label": "package-24-start-after-swipe-1",
+            "viewport": {
+              "width": 360,
+              "height": 640,
+              "visual_height": 640
+            },
+            "document_scroll_y": 0,
+            "document_scroll_height": 640,
+            "target": {
+              "selector": "#start-button",
+              "rect": {
+                "left": 20,
+                "right": 340,
+                "top": 449.15625,
+                "bottom": 507.15625,
+                "width": 320,
+                "height": 58
+              },
+              "fully_inside_viewport": true,
+              "center_hit": "start-button",
+              "center_hits_target": true,
+              "disabled": false
+            },
+            "ancestors": [
+              {
+                "element": "button#start-button.primary-action",
+                "scroll_top": 0,
+                "scroll_height": 58,
+                "client_height": 58,
+                "overflow_y": "visible",
+                "touch_action": "manipulation",
+                "overscroll_behavior_y": "auto"
+              },
+              {
+                "element": "section#setup-view.setup-card",
+                "scroll_top": 421,
+                "scroll_height": 1061,
+                "client_height": 640,
+                "overflow_y": "auto",
+                "touch_action": "pan-y",
+                "overscroll_behavior_y": "contain"
+              },
+              {
+                "element": "main#app.app-shell",
+                "scroll_top": 0,
+                "scroll_height": 640,
+                "client_height": 640,
+                "overflow_y": "visible",
+                "touch_action": "auto",
+                "overscroll_behavior_y": "auto"
+              },
+              {
+                "element": "body",
+                "scroll_top": 0,
+                "scroll_height": 640,
+                "client_height": 640,
+                "overflow_y": "hidden",
+                "touch_action": "auto",
+                "overscroll_behavior_y": "none"
+              },
+              {
+                "element": "html",
+                "scroll_top": 0,
+                "scroll_height": 640,
+                "client_height": 640,
+                "overflow_y": "visible",
+                "touch_action": "auto",
+                "overscroll_behavior_y": "none"
+              }
+            ],
+            "touch_trace": {
+              "events": [
+                {
+                  "type": "touchstart",
+                  "trusted": true,
+                  "cancelable": true,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 631.8000000119209
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": true,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 663.6999999880791
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 698.9000000059605
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 796.6999999880791
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 846.4000000059605
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 896.1999999880791
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 930.3000000119209
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 963
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 995.9000000059605
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 1029.800000011921
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 1096.0999999940395
+                },
+                {
+                  "type": "touchend",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 0,
+                  "time_ms": 1096.0999999940395
+                }
+              ],
+              "pointerEvents": [
+                {
+                  "type": "pointerdown",
+                  "trusted": true,
+                  "pointer_type": "touch",
+                  "target": "setup-view",
+                  "event_time_ms": 627.5999999940395,
+                  "time_ms": 631.4000000059605
+                }
+              ],
+              "preventDefaultCalls": []
+            }
+          }
+        ],
+        "swipes": [
+          {
+            "label": "package-24-start-swipe-1",
+            "x": 340,
+            "from_y": 570,
+            "to_y": 100,
+            "before": {
+              "label": "package-24-start-swipe-1-before",
+              "viewport": {
+                "width": 360,
+                "height": 640,
+                "visual_height": 640
+              },
+              "document_scroll_y": 0,
+              "document_scroll_height": 640,
+              "target": {
+                "selector": "#start-button",
+                "rect": {
+                  "left": 20,
+                  "right": 340,
+                  "top": 870.15625,
+                  "bottom": 928.15625,
+                  "width": 320,
+                  "height": 58
+                },
+                "fully_inside_viewport": false,
+                "center_hit": null,
+                "center_hits_target": false,
+                "disabled": false
+              },
+              "ancestors": [
+                {
+                  "element": "button#start-button.primary-action",
+                  "scroll_top": 0,
+                  "scroll_height": 58,
+                  "client_height": 58,
+                  "overflow_y": "visible",
+                  "touch_action": "manipulation",
+                  "overscroll_behavior_y": "auto"
+                },
+                {
+                  "element": "section#setup-view.setup-card",
+                  "scroll_top": 0,
+                  "scroll_height": 1061,
+                  "client_height": 640,
+                  "overflow_y": "auto",
+                  "touch_action": "pan-y",
+                  "overscroll_behavior_y": "contain"
+                },
+                {
+                  "element": "main#app.app-shell",
+                  "scroll_top": 0,
+                  "scroll_height": 640,
+                  "client_height": 640,
+                  "overflow_y": "visible",
+                  "touch_action": "auto",
+                  "overscroll_behavior_y": "auto"
+                },
+                {
+                  "element": "body",
+                  "scroll_top": 0,
+                  "scroll_height": 640,
+                  "client_height": 640,
+                  "overflow_y": "hidden",
+                  "touch_action": "auto",
+                  "overscroll_behavior_y": "none"
+                },
+                {
+                  "element": "html",
+                  "scroll_top": 0,
+                  "scroll_height": 640,
+                  "client_height": 640,
+                  "overflow_y": "visible",
+                  "touch_action": "auto",
+                  "overscroll_behavior_y": "none"
+                }
+              ],
+              "touch_trace": {
+                "events": [],
+                "pointerEvents": [],
+                "preventDefaultCalls": []
+              }
+            },
+            "after": {
+              "label": "package-24-start-swipe-1-after",
+              "viewport": {
+                "width": 360,
+                "height": 640,
+                "visual_height": 640
+              },
+              "document_scroll_y": 0,
+              "document_scroll_height": 640,
+              "target": {
+                "selector": "#start-button",
+                "rect": {
+                  "left": 20,
+                  "right": 340,
+                  "top": 449.15625,
+                  "bottom": 507.15625,
+                  "width": 320,
+                  "height": 58
+                },
+                "fully_inside_viewport": true,
+                "center_hit": "start-button",
+                "center_hits_target": true,
+                "disabled": false
+              },
+              "ancestors": [
+                {
+                  "element": "button#start-button.primary-action",
+                  "scroll_top": 0,
+                  "scroll_height": 58,
+                  "client_height": 58,
+                  "overflow_y": "visible",
+                  "touch_action": "manipulation",
+                  "overscroll_behavior_y": "auto"
+                },
+                {
+                  "element": "section#setup-view.setup-card",
+                  "scroll_top": 421,
+                  "scroll_height": 1061,
+                  "client_height": 640,
+                  "overflow_y": "auto",
+                  "touch_action": "pan-y",
+                  "overscroll_behavior_y": "contain"
+                },
+                {
+                  "element": "main#app.app-shell",
+                  "scroll_top": 0,
+                  "scroll_height": 640,
+                  "client_height": 640,
+                  "overflow_y": "visible",
+                  "touch_action": "auto",
+                  "overscroll_behavior_y": "auto"
+                },
+                {
+                  "element": "body",
+                  "scroll_top": 0,
+                  "scroll_height": 640,
+                  "client_height": 640,
+                  "overflow_y": "hidden",
+                  "touch_action": "auto",
+                  "overscroll_behavior_y": "none"
+                },
+                {
+                  "element": "html",
+                  "scroll_top": 0,
+                  "scroll_height": 640,
+                  "client_height": 640,
+                  "overflow_y": "visible",
+                  "touch_action": "auto",
+                  "overscroll_behavior_y": "none"
+                }
+              ],
+              "touch_trace": {
+                "events": [
+                  {
+                    "type": "touchstart",
+                    "trusted": true,
+                    "cancelable": true,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 631.8000000119209
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": true,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 663.6999999880791
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 698.9000000059605
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 796.6999999880791
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 846.4000000059605
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 896.1999999880791
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 930.3000000119209
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 963
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 995.9000000059605
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 1029.800000011921
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 1096.0999999940395
+                  },
+                  {
+                    "type": "touchend",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 0,
+                    "time_ms": 1096.0999999940395
+                  }
+                ],
+                "pointerEvents": [
+                  {
+                    "type": "pointerdown",
+                    "trusted": true,
+                    "pointer_type": "touch",
+                    "target": "setup-view",
+                    "event_time_ms": 627.5999999940395,
+                    "time_ms": 631.4000000059605
+                  }
+                ],
+                "preventDefaultCalls": []
+              }
+            },
+            "trusted_touch_events_after": 12
+          }
+        ],
+        "final": {
+          "label": "package-24-start-after-swipe-1",
+          "viewport": {
+            "width": 360,
+            "height": 640,
+            "visual_height": 640
+          },
+          "document_scroll_y": 0,
+          "document_scroll_height": 640,
+          "target": {
+            "selector": "#start-button",
+            "rect": {
+              "left": 20,
+              "right": 340,
+              "top": 449.15625,
+              "bottom": 507.15625,
+              "width": 320,
+              "height": 58
+            },
+            "fully_inside_viewport": true,
+            "center_hit": "start-button",
+            "center_hits_target": true,
+            "disabled": false
+          },
+          "ancestors": [
+            {
+              "element": "button#start-button.primary-action",
+              "scroll_top": 0,
+              "scroll_height": 58,
+              "client_height": 58,
+              "overflow_y": "visible",
+              "touch_action": "manipulation",
+              "overscroll_behavior_y": "auto"
+            },
+            {
+              "element": "section#setup-view.setup-card",
+              "scroll_top": 421,
+              "scroll_height": 1061,
+              "client_height": 640,
+              "overflow_y": "auto",
+              "touch_action": "pan-y",
+              "overscroll_behavior_y": "contain"
+            },
+            {
+              "element": "main#app.app-shell",
+              "scroll_top": 0,
+              "scroll_height": 640,
+              "client_height": 640,
+              "overflow_y": "visible",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "auto"
+            },
+            {
+              "element": "body",
+              "scroll_top": 0,
+              "scroll_height": 640,
+              "client_height": 640,
+              "overflow_y": "hidden",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "none"
+            },
+            {
+              "element": "html",
+              "scroll_top": 0,
+              "scroll_height": 640,
+              "client_height": 640,
+              "overflow_y": "visible",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "none"
+            }
+          ],
+          "touch_trace": {
+            "events": [
+              {
+                "type": "touchstart",
+                "trusted": true,
+                "cancelable": true,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 631.8000000119209
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": true,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 663.6999999880791
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 698.9000000059605
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 796.6999999880791
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 846.4000000059605
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 896.1999999880791
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 930.3000000119209
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 963
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 995.9000000059605
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1029.800000011921
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1096.0999999940395
+              },
+              {
+                "type": "touchend",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 0,
+                "time_ms": 1096.0999999940395
+              }
+            ],
+            "pointerEvents": [
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "pointer_type": "touch",
+                "target": "setup-view",
+                "event_time_ms": 627.5999999940395,
+                "time_ms": 631.4000000059605
+              }
+            ],
+            "preventDefaultCalls": []
+          }
+        }
+      },
+      "tap": {
+        "label": "package-24-start",
+        "x": 180,
+        "y": 478.15625,
+        "rect": {
+          "left": 20,
+          "right": 340,
+          "top": 449.15625,
+          "bottom": 507.15625,
+          "width": 320,
+          "height": 58
+        },
+        "fully_inside_viewport": true,
+        "hit_matches": true,
+        "disabled": false,
+        "contact_count_during_down": 0,
+        "touch_events": [
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "cancelable": true,
+            "default_prevented": false,
+            "target": "start-button",
+            "touches": 1,
+            "time_ms": 1546.300000011921
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "cancelable": true,
+            "default_prevented": false,
+            "target": "start-button",
+            "touches": 0,
+            "time_ms": 1646.4000000059605
+          }
+        ],
+        "pointer_events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "pointer_type": "touch",
+            "target": "start-button",
+            "event_time_ms": 1533.9000000059605,
+            "time_ms": 1546.199999988079
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "pointer_type": "touch",
+            "target": "start-button",
+            "event_time_ms": 1634.800000011921,
+            "time_ms": 1646.199999988079
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "pointer_type": "touch",
+            "target": "start-button",
+            "event_time_ms": 1634.800000011921,
+            "time_ms": 1647.5999999940395
+          }
+        ]
+      },
+      "status": "running",
+      "action_count": 24,
+      "tile_count": 24,
+      "title": "В пещере горного короля · rev2"
+    },
+    {
+      "package_id": "r4d-music-rondo-alla-turca-rev2-01",
+      "expected_actions": 53,
+      "selected_via": "Playwright selectOption for package switching only; Start used raw trusted touch",
+      "reachability": {
+        "observations": [
+          {
+            "label": "package-53-start-initial",
+            "viewport": {
+              "width": 360,
+              "height": 640,
+              "visual_height": 640
+            },
+            "document_scroll_y": 0,
+            "document_scroll_height": 640,
+            "target": {
+              "selector": "#start-button",
+              "rect": {
+                "left": 20,
+                "right": 340,
+                "top": 870.15625,
+                "bottom": 928.15625,
+                "width": 320,
+                "height": 58
+              },
+              "fully_inside_viewport": false,
+              "center_hit": null,
+              "center_hits_target": false,
+              "disabled": false
+            },
+            "ancestors": [
+              {
+                "element": "button#start-button.primary-action",
+                "scroll_top": 0,
+                "scroll_height": 58,
+                "client_height": 58,
+                "overflow_y": "visible",
+                "touch_action": "manipulation",
+                "overscroll_behavior_y": "auto"
+              },
+              {
+                "element": "section#setup-view.setup-card",
+                "scroll_top": 0,
+                "scroll_height": 1061,
+                "client_height": 640,
+                "overflow_y": "auto",
+                "touch_action": "pan-y",
+                "overscroll_behavior_y": "contain"
+              },
+              {
+                "element": "main#app.app-shell",
+                "scroll_top": 0,
+                "scroll_height": 640,
+                "client_height": 640,
+                "overflow_y": "visible",
+                "touch_action": "auto",
+                "overscroll_behavior_y": "auto"
+              },
+              {
+                "element": "body",
+                "scroll_top": 0,
+                "scroll_height": 640,
+                "client_height": 640,
+                "overflow_y": "hidden",
+                "touch_action": "auto",
+                "overscroll_behavior_y": "none"
+              },
+              {
+                "element": "html",
+                "scroll_top": 0,
+                "scroll_height": 640,
+                "client_height": 640,
+                "overflow_y": "visible",
+                "touch_action": "auto",
+                "overscroll_behavior_y": "none"
+              }
+            ],
+            "touch_trace": {
+              "events": [],
+              "pointerEvents": [],
+              "preventDefaultCalls": []
+            }
+          },
+          {
+            "label": "package-53-start-after-swipe-1",
+            "viewport": {
+              "width": 360,
+              "height": 640,
+              "visual_height": 640
+            },
+            "document_scroll_y": 0,
+            "document_scroll_height": 640,
+            "target": {
+              "selector": "#start-button",
+              "rect": {
+                "left": 20,
+                "right": 340,
+                "top": 449.15625,
+                "bottom": 507.15625,
+                "width": 320,
+                "height": 58
+              },
+              "fully_inside_viewport": true,
+              "center_hit": "start-button",
+              "center_hits_target": true,
+              "disabled": false
+            },
+            "ancestors": [
+              {
+                "element": "button#start-button.primary-action",
+                "scroll_top": 0,
+                "scroll_height": 58,
+                "client_height": 58,
+                "overflow_y": "visible",
+                "touch_action": "manipulation",
+                "overscroll_behavior_y": "auto"
+              },
+              {
+                "element": "section#setup-view.setup-card",
+                "scroll_top": 421,
+                "scroll_height": 1061,
+                "client_height": 640,
+                "overflow_y": "auto",
+                "touch_action": "pan-y",
+                "overscroll_behavior_y": "contain"
+              },
+              {
+                "element": "main#app.app-shell",
+                "scroll_top": 0,
+                "scroll_height": 640,
+                "client_height": 640,
+                "overflow_y": "visible",
+                "touch_action": "auto",
+                "overscroll_behavior_y": "auto"
+              },
+              {
+                "element": "body",
+                "scroll_top": 0,
+                "scroll_height": 640,
+                "client_height": 640,
+                "overflow_y": "hidden",
+                "touch_action": "auto",
+                "overscroll_behavior_y": "none"
+              },
+              {
+                "element": "html",
+                "scroll_top": 0,
+                "scroll_height": 640,
+                "client_height": 640,
+                "overflow_y": "visible",
+                "touch_action": "auto",
+                "overscroll_behavior_y": "none"
+              }
+            ],
+            "touch_trace": {
+              "events": [
+                {
+                  "type": "touchstart",
+                  "trusted": true,
+                  "cancelable": true,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 604.2000000178814
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": true,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 633.8000000119209
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 683.9000000059605
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 784.6000000238419
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 817.6000000238419
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 852
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 884
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 884.1000000238419
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 950.9000000059605
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 984.3000000119209
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 1034.300000011921
+                },
+                {
+                  "type": "touchend",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 0,
+                  "time_ms": 1034.5
+                }
+              ],
+              "pointerEvents": [
+                {
+                  "type": "pointerdown",
+                  "trusted": true,
+                  "pointer_type": "touch",
+                  "target": "setup-view",
+                  "event_time_ms": 595.7000000178814,
+                  "time_ms": 603.7000000178814
+                }
+              ],
+              "preventDefaultCalls": []
+            }
+          }
+        ],
+        "swipes": [
+          {
+            "label": "package-53-start-swipe-1",
+            "x": 340,
+            "from_y": 570,
+            "to_y": 100,
+            "before": {
+              "label": "package-53-start-swipe-1-before",
+              "viewport": {
+                "width": 360,
+                "height": 640,
+                "visual_height": 640
+              },
+              "document_scroll_y": 0,
+              "document_scroll_height": 640,
+              "target": {
+                "selector": "#start-button",
+                "rect": {
+                  "left": 20,
+                  "right": 340,
+                  "top": 870.15625,
+                  "bottom": 928.15625,
+                  "width": 320,
+                  "height": 58
+                },
+                "fully_inside_viewport": false,
+                "center_hit": null,
+                "center_hits_target": false,
+                "disabled": false
+              },
+              "ancestors": [
+                {
+                  "element": "button#start-button.primary-action",
+                  "scroll_top": 0,
+                  "scroll_height": 58,
+                  "client_height": 58,
+                  "overflow_y": "visible",
+                  "touch_action": "manipulation",
+                  "overscroll_behavior_y": "auto"
+                },
+                {
+                  "element": "section#setup-view.setup-card",
+                  "scroll_top": 0,
+                  "scroll_height": 1061,
+                  "client_height": 640,
+                  "overflow_y": "auto",
+                  "touch_action": "pan-y",
+                  "overscroll_behavior_y": "contain"
+                },
+                {
+                  "element": "main#app.app-shell",
+                  "scroll_top": 0,
+                  "scroll_height": 640,
+                  "client_height": 640,
+                  "overflow_y": "visible",
+                  "touch_action": "auto",
+                  "overscroll_behavior_y": "auto"
+                },
+                {
+                  "element": "body",
+                  "scroll_top": 0,
+                  "scroll_height": 640,
+                  "client_height": 640,
+                  "overflow_y": "hidden",
+                  "touch_action": "auto",
+                  "overscroll_behavior_y": "none"
+                },
+                {
+                  "element": "html",
+                  "scroll_top": 0,
+                  "scroll_height": 640,
+                  "client_height": 640,
+                  "overflow_y": "visible",
+                  "touch_action": "auto",
+                  "overscroll_behavior_y": "none"
+                }
+              ],
+              "touch_trace": {
+                "events": [],
+                "pointerEvents": [],
+                "preventDefaultCalls": []
+              }
+            },
+            "after": {
+              "label": "package-53-start-swipe-1-after",
+              "viewport": {
+                "width": 360,
+                "height": 640,
+                "visual_height": 640
+              },
+              "document_scroll_y": 0,
+              "document_scroll_height": 640,
+              "target": {
+                "selector": "#start-button",
+                "rect": {
+                  "left": 20,
+                  "right": 340,
+                  "top": 449.15625,
+                  "bottom": 507.15625,
+                  "width": 320,
+                  "height": 58
+                },
+                "fully_inside_viewport": true,
+                "center_hit": "start-button",
+                "center_hits_target": true,
+                "disabled": false
+              },
+              "ancestors": [
+                {
+                  "element": "button#start-button.primary-action",
+                  "scroll_top": 0,
+                  "scroll_height": 58,
+                  "client_height": 58,
+                  "overflow_y": "visible",
+                  "touch_action": "manipulation",
+                  "overscroll_behavior_y": "auto"
+                },
+                {
+                  "element": "section#setup-view.setup-card",
+                  "scroll_top": 421,
+                  "scroll_height": 1061,
+                  "client_height": 640,
+                  "overflow_y": "auto",
+                  "touch_action": "pan-y",
+                  "overscroll_behavior_y": "contain"
+                },
+                {
+                  "element": "main#app.app-shell",
+                  "scroll_top": 0,
+                  "scroll_height": 640,
+                  "client_height": 640,
+                  "overflow_y": "visible",
+                  "touch_action": "auto",
+                  "overscroll_behavior_y": "auto"
+                },
+                {
+                  "element": "body",
+                  "scroll_top": 0,
+                  "scroll_height": 640,
+                  "client_height": 640,
+                  "overflow_y": "hidden",
+                  "touch_action": "auto",
+                  "overscroll_behavior_y": "none"
+                },
+                {
+                  "element": "html",
+                  "scroll_top": 0,
+                  "scroll_height": 640,
+                  "client_height": 640,
+                  "overflow_y": "visible",
+                  "touch_action": "auto",
+                  "overscroll_behavior_y": "none"
+                }
+              ],
+              "touch_trace": {
+                "events": [
+                  {
+                    "type": "touchstart",
+                    "trusted": true,
+                    "cancelable": true,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 604.2000000178814
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": true,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 633.8000000119209
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 683.9000000059605
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 784.6000000238419
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 817.6000000238419
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 852
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 884
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 884.1000000238419
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 950.9000000059605
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 984.3000000119209
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 1034.300000011921
+                  },
+                  {
+                    "type": "touchend",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 0,
+                    "time_ms": 1034.5
+                  }
+                ],
+                "pointerEvents": [
+                  {
+                    "type": "pointerdown",
+                    "trusted": true,
+                    "pointer_type": "touch",
+                    "target": "setup-view",
+                    "event_time_ms": 595.7000000178814,
+                    "time_ms": 603.7000000178814
+                  }
+                ],
+                "preventDefaultCalls": []
+              }
+            },
+            "trusted_touch_events_after": 12
+          }
+        ],
+        "final": {
+          "label": "package-53-start-after-swipe-1",
+          "viewport": {
+            "width": 360,
+            "height": 640,
+            "visual_height": 640
+          },
+          "document_scroll_y": 0,
+          "document_scroll_height": 640,
+          "target": {
+            "selector": "#start-button",
+            "rect": {
+              "left": 20,
+              "right": 340,
+              "top": 449.15625,
+              "bottom": 507.15625,
+              "width": 320,
+              "height": 58
+            },
+            "fully_inside_viewport": true,
+            "center_hit": "start-button",
+            "center_hits_target": true,
+            "disabled": false
+          },
+          "ancestors": [
+            {
+              "element": "button#start-button.primary-action",
+              "scroll_top": 0,
+              "scroll_height": 58,
+              "client_height": 58,
+              "overflow_y": "visible",
+              "touch_action": "manipulation",
+              "overscroll_behavior_y": "auto"
+            },
+            {
+              "element": "section#setup-view.setup-card",
+              "scroll_top": 421,
+              "scroll_height": 1061,
+              "client_height": 640,
+              "overflow_y": "auto",
+              "touch_action": "pan-y",
+              "overscroll_behavior_y": "contain"
+            },
+            {
+              "element": "main#app.app-shell",
+              "scroll_top": 0,
+              "scroll_height": 640,
+              "client_height": 640,
+              "overflow_y": "visible",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "auto"
+            },
+            {
+              "element": "body",
+              "scroll_top": 0,
+              "scroll_height": 640,
+              "client_height": 640,
+              "overflow_y": "hidden",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "none"
+            },
+            {
+              "element": "html",
+              "scroll_top": 0,
+              "scroll_height": 640,
+              "client_height": 640,
+              "overflow_y": "visible",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "none"
+            }
+          ],
+          "touch_trace": {
+            "events": [
+              {
+                "type": "touchstart",
+                "trusted": true,
+                "cancelable": true,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 604.2000000178814
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": true,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 633.8000000119209
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 683.9000000059605
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 784.6000000238419
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 817.6000000238419
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 852
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 884
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 884.1000000238419
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 950.9000000059605
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 984.3000000119209
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1034.300000011921
+              },
+              {
+                "type": "touchend",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 0,
+                "time_ms": 1034.5
+              }
+            ],
+            "pointerEvents": [
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "pointer_type": "touch",
+                "target": "setup-view",
+                "event_time_ms": 595.7000000178814,
+                "time_ms": 603.7000000178814
+              }
+            ],
+            "preventDefaultCalls": []
+          }
+        }
+      },
+      "tap": {
+        "label": "package-53-start",
+        "x": 180,
+        "y": 478.15625,
+        "rect": {
+          "left": 20,
+          "right": 340,
+          "top": 449.15625,
+          "bottom": 507.15625,
+          "width": 320,
+          "height": 58
+        },
+        "fully_inside_viewport": true,
+        "hit_matches": true,
+        "disabled": false,
+        "contact_count_during_down": 0,
+        "touch_events": [
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "cancelable": true,
+            "default_prevented": false,
+            "target": "start-button",
+            "touches": 1,
+            "time_ms": 1483.9000000059605
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "cancelable": true,
+            "default_prevented": false,
+            "target": "start-button",
+            "touches": 0,
+            "time_ms": 1585.1000000238419
+          }
+        ],
+        "pointer_events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "pointer_type": "touch",
+            "target": "start-button",
+            "event_time_ms": 1468.7000000178814,
+            "time_ms": 1483.800000011921
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "pointer_type": "touch",
+            "target": "start-button",
+            "event_time_ms": 1570.6000000238419,
+            "time_ms": 1585
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "pointer_type": "touch",
+            "target": "start-button",
+            "event_time_ms": 1570.6000000238419,
+            "time_ms": 1586
+          }
+        ]
+      },
+      "status": "running",
+      "action_count": 53,
+      "tile_count": 53,
+      "title": "Rondo alla turca · rev2"
+    },
+    {
+      "package_id": "r4d-music-wellerman-rev2-01",
+      "expected_actions": 23,
+      "selected_via": "Playwright selectOption for package switching only; Start used raw trusted touch",
+      "reachability": {
+        "observations": [
+          {
+            "label": "package-23-start-initial",
+            "viewport": {
+              "width": 360,
+              "height": 640,
+              "visual_height": 640
+            },
+            "document_scroll_y": 0,
+            "document_scroll_height": 640,
+            "target": {
+              "selector": "#start-button",
+              "rect": {
+                "left": 20,
+                "right": 340,
+                "top": 870.15625,
+                "bottom": 928.15625,
+                "width": 320,
+                "height": 58
+              },
+              "fully_inside_viewport": false,
+              "center_hit": null,
+              "center_hits_target": false,
+              "disabled": false
+            },
+            "ancestors": [
+              {
+                "element": "button#start-button.primary-action",
+                "scroll_top": 0,
+                "scroll_height": 58,
+                "client_height": 58,
+                "overflow_y": "visible",
+                "touch_action": "manipulation",
+                "overscroll_behavior_y": "auto"
+              },
+              {
+                "element": "section#setup-view.setup-card",
+                "scroll_top": 0,
+                "scroll_height": 1061,
+                "client_height": 640,
+                "overflow_y": "auto",
+                "touch_action": "pan-y",
+                "overscroll_behavior_y": "contain"
+              },
+              {
+                "element": "main#app.app-shell",
+                "scroll_top": 0,
+                "scroll_height": 640,
+                "client_height": 640,
+                "overflow_y": "visible",
+                "touch_action": "auto",
+                "overscroll_behavior_y": "auto"
+              },
+              {
+                "element": "body",
+                "scroll_top": 0,
+                "scroll_height": 640,
+                "client_height": 640,
+                "overflow_y": "hidden",
+                "touch_action": "auto",
+                "overscroll_behavior_y": "none"
+              },
+              {
+                "element": "html",
+                "scroll_top": 0,
+                "scroll_height": 640,
+                "client_height": 640,
+                "overflow_y": "visible",
+                "touch_action": "auto",
+                "overscroll_behavior_y": "none"
+              }
+            ],
+            "touch_trace": {
+              "events": [],
+              "pointerEvents": [],
+              "preventDefaultCalls": []
+            }
+          },
+          {
+            "label": "package-23-start-after-swipe-1",
+            "viewport": {
+              "width": 360,
+              "height": 640,
+              "visual_height": 640
+            },
+            "document_scroll_y": 0,
+            "document_scroll_height": 640,
+            "target": {
+              "selector": "#start-button",
+              "rect": {
+                "left": 20,
+                "right": 340,
+                "top": 449.15625,
+                "bottom": 507.15625,
+                "width": 320,
+                "height": 58
+              },
+              "fully_inside_viewport": true,
+              "center_hit": "start-button",
+              "center_hits_target": true,
+              "disabled": false
+            },
+            "ancestors": [
+              {
+                "element": "button#start-button.primary-action",
+                "scroll_top": 0,
+                "scroll_height": 58,
+                "client_height": 58,
+                "overflow_y": "visible",
+                "touch_action": "manipulation",
+                "overscroll_behavior_y": "auto"
+              },
+              {
+                "element": "section#setup-view.setup-card",
+                "scroll_top": 421,
+                "scroll_height": 1061,
+                "client_height": 640,
+                "overflow_y": "auto",
+                "touch_action": "pan-y",
+                "overscroll_behavior_y": "contain"
+              },
+              {
+                "element": "main#app.app-shell",
+                "scroll_top": 0,
+                "scroll_height": 640,
+                "client_height": 640,
+                "overflow_y": "visible",
+                "touch_action": "auto",
+                "overscroll_behavior_y": "auto"
+              },
+              {
+                "element": "body",
+                "scroll_top": 0,
+                "scroll_height": 640,
+                "client_height": 640,
+                "overflow_y": "hidden",
+                "touch_action": "auto",
+                "overscroll_behavior_y": "none"
+              },
+              {
+                "element": "html",
+                "scroll_top": 0,
+                "scroll_height": 640,
+                "client_height": 640,
+                "overflow_y": "visible",
+                "touch_action": "auto",
+                "overscroll_behavior_y": "none"
+              }
+            ],
+            "touch_trace": {
+              "events": [
+                {
+                  "type": "touchstart",
+                  "trusted": true,
+                  "cancelable": true,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 605.0999999940395
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": true,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 636.8999999761581
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 671
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 770.8999999761581
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 821.1999999880791
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 854.3999999761581
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 887.3999999761581
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 887.5999999940395
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 954.1999999880791
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 1003.8999999761581
+                },
+                {
+                  "type": "touchmove",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 1,
+                  "time_ms": 1054.199999988079
+                },
+                {
+                  "type": "touchend",
+                  "trusted": true,
+                  "cancelable": false,
+                  "default_prevented": false,
+                  "target": "setup-view",
+                  "touches": 0,
+                  "time_ms": 1054.2999999821186
+                }
+              ],
+              "pointerEvents": [
+                {
+                  "type": "pointerdown",
+                  "trusted": true,
+                  "pointer_type": "touch",
+                  "target": "setup-view",
+                  "event_time_ms": 593.7999999821186,
+                  "time_ms": 604.3999999761581
+                }
+              ],
+              "preventDefaultCalls": []
+            }
+          }
+        ],
+        "swipes": [
+          {
+            "label": "package-23-start-swipe-1",
+            "x": 340,
+            "from_y": 570,
+            "to_y": 100,
+            "before": {
+              "label": "package-23-start-swipe-1-before",
+              "viewport": {
+                "width": 360,
+                "height": 640,
+                "visual_height": 640
+              },
+              "document_scroll_y": 0,
+              "document_scroll_height": 640,
+              "target": {
+                "selector": "#start-button",
+                "rect": {
+                  "left": 20,
+                  "right": 340,
+                  "top": 870.15625,
+                  "bottom": 928.15625,
+                  "width": 320,
+                  "height": 58
+                },
+                "fully_inside_viewport": false,
+                "center_hit": null,
+                "center_hits_target": false,
+                "disabled": false
+              },
+              "ancestors": [
+                {
+                  "element": "button#start-button.primary-action",
+                  "scroll_top": 0,
+                  "scroll_height": 58,
+                  "client_height": 58,
+                  "overflow_y": "visible",
+                  "touch_action": "manipulation",
+                  "overscroll_behavior_y": "auto"
+                },
+                {
+                  "element": "section#setup-view.setup-card",
+                  "scroll_top": 0,
+                  "scroll_height": 1061,
+                  "client_height": 640,
+                  "overflow_y": "auto",
+                  "touch_action": "pan-y",
+                  "overscroll_behavior_y": "contain"
+                },
+                {
+                  "element": "main#app.app-shell",
+                  "scroll_top": 0,
+                  "scroll_height": 640,
+                  "client_height": 640,
+                  "overflow_y": "visible",
+                  "touch_action": "auto",
+                  "overscroll_behavior_y": "auto"
+                },
+                {
+                  "element": "body",
+                  "scroll_top": 0,
+                  "scroll_height": 640,
+                  "client_height": 640,
+                  "overflow_y": "hidden",
+                  "touch_action": "auto",
+                  "overscroll_behavior_y": "none"
+                },
+                {
+                  "element": "html",
+                  "scroll_top": 0,
+                  "scroll_height": 640,
+                  "client_height": 640,
+                  "overflow_y": "visible",
+                  "touch_action": "auto",
+                  "overscroll_behavior_y": "none"
+                }
+              ],
+              "touch_trace": {
+                "events": [],
+                "pointerEvents": [],
+                "preventDefaultCalls": []
+              }
+            },
+            "after": {
+              "label": "package-23-start-swipe-1-after",
+              "viewport": {
+                "width": 360,
+                "height": 640,
+                "visual_height": 640
+              },
+              "document_scroll_y": 0,
+              "document_scroll_height": 640,
+              "target": {
+                "selector": "#start-button",
+                "rect": {
+                  "left": 20,
+                  "right": 340,
+                  "top": 449.15625,
+                  "bottom": 507.15625,
+                  "width": 320,
+                  "height": 58
+                },
+                "fully_inside_viewport": true,
+                "center_hit": "start-button",
+                "center_hits_target": true,
+                "disabled": false
+              },
+              "ancestors": [
+                {
+                  "element": "button#start-button.primary-action",
+                  "scroll_top": 0,
+                  "scroll_height": 58,
+                  "client_height": 58,
+                  "overflow_y": "visible",
+                  "touch_action": "manipulation",
+                  "overscroll_behavior_y": "auto"
+                },
+                {
+                  "element": "section#setup-view.setup-card",
+                  "scroll_top": 421,
+                  "scroll_height": 1061,
+                  "client_height": 640,
+                  "overflow_y": "auto",
+                  "touch_action": "pan-y",
+                  "overscroll_behavior_y": "contain"
+                },
+                {
+                  "element": "main#app.app-shell",
+                  "scroll_top": 0,
+                  "scroll_height": 640,
+                  "client_height": 640,
+                  "overflow_y": "visible",
+                  "touch_action": "auto",
+                  "overscroll_behavior_y": "auto"
+                },
+                {
+                  "element": "body",
+                  "scroll_top": 0,
+                  "scroll_height": 640,
+                  "client_height": 640,
+                  "overflow_y": "hidden",
+                  "touch_action": "auto",
+                  "overscroll_behavior_y": "none"
+                },
+                {
+                  "element": "html",
+                  "scroll_top": 0,
+                  "scroll_height": 640,
+                  "client_height": 640,
+                  "overflow_y": "visible",
+                  "touch_action": "auto",
+                  "overscroll_behavior_y": "none"
+                }
+              ],
+              "touch_trace": {
+                "events": [
+                  {
+                    "type": "touchstart",
+                    "trusted": true,
+                    "cancelable": true,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 605.0999999940395
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": true,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 636.8999999761581
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 671
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 770.8999999761581
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 821.1999999880791
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 854.3999999761581
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 887.3999999761581
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 887.5999999940395
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 954.1999999880791
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 1003.8999999761581
+                  },
+                  {
+                    "type": "touchmove",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 1,
+                    "time_ms": 1054.199999988079
+                  },
+                  {
+                    "type": "touchend",
+                    "trusted": true,
+                    "cancelable": false,
+                    "default_prevented": false,
+                    "target": "setup-view",
+                    "touches": 0,
+                    "time_ms": 1054.2999999821186
+                  }
+                ],
+                "pointerEvents": [
+                  {
+                    "type": "pointerdown",
+                    "trusted": true,
+                    "pointer_type": "touch",
+                    "target": "setup-view",
+                    "event_time_ms": 593.7999999821186,
+                    "time_ms": 604.3999999761581
+                  }
+                ],
+                "preventDefaultCalls": []
+              }
+            },
+            "trusted_touch_events_after": 12
+          }
+        ],
+        "final": {
+          "label": "package-23-start-after-swipe-1",
+          "viewport": {
+            "width": 360,
+            "height": 640,
+            "visual_height": 640
+          },
+          "document_scroll_y": 0,
+          "document_scroll_height": 640,
+          "target": {
+            "selector": "#start-button",
+            "rect": {
+              "left": 20,
+              "right": 340,
+              "top": 449.15625,
+              "bottom": 507.15625,
+              "width": 320,
+              "height": 58
+            },
+            "fully_inside_viewport": true,
+            "center_hit": "start-button",
+            "center_hits_target": true,
+            "disabled": false
+          },
+          "ancestors": [
+            {
+              "element": "button#start-button.primary-action",
+              "scroll_top": 0,
+              "scroll_height": 58,
+              "client_height": 58,
+              "overflow_y": "visible",
+              "touch_action": "manipulation",
+              "overscroll_behavior_y": "auto"
+            },
+            {
+              "element": "section#setup-view.setup-card",
+              "scroll_top": 421,
+              "scroll_height": 1061,
+              "client_height": 640,
+              "overflow_y": "auto",
+              "touch_action": "pan-y",
+              "overscroll_behavior_y": "contain"
+            },
+            {
+              "element": "main#app.app-shell",
+              "scroll_top": 0,
+              "scroll_height": 640,
+              "client_height": 640,
+              "overflow_y": "visible",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "auto"
+            },
+            {
+              "element": "body",
+              "scroll_top": 0,
+              "scroll_height": 640,
+              "client_height": 640,
+              "overflow_y": "hidden",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "none"
+            },
+            {
+              "element": "html",
+              "scroll_top": 0,
+              "scroll_height": 640,
+              "client_height": 640,
+              "overflow_y": "visible",
+              "touch_action": "auto",
+              "overscroll_behavior_y": "none"
+            }
+          ],
+          "touch_trace": {
+            "events": [
+              {
+                "type": "touchstart",
+                "trusted": true,
+                "cancelable": true,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 605.0999999940395
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": true,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 636.8999999761581
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 671
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 770.8999999761581
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 821.1999999880791
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 854.3999999761581
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 887.3999999761581
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 887.5999999940395
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 954.1999999880791
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1003.8999999761581
+              },
+              {
+                "type": "touchmove",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 1,
+                "time_ms": 1054.199999988079
+              },
+              {
+                "type": "touchend",
+                "trusted": true,
+                "cancelable": false,
+                "default_prevented": false,
+                "target": "setup-view",
+                "touches": 0,
+                "time_ms": 1054.2999999821186
+              }
+            ],
+            "pointerEvents": [
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "pointer_type": "touch",
+                "target": "setup-view",
+                "event_time_ms": 593.7999999821186,
+                "time_ms": 604.3999999761581
+              }
+            ],
+            "preventDefaultCalls": []
+          }
+        }
+      },
+      "tap": {
+        "label": "package-23-start",
+        "x": 180,
+        "y": 478.15625,
+        "rect": {
+          "left": 20,
+          "right": 340,
+          "top": 449.15625,
+          "bottom": 507.15625,
+          "width": 320,
+          "height": 58
+        },
+        "fully_inside_viewport": true,
+        "hit_matches": true,
+        "disabled": false,
+        "contact_count_during_down": 0,
+        "touch_events": [
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "cancelable": true,
+            "default_prevented": false,
+            "target": "start-button",
+            "touches": 1,
+            "time_ms": 1504.5999999940395
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "cancelable": true,
+            "default_prevented": false,
+            "target": "start-button",
+            "touches": 0,
+            "time_ms": 1621.199999988079
+          }
+        ],
+        "pointer_events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "pointer_type": "touch",
+            "target": "start-button",
+            "event_time_ms": 1494.8999999761581,
+            "time_ms": 1504.5
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "pointer_type": "touch",
+            "target": "start-button",
+            "event_time_ms": 1604.8999999761581,
+            "time_ms": 1621.0999999940395
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "pointer_type": "touch",
+            "target": "start-button",
+            "event_time_ms": 1604.8999999761581,
+            "time_ms": 1622
+          }
+        ]
+      },
+      "status": "running",
+      "action_count": 23,
+      "tile_count": 23,
+      "title": "Wellerman · rev2"
+    }
+  ],
+  "console_errors": [],
+  "page_errors": [],
+  "request_failures": [],
+  "responses_ge_400": [],
+  "public": null,
+  "preload": {
+    "expected_paths": [
+      "assets/ui/rev2/observatory-screen-master.png",
+      "assets/ui/rev2/sprites/short-normal.png",
+      "assets/ui/rev2/sprites/short-down.png",
+      "assets/ui/rev2/sprites/hold-normal.png",
+      "assets/ui/rev2/sprites/hold-active.png",
+      "assets/ui/rev2/sprites/hold-release.png",
+      "assets/ui/rev2/sprites/success-consumed.png",
+      "assets/ui/rev2/sprites/short-miss.png",
+      "assets/ui/rev2/sprites/empty-tap.png",
+      "assets/ui/rev2/sprites/contact-left.png",
+      "assets/ui/rev2/sprites/contact-right.png",
+      "assets/ui/rev2/sprites/contact-two-finger.png",
+      "assets/ui/rev2/sprites/interrupted-sigil.png"
+    ],
+    "requested_paths_before_performance": [
+      "assets/ui/rev2/observatory-screen-master.png",
+      "assets/ui/rev2/sprites/short-normal.png",
+      "assets/ui/rev2/sprites/short-down.png",
+      "assets/ui/rev2/sprites/hold-normal.png",
+      "assets/ui/rev2/sprites/hold-active.png",
+      "assets/ui/rev2/sprites/hold-release.png",
+      "assets/ui/rev2/sprites/success-consumed.png",
+      "assets/ui/rev2/sprites/short-miss.png",
+      "assets/ui/rev2/sprites/empty-tap.png",
+      "assets/ui/rev2/sprites/contact-left.png",
+      "assets/ui/rev2/sprites/contact-right.png",
+      "assets/ui/rev2/sprites/contact-two-finger.png",
+      "assets/ui/rev2/sprites/interrupted-sigil.png"
+    ],
+    "successful_paths_before_performance": [
+      "assets/ui/rev2/observatory-screen-master.png",
+      "assets/ui/rev2/sprites/short-normal.png",
+      "assets/ui/rev2/sprites/hold-normal.png",
+      "assets/ui/rev2/sprites/short-down.png",
+      "assets/ui/rev2/sprites/hold-active.png",
+      "assets/ui/rev2/sprites/hold-release.png",
+      "assets/ui/rev2/sprites/success-consumed.png",
+      "assets/ui/rev2/sprites/short-miss.png",
+      "assets/ui/rev2/sprites/contact-left.png",
+      "assets/ui/rev2/sprites/empty-tap.png",
+      "assets/ui/rev2/sprites/contact-right.png",
+      "assets/ui/rev2/sprites/contact-two-finger.png",
+      "assets/ui/rev2/sprites/interrupted-sigil.png"
+    ],
+    "ready_event": {
+      "schema": "mpqa.trace.v1",
+      "run_id": "local-explicit",
+      "seq": 15,
+      "event": "ui_resources_ready",
+      "perf_ms": 2383.699999988079,
+      "audio_s": 0.09287981859410431,
+      "context_id": "ctx-1",
+      "data": {
+        "count": 13
+      }
+    },
+    "transport_start_event": {
+      "schema": "mpqa.trace.v1",
+      "run_id": "local-explicit",
+      "seq": 270,
+      "event": "transport_start",
+      "perf_ms": 4087.5,
+      "audio_s": 1.7908390022675738,
+      "context_id": "ctx-1",
+      "data": {
+        "transport_s": 0,
+        "tempo": 96,
+        "song_id": "r4d-music-mountain-king-rev2-slice-01",
+        "reason": "performance_start"
+      }
+    },
+    "ready_before_transport": true,
+    "atlas_requested": false,
+    "interactions": {
+      "motif_action_id": "mk-action-01",
+      "motif_contact_count_during_down": 1,
+      "motif_buffer_source_starts": 4,
+      "empty_tap": {
+        "label": "empty-playfield",
+        "x": 20,
+        "y": 179.421875,
+        "touch_events": [
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "cancelable": true,
+            "default_prevented": false,
+            "target": "playfield",
+            "touches": 1,
+            "time_ms": 10439.59999999404
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "cancelable": true,
+            "default_prevented": false,
+            "target": "playfield",
+            "touches": 0,
+            "time_ms": 10539
+          }
+        ],
+        "pointer_events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "pointer_type": "touch",
+            "target": "playfield",
+            "event_time_ms": 10425.799999982119,
+            "time_ms": 10439.299999982119
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "pointer_type": "touch",
+            "target": "playfield",
+            "event_time_ms": 10531,
+            "time_ms": 10538.899999976158
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "pointer_type": "touch",
+            "target": "playfield",
+            "event_time_ms": 10531,
+            "time_ms": 10539.5
+          }
+        ]
+      },
+      "empty_resolved": true,
+      "miss_resolved": true,
+      "hold_release": {
+        "label": "mk-action-08-hold-release",
+        "x": 307.921875,
+        "y": 197.62987518310547,
+        "action_id": "mk-action-08",
+        "hold_ms": 320,
+        "contact_count_during_hold": 1,
+        "touch_events": [
+          {
+            "type": "touchstart",
+            "trusted": true,
+            "cancelable": true,
+            "default_prevented": false,
+            "target": "note-head",
+            "touches": 1,
+            "time_ms": 14194.899999976158
+          },
+          {
+            "type": "touchend",
+            "trusted": true,
+            "cancelable": true,
+            "default_prevented": false,
+            "target": "note-head",
+            "touches": 0,
+            "time_ms": 14541.09999999404
+          }
+        ],
+        "pointer_events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "pointer_type": "touch",
+            "target": "note-head",
+            "event_time_ms": 14181,
+            "time_ms": 14192
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "pointer_type": "touch",
+            "target": "note-tile",
+            "event_time_ms": 14527.299999982119,
+            "time_ms": 14539.59999999404
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "pointer_type": "touch",
+            "target": "playfield",
+            "event_time_ms": 14527.299999982119,
+            "time_ms": 14542.699999988079
+          }
+        ]
+      },
+      "hold_hit": {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 313,
+        "event": "hit_resolved",
+        "perf_ms": 14193.299999982119,
+        "audio_s": 11.891519274376417,
+        "context_id": "ctx-1",
+        "data": {
+          "pointer_id": 8,
+          "result": "note",
+          "action_id": "mk-action-08",
+          "source_note_ids": [
+            "mk-action-08-note-01"
+          ],
+          "kind": "hold",
+          "expected_transport_s": 7.5,
+          "voice_ids": [
+            "mk-action-08/mk-action-08-note-01:8:4"
+          ],
+          "internal_offsets_s": [
+            0
+          ]
+        }
+      },
+      "hold_voice_release": {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 317,
+        "event": "voice_release_request",
+        "perf_ms": 14540.299999982119,
+        "audio_s": 12.242721088435374,
+        "context_id": "ctx-1",
+        "data": {
+          "voice_id": "mk-action-08/mk-action-08-note-01:8:4",
+          "pointer_id": 8,
+          "note_id": "mk-action-08/mk-action-08-note-01",
+          "action_id": "mk-action-08",
+          "reason": "pointerup",
+          "release_audio_s": 12.242721088435374
+        }
+      }
+    },
+    "post_input_requests": []
+  },
+  "navigation": {
+    "url": "http://127.0.0.1:8891/?qa=1&qa_candidate=014b175ad6be90e13676d351ecb5b6085067d959&qa_tree_sha256=e8a8566b2cf9696a9568099e4f868ee7787d394b&_qa_cb=preload-014b175a-360x640-main-1796741813047",
+    "status": 200,
+    "content_type": "text/html"
+  },
+  "requests_after_start": [
+    {
+      "url": "http://127.0.0.1:8891/assets/ui/rev2/observatory-screen-master.png",
+      "method": "GET",
+      "type": "image"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/ui/rev2/sprites/short-normal.png",
+      "method": "GET",
+      "type": "image"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/ui/rev2/sprites/short-down.png",
+      "method": "GET",
+      "type": "image"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/ui/rev2/sprites/hold-normal.png",
+      "method": "GET",
+      "type": "image"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/ui/rev2/sprites/hold-active.png",
+      "method": "GET",
+      "type": "image"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/ui/rev2/sprites/hold-release.png",
+      "method": "GET",
+      "type": "image"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/ui/rev2/sprites/success-consumed.png",
+      "method": "GET",
+      "type": "image"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/ui/rev2/sprites/short-miss.png",
+      "method": "GET",
+      "type": "image"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/ui/rev2/sprites/empty-tap.png",
+      "method": "GET",
+      "type": "image"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/ui/rev2/sprites/contact-left.png",
+      "method": "GET",
+      "type": "image"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/ui/rev2/sprites/contact-right.png",
+      "method": "GET",
+      "type": "image"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/ui/rev2/sprites/contact-two-finger.png",
+      "method": "GET",
+      "type": "image"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/ui/rev2/sprites/interrupted-sigil.png",
+      "method": "GET",
+      "type": "image"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/manifest.json",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/data/motif-events.json",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/data/accompaniment-events.json",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/data/instrument-map.json",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/data/harmonica-mapping.json",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/short/LLVln_spic_A3_v1_rr1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/short/LLVln_spic_C4_v1_rr1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/short/LLVln_spic_E4_v1_rr1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/short/LLVln_spic_G4_v1_rr1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/short/LLVln_spic_A4_v1_rr1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/short/LLVln_spic_C5_v1_rr1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/short/LLVln_spic_E5_v1_rr1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/hold/LLVln_ArcoVib_A3_p.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/hold/LLVln_ArcoVib_C4_p.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/hold/LLVln_ArcoVib_E4_p.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/hold/LLVln_ArcoVib_G4_p.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/hold/LLVln_ArcoVib_A4_p.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/hold/LLVln_ArcoVib_C5_p.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/hold/LLVln_ArcoVib_E5_p.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-spiccato/spic_B1_v1_RR1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-spiccato/spic_D2_v1_RR1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-spiccato/spic_F2_v1_RR1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-spiccato/spic_A2_v1_RR1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-spiccato/spic_C3_v1_RR1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-spiccato/spic_E3_v1_RR1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-spiccato/spic_G3_v1_RR1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-spiccato/spic_B3_v1_RR1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-sustain/susvib_B1_v1_1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-sustain/susvib_D2_v1_1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-sustain/susvib_F2_v1_1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-sustain/susvib_A2_v1_1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-sustain/susvib_C3_v1_1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/piano/GrandPno_Main_Sus_G1_v2_rr1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/piano/GrandPno_Main_Sus_C2_v2_rr1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/piano/GrandPno_Main_Sus_F2_v2_rr1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/piano/GrandPno_Main_Sus_A2_v2_rr1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/piano/GrandPno_Main_Sus_C3_v2_rr1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/piano/GrandPno_Main_Sus_E3_v2_rr1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/piano/GrandPno_Main_Sus_G3_v2_rr1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/piano/GrandPno_Main_Sus_B3_v2_rr1.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/timpani/Timpani1C_hit_v3_rr1_main.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/short/Hohner-Special20_Normal_C4.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/short/Hohner-Special20_Normal_E4.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/short/Hohner-Special20_Normal_G4.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/short/Hohner-Special20_Normal_C5.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/short/Hohner-Special20_Normal_E5.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/short/Hohner-Special20_Normal_G5.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/short/Hohner-Special20_Normal_C6.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_C4.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_E4.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_G4.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_C5.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_E5.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_G5.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_C6.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_C4.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_E4.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_G4.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_C5.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_E5.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_G5.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_C6.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C4.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_E4.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_G4.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C5.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_E5.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_G5.mp3",
+      "method": "GET",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8891/assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C6.mp3",
+      "method": "GET",
+      "type": "fetch"
+    }
+  ],
+  "touch_trace": {
+    "events": [
+      {
+        "type": "touchstart",
+        "trusted": true,
+        "cancelable": true,
+        "default_prevented": false,
+        "target": "setup-view",
+        "touches": 1,
+        "time_ms": 605.0999999940395
+      },
+      {
+        "type": "touchmove",
+        "trusted": true,
+        "cancelable": true,
+        "default_prevented": false,
+        "target": "setup-view",
+        "touches": 1,
+        "time_ms": 636.8999999761581
+      },
+      {
+        "type": "touchmove",
+        "trusted": true,
+        "cancelable": false,
+        "default_prevented": false,
+        "target": "setup-view",
+        "touches": 1,
+        "time_ms": 671
+      },
+      {
+        "type": "touchmove",
+        "trusted": true,
+        "cancelable": false,
+        "default_prevented": false,
+        "target": "setup-view",
+        "touches": 1,
+        "time_ms": 770.8999999761581
+      },
+      {
+        "type": "touchmove",
+        "trusted": true,
+        "cancelable": false,
+        "default_prevented": false,
+        "target": "setup-view",
+        "touches": 1,
+        "time_ms": 821.1999999880791
+      },
+      {
+        "type": "touchmove",
+        "trusted": true,
+        "cancelable": false,
+        "default_prevented": false,
+        "target": "setup-view",
+        "touches": 1,
+        "time_ms": 854.3999999761581
+      },
+      {
+        "type": "touchmove",
+        "trusted": true,
+        "cancelable": false,
+        "default_prevented": false,
+        "target": "setup-view",
+        "touches": 1,
+        "time_ms": 887.3999999761581
+      },
+      {
+        "type": "touchmove",
+        "trusted": true,
+        "cancelable": false,
+        "default_prevented": false,
+        "target": "setup-view",
+        "touches": 1,
+        "time_ms": 887.5999999940395
+      },
+      {
+        "type": "touchmove",
+        "trusted": true,
+        "cancelable": false,
+        "default_prevented": false,
+        "target": "setup-view",
+        "touches": 1,
+        "time_ms": 954.1999999880791
+      },
+      {
+        "type": "touchmove",
+        "trusted": true,
+        "cancelable": false,
+        "default_prevented": false,
+        "target": "setup-view",
+        "touches": 1,
+        "time_ms": 1003.8999999761581
+      },
+      {
+        "type": "touchmove",
+        "trusted": true,
+        "cancelable": false,
+        "default_prevented": false,
+        "target": "setup-view",
+        "touches": 1,
+        "time_ms": 1054.199999988079
+      },
+      {
+        "type": "touchend",
+        "trusted": true,
+        "cancelable": false,
+        "default_prevented": false,
+        "target": "setup-view",
+        "touches": 0,
+        "time_ms": 1054.2999999821186
+      },
+      {
+        "type": "touchstart",
+        "trusted": true,
+        "cancelable": true,
+        "default_prevented": false,
+        "target": "start-button",
+        "touches": 1,
+        "time_ms": 1504.5999999940395
+      },
+      {
+        "type": "touchend",
+        "trusted": true,
+        "cancelable": true,
+        "default_prevented": false,
+        "target": "start-button",
+        "touches": 0,
+        "time_ms": 1621.199999988079
+      }
+    ],
+    "pointerEvents": [
+      {
+        "type": "pointerdown",
+        "trusted": true,
+        "pointer_type": "touch",
+        "target": "setup-view",
+        "event_time_ms": 593.7999999821186,
+        "time_ms": 604.3999999761581
+      },
+      {
+        "type": "pointerdown",
+        "trusted": true,
+        "pointer_type": "touch",
+        "target": "start-button",
+        "event_time_ms": 1494.8999999761581,
+        "time_ms": 1504.5
+      },
+      {
+        "type": "pointerup",
+        "trusted": true,
+        "pointer_type": "touch",
+        "target": "start-button",
+        "event_time_ms": 1604.8999999761581,
+        "time_ms": 1621.0999999940395
+      },
+      {
+        "type": "click",
+        "trusted": true,
+        "pointer_type": "touch",
+        "target": "start-button",
+        "event_time_ms": 1604.8999999761581,
+        "time_ms": 1622
+      }
+    ],
+    "preventDefaultCalls": []
+  },
+  "assertions": {
+    "initial_document_scroll_y_zero": true,
+    "start_within_two_swipes": true,
+    "start_min_44": true,
+    "start_raw_touch_running": true,
+    "control_tap_has_no_move": true,
+    "control_paused": true,
+    "pause_clock_frozen": true,
+    "pause_tiles_frozen": true,
+    "continue_running": true,
+    "continue_no_reset": true,
+    "continue_advances": true,
+    "overlay_closed": true,
+    "note_pointerdown_trusted": true,
+    "note_on_solo_pcm_nonzero": true,
+    "no_fetch_decode_after_note_input": true,
+    "no_network_after_note_input": true,
+    "no_ab_game_options": true,
+    "touch_events_trusted": true,
+    "no_page_errors": true,
+    "no_console_errors": true,
+    "no_request_failures": true,
+    "no_http_errors": true,
+    "preload_expected_13": true,
+    "preload_decoded_before_transport": true,
+    "preload_no_atlas": true,
+    "preload_representative_interactions": true,
+    "preload_total_post_input_network_zero": true
+  }
+}

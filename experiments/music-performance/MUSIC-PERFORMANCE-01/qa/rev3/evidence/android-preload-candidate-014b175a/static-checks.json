@@ -1,0 +1,21 @@
+{
+  "schema": "r4d.music-performance.rev3.android-preload-candidate-static.v1",
+  "verdict": "ANDROID_PRELOAD_CANDIDATE_PASS_WITH_LIMITATIONS",
+  "candidate_commit": "014b175ad6be90e13676d351ecb5b6085067d959",
+  "runtime_tree": "e8a8566b2cf9696a9568099e4f868ee7787d394b",
+  "candidate_parent": "56ef31c8ad6216a8edb8c0f7c02cb63977b8b8e7",
+  "functional_base": "09ddae6dd6a5a5a57dc4dd012a2042df194f8d97",
+  "audio_tree": "646b7a9a8b9cbb05a78bc126d93652e7f2f3a6d5",
+  "base_audio_tree": "646b7a9a8b9cbb05a78bc126d93652e7f2f3a6d5",
+  "settings_blob": "0a19a4980c1d4465a93a04ee04a5a29f51811963",
+  "base_settings_blob": "0a19a4980c1d4465a93a04ee04a5a29f51811963",
+  "commands": [
+    { "command": "npm test", "exit_code": 0, "tests": 46, "passed": 46, "failed": 0 },
+    { "command": "npm run check", "exit_code": 0, "status": "PASS" },
+    { "command": "npm run integration-check", "exit_code": 0, "status": "PASS" }
+  ],
+  "browser_profiles": [
+    { "viewport": "360x640", "all_assertions": true, "ui_images": "13/13", "atlas_requested": false, "post_input_requests": 0, "audio_fetch_decode": 0, "errors": 0 },
+    { "viewport": "320x568", "all_assertions": true, "ui_images": "13/13", "atlas_requested": false, "post_input_requests": 0, "audio_fetch_decode": 0, "errors": 0 }
+  ]
+}

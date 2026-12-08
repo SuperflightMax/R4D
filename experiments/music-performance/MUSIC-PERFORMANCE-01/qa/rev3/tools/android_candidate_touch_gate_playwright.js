@@ -11,6 +11,7 @@ async (page) => {
   const expectedBuildIdentityBytes = Number(process.env.ANDROID_QA_BUILD_IDENTITY_BYTES || "0");
   const expectedPublicTree = process.env.ANDROID_QA_PUBLIC_TREE_SHA256 || null;
   const expectedQaCommit = process.env.ANDROID_QA_INDEPENDENT_QA_COMMIT || null;
+  const preloadMode = process.env.ANDROID_QA_PRELOAD_MODE === "1";
   const result = {
     schema: "r4d.music-performance.rev3.android-touch-candidate-gate.v2",
     candidate_commit: candidate,
@@ -30,16 +31,21 @@ async (page) => {
     request_failures: [],
     responses_ge_400: [],
     public: null,
+    preload: null,
   };
 
   if (!evidence) throw new Error("ANDROID_QA_EVIDENCE_DIR is required");
   page.setDefaultTimeout(60000);
   const requests = [];
+  const responses = [];
   page.on("console", (message) => { if (message.type() === "error") result.console_errors.push(message.text()); });
   page.on("pageerror", (error) => result.page_errors.push(String(error)));
   page.on("request", (request) => requests.push({ url: request.url(), method: request.method(), type: request.resourceType() }));
   page.on("requestfailed", (request) => result.request_failures.push({ url: request.url(), error: request.failure()?.errorText ?? null }));
-  page.on("response", (response) => { if (response.status() >= 400) result.responses_ge_400.push({ url: response.url(), status: response.status() }); });
+  page.on("response", (response) => {
+    responses.push({ url: response.url(), status: response.status(), type: response.request().resourceType() });
+    if (response.status() >= 400) result.responses_ge_400.push({ url: response.url(), status: response.status() });
+  });
 
   await page.addInitScript({ path: "E:/R4D/music-performance-01/experiments/music-performance/MUSIC-PERFORMANCE-01/qa/tools/browser-probe-rev1.js" });
   await page.addInitScript(() => {
@@ -141,13 +147,91 @@ async (page) => {
     if (!target?.fully_inside_viewport || !target.hit_matches || target.disabled) throw new Error(`${label} is not a naturally hittable enabled touch target`);
     await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ id: 2, x: target.x, y: target.y, radiusX: 8, radiusY: 8, force: 1 }] });
     await sleep(80);
+    const contactCountDuringDown = await page.locator(".contact-effect").count();
     await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
     await sleep(120);
     const trace = await page.evaluate((at) => ({
       touch_events: window.__androidCandidateTouchQA.events.slice(at.touch),
       pointer_events: window.__androidCandidateTouchQA.pointerEvents.slice(at.pointer),
     }), traceAt);
-    return { label, ...target, ...trace };
+    return { label, ...target, contact_count_during_down: contactCountDuringDown, ...trace };
+  }
+
+  async function rawTapPoint(x, y, label, id = 31) {
+    const traceAt = await page.evaluate(() => ({
+      touch: window.__androidCandidateTouchQA.events.length,
+      pointer: window.__androidCandidateTouchQA.pointerEvents.length,
+    }));
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ id, x, y, radiusX: 8, radiusY: 8, force: 1 }] });
+    await sleep(80);
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await sleep(120);
+    const trace = await page.evaluate((at) => ({
+      touch_events: window.__androidCandidateTouchQA.events.slice(at.touch),
+      pointer_events: window.__androidCandidateTouchQA.pointerEvents.slice(at.pointer),
+    }), traceAt);
+    return { label, x, y, ...trace };
+  }
+
+  async function findEmptyPlayfieldPoint() {
+    return page.evaluate(() => {
+      const field = document.querySelector("#playfield")?.getBoundingClientRect();
+      if (!field) return null;
+      for (let y = field.top + 80; y < field.bottom - 80; y += 40) {
+        for (let x = field.left + 20; x < field.right - 20; x += 32) {
+          const target = document.elementFromPoint(x, y);
+          if (target?.closest?.("#playfield") && !target.closest(".note-tile") && !target.closest(".control-launcher")) return { x, y };
+        }
+      }
+      return null;
+    });
+  }
+
+  async function waitForActionTile(actionId, timeoutMs = 30000) {
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() < deadline) {
+      const found = await page.evaluate((actionId) => {
+        const tile = document.querySelector(`.note-tile[data-action-id="${actionId}"]:not([hidden])[data-state="pending"]`);
+        const head = tile?.querySelector(".note-head");
+        const rect = head?.getBoundingClientRect();
+        const field = document.querySelector("#playfield")?.getBoundingClientRect();
+        if (!tile || !head || !rect || !field || rect.top < field.top + 24 || rect.bottom > field.bottom - 24) return null;
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        return document.elementFromPoint(x, y)?.closest?.(".note-tile") === tile ? { x, y, action_id: actionId } : null;
+      }, actionId);
+      if (found) return found;
+      await sleep(25);
+    }
+    throw new Error(`Action ${actionId} did not become a natural touch target`);
+  }
+
+  async function rawHoldRelease(point, label, holdMs = 300) {
+    const freshPoint = await page.evaluate((actionId) => {
+      const tile = document.querySelector(`.note-tile[data-action-id="${actionId}"]:not([hidden])[data-state="pending"]`);
+      const rect = tile?.querySelector(".note-head")?.getBoundingClientRect();
+      const field = document.querySelector("#playfield")?.getBoundingClientRect();
+      if (!tile || !rect || !field || rect.top < field.top + 24 || rect.bottom > field.bottom - 24) return null;
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      return document.elementFromPoint(x, y)?.closest?.(".note-tile") === tile ? { x, y, action_id: actionId } : null;
+    }, point.action_id);
+    if (!freshPoint) throw new Error(`${label} was no longer a natural touch target`);
+    point = freshPoint;
+    const traceAt = await page.evaluate(() => ({
+      touch: window.__androidCandidateTouchQA.events.length,
+      pointer: window.__androidCandidateTouchQA.pointerEvents.length,
+    }));
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ id: 51, x: point.x, y: point.y, radiusX: 8, radiusY: 8, force: 1 }] });
+    await sleep(holdMs);
+    const contactCountDuringHold = await page.locator(".contact-effect").count();
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await sleep(250);
+    const trace = await page.evaluate((at) => ({
+      touch_events: window.__androidCandidateTouchQA.events.slice(at.touch),
+      pointer_events: window.__androidCandidateTouchQA.pointerEvents.slice(at.pointer),
+    }), traceAt);
+    return { label, ...point, hold_ms: holdMs, contact_count_during_hold: contactCountDuringHold, ...trace };
   }
 
   async function waitForHittablePendingTile(timeoutMs = 20000) {
@@ -373,6 +457,14 @@ async (page) => {
   }
 
   result.navigation = await navigateFresh("main");
+  let expectedUiImages = [];
+  if (preloadMode) {
+    expectedUiImages = await page.evaluate(async () => {
+      const response = await fetch("./assets/ui/rev2/ui-manifest.json", { cache: "no-store" });
+      const manifest = await response.json();
+      return [manifest.master.file, ...manifest.sprites.map((sprite) => sprite.file)].map((path) => `assets/ui/rev2/${path}`);
+    });
+  }
   result.initial = await metrics("initial");
   result.settings_contract = await page.evaluate(() => ({
     package_options: [...document.querySelectorAll("#package-select option")].map((option) => ({ value: option.value, text: option.textContent })),
@@ -387,6 +479,7 @@ async (page) => {
   await page.screenshot({ path: `${evidence}/initial.png` });
 
   const requestAtStart = requests.length;
+  const preloadTraceAt = preloadMode ? await page.evaluate(() => window.__MPQA__.trace().length) : null;
   result.start_reachability = await naturallyReach("#start-button", 2, "start");
   await page.screenshot({ path: `${evidence}/start-reached.png` });
   const finalStart = result.start_reachability.final.target;
@@ -396,6 +489,31 @@ async (page) => {
   result.start_tap = await rawTapSelector("#start-button", "start");
   await page.locator("#performance-view").waitFor({ state: "visible", timeout: 60000 });
   const runningBeforeControl = await runtime();
+  const postPerformanceRequestAt = requests.length;
+  if (preloadMode) {
+    const preloadTrace = await page.evaluate((at) => window.__MPQA__.trace().slice(at), preloadTraceAt);
+    const ready = preloadTrace.find((entry) => entry.event === "ui_resources_ready");
+    const transportStart = preloadTrace.find((entry) => entry.event === "transport_start");
+    const requestedPaths = [...new Set(requests.map((entry) => {
+      const url = new URL(entry.url);
+      return url.pathname.split("/runtime/").at(-1).replace(/^\//, "");
+    }).filter((path) => path.startsWith("assets/ui/rev2/") && path.endsWith(".png")))];
+    const successfulPaths = [...new Set(responses.filter((entry) => entry.status === 200).map((entry) => {
+      const url = new URL(entry.url);
+      return url.pathname.split("/runtime/").at(-1).replace(/^\//, "");
+    }).filter((path) => path.startsWith("assets/ui/rev2/") && path.endsWith(".png")))];
+    result.preload = {
+      expected_paths: expectedUiImages,
+      requested_paths_before_performance: requestedPaths,
+      successful_paths_before_performance: successfulPaths,
+      ready_event: ready ?? null,
+      transport_start_event: transportStart ?? null,
+      ready_before_transport: Boolean(ready && transportStart && ready.seq < transportStart.seq),
+      atlas_requested: requests.some((entry) => entry.url.includes("observatory-state-atlas.png")),
+      interactions: null,
+      post_input_requests: null,
+    };
+  }
   await page.screenshot({ path: `${evidence}/after-start.png` });
 
   const launcherTap = await rawTapSelector("#control-launcher", "control-launcher");
@@ -461,6 +579,29 @@ async (page) => {
   };
   result.requests_after_start = requests.slice(requestAtStart);
 
+  if (preloadMode) {
+    const interactionTraceAt = await page.evaluate(() => window.__MPQA__.trace().length);
+    const emptyPoint = await findEmptyPlayfieldPoint();
+    if (!emptyPoint) throw new Error("No natural empty playfield point found");
+    const emptyTap = await rawTapPoint(emptyPoint.x, emptyPoint.y, "empty-playfield");
+    const holdTarget = await waitForActionTile("mk-action-08");
+    const holdRelease = await rawHoldRelease(holdTarget, "mk-action-08-hold-release", 320);
+    await page.waitForFunction((at) => window.__MPQA__.trace().slice(at).some((entry) => entry.event === "action_missed"), interactionTraceAt, { timeout: 15000 });
+    const interactionTrace = await page.evaluate((at) => window.__MPQA__.trace().slice(at), interactionTraceAt);
+    result.preload.interactions = {
+      motif_action_id: noteTarget.action_id,
+      motif_contact_count_during_down: noteTap.contact_count_during_down,
+      motif_buffer_source_starts: captureTrace.filter((entry) => entry.event === "buffer_source_start").length,
+      empty_tap: emptyTap,
+      empty_resolved: interactionTrace.some((entry) => entry.event === "hit_resolved" && entry.data?.result === "empty"),
+      miss_resolved: interactionTrace.some((entry) => entry.event === "action_missed"),
+      hold_release: holdRelease,
+      hold_hit: interactionTrace.find((entry) => entry.event === "hit_resolved" && entry.data?.action_id === "mk-action-08") ?? null,
+      hold_voice_release: interactionTrace.find((entry) => entry.event === "voice_release_request" && entry.data?.action_id === "mk-action-08") ?? null,
+    };
+    result.preload.post_input_requests = requests.slice(postPerformanceRequestAt);
+  }
+
   if (runPackages) {
     const packages = [
       { id: "r4d-music-mountain-king-rev2-slice-01", actions: 24 },
@@ -520,6 +661,16 @@ async (page) => {
     result.assertions.public_catalogs_current_v005 = result.public.catalogs.every((catalog) => catalog.status === 200 && catalog.v005_hrefs.some((href) => href === rootUrl));
     result.assertions.public_history_unchanged = result.public.history.every((item) => item.root_status === 200 && item.identity_status === 200 && item.unchanged);
     if (verifyPublicAssets) result.assertions.public_payload_exact = result.public.resources.checked === 303 && result.public.resources.passed === 303 && result.public.resources.failures.length === 0 && result.public.resources.tree_match;
+  }
+  if (preloadMode) {
+    const expectedPaths = [...result.preload.expected_paths].sort();
+    const requestedPaths = [...result.preload.requested_paths_before_performance].sort();
+    const successfulPaths = [...result.preload.successful_paths_before_performance].sort();
+    result.assertions.preload_expected_13 = expectedPaths.length === 13 && JSON.stringify(requestedPaths) === JSON.stringify(expectedPaths) && JSON.stringify(successfulPaths) === JSON.stringify(expectedPaths);
+    result.assertions.preload_decoded_before_transport = result.preload.ready_event?.data?.count === 13 && result.preload.ready_before_transport;
+    result.assertions.preload_no_atlas = result.preload.atlas_requested === false;
+    result.assertions.preload_representative_interactions = result.preload.interactions.motif_contact_count_during_down > 0 && result.preload.interactions.motif_buffer_source_starts > 0 && result.preload.interactions.empty_resolved && result.preload.interactions.miss_resolved && result.preload.interactions.hold_release.contact_count_during_hold > 0 && Boolean(result.preload.interactions.hold_hit) && Boolean(result.preload.interactions.hold_voice_release);
+    result.assertions.preload_total_post_input_network_zero = result.preload.post_input_requests.length === 0;
   }
   return result;
 }
