@@ -1,6 +1,6 @@
 # LIVE-DISCO-01 · v005 — передача CTO / Visual QA
 
-**PUBLISHED / AWAITING_INDEPENDENT_VISUAL_QA.** Это производственная выдача Builder, не приёмка Макса.
+**PUBLISHED / INDEPENDENT_VISUAL_QA_PASS / READY_FOR_MAX_REVIEW.** Производственный результат и короткая независимая проверка готовы; это не художественная приёмка Макса. Итог QA — [QA-V005.md](QA-V005.md), актуальное состояние — [STATE.md](STATE.md).
 
 - Review: https://superflight.space/review/r4d/live-disco-01/v005/
 - Сам MP4: https://superflight.space/review/r4d/live-disco-01/v005/live-disco-v005.mp4
