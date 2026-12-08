@@ -1,0 +1,66 @@
+{
+  "schema": "r4d.music-performance.ui-implementation-review.v1",
+  "verdict": "NEEDS_PRODUCT_FIX",
+  "candidateCommit": "089fbda617b62453b50b8a1ba4561bafc30b6800",
+  "runtimeTree": "e65f8ff1b9b764eefe24f0892903e8a7e4d1a333",
+  "canonicalRev3": "65f313726394d621d62d92b0ef4d05d478757695",
+  "uiHandoff": "fac94ab0d4a2e7558ff408f4d7ef1b45f419532b",
+  "environment": {
+    "entryPoint": "runtime/index.html via http://127.0.0.1:4173/",
+    "browser": "headed Chromium through Playwright CLI",
+    "viewports": [[390, 844], [320, 700]],
+    "physicalPhone": false,
+    "published": false
+  },
+  "findings": [
+    {
+      "id": "UI-01",
+      "title": "Narrow layout identity content is clipped by hidden horizontal overflow",
+      "severity": "product-blocking",
+      "viewports": [[320, 700]],
+      "metrics": {
+        "conflict": { "clientWidth": 291, "scrollWidth": 459 },
+        "pendingValid": { "clientWidth": 291, "scrollWidth": 418 }
+      },
+      "evidence": ["evidence/320-layout-conflict.png", "evidence/320-layout-pending-valid.png"],
+      "source": [
+        "runtime/styles.css:732-734",
+        "runtime/src/app.js:916",
+        "runtime/src/app.js:922",
+        "runtime/src/app.js:925"
+      ]
+    },
+    {
+      "id": "UI-02",
+      "title": "Manual-step mini-field does not render session plaques or contact markers",
+      "severity": "product-blocking",
+      "viewports": [[390, 844], [320, 700]],
+      "observedMiniFieldChildren": ["BUTTON:1", "BUTTON:2", "BUTTON:3", "BUTTON:4"],
+      "twoHeldContactsPersistAcrossFrame": true,
+      "evidence": ["evidence/320-manual-step-two-contacts.png", "evidence/390-manual-step-two-contacts.png"],
+      "source": [
+        "runtime/index.html:226",
+        "runtime/src/app.js:1105-1128",
+        "runtime/styles.css:740"
+      ]
+    }
+  ],
+  "passed": {
+    "upperLauncher": true,
+    "intentionalPauseContinue": true,
+    "inputFence": true,
+    "appliedPendingConflictLastValidStateMachine": true,
+    "autosaveSnapshotFeedback": true,
+    "manualStepControls": true,
+    "twoHeldContactsVisibleInRows": true,
+    "noLowerFixedGameplayButtons": true,
+    "clean320ConsoleErrors": 0,
+    "clean320ConsoleWarnings": 0
+  },
+  "limitations": [
+    "Desktop Chromium viewport emulation is not a physical phone test.",
+    "This UI review does not validate acoustic latency, music quality, human playability or Max's taste.",
+    "The review did not modify or publish the candidate."
+  ]
+}
+
