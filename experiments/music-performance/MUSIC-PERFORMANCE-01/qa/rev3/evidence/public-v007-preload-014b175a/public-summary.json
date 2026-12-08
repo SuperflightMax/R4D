@@ -1,0 +1,91 @@
+{
+  "schema": "r4d.music-performance.rev3.public-v007-preload-postcheck.v1",
+  "verdict": "PUBLIC_V007_PRELOAD_FAIL",
+  "public_url": "https://superflight.space/review/r4d/music-performance-01/v007/",
+  "candidate_commit": "014b175ad6be90e13676d351ecb5b6085067d959",
+  "runtime_tree": "e8a8566b2cf9696a9568099e4f868ee7787d394b",
+  "candidate_qa": "48508e1aa4ae85d9bd6fd89aec37e0d3050d8a3d",
+  "identity": {
+    "bytes": 113696,
+    "sha256": "57eb9750a4e1bf5735282e25a675588d2f4d0e7fefd3cee4d0edea707cd14a2a",
+    "exact": true
+  },
+  "payload": {
+    "manifest_sha256": "648cd868ec2e21c822d6a657a3627445c1ccb79c4bba8ddf60f404c8c5f8a9b8",
+    "checked": 305,
+    "passed": 305,
+    "bytes": 35541872,
+    "tree_sha256": "05aeee55612578f5af6361c6537f5b39c4966d0f92515fba9eb7daf826597e7f",
+    "exact": true
+  },
+  "preload_contract": {
+    "paths": 13,
+    "complete": true,
+    "http_200_before_transport": 13,
+    "decoded_ready_count": 13,
+    "atlas_requested": false,
+    "success_consumed_sha256": "b46bf52d30e6635d7d5b26374829603eed20a12c281b28b0787b0075cc5bd0bf",
+    "contact_two_finger_sha256": "c3804054e21707646849c72feb55ca1dbc1933d34725eb9ede908f50b22ee1aa"
+  },
+  "headed_touch_runs": [
+    {
+      "viewport": "360x640",
+      "natural_swipes_to_start": 1,
+      "start_target_css_px": "320x58",
+      "performance_started": true,
+      "post_input_requests": 7,
+      "requests_after_first_plaque": 3,
+      "audio_fetch_decode_after_input": 0,
+      "solo_dry_peak": 0.21755008399486542,
+      "decoded_mix_peak": 0.46083977818489075,
+      "decoded_nonzero_samples": 147953,
+      "pause_beat_delta": 0,
+      "pause_logical_seconds_delta": 0,
+      "user_flow_console_page_request_http_errors": 0
+    },
+    {
+      "viewport": "320x568",
+      "natural_swipes_to_start": 2,
+      "start_target_css_px": "280x58",
+      "performance_started": true,
+      "post_input_requests": 7,
+      "requests_after_first_plaque": 3,
+      "audio_fetch_decode_after_input": 0,
+      "solo_dry_peak": 0.21723228693008423,
+      "decoded_mix_peak": 0.4871763586997986,
+      "decoded_nonzero_samples": 153235,
+      "pause_beat_delta": 0,
+      "pause_logical_seconds_delta": 0,
+      "user_flow_console_page_request_http_errors": 0
+    }
+  ],
+  "blocker": {
+    "contract": "total post-input network = 0",
+    "observed_requests_per_context": 7,
+    "response_status": 200,
+    "response_cache_control": "no-store",
+    "paths": [
+      "assets/ui/rev2/sprites/short-down.png",
+      "assets/ui/rev2/sprites/contact-left.png",
+      "assets/ui/rev2/sprites/short-miss.png",
+      "assets/ui/rev2/sprites/empty-tap.png",
+      "assets/ui/rev2/sprites/hold-active.png",
+      "assets/ui/rev2/sprites/contact-right.png",
+      "assets/ui/rev2/sprites/hold-release.png"
+    ]
+  },
+  "other_observations": {
+    "package_runtime_counts": [24, 53, 23],
+    "all_packages_running": true,
+    "current_music_only": true,
+    "a_b_game_options": 0,
+    "catalogs_point_to_v007": true,
+    "v006_v005_labeled_historical_failed": true,
+    "v006_v005_v004_v002_identities_unchanged": true
+  },
+  "limitations": [
+    "Headed desktop Chromium Android/touch emulation, not a physical Android phone.",
+    "No wired-headphone, acoustic-output, or physical DAC-latency observation.",
+    "Server-side release-manifest, full-release-tree, and published-snippet hashes are not public leaf resources."
+  ]
+}

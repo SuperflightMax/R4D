@@ -12,8 +12,24 @@ async (page) => {
   const expectedBuildIdentityBytes = Number(process.env.ANDROID_QA_BUILD_IDENTITY_BYTES || "0");
   const expectedPublicTree = process.env.ANDROID_QA_PUBLIC_TREE_SHA256 || null;
   const expectedQaCommit = process.env.ANDROID_QA_INDEPENDENT_QA_COMMIT || null;
+  const expectedPublicFiles = Number(process.env.ANDROID_QA_EXPECTED_PUBLIC_FILES || "303");
   const preloadMode = process.env.ANDROID_QA_PRELOAD_MODE === "1";
   const assetOnly = process.env.ANDROID_QA_ASSET_ONLY === "1";
+  const publicUiPreloadPaths = [
+    "assets/ui/rev2/observatory-screen-master.png",
+    "assets/ui/rev2/sprites/short-normal.png",
+    "assets/ui/rev2/sprites/short-down.png",
+    "assets/ui/rev2/sprites/hold-normal.png",
+    "assets/ui/rev2/sprites/hold-active.png",
+    "assets/ui/rev2/sprites/hold-release.png",
+    "assets/ui/rev2/sprites/success-consumed.png",
+    "assets/ui/rev2/sprites/short-miss.png",
+    "assets/ui/rev2/sprites/empty-tap.png",
+    "assets/ui/rev2/sprites/contact-left.png",
+    "assets/ui/rev2/sprites/contact-right.png",
+    "assets/ui/rev2/sprites/contact-two-finger.png",
+    "assets/ui/rev2/sprites/interrupted-sigil.png",
+  ];
   const result = {
     schema: "r4d.music-performance.rev3.android-touch-candidate-gate.v2",
     candidate_commit: candidate,
@@ -45,7 +61,15 @@ async (page) => {
   page.on("request", (request) => requests.push({ url: request.url(), method: request.method(), type: request.resourceType() }));
   page.on("requestfailed", (request) => result.request_failures.push({ url: request.url(), error: request.failure()?.errorText ?? null }));
   page.on("response", (response) => {
-    responses.push({ url: response.url(), status: response.status(), type: response.request().resourceType() });
+    const headers = response.headers();
+    responses.push({
+      url: response.url(),
+      status: response.status(),
+      type: response.request().resourceType(),
+      cache_control: headers["cache-control"] ?? null,
+      content_type: headers["content-type"] ?? null,
+      content_length: headers["content-length"] ?? null,
+    });
     if (response.status() >= 400) result.responses_ge_400.push({ url: response.url(), status: response.status() });
   });
 
@@ -94,6 +118,12 @@ async (page) => {
   const cdp = await page.context().newCDPSession(page);
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   const runtime = () => page.evaluate(() => window.__MPQA__.snapshot("rev3-runtime"));
+  const runtimeRelativePath = (rawUrl) => {
+    const resourceUrl = new URL(rawUrl);
+    const rootPath = new URL(rootUrl).pathname;
+    if (resourceUrl.pathname.startsWith(rootPath)) return resourceUrl.pathname.slice(rootPath.length);
+    return resourceUrl.pathname.split("/runtime/").at(-1).replace(/^\//, "");
+  };
   const runtimeVisual = () => page.evaluate(() => ({
     snapshot: window.__MPQA__.snapshot("rev3-runtime"),
     tiles: [...document.querySelectorAll(".note-tile:not([hidden])")].map((tile) => {
@@ -351,7 +381,7 @@ async (page) => {
   }
 
   async function verifyPublicDeployment() {
-    return page.evaluate(async ({ rootUrl, expectedBuildIdentitySha, expectedBuildIdentityBytes, expectedPublicTree, expectedQaCommit, candidate, runtimeTree, verifyPublicAssets }) => {
+    return page.evaluate(async ({ rootUrl, expectedBuildIdentitySha, expectedBuildIdentityBytes, expectedPublicTree, expectedQaCommit, expectedPublicFiles, publicUiPreloadPaths, candidate, runtimeTree, verifyPublicAssets }) => {
       const sha256 = async (bytes) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))]
         .map((value) => value.toString(16).padStart(2, "0")).join("");
       const fetchBytes = async (url, suffix) => {
@@ -380,11 +410,16 @@ async (page) => {
           game_sound: identity.game_sound,
           musical_selection: identity.musical_selection,
           runtime_listen_contract: identity.runtime_listen_contract,
+          runtime_ui_preload_contract: identity.runtime_ui_preload_contract,
+          runtime_ui_preload_contract_complete: identity.runtime_ui_preload_contract_complete,
+          runtime_ui_preload_contract_match: Array.isArray(identity.runtime_ui_preload_contract)
+            && identity.runtime_ui_preload_contract.length === publicUiPreloadPaths.length
+            && [...identity.runtime_ui_preload_contract].sort().every((path, index) => path === [...publicUiPreloadPaths].sort()[index]),
           candidate_match: identity.runtime_candidate_commit === candidate,
           runtime_tree_match: identity.runtime_git_subtree === runtimeTree,
           qa_commit_match: identity.independent_qa_commit === expectedQaCommit,
         },
-        resources: { checked: 0, passed: 0, failures: [], total_bytes: null, tree_sha256: null, tree_match: null },
+        resources: { checked: 0, passed: 0, failures: [], preload: [], total_bytes: null, tree_sha256: null, tree_match: null },
         listener: null,
         catalogs: [],
         history: [],
@@ -423,6 +458,7 @@ async (page) => {
           checked: checked.length,
           passed: checked.filter((row) => row.pass).length,
           failures: checked.filter((row) => !row.pass),
+          preload: checked.filter((row) => publicUiPreloadPaths.includes(row.path)),
           total_bytes: checked.reduce((sum, row) => sum + row.bytes, 0),
           tree_sha256: treeSha,
           tree_match: treeSha === expectedPublicTree,
@@ -442,9 +478,16 @@ async (page) => {
         const html = new TextDecoder().decode(fetched.bytes);
         const documentCopy = new DOMParser().parseFromString(html, "text/html");
         const hrefs = [...documentCopy.querySelectorAll("a[href]")].map((anchor) => new URL(anchor.getAttribute("href"), url).href).filter((href) => href === new URL(rootUrl).href);
-        result.catalogs.push({ name, status: fetched.response.status, content_type: fetched.response.headers.get("content-type"), current_hrefs: [...new Set(hrefs)], current_mentions: hrefs.length });
+        const failedHistory = {};
+        for (const version of ["v006", "v005"]) {
+          const historyLink = [...documentCopy.querySelectorAll("a[href]")].find((anchor) => new URL(anchor.getAttribute("href"), url).href === `https://superflight.space/review/r4d/music-performance-01/${version}/`);
+          const cardText = historyLink?.closest("article")?.textContent?.replace(/\s+/g, " ").trim() ?? "";
+          failedHistory[version] = { found: Boolean(historyLink), text: cardText, labeled_failed: /Public QA FAIL/i.test(cardText) };
+        }
+        result.catalogs.push({ name, status: fetched.response.status, content_type: fetched.response.headers.get("content-type"), current_hrefs: [...new Set(hrefs)], current_mentions: hrefs.length, failed_history: failedHistory });
       }
       for (const spec of [
+        { version: "v006", sha256: "d7abac067c33e513c336f1d1be2765351741c6b46a8c2cad7e3dcac296061112" },
         { version: "v005", sha256: "38d9c9e852a9c60e8f55ce5de5e1d55232d0942b5c6c093e77aafdb2f63f1426" },
         { version: "v004", sha256: "6379b958ce601b099aa0f0837c479c9e62bf0bcbaf47840b77a5e924504443f7" },
         { version: "v002", sha256: "12aebad867e555708384624c5dd2f71defa71c713547bccdf5375daf61cf5f02" },
@@ -456,27 +499,13 @@ async (page) => {
         result.history.push({ version: spec.version, root_status: rootFetch.response.status, identity_status: historyIdentity.response.status, identity_sha256: historySha, expected_sha256: spec.sha256, unchanged: historySha === spec.sha256 });
       }
       return result;
-    }, { rootUrl, expectedBuildIdentitySha, expectedBuildIdentityBytes, expectedPublicTree, expectedQaCommit, candidate, runtimeTree, verifyPublicAssets });
+    }, { rootUrl, expectedBuildIdentitySha, expectedBuildIdentityBytes, expectedPublicTree, expectedQaCommit, expectedPublicFiles, publicUiPreloadPaths, candidate, runtimeTree, verifyPublicAssets });
   }
 
   result.navigation = await navigateFresh("main");
   let expectedUiImages = [];
   if (preloadMode) {
-    expectedUiImages = publicMode ? [
-      "assets/ui/rev2/observatory-screen-master.png",
-      "assets/ui/rev2/sprites/short-normal.png",
-      "assets/ui/rev2/sprites/short-down.png",
-      "assets/ui/rev2/sprites/hold-normal.png",
-      "assets/ui/rev2/sprites/hold-active.png",
-      "assets/ui/rev2/sprites/hold-release.png",
-      "assets/ui/rev2/sprites/success-consumed.png",
-      "assets/ui/rev2/sprites/short-miss.png",
-      "assets/ui/rev2/sprites/empty-tap.png",
-      "assets/ui/rev2/sprites/contact-left.png",
-      "assets/ui/rev2/sprites/contact-right.png",
-      "assets/ui/rev2/sprites/contact-two-finger.png",
-      "assets/ui/rev2/sprites/interrupted-sigil.png",
-    ] : await page.evaluate(async () => {
+    expectedUiImages = publicMode ? publicUiPreloadPaths : await page.evaluate(async () => {
       const response = await fetch("./assets/ui/rev2/ui-manifest.json", { cache: "no-store" });
       const manifest = await response.json();
       return [manifest.master.file, ...manifest.sprites.map((sprite) => sprite.file)].map((path) => `assets/ui/rev2/${path}`);
@@ -496,11 +525,15 @@ async (page) => {
   if (assetOnly) {
     result.assertions = {
       public_identity_exact: result.public.identity.status === 200 && result.public.identity.sha_match && result.public.identity.bytes_match && result.public.identity.candidate_match && result.public.identity.runtime_tree_match && result.public.identity.qa_commit_match,
+      public_ui_preload_contract_exact: result.public.identity.runtime_ui_preload_contract_complete === true && result.public.identity.runtime_ui_preload_contract_match,
+      public_preload_resources_exact: result.public.resources.preload.length === publicUiPreloadPaths.length && result.public.resources.preload.every((row) => row.pass),
       public_ab_not_integrated: result.public.identity.a_b_integrated_into_game === false && result.settings_contract.ab_game_options.length === 0,
       public_listener_relative: result.public.listener.status === 200 && result.public.listener.relative_contract === "./listen/" && result.settings_contract.comparison_links.length > 0 && result.settings_contract.comparison_links.every((link) => link.href === "./listen/"),
       public_catalogs_current: result.public.catalogs.every((catalog) => catalog.status === 200 && catalog.current_hrefs.some((href) => href === rootUrl)),
       public_history_unchanged: result.public.history.every((item) => item.root_status === 200 && item.identity_status === 200 && item.unchanged),
-      public_payload_exact: result.public.resources.checked === 303 && result.public.resources.passed === 303 && result.public.resources.failures.length === 0 && result.public.resources.tree_match,
+      public_failed_history_labeled: result.public.catalogs.find((catalog) => catalog.name === "r4d")?.failed_history.v006.labeled_failed === true
+        && result.public.catalogs.find((catalog) => catalog.name === "r4d")?.failed_history.v005.labeled_failed === true,
+      public_payload_exact: result.public.resources.checked === expectedPublicFiles && result.public.resources.passed === expectedPublicFiles && result.public.resources.failures.length === 0 && result.public.resources.tree_match,
     };
     return result;
   }
@@ -536,18 +569,15 @@ async (page) => {
   }
   const runningBeforeControl = await runtime();
   const postPerformanceRequestAt = requests.length;
+  const postPerformanceResponseAt = responses.length;
   if (preloadMode) {
     const preloadTrace = await page.evaluate((at) => window.__MPQA__.trace().slice(at), preloadTraceAt);
     const ready = preloadTrace.find((entry) => entry.event === "ui_resources_ready");
     const transportStart = preloadTrace.find((entry) => entry.event === "transport_start");
-    const requestedPaths = [...new Set(requests.map((entry) => {
-      const url = new URL(entry.url);
-      return url.pathname.split("/runtime/").at(-1).replace(/^\//, "");
-    }).filter((path) => path.startsWith("assets/ui/rev2/") && path.endsWith(".png")))];
-    const successfulPaths = [...new Set(responses.filter((entry) => entry.status === 200).map((entry) => {
-      const url = new URL(entry.url);
-      return url.pathname.split("/runtime/").at(-1).replace(/^\//, "");
-    }).filter((path) => path.startsWith("assets/ui/rev2/") && path.endsWith(".png")))];
+    const requestedPaths = [...new Set(requests.map((entry) => runtimeRelativePath(entry.url))
+      .filter((path) => path.startsWith("assets/ui/rev2/") && path.endsWith(".png")))];
+    const successfulPaths = [...new Set(responses.filter((entry) => entry.status === 200).map((entry) => runtimeRelativePath(entry.url))
+      .filter((path) => path.startsWith("assets/ui/rev2/") && path.endsWith(".png")))];
     result.preload = {
       expected_paths: expectedUiImages,
       requested_paths_before_performance: requestedPaths,
@@ -558,6 +588,7 @@ async (page) => {
       atlas_requested: requests.some((entry) => entry.url.includes("observatory-state-atlas.png")),
       interactions: null,
       post_input_requests: null,
+      post_input_responses: null,
     };
   }
   await page.screenshot({ path: `${evidence}/after-start.png` });
@@ -646,7 +677,15 @@ async (page) => {
       hold_voice_release: interactionTrace.find((entry) => entry.event === "voice_release_request" && entry.data?.action_id === "mk-action-08") ?? null,
     };
     result.preload.post_input_requests = requests.slice(postPerformanceRequestAt);
+    result.preload.post_input_responses = responses.slice(postPerformanceResponseAt);
   }
+
+  result.user_flow_error_counts = {
+    console_errors: result.console_errors.length,
+    page_errors: result.page_errors.length,
+    request_failures: result.request_failures.length,
+    http_errors: result.responses_ge_400.length,
+  };
 
   if (runPackages) {
     const packages = [
@@ -660,7 +699,9 @@ async (page) => {
       const reach = await naturallyReach("#start-button", 2, `package-${spec.actions}-start`);
       const tap = await rawTapSelector("#start-button", `package-${spec.actions}-start`);
       await page.locator("#performance-view").waitFor({ state: "visible", timeout: 60000 });
+      await sleep(1200);
       const snapshot = await runtime();
+      await page.waitForLoadState("networkidle");
       result.packages.push({
         package_id: spec.id,
         expected_actions: spec.actions,
@@ -695,18 +736,21 @@ async (page) => {
     no_network_after_note_input: result.audio.requests_after_note_input.length === 0,
     no_ab_game_options: result.settings_contract.ab_game_options.length === 0,
     touch_events_trusted: result.touch_trace.events.length > 0 && result.touch_trace.events.every((event) => event.trusted),
-    no_page_errors: result.page_errors.length === 0,
-    no_console_errors: result.console_errors.length === 0,
-    no_request_failures: result.request_failures.length === 0,
-    no_http_errors: result.responses_ge_400.length === 0,
+    no_page_errors: result.user_flow_error_counts.page_errors === 0,
+    no_console_errors: result.user_flow_error_counts.console_errors === 0,
+    no_request_failures: result.user_flow_error_counts.request_failures === 0,
+    no_http_errors: result.user_flow_error_counts.http_errors === 0,
   };
   if (publicMode && !skipPublicPreflight) {
     result.assertions.public_identity_exact = result.public.identity.status === 200 && result.public.identity.sha_match && result.public.identity.bytes_match && result.public.identity.candidate_match && result.public.identity.runtime_tree_match && result.public.identity.qa_commit_match;
+    result.assertions.public_ui_preload_contract_exact = result.public.identity.runtime_ui_preload_contract_complete === true && result.public.identity.runtime_ui_preload_contract_match;
     result.assertions.public_ab_not_integrated = result.public.identity.a_b_integrated_into_game === false && result.settings_contract.ab_game_options.length === 0;
     result.assertions.public_listener_relative = result.public.listener.status === 200 && result.public.listener.relative_contract === "./listen/" && result.settings_contract.comparison_links.length > 0 && result.settings_contract.comparison_links.every((link) => link.href === "./listen/");
     result.assertions.public_catalogs_current = result.public.catalogs.every((catalog) => catalog.status === 200 && catalog.current_hrefs.some((href) => href === rootUrl));
     result.assertions.public_history_unchanged = result.public.history.every((item) => item.root_status === 200 && item.identity_status === 200 && item.unchanged);
-    if (verifyPublicAssets) result.assertions.public_payload_exact = result.public.resources.checked === 303 && result.public.resources.passed === 303 && result.public.resources.failures.length === 0 && result.public.resources.tree_match;
+    result.assertions.public_failed_history_labeled = result.public.catalogs.find((catalog) => catalog.name === "r4d")?.failed_history.v006.labeled_failed === true
+      && result.public.catalogs.find((catalog) => catalog.name === "r4d")?.failed_history.v005.labeled_failed === true;
+    if (verifyPublicAssets) result.assertions.public_payload_exact = result.public.resources.checked === expectedPublicFiles && result.public.resources.passed === expectedPublicFiles && result.public.resources.failures.length === 0 && result.public.resources.tree_match;
   }
   if (preloadMode) {
     const expectedPaths = [...result.preload.expected_paths].sort();
