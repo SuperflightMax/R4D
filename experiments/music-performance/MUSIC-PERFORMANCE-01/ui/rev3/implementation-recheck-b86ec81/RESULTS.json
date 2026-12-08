@@ -1,0 +1,58 @@
+{
+  "verdict": "UI_IMPLEMENTATION_PASS",
+  "candidate_commit": "b86ec81716bea9d7f46e003980ec440f57aae97c",
+  "runtime_tree": "b91559cbd69dd3e37e2acb86f4e4835549e0cce7",
+  "previous_evidence_commit": "2d03a7b3b493ab067476baa1e4edc170ed51b91b",
+  "rev3_canon_commit": "65f313726394d621d62d92b0ef4d05d478757695",
+  "ui_handoff_commit": "fac94ab0d4a2e7558ff408f4d7ef1b45f419532b",
+  "method": {
+    "entry_point": "runtime/index.html via local HTTP server",
+    "browser": "headed Chromium via Playwright CLI",
+    "physical_phone": false,
+    "viewports_css_px": [
+      [320, 700],
+      [390, 844]
+    ]
+  },
+  "layout_recheck_320": {
+    "conflict_state": "КОНФЛИКТ · НЕ ПРИМЕНЁН",
+    "conflict_control_scroll_px": { "client": 291, "scroll": 291 },
+    "conflict_panel_px": { "client": 273, "scroll": 273 },
+    "conflict_facts_px": { "client": 275, "scroll": 275 },
+    "pending_state": "● НЕ ПРИМЕНЕНО · требуется перестроение",
+    "pending_control_scroll_px": { "client": 291, "scroll": 291 },
+    "pending_facts_px": { "client": 275, "scroll": 275 },
+    "pending_snapshot_px": { "client": 275, "scroll": 275 },
+    "body_width_px": { "client": 320, "scroll": 320 },
+    "passed": true
+  },
+  "manual_step_recheck": {
+    "initial_logical_seconds": 19.111,
+    "after_frame_logical_seconds": 19.128,
+    "contacts": [
+      { "action_id": "mk-action-16", "lane": 4, "hand_marker": "R", "kind": "hold" },
+      { "action_id": "mk-action-17", "lane": 1, "hand_marker": "L", "kind": "motif" }
+    ],
+    "contacts_after_frame": 2,
+    "held_rows_after_frame": 2,
+    "contacts_after_resize": 2,
+    "held_rows_after_resize": 2,
+    "contacts_after_release": 0,
+    "held_rows_after_release": 0,
+    "released_plaque_count": 2,
+    "passed": true
+  },
+  "guards": {
+    "launcher_320_px": { "width": 48, "height": 48 },
+    "body_390_px": { "client": 390, "scroll": 390 },
+    "control_390_px": { "client": 372, "scroll": 372 },
+    "fixed_lower_game_buttons_320": 0,
+    "fixed_lower_game_buttons_390": 0,
+    "console_errors": 0,
+    "console_warnings": 0,
+    "page_errors": 0,
+    "unhandled_rejections": 0
+  },
+  "runtime_modified": false,
+  "published": false
+}
