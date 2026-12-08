@@ -1,0 +1,107 @@
+{
+  "manifestVersion": 1,
+  "packageId": "music-rev4-beethoven-op67-mvt1-mutopia-941-source-preflight-v001",
+  "status": "BLOCKED_NO_QUALIFYING_OFFLINE_RENDER_TRACT",
+  "cardCommit": "8c1328ef51c7c37450987d183af2552106184f36",
+  "startAuthority": "Sentinel_08ab60dc75b88191b8d2e7da4bdd9233",
+  "work": {
+    "composer": "Ludwig van Beethoven",
+    "title": "Symphony No. 5 in C minor, Op. 67, movement I",
+    "sourceId": "Mutopia-2017/11/05-941",
+    "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=941",
+    "sourceEdition": "Breitkopf and Hartel (1862-1865)",
+    "maintainer": "Stelios Samelis; adapted to LilyPond 2.16.2 by Johannes Heinecke",
+    "rights": "Public Domain",
+    "rightsUrl": "https://www.mutopiaproject.org/legal.html"
+  },
+  "root": "K:\\Agents\\R4D\\Music-Performance-01\\music\\rev4\\beethoven-op67-mvt1-mutopia-941",
+  "inspectionTool": {
+    "path": "experiments/music-performance/MUSIC-PERFORMANCE-01/music/rev4/inspect_midi.py",
+    "sha256": "a43fa8f6b9c5825942ccf4956da7fc762ac0d804763bf57403894a6077cae9af"
+  },
+  "files": [
+    {
+      "role": "rights-page",
+      "path": "source\\mutopia-legal.html",
+      "sourceUrl": "https://www.mutopiaproject.org/legal.html",
+      "bytes": 6786,
+      "sha256": "21dd9566f45b2b238be3e79c449d03fb964854e85e5d1d6e6c244d3352136aa3"
+    },
+    {
+      "role": "source-page",
+      "path": "source\\mutopia-piece-941.html",
+      "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=941",
+      "bytes": 5936,
+      "sha256": "40ed6d6a33d61b58a79068f37b3a8a8067c88ad36dcf35816d528f7e71290c37"
+    },
+    {
+      "role": "reference-score",
+      "path": "source\\Symphony5_1-a4.pdf",
+      "sourceUrl": "https://www.mutopiaproject.org/ftp/BeethovenLv/O67/Symphony5_1/Symphony5_1-a4.pdf",
+      "bytes": 640118,
+      "sha256": "0b156d7f442b7187a3d2683261e290d13418123176d4d438adad9758cb274f57"
+    },
+    {
+      "role": "editable-score-source",
+      "path": "source\\Symphony5_1-lys.zip",
+      "sourceUrl": "https://www.mutopiaproject.org/ftp/BeethovenLv/O67/Symphony5_1/Symphony5_1-lys.zip",
+      "bytes": 94967,
+      "sha256": "a0165591776ac4f277ff4331b075774d739639726f26f162aad57761554abf80"
+    },
+    {
+      "role": "multitrack-midi-source",
+      "path": "source\\Symphony5_1.mid",
+      "sourceUrl": "https://www.mutopiaproject.org/ftp/BeethovenLv/O67/Symphony5_1/Symphony5_1.mid",
+      "bytes": 74649,
+      "sha256": "0ce1bca911ba8e6234fd2e474a9b6da4c968c5cfe85b0cccfe7e56505df52046"
+    },
+    {
+      "role": "event-level-analysis",
+      "path": "analysis\\source-midi-analysis.json",
+      "bytes": 1542271,
+      "sha256": "6a6ad3a87aba0cd8813c66a5de7451883bc89cfaa9d6186aaf0293aac4ed0473"
+    }
+  ],
+  "midiFacts": {
+    "format": 1,
+    "declaredTracks": 13,
+    "musicalTracks": 12,
+    "ticksPerQuarter": 384,
+    "timeSignature": "2/4",
+    "bpm": 192.0,
+    "durationSeconds": 316.5625,
+    "completedNoteOnOffPairs": 8295,
+    "mappingWarning": "Horn and trumpet staves are both embedded as GM English Horn (program 69 zero-based); trumpet source also carries an incorrect Corni in Es. staff label. Correct both before rendering."
+  },
+  "trackFacts": [
+    {"index": 1, "scorePart": "Flutes", "embeddedProgram": 73, "noteOnCount": 659, "midiRange": [63, 93]},
+    {"index": 2, "scorePart": "Oboes", "embeddedProgram": 68, "noteOnCount": 669, "midiRange": [65, 86]},
+    {"index": 3, "scorePart": "Clarinets in B-flat", "embeddedProgram": 71, "noteOnCount": 874, "midiRange": [55, 84]},
+    {"index": 4, "scorePart": "Bassoons", "embeddedProgram": 70, "noteOnCount": 902, "midiRange": [36, 69]},
+    {"index": 5, "scorePart": "Horns in E-flat", "embeddedProgram": 69, "noteOnCount": 471, "midiRange": [46, 70]},
+    {"index": 6, "scorePart": "Trumpets", "embeddedProgram": 69, "noteOnCount": 442, "midiRange": [55, 79]},
+    {"index": 7, "scorePart": "Timpani", "embeddedProgram": 47, "noteOnCount": 239, "midiRange": [43, 48]},
+    {"index": 8, "scorePart": "Violin I", "embeddedProgram": 40, "noteOnCount": 1033, "midiRange": [55, 89]},
+    {"index": 9, "scorePart": "Violin II", "embeddedProgram": 40, "noteOnCount": 995, "midiRange": [55, 87]},
+    {"index": 10, "scorePart": "Viola", "embeddedProgram": 41, "noteOnCount": 845, "midiRange": [48, 77]},
+    {"index": 11, "scorePart": "Cello", "embeddedProgram": 42, "noteOnCount": 640, "midiRange": [36, 69]},
+    {"index": 12, "scorePart": "Double bass", "embeddedProgram": 43, "noteOnCount": 526, "midiRange": [38, 67]}
+  ],
+  "installedTract": {
+    "audacity": {
+      "version": "3.7.7.0",
+      "path": "C:\\Program Files\\Audacity\\Audacity.exe",
+      "qualifiesForOfflineOrchestralRender": false,
+      "reason": "MIDI Note Track playback is not an instrument-mapped multitrack orchestral offline render; no external orchestral VST/VST3 was registered or found."
+    },
+    "qualifyingRendererFound": false
+  },
+  "outputs": {
+    "fullMix": null,
+    "accompanimentStem": null,
+    "soloStem": null,
+    "renderProject": null
+  },
+  "blocker": "No already installed qualifying orchestral notation/DAW renderer or orchestral instrument library is available. Installation, activation, account creation, accepting terms and purchases are outside this run's authority.",
+  "nextAllowedAlternative": "Provide an already installed offline-capable MuseScore plus Muse Sounds Core tract or an existing licensed orchestral DAW/library, then import the pinned source, correct horn/trumpet mappings, render a finished phrase and validate events, stems, masking and headroom."
+}
