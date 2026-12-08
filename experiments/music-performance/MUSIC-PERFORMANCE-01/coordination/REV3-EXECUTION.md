@@ -1,6 +1,6 @@
 # MUSIC-PERFORMANCE-01 rev3 — гейт Lead
 
-Состояние: `CURRENT_MUSIC_SELECTED / V005_FAIL / V006_FAIL / V007_PUBLIC_PRELOAD_FAIL / HOLD_FOR_RUNTIME_PREPARED_BYTES_CANDIDATE`.
+Состояние: `CURRENT_MUSIC_SELECTED / V005_FAIL / V006_FAIL / V007_FAIL / V008_PUBLIC_NOSTORE_PASS_WITH_LIMITATIONS`.
 
 Lead: `lead-r4d-music-performance-01` · заказчик: `cto-r4d-music-performance-01`.
 
@@ -158,4 +158,29 @@ Lead исправил только packaging и выпустил отдельн�
 Independent public QA `61184a8e591788c19d969b807cff2ab00053cd76` дал `PUBLIC_V007_PRELOAD_FAIL`. Packaging blocker закрыт: 305/305 exact, 13/13 decode до transport, оба прежних 404 стали exact HTTP 200, Start/Pause/Continue/PCM/24-53-23 прошли. Оставшийся blocker — семь post-baseline UI GET в обоих cold contexts; первый plaque input даёт три. Review отвечает `Cache-Control: no-store`, поэтому CSS state backgrounds повторно получают URL resources, несмотря на prepared `Image` objects; audio fetch/decode остаётся `0/0`.
 
 V005/v006/v007 immutable. Release HOLD: следующий узкий Product candidate должен подать CSS states уже подготовленные bytes (например, object URLs) и доказать total post-input network `0` под фактической no-store policy. После fresh UI/candidate QA следующая доставка получает новый versioned leaf; current music, historical A/B, все прежние версии и чужой catalog content сохраняются.
+
+## 10. v008 — prepared bytes и закрытый public gate
+
+Product выпустил узкий runtime-only candidate `ac9f079a3feabc39a09d5b5bdb02b54d55a32aab`, runtime subtree `6aab085a3ac31b04beeb60297d5c8d07e8af232f`. Он сохраняет 13-source preload до transport, но устанавливает CSS state sources из уже подготовленных bytes: 12 `data:image/png` и один master `blob:`. Shared Review `Cache-Control: no-store` не менялся.
+
+Fresh gates exact candidate:
+
+- UI: `UI_IMPLEMENTATION_PASS` на `360×640` и `320×568`, raw touch, failure path и 13-source atomic install;
+- independent candidate QA `ba514c7029f0a9af9a552d7d23de0be7e4934916`: `ANDROID_NOSTORE_CANDIDATE_PASS_WITH_LIMITATIONS`, 36/36 на каждом viewport, post-input any/HTTP/fetch-decode `0/0/0`, PCM и 24/53/23 PASS.
+
+Lead выпустил candidate один раз отдельной immutable v008:
+
+- game: <https://superflight.space/review/r4d/music-performance-01/v008/>;
+- listener: <https://superflight.space/review/r4d/music-performance-01/v008/listen/>;
+- public payload: 305 files / 35,543,417 bytes;
+- payload tree: `b3481df87a399feada65b583c4ba97006943b6c969a3549a6f4ca1b3f189070f`;
+- build identity: `ac82dcf8b0d685ec577e5c0d7dd04b1aad71ae74f8af14696911d3e6418503e4`;
+- root: `/srv/superflight-review/releases/music-performance-01-v008`;
+- rollback evidence: `/opt/superflight-studio/backups/review-music-performance-01-v008`.
+
+Перед switch guarded preflight подтвердил active v007 root, exact snippet/manifest/tree/catalog/protected hashes, свободное место и отсутствие v008 root/backup. Publisher клонировал весь active root, добавил только v008 leaf и изменил только две Music-карточки. V001/v002/v004/v005/v006/v007 и чужой catalog content сохранены; production containers, DNS, права, host keys, shared cache policy и чужие routes/releases не менялись.
+
+Independent public QA `d1d42518891db176d5ca14f28769920d8dee9175` дал `PUBLIC_V008_NOSTORE_PASS_WITH_LIMITATIONS`: 305/305 exact bytes/MIME/SHA, два genuinely fresh cold context по 37/37, 13/13 до transport, post-input any/HTTP/fetch-decode `0/0/0`, ненулевой PCM, pause/Continue/restart и 24/53/23 PASS. Каталоги ведут на v008; identities v001/v002/v004/v005/v006/v007 неизменны. Bounded внутренний `blob:` image event существует только до transport, не является HTTP и после baseline не повторяется.
+
+Ограничения неизменны: это desktop Chromium touch emulation, не физический Android, проводные наушники или hardware DAC latency. Музыкальный вкус агентами не оценивается. Current остаётся выбранной Max; A/B не интегрированы. V008 и вся прежняя публичная история immutable; повторная публикация не требуется.
 
