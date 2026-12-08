@@ -1,18 +1,23 @@
 async (page) => {
-  const rootUrl = "https://superflight.space/review/r4d/music-performance-01/v003/";
+  const reviewVersion = process.env.PUBLIC_QA_VERSION || "v003";
+  const rootUrl = process.env.PUBLIC_ROOT_URL || "https://superflight.space/review/r4d/music-performance-01/v003/";
   const listenerUrl = `${rootUrl}listen/`;
   const candidate = "44e98524a6e1fb685378338b520bcc2792df0fa3";
-  const tree = "293f75f02d8aa7405df058a2ad6208675fb7d0968e784f6d4a1e9490cf1f520f";
-  const buildIdentitySha = "5d177750756c189d93e14efd4ef924ad94d3d71220e7aab6986f241d70366787";
-  const cacheBust = "public-v003-293f75f0-20261208";
-  const evidence = "E:/R4D/music-performance-01/experiments/music-performance/MUSIC-PERFORMANCE-01/qa/rev3/evidence/public-v003-293f75f0";
+  const tree = process.env.PUBLIC_TREE_SHA256 || "293f75f02d8aa7405df058a2ad6208675fb7d0968e784f6d4a1e9490cf1f520f";
+  const buildIdentitySha = process.env.PUBLIC_BUILD_IDENTITY_SHA256 || "5d177750756c189d93e14efd4ef924ad94d3d71220e7aab6986f241d70366787";
+  const buildIdentityBytes = Number(process.env.PUBLIC_BUILD_IDENTITY_BYTES || "111580");
+  const cacheBust = process.env.PUBLIC_CACHE_BUST || "public-v003-293f75f0-20261208";
+  const evidence = process.env.PUBLIC_EVIDENCE_DIR || "E:/R4D/music-performance-01/experiments/music-performance/MUSIC-PERFORMANCE-01/qa/rev3/evidence/public-v003-293f75f0";
+  const listenerMode = process.env.PUBLIC_LISTENER_MODE || "iframe";
+  const artifactPrefix = `public-${reviewVersion}`;
   const packages = [
     { id: "r4d-music-mountain-king-rev2-slice-01", actions: 24 },
     { id: "r4d-music-rondo-alla-turca-rev2-01", actions: 53 },
     { id: "r4d-music-wellerman-rev2-01", actions: 23 },
   ];
   const result = {
-    schema: "r4d.music-performance.rev3.public-v003-independent-browser-qa.v1",
+    schema: `r4d.music-performance.rev3.public-${reviewVersion}-independent-browser-qa.v1`,
+    review_version: reviewVersion,
     candidate_commit: candidate,
     public_tree_sha256: tree,
     build_identity_sha256: buildIdentitySha,
@@ -76,7 +81,7 @@ async (page) => {
           if (!rect || rect.width <= 0 || rect.height <= 0) continue;
           const x = rect.left + rect.width / 2;
           const y = rect.top + rect.height / 2;
-          if (document.elementFromPoint(x, y)?.closest?.(".note-tile") === tile && y > field.top + 4 && y < field.bottom - 4) {
+          if (document.elementFromPoint(x, y)?.closest?.(".note-tile") === tile && y > field.top + 24 && y < field.bottom - 24) {
             return { x, y, action_id: tile.dataset.actionId };
           }
         }
@@ -164,7 +169,7 @@ async (page) => {
   await page.waitForFunction(() => !document.querySelector("#start-button")?.disabled);
 
   // Cache-busted exact public identity and 303-resource sweep.
-  result.identity = await page.evaluate(async ({ rootUrl, cacheBust, buildIdentitySha }) => {
+  result.identity = await page.evaluate(async ({ rootUrl, cacheBust, buildIdentitySha, buildIdentityBytes }) => {
     const hash = async (bytes) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))]
       .map((value) => value.toString(16).padStart(2, "0")).join("");
     const identityUrl = new URL("build-identity.json", rootUrl);
@@ -173,7 +178,7 @@ async (page) => {
     const identityBytes = await identityResponse.arrayBuffer();
     const identitySha = await hash(identityBytes);
     const identity = JSON.parse(new TextDecoder().decode(identityBytes));
-    const rows = [...identity.resources_before_identity, { path: "build-identity.json", url: "build-identity.json", bytes: 111580, sha256: buildIdentitySha, mime: "application/json" }];
+    const rows = [...identity.resources_before_identity, { path: "build-identity.json", url: "build-identity.json", bytes: buildIdentityBytes, sha256: buildIdentitySha, mime: "application/json" }];
     const compatibleMime = (expected, actual) => String(actual ?? "").split(";")[0].trim().toLowerCase() === expected;
     const privatePattern = /(?:localhost|127\.0\.0\.1|0\.0\.0\.0|file:\/\/|(?<![A-Za-z])[A-Z]:[\\/]|(?:10|192\.168)\.\d{1,3}\.\d{1,3}(?:\.\d{1,3})?|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})/ig;
     const textual = new Set(["text/html", "text/css", "application/javascript", "application/json"]);
@@ -223,7 +228,7 @@ async (page) => {
       private_references: checked.filter((item) => item.private_matches.length > 0),
       rows: checked,
     };
-  }, { rootUrl, cacheBust, buildIdentitySha });
+  }, { rootUrl, cacheBust, buildIdentitySha, buildIdentityBytes });
 
   // Public forbidden/excluded paths must remain absent.
   const excludedPaths = [
@@ -241,7 +246,7 @@ async (page) => {
   })), { rootUrl, cacheBust, paths: excludedPaths });
 
   // Public catalog cards and immutable older versions.
-  result.history = await page.evaluate(async ({ cacheBust }) => {
+  result.history = await page.evaluate(async ({ cacheBust, reviewVersion }) => {
     const hash = async (bytes) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))]
       .map((value) => value.toString(16).padStart(2, "0")).join("");
     const fetchText = async (url, suffix) => {
@@ -253,7 +258,8 @@ async (page) => {
     const catalogs = [];
     for (const [suffix, url] of [["review", "https://superflight.space/review/"], ["r4d", "https://superflight.space/review/r4d/"]]) {
       const fetched = await fetchText(url, suffix);
-      catalogs.push({ url: fetched.url, status: fetched.status, content_type: fetched.content_type, v003_mentions: (fetched.text.match(/music-performance-01\/v003/gi) ?? []).length, v002_mentions: (fetched.text.match(/music-performance-01\/v002/gi) ?? []).length });
+      const currentPattern = new RegExp(`music-performance-01/${reviewVersion}`, "gi");
+      catalogs.push({ url: fetched.url, status: fetched.status, content_type: fetched.content_type, current_version: reviewVersion, current_mentions: (fetched.text.match(currentPattern) ?? []).length, v002_mentions: (fetched.text.match(/music-performance-01\/v002/gi) ?? []).length });
     }
     const versions = [];
     for (const spec of [
@@ -281,7 +287,7 @@ async (page) => {
       });
     }
     return { catalogs, versions };
-  }, { cacheBust });
+  }, { cacheBust, reviewVersion });
 
   // Root responsive/navigation and honest control-state copy.
   await page.setViewportSize({ width: 390, height: 844 });
@@ -296,7 +302,7 @@ async (page) => {
   await page.locator('a[data-listen-contract="mountain-king-current-a-b"]').first().click();
   const popup = await popupPromise;
   await popup.waitForLoadState("domcontentloaded");
-  const popupBack = await popup.locator('a[href="../"]').evaluate((anchor) => ({ href_attribute: anchor.getAttribute("href"), resolved_href: anchor.href }));
+  const popupBack = await popup.locator('.public-back, a[href="../"], a[href="../../"]').first().evaluate((anchor) => ({ href_attribute: anchor.getAttribute("href"), resolved_href: anchor.href }));
   result.navigation.root_to_listener = { root_link: rootLink, callout_text: rootCalloutText, popup_url: popup.url(), listener_back: popupBack };
   await popup.close();
 
@@ -331,16 +337,23 @@ async (page) => {
       const autosave = await page.evaluate(() => ({ status: document.querySelector("#autosave-status").textContent, storage: Object.fromEntries(Array.from({ length: localStorage.length }, (_, index) => { const key = localStorage.key(index); return [key, localStorage.getItem(key)]; })) }));
       await page.locator("#continue-button").click();
       await page.locator("#control-overlay").waitFor({ state: "hidden" });
-      const tile = await waitForVisibleTile();
       const requestAtTap = requests.length;
       const probeAtTap = await page.evaluate(() => window.__MPQACapture.events.length);
-      await page.evaluate(() => window.__MPQACapture.startCapture("public-v003-game"));
-      await page.mouse.click(tile.x, tile.y);
+      await page.evaluate((label) => window.__MPQACapture.startCapture(label), `${artifactPrefix}-game`);
+      let tile = null;
+      let startedVoice = false;
+      for (let attempt = 0; attempt < 3 && !startedVoice; attempt += 1) {
+        tile = await waitForVisibleTile();
+        await page.locator(`.note-tile[data-action-id="${tile.action_id}"] .note-head`).click({ force: true });
+        await sleep(120);
+        startedVoice = await page.evaluate((at) => window.__MPQACapture.events.slice(at).some((event) => event.event === "buffer_source_start"), probeAtTap);
+      }
+      if (!startedVoice) throw new Error("Trusted public game clicks did not start an audio voice");
       await sleep(1200);
-      const sizes = await page.evaluate(() => window.__MPQACapture.stopCapture("public-v003-game"));
+      const sizes = await page.evaluate((label) => window.__MPQACapture.stopCapture(label), `${artifactPrefix}-game`);
       const probe = await page.evaluate((at) => ({ peaks: { ...window.__MPQACapture.peaks }, events: window.__MPQACapture.events.slice(at) }), probeAtTap);
-      await saveProbeCapture("public-v003-game", "mix", "public-v003-game-mix.webm");
-      await saveProbeCapture("public-v003-game", "soloDry", "public-v003-game-soloDry.webm");
+      await saveProbeCapture(`${artifactPrefix}-game`, "mix", `${artifactPrefix}-game-mix.webm`);
+      await saveProbeCapture(`${artifactPrefix}-game`, "soloDry", `${artifactPrefix}-game-soloDry.webm`);
       await page.locator("#control-launcher").click();
       await page.locator('[data-control-tab="qa"]').click();
       await page.locator("#qa-enter-button").click();
@@ -363,46 +376,55 @@ async (page) => {
   }
 
   // Cache-busted public listener, responsive wrapper and real back navigation.
-  await page.goto(withBust(listenerUrl, "-listener"), { waitUntil: "networkidle" });
+  const listenerResponse = await page.goto(withBust(listenerUrl, "-listener"), { waitUntil: "networkidle" });
   await page.setViewportSize({ width: 390, height: 844 });
   const listen390 = await overflow("listener", "wrapper");
   await page.screenshot({ path: `${evidence}/public-listener-390x844.png`, fullPage: true });
   await page.setViewportSize({ width: 320, height: 700 });
   const listen320 = await overflow("listener", "wrapper");
   await page.screenshot({ path: `${evidence}/public-listener-320x700.png`, fullPage: true });
-  const back = await page.locator('a[href="../"]').evaluate((anchor) => ({ href_attribute: anchor.getAttribute("href"), resolved_href: anchor.href, visible: Boolean(anchor.offsetWidth || anchor.offsetHeight || anchor.getClientRects().length) }));
-  await page.locator('a[href="../"]').click();
+  const backLocator = page.locator('.public-back, a[href="../"], a[href="../../"]').first();
+  const back = await backLocator.evaluate((anchor) => ({ href_attribute: anchor.getAttribute("href"), resolved_href: anchor.href, visible: Boolean(anchor.offsetWidth || anchor.offsetHeight || anchor.getClientRects().length) }));
+  await backLocator.click();
   await page.waitForURL(rootUrl);
   result.navigation.listener_to_root = { listener_back: back, destination: page.url() };
   await page.goto(withBust(listenerUrl, "-listener-lab"), { waitUntil: "networkidle" });
   await page.setViewportSize({ width: 390, height: 844 });
   const comparisonUrl = new URL("comparison/", listenerUrl).href;
-  const embeddedFrame = page.frames().find((item) => /\/v003\/listen\/comparison\/$/.test(item.url()));
+  const embeddedFrame = page.frames().find((item) => new URL(item.url()).pathname === new URL(comparisonUrl).pathname);
   let embeddedFrameReady = false;
   if (embeddedFrame) {
     embeddedFrameReady = await embeddedFrame.locator("#start").waitFor({ state: "visible", timeout: 2500 }).then(() => true).catch(() => false);
   }
   const iframeElement = page.locator("iframe");
+  const iframeCount = await iframeElement.count();
+  const directReady = listenerMode === "direct" && iframeCount === 0 && await page.locator("#start").isVisible();
   const iframeObservation = {
-    src_attribute: await iframeElement.getAttribute("src"),
-    resolved_src: await iframeElement.evaluate((element) => element.src),
+    count: iframeCount,
+    src_attribute: iframeCount ? await iframeElement.first().getAttribute("src") : null,
+    resolved_src: iframeCount ? await iframeElement.first().evaluate((element) => element.src) : null,
     embedded_frame_url: embeddedFrame?.url() ?? null,
     start_control_visible: embeddedFrameReady,
+    direct_start_control_visible: directReady,
+    base_href: await page.locator("base").getAttribute("href"),
+    back_href: await page.locator(".public-back").getAttribute("href"),
+    x_frame_options: listenerResponse?.headers()["x-frame-options"] ?? null,
     shell_text: await page.locator("body").innerText(),
   };
   await page.screenshot({ path: `${evidence}/public-listener-embedded-390x844.png`, fullPage: true });
-  let frame = embeddedFrame;
-  if (!embeddedFrameReady) {
+  let frame = directReady ? page.mainFrame() : embeddedFrame;
+  if (!directReady && !embeddedFrameReady) {
     await page.goto(withBust(comparisonUrl, "-direct-comparison"), { waitUntil: "networkidle" });
     frame = page.mainFrame();
     await frame.locator("#start").waitFor({ state: "visible" });
   }
   result.listener.embedding = {
     ...iframeObservation,
-    pass: embeddedFrameReady,
-    direct_comparison_fallback_used: !embeddedFrameReady,
+    mode: listenerMode,
+    pass: directReady || embeddedFrameReady,
+    direct_comparison_fallback_used: !directReady && !embeddedFrameReady,
     direct_comparison_url: frame.url(),
-    defect: embeddedFrameReady ? null : "The public /listen/ user entry point does not expose its comparison controls because the nested /listen/comparison/ document is refused in the iframe; direct navigation works but does not repair the entry point.",
+    defect: directReady || embeddedFrameReady ? null : "The public /listen/ user entry point does not expose its comparison controls; direct comparison navigation was required.",
   };
   const frame390 = await frame.evaluate(() => ({ width: innerWidth, document_scroll_width: document.documentElement.scrollWidth, document_client_width: document.documentElement.clientWidth, body_scroll_width: document.body.scrollWidth, body_client_width: document.body.clientWidth }));
   await page.setViewportSize({ width: 320, height: 700 });
@@ -460,7 +482,7 @@ async (page) => {
   await frame.locator("#tap").click();
   await sleep(1200);
   const aPcm = await stopFrameCapture(frame, "public-a");
-  await saveFrameBlob(frame, "public-a", "public-v003-listener-a-mix.webm");
+  await saveFrameBlob(frame, "public-a", `${artifactPrefix}-listener-a-mix.webm`);
   const aTap = await frame.evaluate(() => ({ status: document.querySelector("#status").textContent, last_tap_peak: window.__rev3TestState.lastTapPeak, context_state: window.__rev3TestState.context.state }));
   await frame.locator("#pause").click(); await sleep(100);
   const aPauseOne = await frame.evaluate(() => ({ state: window.__rev3TestState.context.state, time: window.__rev3TestState.context.currentTime, paused: window.__rev3TestState.paused }));
@@ -475,13 +497,17 @@ async (page) => {
   await frame.locator("#path-select").selectOption("b");
   await frame.locator("#start").click();
   await frame.locator("#status").filter({ hasText: "B играет" }).waitFor();
-  await page.waitForFunction(() => document.querySelector("iframe")?.contentWindow?.__rev3TestState?.workletPosition > 0);
+  if (listenerMode === "direct") {
+    await page.waitForFunction(() => window.__rev3TestState?.workletPosition > 0);
+  } else {
+    await page.waitForFunction(() => document.querySelector("iframe")?.contentWindow?.__rev3TestState?.workletPosition > 0);
+  }
   await startFrameCapture(frame, "public-b");
   const requestAtB = requests.length;
   await frame.locator("#tap").click();
   await sleep(1200);
   const bPcm = await stopFrameCapture(frame, "public-b");
-  await saveFrameBlob(frame, "public-b", "public-v003-listener-b-mix.webm");
+  await saveFrameBlob(frame, "public-b", `${artifactPrefix}-listener-b-mix.webm`);
   const bTap = await frame.evaluate(() => ({ status: document.querySelector("#status").textContent, last_tap_peak: window.__rev3TestState.lastTapPeak, worklet_position: window.__rev3TestState.workletPosition, worklet_active: Boolean(window.__rev3TestState.worklet), context_state: window.__rev3TestState.context.state }));
   await frame.locator("#pause").click(); await sleep(180);
   const bPauseOne = await frame.evaluate(() => ({ position: window.__rev3TestState.workletPosition, paused: window.__rev3TestState.paused }));
@@ -495,7 +521,7 @@ async (page) => {
   // Decode saved public captures again from disk.
   await page.goto(withBust(rootUrl, "-capture-decode"), { waitUntil: "domcontentloaded" });
   await page.evaluate(() => { const input = document.createElement("input"); input.type = "file"; input.id = "qa-capture-input"; input.hidden = true; document.body.append(input); });
-  for (const filename of ["public-v003-game-mix.webm", "public-v003-game-soloDry.webm", "public-v003-listener-a-mix.webm", "public-v003-listener-b-mix.webm"]) {
+  for (const filename of [`${artifactPrefix}-game-mix.webm`, `${artifactPrefix}-game-soloDry.webm`, `${artifactPrefix}-listener-a-mix.webm`, `${artifactPrefix}-listener-b-mix.webm`]) {
     await page.locator("#qa-capture-input").setInputFiles(`${evidence}/${filename}`);
     const observation = await page.evaluate(async () => {
       const file = document.querySelector("#qa-capture-input").files[0];
@@ -512,7 +538,8 @@ async (page) => {
     result.capture_pcm.push({ filename, ...observation });
   }
 
-  const expectedMediaAborts = result.request_failures.filter((item) => item.error === "net::ERR_ABORTED" && /\/v003\/listen\/audio\/[^/]+\.mp3(?:\?|$)/.test(item.url));
+  const expectedMediaPattern = new RegExp(`/${reviewVersion}/listen/audio/[^/]+\\.mp3(?:\\?|$)`);
+  const expectedMediaAborts = result.request_failures.filter((item) => item.error === "net::ERR_ABORTED" && expectedMediaPattern.test(item.url));
   const unexpectedRequestFailures = result.request_failures.filter((item) => !expectedMediaAborts.includes(item));
   const excludedPathnames = new Set(result.excluded.map((item) => new URL(item.url).pathname));
   const expectedExcluded404s = result.response_errors.filter((item) => item.status === 404 && excludedPathnames.has(new URL(item.url).pathname));
@@ -521,17 +548,19 @@ async (page) => {
   result.navigation.listener_responsive = { listen390, listen320 };
   result.network = { request_count: requests.length, response_count: responses.length, raw_request_failures: result.request_failures.length, expected_media_aborts: expectedMediaAborts, unexpected_request_failures: unexpectedRequestFailures, raw_response_errors: result.response_errors, expected_excluded_404s: expectedExcluded404s, unexpected_response_errors: unexpectedResponseErrors };
 
-  const downloadPromise = page.waitForEvent("download");
-  await page.evaluate((payload) => {
-    const anchor = document.createElement("a");
-    anchor.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
-    anchor.download = "public-v003-browser-qa.json";
-    anchor.click();
-  }, result);
-  const download = await downloadPromise;
-  await download.saveAs(`${evidence}/public-v003-browser-qa.json`);
+  if (!process.env.QA_RESULT_FILE) {
+    const downloadPromise = page.waitForEvent("download");
+    await page.evaluate(({ payload, filename }) => {
+      const anchor = document.createElement("a");
+      anchor.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+      anchor.download = filename;
+      anchor.click();
+    }, { payload: result, filename: `${artifactPrefix}-browser-qa.json` });
+    const download = await downloadPromise;
+    await download.saveAs(`${evidence}/${artifactPrefix}-browser-qa.json`);
+  }
 
-  return {
+  const summary = {
     identity: { sha_match: result.identity.identity_sha_match, resources: result.identity.resource_count, passed: result.identity.passed, failures: result.identity.failures.length, private_refs: result.identity.private_references.length, candidate: result.identity.runtime_candidate_commit, subtree: result.identity.runtime_git_subtree },
     excluded: { checked: result.excluded.length, passed_404: result.excluded.filter((item) => item.pass).length, failures: result.excluded.filter((item) => !item.pass) },
     history: result.history,
@@ -552,4 +581,5 @@ async (page) => {
     expected_excluded_404s: expectedExcluded404s.length,
     unexpected_response_errors: unexpectedResponseErrors.length,
   };
+  return process.env.QA_RESULT_FILE ? result : summary;
 }

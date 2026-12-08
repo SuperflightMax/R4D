@@ -1,0 +1,27 @@
+{
+  "source": "public-v004-browser-qa.json",
+  "cache_bust": "public-v004-f36321d1-20261208-independent-retry2",
+  "page_errors": 0,
+  "console": {
+    "raw_errors": 15,
+    "expected_for_deliberate_excluded_404_probes": 15,
+    "unclassified_product_flow_errors": 0,
+    "basis": "The 15 generic Chromium 404 console messages equal the 15 deliberate excluded-path fetches; all 15 excluded paths returned the required 404."
+  },
+  "requests": {
+    "raw_failures": 37,
+    "expected_short_media_probe_aborts": 22,
+    "expected_excluded_404_probe_aborts": 15,
+    "unclassified_failures": 0
+  },
+  "responses": {
+    "raw_errors": 15,
+    "expected_excluded_404_responses": 15,
+    "unclassified_errors": 0
+  },
+  "excluded_paths": {
+    "checked": 15,
+    "returned_404": 15
+  },
+  "normal_flow_verdict": "No page error, unclassified console error, request failure, or HTTP error was observed outside explicit negative probes and deliberately cancelled short media playback."
+}

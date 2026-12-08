@@ -20,6 +20,9 @@ const context = await browser.newContext({ acceptDownloads: true, viewport: { wi
 const page = await context.newPage();
 try {
   const result = await scenario(page);
+  if (process.env.QA_RESULT_FILE) {
+    fs.writeFileSync(path.resolve(process.env.QA_RESULT_FILE), `${JSON.stringify(result, null, 2)}\n`, "utf8");
+  }
   console.log(JSON.stringify({ status: "PASS", result }, null, 2));
 } finally {
   await browser.close();

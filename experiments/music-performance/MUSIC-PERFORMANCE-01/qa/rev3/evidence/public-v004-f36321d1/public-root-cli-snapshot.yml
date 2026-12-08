@@ -1,0 +1,48 @@
+# Cache-busted headed Chromium snapshot captured before the full public v004 scenario.
+- main [ref=e2]:
+  - region "Сыграй мелодию сам" [ref=e3]:
+    - paragraph [ref=e4]: R4D · MUSIC PERFORMANCE 01
+    - heading "Сыграй мелодию сам" [level=1] [ref=e5]
+    - paragraph [ref=e6]: Плашки запускают сольные ноты. Сопровождение держит собственный темп и не ждёт касаний.
+    - complementary "Сравнение звука Mountain King" [ref=e7]:
+      - generic [ref=e8]: MOUNTAIN KING · CURRENT / A / B
+      - paragraph [ref=e9]:
+        - strong [ref=e10]: Основной игровой звук остаётся контрольным v002.
+        - text: Выбор ещё не сделан; сравнение содержит current, A и B.
+      - 'link "Сравнить звук Mountain King: current / A / B (откроется в новой вкладке)" [ref=e11] [cursor=pointer]':
+        - /url: ./listen/
+        - text: "Сравнить звук Mountain King: current / A / B"
+        - generic [aria-hidden] [ref=e12]: ↗
+    - generic [ref=e13]:
+      - generic [ref=e14]: Музыкальный пакет
+      - combobox "Музыкальный пакет" [disabled] [ref=e15]:
+        - option "Пакет ещё не передан" [selected]
+    - generic "Настройки исполнения" [ref=e16]:
+      - generic [ref=e17]:
+        - generic [ref=e18]: Музыкальный темп
+        - combobox "Музыкальный темп" [disabled] [ref=e19]
+      - generic [ref=e20]:
+        - generic [ref=e21]: Скорость плашек
+        - combobox "Скорость плашек" [ref=e22]:
+          - option "Больше времени" [selected]
+          - option "Быстрее"
+      - generic [ref=e23]:
+        - generic [ref=e24]: Сольный тембр
+        - combobox "Сольный тембр" [disabled] [ref=e25]
+      - generic [ref=e26]:
+        - generic [ref=e27]: Отпускание
+        - combobox "Отпускание" [ref=e28]
+    - generic [ref=e29]:
+      - generic [ref=e30]:
+        - strong [ref=e31]: Ручной BPM
+        - status [ref=e32]: —
+      - slider "Ручной BPM Ждём rev2 music handoff с реальным изменением темпа без смены высоты." [disabled] [ref=e33]: "100"
+      - generic [ref=e34]: Ждём rev2 music handoff с реальным изменением темпа без смены высоты.
+    - generic [ref=e35]:
+      - generic [ref=e36]:
+        - strong [ref=e37]: Пространство
+        - generic [ref=e38]: Умеренный хвост, не скрывающий атаку
+      - checkbox "Пространство Умеренный хвост, не скрывающий атаку" [ref=e39]
+    - button "Подготовить и начать" [disabled] [ref=e40]
+    - status [ref=e41]: Ждём проверенный web-ready пакет. Runtime не подменяет его генератором тона.
+    - paragraph [ref=e42]: "Десктоп: клавиши 1–4 соответствуют дорожкам. Телефонная база — касание самой плашки."
