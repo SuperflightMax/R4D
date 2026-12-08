@@ -1,6 +1,6 @@
 # MUSIC-PERFORMANCE-01 rev3 — гейт Lead
 
-Состояние: `REV3_V004_PUBLIC_PASS_WITH_LIMITATIONS / CURRENT_MUSIC_SELECTED / ANDROID_START_UI_QA_PASS_WITH_LIMITATIONS / V005_RELEASE_FREEZE_IN_PROGRESS`.
+Состояние: `REV3_V004_PUBLIC_PASS_WITH_LIMITATIONS / CURRENT_MUSIC_SELECTED / V005_PUBLIC_ANDROID_TOUCH_FAIL / RELEASE_HOLD_FOR_PRELOAD_CANDIDATE`.
 
 Lead: `lead-r4d-music-performance-01` · заказчик: `cto-r4d-music-performance-01`.
 
@@ -109,7 +109,7 @@ Rev3 publication завершилась v004 и independent public QA, как з
 | Product Builder | `01a255e2-a298-79e3-a777-b23ee318458b` | `SUPERSEDING_CANDIDATE_READY`: commit `09ddae6dd6a5a5a57dc4dd012a2042df194f8d97`, runtime tree `819c3d91b60226bd3c53e7b02434514a3fa2979e`; setup-scroll сохранён, touch-through исправлен, 45/45/check/integration PASS |
 | UI Designer | recheck exact `09ddae6d…` | `UI_IMPLEMENTATION_PASS`: natural Start и отдельные Пульт/Continue прошли на `360×640` и `320×568`; runtime не менялся |
 | Technical QA | independent exact `09ddae6d…` | commit `6793b52d89c6a2822ab382baa2f9167986b7f123`, `ANDROID_TOUCH_CANDIDATE_PASS_WITH_LIMITATIONS`; pushed |
-| Lead | этот update | `RELEASE_GATE_OPEN / FREEZE_IN_PROGRESS`: собирает только новую immutable v005; до guarded preflight server mutation отсутствует |
+| Lead | этот update | v005 опубликована один раз; exact deployment и touch flow прошли, public verdict `FAIL` из-за трёх cold post-input UI requests; automatic rollback запрещён, release HOLD |
 
 Product остаётся единственным владельцем `runtime/`. UI делает read-only implementation review exact SHA; QA пишет только `qa/rev3/` и не исправляет продукт. Lead пишет `coordination/`, а `release/` открывает только после обоих gates. Никаких новых людей, второго Product fix, музыкального handoff или A/B-интеграции нет.
 
@@ -126,5 +126,24 @@ Product остаётся единственным владельцем `runtime/
 9. Preflight повторно сверяет exact active root/snippet/protected hashes, свободное место, lock, `nginx -t`, отсутствие v005 root/backup/URL и rollback baseline. Текущее SSH host-key warning нельзя обходить: `known_hosts` не меняется, а server mutation остаётся заблокированной до доверенной сверки ключа через штатный согласованный route.
 10. После guarded switch независимый QA получает exact cache-busted public v005 URL и проверяет тот же natural-touch flow, resources/MIME/hashes, каталоги и неизменность v001/v002/v004. Rollback разрешён только guarded script с exact post-switch snippet hash; releases не удаляются.
 
-Безопасная commit-очередь этого follow-on: `Product candidate → UI exact read-only review → independent QA exact candidate → Product fix only if confirmed → UI/QA recheck → Lead release manifest/publisher → one v005 switch → independent public QA`. Local gates exact `09ddae6d…` завершены положительно; Lead freeze v005 открыт. Финальный verdict остаётся закрыт до independent cache-busted public QA.
+Безопасная commit-очередь этого follow-on: `Product candidate → UI exact read-only review → independent QA exact candidate → Product fix only if confirmed → UI/QA recheck → Lead release manifest/publisher → one versioned switch → independent public QA`. Local gates exact `09ddae6d…` завершились положительно, но independent public QA v005 завершился `FAIL`; следующий шаг снова Product, не повторная публикация v005.
+
+## 8. v005 publication и подтверждённый HOLD
+
+Lead выпустил exact candidate `09ddae6dd6a5a5a57dc4dd012a2042df194f8d97` один раз как отдельную immutable v005:
+
+- game: <https://superflight.space/review/r4d/music-performance-01/v005/>;
+- historical listener: <https://superflight.space/review/r4d/music-performance-01/v005/listen/>;
+- public payload: 303 files / 35,416,824 bytes;
+- public tree: `a49a49c772e2a1bcc244760a6da375c766456ac6d038c2585da927541e6ff865`;
+- build identity: `38d9c9e852a9c60e8f55ce5de5e1d55232d0942b5c6c093e77aafdb2f63f1426`;
+- server release manifest: `17cbaf69494198c5f1110cd11b974f4231c22938b495913312bf0c09bf324681`;
+- immutable root: `/srv/superflight-review/releases/music-performance-01-v005`;
+- rollback evidence: `/opt/superflight-studio/backups/review-music-performance-01-v005`.
+
+До switch trusted preflight сверил фактический более новый active catalog root `review-index-editor-catalog-r03-once-20261208`. V005 клонировала именно его, поэтому чужая каталожная работа сохранена; добавлен только v005 leaf, изменены только две Music-карточки. V001/v002/v004 identities, production containers, DNS, права, host keys и чужие routes/releases не менялись.
+
+Independent public QA commit `c4bd1a0c7913f7f1867db9d0ad4d3486c0226ee4` дал `PUBLIC_ANDROID_TOUCH_FAIL`. Exact identity, 303/303 resources, Start, отдельные Пульт/Continue, pause freeze, три произведения 24/53/23, ненулевой browser PCM, audio fetch/decode `0/0`, catalogs и v004/v002 preservation прошли. Единственный blocker воспроизведён 2/2 на cold `360×640` и `320×568`: после первого trusted plaque touch начинаются запросы `short-down.png`, `contact-left.png`, `short-miss.png`; total post-input network равен 3 вместо 0.
+
+По прямому распоряжению v005 остаётся immutable active failed candidate: automatic rollback и перепубликация запрещены. Release HOLD до нового узкого Product preload candidate и свежих UI/independent candidate gates. Следующий публичный результат получает новый versioned leaf; current music, A/B-only-as-history, v005/v004/v002 и чужой catalog content сохраняются.
 
