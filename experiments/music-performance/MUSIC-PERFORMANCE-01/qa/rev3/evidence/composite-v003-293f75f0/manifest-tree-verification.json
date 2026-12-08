@@ -1,0 +1,655 @@
+{
+  "checks": {
+    "actual_file_count": 303,
+    "actual_total_bytes": 35411563,
+    "actual_tree_sha256": "293f75f02d8aa7405df058a2ad6208675fb7d0968e784f6d4a1e9490cf1f520f",
+    "byte_exact_comparison_file_count": 5,
+    "byte_exact_comparison_files_match": true,
+    "extra": [],
+    "forbidden_paths": [],
+    "game_sound": "unchanged v002 control",
+    "identity_mismatches": [],
+    "manifest_identity": {
+      "audio_commit": "a77090630eabaac52ff322906911543e8b0ed8f1",
+      "candidate": "44e98524a6e1fb685378338b520bcc2792df0fa3",
+      "runtime_subtree": "9c6e6d64709c0c0d7530361f67f855a0c47b81a4",
+      "source_manifest": "fb380daa452c00fefeb2f0512baf31654bf8efa0e98c267920f56c3ef4fcdb78"
+    },
+    "mime_mismatches": [],
+    "missing": [],
+    "musical_selection": "PENDING_MAX",
+    "private_references": [],
+    "reachable_data_json_count": 3,
+    "reachable_sample_mp3_count": 36,
+    "reference_mp3_count": 9,
+    "reference_mp3_match": true,
+    "runtime_listen_contract": "./listen/",
+    "selected_source_artifact_count": 53,
+    "selected_source_artifacts_match": true,
+    "source_manifest_actual_sha256": "fb380daa452c00fefeb2f0512baf31654bf8efa0e98c267920f56c3ef4fcdb78",
+    "tar_sha256": "c8adb3ce6dd02070b211fb910b9a2d7fe1bad2ba7eb7c3d2d2bca9f3657068cb"
+  },
+  "comparison_files": [
+    {
+      "bytes_match": true,
+      "public": "listen/comparison/app.js",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "comparison/app.js",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/comparison/b-prepared-accompaniment.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "comparison/b-prepared-accompaniment.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/comparison/granular-worklet.js",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "comparison/granular-worklet.js",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/comparison/index.html",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "comparison/index.html",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/comparison/styles.css",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "comparison/styles.css",
+      "source_exists": true,
+      "source_sha_match": true
+    }
+  ],
+  "expected": {
+    "audio_commit": "a77090630eabaac52ff322906911543e8b0ed8f1",
+    "bytes": 35411563,
+    "candidate": "44e98524a6e1fb685378338b520bcc2792df0fa3",
+    "files": 303,
+    "runtime_subtree": "9c6e6d64709c0c0d7530361f67f855a0c47b81a4",
+    "source_manifest": "fb380daa452c00fefeb2f0512baf31654bf8efa0e98c267920f56c3ef4fcdb78",
+    "tar": "c8adb3ce6dd02070b211fb910b9a2d7fe1bad2ba7eb7c3d2d2bca9f3657068cb",
+    "tree": "293f75f02d8aa7405df058a2ad6208675fb7d0968e784f6d4a1e9490cf1f520f"
+  },
+  "manifest": "K:\\Agents\\R4D\\Music-Performance-01\\rev3\\release\\composite-v003-44e9852-r1\\public-payload-manifest.json",
+  "reference_mp3": [
+    {
+      "bytes_match": true,
+      "public": "listen/audio/0-v002-control-accompaniment.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "audio/0-v002-control-accompaniment.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/audio/0-v002-control-full.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "audio/0-v002-control-full.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/audio/0-v002-control-solo.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "audio/0-v002-control-solo.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/audio/a-event-rendered-accompaniment.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "audio/a-event-rendered-accompaniment.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/audio/a-event-rendered-full.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "audio/a-event-rendered-full.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/audio/a-event-rendered-solo.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "audio/a-event-rendered-solo.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/audio/b-prepared-plus-responsive-accompaniment.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "audio/b-prepared-plus-responsive-accompaniment.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/audio/b-prepared-plus-responsive-full.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "audio/b-prepared-plus-responsive-full.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/audio/b-prepared-plus-responsive-solo.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "audio/b-prepared-plus-responsive-solo.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    }
+  ],
+  "root": "K:\\Agents\\R4D\\Music-Performance-01\\rev3\\release\\composite-v003-44e9852-r1\\public",
+  "schema": "r4d.music-performance.rev3.composite-local-independent-verify.v1",
+  "selected_source_artifacts": [
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/accompaniment/cello-spiccato/spic_A2_v1_RR1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/accompaniment/cello-spiccato/spic_A2_v1_RR1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/accompaniment/cello-spiccato/spic_B1_v1_RR1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/accompaniment/cello-spiccato/spic_B1_v1_RR1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/accompaniment/cello-spiccato/spic_B3_v1_RR1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/accompaniment/cello-spiccato/spic_B3_v1_RR1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/accompaniment/cello-spiccato/spic_C3_v1_RR1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/accompaniment/cello-spiccato/spic_C3_v1_RR1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/accompaniment/cello-spiccato/spic_D2_v1_RR1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/accompaniment/cello-spiccato/spic_D2_v1_RR1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/accompaniment/cello-spiccato/spic_E3_v1_RR1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/accompaniment/cello-spiccato/spic_E3_v1_RR1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/accompaniment/cello-spiccato/spic_F2_v1_RR1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/accompaniment/cello-spiccato/spic_F2_v1_RR1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/accompaniment/cello-spiccato/spic_G3_v1_RR1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/accompaniment/cello-spiccato/spic_G3_v1_RR1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/accompaniment/cello-sustain/susvib_A2_v1_1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/accompaniment/cello-sustain/susvib_A2_v1_1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/accompaniment/cello-sustain/susvib_B1_v1_1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/accompaniment/cello-sustain/susvib_B1_v1_1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/accompaniment/cello-sustain/susvib_C3_v1_1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/accompaniment/cello-sustain/susvib_C3_v1_1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/accompaniment/cello-sustain/susvib_D2_v1_1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/accompaniment/cello-sustain/susvib_D2_v1_1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/accompaniment/cello-sustain/susvib_F2_v1_1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/accompaniment/cello-sustain/susvib_F2_v1_1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_A2_v2_rr1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_A2_v2_rr1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_B3_v2_rr1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_B3_v2_rr1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_C2_v2_rr1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_C2_v2_rr1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_C3_v2_rr1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_C3_v2_rr1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_E3_v2_rr1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_E3_v2_rr1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_F2_v2_rr1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_F2_v2_rr1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_G1_v2_rr1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_G1_v2_rr1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_G3_v2_rr1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_G3_v2_rr1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/accompaniment/timpani/Timpani1C_hit_v3_rr1_main.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/accompaniment/timpani/Timpani1C_hit_v3_rr1_main.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/solo-violin/hold/LLVln_ArcoVib_A3_p.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/solo-violin/hold/LLVln_ArcoVib_A3_p.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/solo-violin/hold/LLVln_ArcoVib_A4_p.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/solo-violin/hold/LLVln_ArcoVib_A4_p.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/solo-violin/hold/LLVln_ArcoVib_C4_p.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/solo-violin/hold/LLVln_ArcoVib_C4_p.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/solo-violin/hold/LLVln_ArcoVib_C5_p.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/solo-violin/hold/LLVln_ArcoVib_C5_p.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/solo-violin/hold/LLVln_ArcoVib_E4_p.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/solo-violin/hold/LLVln_ArcoVib_E4_p.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/solo-violin/hold/LLVln_ArcoVib_E5_p.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/solo-violin/hold/LLVln_ArcoVib_E5_p.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/solo-violin/hold/LLVln_ArcoVib_G4_p.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/solo-violin/hold/LLVln_ArcoVib_G4_p.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/solo-violin/short/LLVln_spic_A3_v1_rr1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/solo-violin/short/LLVln_spic_A3_v1_rr1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/solo-violin/short/LLVln_spic_A4_v1_rr1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/solo-violin/short/LLVln_spic_A4_v1_rr1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/solo-violin/short/LLVln_spic_C4_v1_rr1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/solo-violin/short/LLVln_spic_C4_v1_rr1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/solo-violin/short/LLVln_spic_C5_v1_rr1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/solo-violin/short/LLVln_spic_C5_v1_rr1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/solo-violin/short/LLVln_spic_E4_v1_rr1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/solo-violin/short/LLVln_spic_E4_v1_rr1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/solo-violin/short/LLVln_spic_E5_v1_rr1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/solo-violin/short/LLVln_spic_E5_v1_rr1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/assets/current-v002/solo-violin/short/LLVln_spic_G4_v1_rr1.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "assets/current-v002/solo-violin/short/LLVln_spic_G4_v1_rr1.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/audio/0-v002-control-accompaniment.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "audio/0-v002-control-accompaniment.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/audio/0-v002-control-full.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "audio/0-v002-control-full.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/audio/0-v002-control-solo.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "audio/0-v002-control-solo.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/audio/a-event-rendered-accompaniment.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "audio/a-event-rendered-accompaniment.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/audio/a-event-rendered-full.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "audio/a-event-rendered-full.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/audio/a-event-rendered-solo.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "audio/a-event-rendered-solo.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/audio/b-prepared-plus-responsive-accompaniment.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "audio/b-prepared-plus-responsive-accompaniment.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/audio/b-prepared-plus-responsive-full.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "audio/b-prepared-plus-responsive-full.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/audio/b-prepared-plus-responsive-solo.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "audio/b-prepared-plus-responsive-solo.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/comparison/app.js",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "comparison/app.js",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/comparison/b-prepared-accompaniment.mp3",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "comparison/b-prepared-accompaniment.mp3",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/comparison/granular-worklet.js",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "comparison/granular-worklet.js",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/comparison/index.html",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "comparison/index.html",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/comparison/styles.css",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "comparison/styles.css",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/data/candidate-a-accompaniment.json",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "data/candidate-a-accompaniment.json",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/data/candidate-responsive-solo.json",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "data/candidate-responsive-solo.json",
+      "source_exists": true,
+      "source_sha_match": true
+    },
+    {
+      "bytes_match": true,
+      "public": "listen/data/instrument-map.json",
+      "public_exists": true,
+      "public_sha_match": true,
+      "source": "data/instrument-map.json",
+      "source_exists": true,
+      "source_sha_match": true
+    }
+  ],
+  "status": "PASS"
+}
