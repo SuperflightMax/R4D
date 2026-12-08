@@ -1,6 +1,6 @@
 # MUSIC-PERFORMANCE-01 rev3 — гейт Lead
 
-Состояние: `REV3_V004_PUBLIC_PASS_WITH_LIMITATIONS / CURRENT_MUSIC_SELECTED / V005_PUBLIC_ANDROID_TOUCH_FAIL / RELEASE_HOLD_FOR_PRELOAD_CANDIDATE`.
+Состояние: `CURRENT_MUSIC_SELECTED / V005_FAIL / V006_FAIL / V007_PUBLIC_PRELOAD_FAIL / HOLD_FOR_RUNTIME_PREPARED_BYTES_CANDIDATE`.
 
 Lead: `lead-r4d-music-performance-01` · заказчик: `cto-r4d-music-performance-01`.
 
@@ -146,4 +146,16 @@ Lead выпустил exact candidate `09ddae6dd6a5a5a57dc4dd012a2042df194f8d97`
 Independent public QA commit `c4bd1a0c7913f7f1867db9d0ad4d3486c0226ee4` дал `PUBLIC_ANDROID_TOUCH_FAIL`. Exact identity, 303/303 resources, Start, отдельные Пульт/Continue, pause freeze, три произведения 24/53/23, ненулевой browser PCM, audio fetch/decode `0/0`, catalogs и v004/v002 preservation прошли. Единственный blocker воспроизведён 2/2 на cold `360×640` и `320×568`: после первого trusted plaque touch начинаются запросы `short-down.png`, `contact-left.png`, `short-miss.png`; total post-input network равен 3 вместо 0.
 
 По прямому распоряжению v005 остаётся immutable active failed candidate: automatic rollback и перепубликация запрещены. Release HOLD до нового узкого Product preload candidate и свежих UI/independent candidate gates. Следующий публичный результат получает новый versioned leaf; current music, A/B-only-as-history, v005/v004/v002 и чужой catalog content сохраняются.
+
+## 9. Superseding preload chain: v006 и v007
+
+Product runtime-only candidate `014b175ad6be90e13676d351ecb5b6085067d959`, subtree `e8a8566b2cf9696a9568099e4f868ee7787d394b`, добавил подготовку master + 12 state sprites до gameplay. UI дал `UI_IMPLEMENTATION_PASS`; independent candidate QA `48508e1aa4ae85d9bd6fd89aec37e0d3050d8a3d` — `ANDROID_PRELOAD_CANDIDATE_PASS_WITH_LIMITATIONS`.
+
+V006 выпущена отдельным immutable leaf, но public QA `bd26dcbabec6405365569adf483af4579f70f260` дал `PUBLIC_V006_PRELOAD_FAIL`: internally exact 303-file allowlist не содержал `success-consumed.png` и `contact-two-finger.png`; оба 404, поэтому Start не доходил до transport.
+
+Lead исправил только packaging и выпустил отдельную immutable v007 с 305 files и обязательным 13-path completeness gate. Payload tree `05aeee55612578f5af6361c6537f5b39c4966d0f92515fba9eb7daf826597e7f`, identity `57eb9750a4e1bf5735282e25a675588d2f4d0e7fefd3cee4d0edea707cd14a2a`, root `/srv/superflight-review/releases/music-performance-01-v007`. Перед switch был сохранён более новый чужой active root `r4d-live-disco-01-v006-f07ed832`; v007 клонировала именно его.
+
+Independent public QA `61184a8e591788c19d969b807cff2ab00053cd76` дал `PUBLIC_V007_PRELOAD_FAIL`. Packaging blocker закрыт: 305/305 exact, 13/13 decode до transport, оба прежних 404 стали exact HTTP 200, Start/Pause/Continue/PCM/24-53-23 прошли. Оставшийся blocker — семь post-baseline UI GET в обоих cold contexts; первый plaque input даёт три. Review отвечает `Cache-Control: no-store`, поэтому CSS state backgrounds повторно получают URL resources, несмотря на prepared `Image` objects; audio fetch/decode остаётся `0/0`.
+
+V005/v006/v007 immutable. Release HOLD: следующий узкий Product candidate должен подать CSS states уже подготовленные bytes (например, object URLs) и доказать total post-input network `0` под фактической no-store policy. После fresh UI/candidate QA следующая доставка получает новый versioned leaf; current music, historical A/B, все прежние версии и чужой catalog content сохраняются.
 

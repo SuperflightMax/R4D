@@ -1,0 +1,56 @@
+{
+  "schema": "r4d.music-performance.publication.v6",
+  "status": "PUBLISHED_REVIEW_PUBLIC_V006_PRELOAD_FAIL",
+  "go": "DREAM-PIANO-V004-ANDROID-START-ONCE / V006 UI PREWARM",
+  "runtime_candidate": "014b175ad6be90e13676d351ecb5b6085067d959",
+  "runtime_subtree": "e8a8566b2cf9696a9568099e4f868ee7787d394b",
+  "candidate_qa_commit": "48508e1aa4ae85d9bd6fd89aec37e0d3050d8a3d",
+  "candidate_qa_verdict": "ANDROID_PRELOAD_CANDIDATE_PASS_WITH_LIMITATIONS",
+  "public_qa_commit": "bd26dcbabec6405365569adf483af4579f70f260",
+  "public_qa_verdict": "PUBLIC_V006_PRELOAD_FAIL",
+  "url": "https://superflight.space/review/r4d/music-performance-01/v006/",
+  "listen_url": "https://superflight.space/review/r4d/music-performance-01/v006/listen/",
+  "release_root": "/srv/superflight-review/releases/music-performance-01-v006",
+  "backup": "/opt/superflight-studio/backups/review-music-performance-01-v006",
+  "rollback": "sudo python3 /opt/superflight-studio/backups/review-music-performance-01-v006/rollback.py",
+  "previous_root": "/srv/superflight-review/releases/music-performance-01-v005",
+  "previous_manifest_sha256": "17cbaf69494198c5f1110cd11b974f4231c22938b495913312bf0c09bf324681",
+  "baseline_tree_sha256": "9563a42eae676d9eaa6198eebf40b918e4ee991958f7d52dbd94a40d14997a51",
+  "public_file_count": 303,
+  "public_total_bytes": 35418426,
+  "public_payload_tree_sha256": "0a114b5d0c17ae73c4fc7c1c8d37f60c4ad0f10103e28c7f21b8edf9eb664e86",
+  "build_identity_sha256": "d7abac067c33e513c336f1d1be2765351741c6b46a8c2cad7e3dcac296061112",
+  "payload_tar_sha256": "a4655d1056274623ee820887af35525ae93486e144e0628cf318fee597869a90",
+  "public_payload_manifest_sha256": "e585c9766c468d8c833f03c9e60424530b61baf9920523c74eb8c765b3fe1410",
+  "release_manifest_sha256": "d737c8d2939255b6c3adb98d64e84ad3ad4d67767c5be79b14b3641606f03b8d",
+  "release_tree_sha256": "f75bf2bffdccc3404f211bcecdd02d7d2537a18b7a1975734ada2a6db529f923",
+  "previous_snippet_sha256": "8376bcbeef5a44ae2422a7f389355ace0292ba540d58548f6d68bcf80349e832",
+  "published_snippet_sha256": "26f0d0825a4c06bc7540bd30c61d59fd3d63e40e90acb77e1c70efab43019cd7",
+  "published_at_utc": "2026-12-08T15:05:34.372391+00:00",
+  "whole_review_tree": {
+    "files": 2457,
+    "bytes": 448579217,
+    "added_files": 303,
+    "preserved_files": 2152,
+    "changed_existing_files": 2
+  },
+  "public_failure": {
+    "reproduction": "2/2 cold contexts",
+    "effect": "Trusted Start remains in setup; transport does not start.",
+    "missing_resources": {
+      "assets/ui/rev2/sprites/success-consumed.png": "HTTP 404",
+      "assets/ui/rev2/sprites/contact-two-finger.png": "HTTP 404"
+    },
+    "cause": "The exact 303-file manifest was internally consistent but incomplete against the runtime 13-path preload contract."
+  },
+  "ops_docs_sha256": {
+    "/home/sf/assistant-context/vps/services/superflight-studio.md": "7fb5083ef9062a23dfdb216781acb72450a734a078c082ab91bf1c3d7849ce9d",
+    "/home/sf/assistant-context/vps/CHANGELOG.md": "91f19ed41bf1c1ad70929e5a993f09408592afb4a3b89233bfde0029f12c723c"
+  },
+  "musical_selection": "CURRENT_SELECTED_BY_MAX",
+  "a_b_integrated_into_game": false,
+  "limitations": [
+    "Desktop Chromium touch emulation is not a physical Android, wired-headphone or hardware-DAC check.",
+    "v006 is immutable and must not be overwritten."
+  ]
+}

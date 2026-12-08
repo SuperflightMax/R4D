@@ -1,0 +1,67 @@
+{
+  "schema": "r4d.music-performance.publication.v7",
+  "status": "PUBLISHED_REVIEW_PUBLIC_V007_PRELOAD_FAIL",
+  "go": "DREAM-PIANO-V004-ANDROID-START-ONCE / V007 PACKAGING COMPLETE",
+  "runtime_candidate": "014b175ad6be90e13676d351ecb5b6085067d959",
+  "runtime_subtree": "e8a8566b2cf9696a9568099e4f868ee7787d394b",
+  "candidate_qa_commit": "48508e1aa4ae85d9bd6fd89aec37e0d3050d8a3d",
+  "candidate_qa_verdict": "ANDROID_PRELOAD_CANDIDATE_PASS_WITH_LIMITATIONS",
+  "public_qa_commit": "61184a8e591788c19d969b807cff2ab00053cd76",
+  "public_qa_verdict": "PUBLIC_V007_PRELOAD_FAIL",
+  "url": "https://superflight.space/review/r4d/music-performance-01/v007/",
+  "listen_url": "https://superflight.space/review/r4d/music-performance-01/v007/listen/",
+  "release_root": "/srv/superflight-review/releases/music-performance-01-v007",
+  "backup": "/opt/superflight-studio/backups/review-music-performance-01-v007",
+  "rollback": "sudo python3 /opt/superflight-studio/backups/review-music-performance-01-v007/rollback.py",
+  "previous_root": "/srv/superflight-review/releases/r4d-live-disco-01-v006-f07ed832",
+  "previous_manifest_sha256": "c7c0649515531ac05eb677b6ffb217b3579dec8293a07413f02c58d79ccf4c22",
+  "baseline_tree_sha256": "ff617e19ac67cab3929cb49b64da9e4cb68bc8c2371d7374658eeab36c1a3651",
+  "public_file_count": 305,
+  "public_total_bytes": 35541872,
+  "public_payload_tree_sha256": "05aeee55612578f5af6361c6537f5b39c4966d0f92515fba9eb7daf826597e7f",
+  "build_identity_sha256": "57eb9750a4e1bf5735282e25a675588d2f4d0e7fefd3cee4d0edea707cd14a2a",
+  "payload_tar_sha256": "11d9a60c7e802d06095f5095d09c8e2b693d6a1ba0137cfcd583777332fa743d",
+  "public_payload_manifest_sha256": "648cd868ec2e21c822d6a657a3627445c1ccb79c4bba8ddf60f404c8c5f8a9b8",
+  "release_manifest_sha256": "60a1676a30d4a57a795e753bb186681573c44e15a0013a29abca4120cfe26450",
+  "release_tree_sha256": "8b5700d9b1ae0ce0c04772d87387852df2d704141038d245e0f92eaa8c284a15",
+  "previous_snippet_sha256": "a350e61201564d703223d623e4ed6a66e5dfcd69fad5ac1c5560f976dc0b8f4c",
+  "published_snippet_sha256": "698c3264d6d7398f224bb94cab30db7d3da562b6037c0f7dd3924a917e7bda4d",
+  "published_at_utc": "2026-12-08T15:32:24.298004+00:00",
+  "runtime_ui_preload_contract_complete": true,
+  "preload_contract_paths": 13,
+  "packaging_fix": {
+    "assets/ui/rev2/sprites/success-consumed.png": "b46bf52d30e6635d7d5b26374829603eed20a12c281b28b0787b0075cc5bd0bf",
+    "assets/ui/rev2/sprites/contact-two-finger.png": "c3804054e21707646849c72feb55ca1dbc1933d34725eb9ede908f50b22ee1aa"
+  },
+  "whole_review_tree": {
+    "files": 2765,
+    "bytes": 491412742,
+    "added_files": 305,
+    "preserved_files": 2458,
+    "changed_existing_files": 2
+  },
+  "public_check": {
+    "resources": "305/305 SHA-256, size and MIME exact",
+    "preload_contract": "13/13 present, HTTP 200 and decode before transport",
+    "start_pause_continue_pcm_three_works": "PASS",
+    "audio_fetch_decode_after_input": "0/0",
+    "blocking_failure": {
+      "reproduction": "2/2 cold contexts",
+      "post_input_ui_gets": 7,
+      "first_plaque_gets": 3,
+      "response": "HTTP 200; Cache-Control: no-store",
+      "cause": "CSS state backgrounds re-request URL resources under actual Review no-store policy instead of reusing prepared bytes."
+    }
+  },
+  "ops_docs_sha256": {
+    "/home/sf/assistant-context/vps/services/superflight-studio.md": "a169e68ae8a88e0279dfded495baa98318f7a1ee91d3543ef9b4fbaefed73fca",
+    "/home/sf/assistant-context/vps/CHANGELOG.md": "cee503a61fdb996675d63f928febfbf29615dabf23db7b4e8864dfb027f1f0a4"
+  },
+  "musical_selection": "CURRENT_SELECTED_BY_MAX",
+  "a_b_integrated_into_game": false,
+  "limitations": [
+    "Desktop Chromium touch emulation is not a physical Android, wired-headphone or hardware-DAC check.",
+    "v007 is immutable and must not be overwritten.",
+    "The packaging blocker is closed; the remaining blocker is runtime interaction with Review no-store cache policy."
+  ]
+}
