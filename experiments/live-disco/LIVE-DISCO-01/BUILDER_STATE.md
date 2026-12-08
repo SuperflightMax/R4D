@@ -1,3 +1,21 @@
+# LIVE-DISCO-01 — Builder v006
+
+**LOCAL_CANDIDATE_READY / STOP_BEFORE_PUBLICATION.** Поручение LIVE-DISCO-LIGHTING-AFTER-MAX-V005-ONCE выполнено до локальной выдачи. Exact source commit 929d3ab732f6ef93f52dc96a9156c907f8a191cb; полная выдача — CANDIDATE-V006.md и CANDIDATE.json.
+
+MP4: K:\Agents\R4D\Live-Disco-01\versions\v006\exports\live-disco-v006.mp4, SHA-256 f07ed832ef8f2bd9ff600ca69fb17e9582aaa715c7a04be988221a89f4a109e5, 4698234 bytes, H.264/yuv420p, 864×1536, 30fps, 480 frames/16s, без звука. Проект: K:\Agents\R4D\Live-Disco-01\versions\v006\project\.
+
+Первый checkpoint: baseline v005 сохранён из a97d0fc3 в versions\v005\project\, 14 файлов/ассетов и BASELINE.json. Прежний K project оставлен v005; 17 файлов проверены. Source/clean plate, локальный и публичный MP4 v005 совпали с прежними SHA. PRESERVATION-V006.json подтверждает неизменные silhouettes/pivots/sprite construction, оба участка формул движения и все characters values. STATE.md/MAX-REVIEW-V005.md и записи приёмки — CTO; не тронуты.
+
+Свет: локальное приглушение и включение запечённых отражений с сохранённой светлой фактурой пола; реальные LED-ячейки исходника и меняющаяся высота столбцов; цветовой свет ламп, звезда/постаменты; более выразительные мембраны. Ранние чёрные пятна исправлены в рамках того же v006. Арт/генерация/музыка/новый редактор не добавлялись.
+
+Самопроверка exact MP4 на 390×844 при 1×: 102.861s/6 стыков, errors [], readyState4, no horizontal overflow, 9 dropped из3148 frames. Просмотрены 8 последовательных playback-кадров за два полных цикла; также 0.3/1.3s в обычном/телефонном размере. Receipts и картинки в versions\v006\selfcheck\. Не физический телефон и не независимый QA.
+
+Следующий шаг только CTO → существующий Visual QA exact v006; затем отдельное техническое продолжение на публикацию. QA Builder не запускал; v006/каталог/production не публиковал. Hardcoded v005 publisher не запускался.
+
+---
+
+История Builder v005:
+
 # LIVE-DISCO-01 — состояние Builder
 
 Кандидат live-disco-v005 готов к короткой независимой проверке CTO/Visual QA. Код/маски/параметры: этот пакет. Полный редактируемый проект: K:\Agents\R4D\Live-Disco-01\project\. MP4: K:\Agents\R4D\Live-Disco-01\exports\live-disco-v005.mp4 — 16 s, 864×1536, 30 fps, H.264, 480 frames, без звука; SHA-256 956d2e055e9b872432cde866733ec54d783a0add9ecaf6a7d65db8e492ca2a57.
