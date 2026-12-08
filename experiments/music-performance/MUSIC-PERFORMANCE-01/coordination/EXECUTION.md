@@ -1,8 +1,8 @@
 # MUSIC-PERFORMANCE-01 — пакет исполнения Lead
 
-Состояние: `V001_FROZEN_AND_PUBLIC_QA_PASS / REV2_EXECUTION_STARTED / FIRST_OBSERVABLE_PENDING / NO_V002_RELEASE`
+Состояние: `V001_V002_IMMUTABLE / REV3_EXECUTION_STARTED / PRODUCT_AND_MUSIC_OUTPUTS_PENDING / NO_REV3_RELEASE`
 
-Актуальный исполнимый пакет корректировки: `coordination/REV2-EXECUTION.md`. Разделы ниже сохраняют факты и протокол rev1/v001; для текущей работы их операционные шаги заменены rev2-пакетом, но история и immutable v001 не переписываются.
+Актуальный исполнимый пакет продолжения: `coordination/REV3-EXECUTION.md`. Разделы ниже и `coordination/REV2-EXECUTION.md` сохраняют историю rev1/rev2; для текущей работы их операционные шаги заменены rev3-пакетом, но immutable v001/v002 и evidence не переписываются.
 
 Lead: `lead-r4d-music-performance-01` · заказчик: `cto-r4d-music-performance-01`
 
