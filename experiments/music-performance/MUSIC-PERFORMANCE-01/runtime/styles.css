@@ -278,7 +278,7 @@ h2 { margin-bottom: 0; line-height: 1; }
   overflow: hidden;
   background:
     linear-gradient(rgba(5, 10, 24, 0.18), rgba(5, 10, 24, 0.32)),
-    url("./assets/ui/rev2/observatory-screen-master.png") center center / cover no-repeat;
+    var(--ui-observatory-screen-image, none) center center / cover no-repeat;
   image-rendering: pixelated;
   touch-action: none;
   user-select: none;
@@ -421,7 +421,7 @@ h2 { margin-bottom: 0; line-height: 1; }
   border: 0;
   border-radius: 0;
   transform: translateX(50%);
-  background: url("./assets/ui/rev2/sprites/short-normal.png") center bottom / contain no-repeat;
+  background: var(--ui-short-normal-image, none) center bottom / contain no-repeat;
   image-rendering: pixelated;
   filter: drop-shadow(0 7px 10px color-mix(in srgb, var(--lane-accent) 28%, transparent));
   transition: filter 60ms cubic-bezier(.2, .8, .2, 1), transform 60ms cubic-bezier(.2, .8, .2, 1);
@@ -451,7 +451,7 @@ h2 { margin-bottom: 0; line-height: 1; }
 .note-tile[data-kind="hold"] .note-head {
   width: clamp(62px, calc(17.1429vw + 7.1429px), 74px);
   height: 100%;
-  background-image: url("./assets/ui/rev2/sprites/hold-normal.png");
+  background-image: var(--ui-hold-normal-image, none);
   background-position: center bottom;
 }
 
@@ -463,13 +463,13 @@ h2 { margin-bottom: 0; line-height: 1; }
 
 .note-tile[data-state="active"] .note-head {
   transform: translateX(50%) scale(0.97);
-  background-image: url("./assets/ui/rev2/sprites/short-down.png");
+  background-image: var(--ui-short-down-image, none);
   filter: brightness(1.08) drop-shadow(0 0 10px color-mix(in srgb, var(--lane-accent) 48%, transparent));
 }
 
-.note-tile[data-kind="hold"][data-state="active"] .note-head { background-image: url("./assets/ui/rev2/sprites/hold-active.png"); }
-.note-tile[data-state="missed"] .note-head { background-image: url("./assets/ui/rev2/sprites/short-miss.png"); }
-.note-tile[data-kind="hold"][data-state="released"] .note-head { background-image: url("./assets/ui/rev2/sprites/hold-release.png"); }
+.note-tile[data-kind="hold"][data-state="active"] .note-head { background-image: var(--ui-hold-active-image, none); }
+.note-tile[data-state="missed"] .note-head { background-image: var(--ui-short-miss-image, none); }
+.note-tile[data-kind="hold"][data-state="released"] .note-head { background-image: var(--ui-hold-release-image, none); }
 
 .note-tile[data-state="released"],
 .note-tile[data-state="missed"] { pointer-events: none; }
@@ -512,7 +512,7 @@ h2 { margin-bottom: 0; line-height: 1; }
   width: 42px;
   height: 42px;
   margin: -21px;
-  background: url("./assets/ui/rev2/sprites/empty-tap.png") center / contain no-repeat;
+  background: var(--ui-empty-tap-image, none) center / contain no-repeat;
   image-rendering: pixelated;
   opacity: 0.64;
   animation: empty-tap 160ms ease-out forwards;
@@ -544,13 +544,13 @@ h2 { margin-bottom: 0; line-height: 1; }
   width: 62px;
   height: 62px;
   margin: -31px;
-  background: url("./assets/ui/rev2/sprites/contact-left.png") center / contain no-repeat;
+  background: var(--ui-contact-left-image, none) center / contain no-repeat;
   image-rendering: pixelated;
   filter: drop-shadow(0 0 12px color-mix(in srgb, var(--lane-accent) 46%, transparent));
 }
 
 .contact-effect[data-lane="2"] .contact-anchor,
-.contact-effect[data-lane="3"] .contact-anchor { background-image: url("./assets/ui/rev2/sprites/contact-right.png"); }
+.contact-effect[data-lane="3"] .contact-anchor { background-image: var(--ui-contact-right-image, none); }
 
 .contact-bloom {
   width: 72px;
@@ -599,7 +599,7 @@ h2 { margin-bottom: 0; line-height: 1; }
   width: 92px;
   height: 92px;
   justify-self: center;
-  background: url("./assets/ui/rev2/sprites/interrupted-sigil.png") center / contain no-repeat;
+  background: var(--ui-interrupted-sigil-image, none) center / contain no-repeat;
   image-rendering: pixelated;
 }
 
@@ -803,7 +803,7 @@ h2 { margin-bottom: 0; line-height: 1; }
   padding: 8px;
   border: 1px solid #365273;
   border-radius: 9px;
-  background: linear-gradient(#0d1a32aa, #131837cc), url("./assets/ui/rev2/observatory-screen-master.png") center / cover;
+  background: linear-gradient(#0d1a32aa, #131837cc), var(--ui-observatory-screen-image, none) center / cover;
 }
 .qa-mini-field button {
   z-index: 4;

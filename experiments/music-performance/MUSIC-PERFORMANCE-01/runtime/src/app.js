@@ -45,20 +45,20 @@ const CALM_RULES = Object.freeze({
   targetHoldShare: 0.05,
   seed: "rev3-calm",
 });
-const UI_IMAGE_PATHS = Object.freeze([
-  "./assets/ui/rev2/observatory-screen-master.png",
-  "./assets/ui/rev2/sprites/short-normal.png",
-  "./assets/ui/rev2/sprites/short-down.png",
-  "./assets/ui/rev2/sprites/hold-normal.png",
-  "./assets/ui/rev2/sprites/hold-active.png",
-  "./assets/ui/rev2/sprites/hold-release.png",
-  "./assets/ui/rev2/sprites/success-consumed.png",
-  "./assets/ui/rev2/sprites/short-miss.png",
-  "./assets/ui/rev2/sprites/empty-tap.png",
-  "./assets/ui/rev2/sprites/contact-left.png",
-  "./assets/ui/rev2/sprites/contact-right.png",
-  "./assets/ui/rev2/sprites/contact-two-finger.png",
-  "./assets/ui/rev2/sprites/interrupted-sigil.png",
+const UI_IMAGE_ASSETS = Object.freeze([
+  { path: "./assets/ui/rev2/observatory-screen-master.png", property: "--ui-observatory-screen-image", mode: "object-url" },
+  { path: "./assets/ui/rev2/sprites/short-normal.png", property: "--ui-short-normal-image" },
+  { path: "./assets/ui/rev2/sprites/short-down.png", property: "--ui-short-down-image" },
+  { path: "./assets/ui/rev2/sprites/hold-normal.png", property: "--ui-hold-normal-image" },
+  { path: "./assets/ui/rev2/sprites/hold-active.png", property: "--ui-hold-active-image" },
+  { path: "./assets/ui/rev2/sprites/hold-release.png", property: "--ui-hold-release-image" },
+  { path: "./assets/ui/rev2/sprites/success-consumed.png", property: "--ui-success-consumed-image" },
+  { path: "./assets/ui/rev2/sprites/short-miss.png", property: "--ui-short-miss-image" },
+  { path: "./assets/ui/rev2/sprites/empty-tap.png", property: "--ui-empty-tap-image" },
+  { path: "./assets/ui/rev2/sprites/contact-left.png", property: "--ui-contact-left-image" },
+  { path: "./assets/ui/rev2/sprites/contact-right.png", property: "--ui-contact-right-image" },
+  { path: "./assets/ui/rev2/sprites/contact-two-finger.png", property: "--ui-contact-two-finger-image" },
+  { path: "./assets/ui/rev2/sprites/interrupted-sigil.png", property: "--ui-interrupted-sigil-image" },
 ]);
 
 const elements = Object.fromEntries(
@@ -119,6 +119,7 @@ let activePreview = null;
 let pendingImportedSnapshot = null;
 let latestLayoutDraft = null;
 let preparedUiImages = [];
+let preparedUiObjectUrls = [];
 let uiImagePreparation = null;
 
 diagnostics.registerProvider("rev3-runtime", () => buildQaRuntimeSnapshot());
@@ -310,23 +311,41 @@ function saveSetupPackageControls() {
   });
 }
 
+function blobToDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.addEventListener("load", () => resolve(reader.result), { once: true });
+    reader.addEventListener("error", () => reject(reader.error ?? new Error("UI image conversion failed")), { once: true });
+    reader.readAsDataURL(blob);
+  });
+}
+
 function prepareUiImages() {
   if (uiImagePreparation) return uiImagePreparation;
-  const images = UI_IMAGE_PATHS.map((path) => {
+  const objectUrls = [];
+  uiImagePreparation = Promise.all(UI_IMAGE_ASSETS.map(async (asset) => {
+    const response = await fetch(asset.path, { cache: "no-store" });
+    if (!response.ok) throw new Error(`${asset.path} HTTP ${response.status}`);
+    const blob = await response.blob();
+    const sourceUrl = asset.mode === "object-url" ? URL.createObjectURL(blob) : await blobToDataUrl(blob);
+    if (asset.mode === "object-url") objectUrls.push(sourceUrl);
     const image = new Image();
     image.decoding = "async";
-    image.src = path;
-    return image;
-  });
-  uiImagePreparation = Promise.all(images.map(async (image) => {
+    image.src = sourceUrl;
     await image.decode();
-    return image;
-  })).then((readyImages) => {
-    preparedUiImages = readyImages;
-    diagnostics.record("ui_resources_ready", { count: preparedUiImages.length });
+    return { asset, sourceUrl, image };
+  })).then((ready) => {
+    for (const { asset, sourceUrl } of ready) {
+      document.documentElement.style.setProperty(asset.property, `url("${sourceUrl}")`);
+    }
+    preparedUiImages = ready.map(({ image }) => image);
+    preparedUiObjectUrls = objectUrls;
+    diagnostics.record("ui_resources_ready", { count: preparedUiImages.length, mode: "data-url+object-url" });
     return preparedUiImages;
   }).catch((error) => {
+    for (const objectUrl of objectUrls) URL.revokeObjectURL(objectUrl);
     preparedUiImages = [];
+    preparedUiObjectUrls = [];
     uiImagePreparation = null;
     throw new Error(`UI images were not prepared: ${error.message}`);
   });

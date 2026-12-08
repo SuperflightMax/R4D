@@ -289,13 +289,21 @@ test("Start preparation decodes the complete reachable UI image graph before gam
   const app = fs.readFileSync(path.join(runtimeRoot, "src", "app.js"), "utf8");
   const css = fs.readFileSync(path.join(runtimeRoot, "styles.css"), "utf8");
   const uiManifest = JSON.parse(fs.readFileSync(path.join(runtimeRoot, "assets", "ui", "rev2", "ui-manifest.json"), "utf8"));
-  const prepared = new Set([...app.matchAll(/"\.\/assets\/ui\/rev2\/([^"?]+\.png)"/g)].map((match) => match[1]));
+  const configured = [...app.matchAll(/\{ path: "\.\/assets\/ui\/rev2\/([^"?]+\.png)", property: "(--ui-[^"]+)"(?:, mode: "object-url")? \}/g)];
+  const prepared = new Set(configured.map((match) => match[1]));
+  const configuredProperties = new Set(configured.map((match) => match[2]));
   const expected = new Set([uiManifest.master.file, ...uiManifest.sprites.map((sprite) => sprite.file)]);
-  const cssReachable = new Set([...css.matchAll(/url\("\.\/assets\/ui\/rev2\/([^"?]+\.png)"\)/g)].map((match) => match[1]));
+  const cssProperties = new Set([...css.matchAll(/var\((--ui-[^,)]+)/g)].map((match) => match[1]));
   assert.deepEqual([...prepared].sort(), [...expected].sort());
-  assert.deepEqual([...cssReachable].filter((file) => !prepared.has(file)), []);
+  assert.deepEqual([...cssProperties].filter((property) => !configuredProperties.has(property)), []);
+  assert.doesNotMatch(css, /url\("\.\/assets\/ui\/rev2\//);
   assert.match(app, /const uiPreparation = prepareUiImages\(\);[\s\S]*?await uiPreparation;[\s\S]*?beginPerformance\(\);/);
-  assert.match(app, /preparedUiImages = readyImages;/);
+  assert.match(app, /fetch\(asset\.path, \{ cache: "no-store" \}\)/);
+  assert.match(app, /reader\.readAsDataURL\(blob\);/);
+  assert.match(app, /asset\.mode === "object-url" \? URL\.createObjectURL\(blob\) : await blobToDataUrl\(blob\)/);
+  assert.match(app, /document\.documentElement\.style\.setProperty\(asset\.property, `url\("\$\{sourceUrl\}"\)`\);/);
+  assert.match(app, /preparedUiImages = ready\.map\(\(\{ image \}\) => image\);/);
+  assert.match(app, /preparedUiObjectUrls = objectUrls;/);
   assert.match(app, /await image\.decode\(\);/);
 });
 
