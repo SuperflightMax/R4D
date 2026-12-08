@@ -146,7 +146,8 @@ function bindEvents() {
   });
   elements.playfield.addEventListener("pointerdown", handleEmptyPointerDown);
 
-  elements.controlLauncher.addEventListener("pointerdown", (event) => {
+  // Wait for the launch gesture to finish before revealing Continue beneath it.
+  elements.controlLauncher.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
     openControlPanel();

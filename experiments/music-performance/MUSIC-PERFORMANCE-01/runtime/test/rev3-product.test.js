@@ -277,6 +277,14 @@ test("setup owns a bounded touch-scroll viewport so Start stays naturally reacha
   assert.match(css, /body \{[\s\S]*?overflow: hidden;/);
 });
 
+test("control launcher finishes its touch gesture before revealing Continue", () => {
+  const app = fs.readFileSync(path.join(runtimeRoot, "src", "app.js"), "utf8");
+  assert.match(app, /controlLauncher\.addEventListener\("click",[\s\S]*?openControlPanel\(\);/);
+  assert.doesNotMatch(app, /controlLauncher\.addEventListener\("pointerdown"/);
+  assert.match(app, /continueButton\.addEventListener\("click", continuePerformance\)/);
+  assert.match(app, /tile\.addEventListener\("pointerdown", \(pointerEvent\) => pressTile/);
+});
+
 test("transport pause, BPM replan and manual advance preserve position explicitly", () => {
   let time = 10;
   const transport = new AudioClockTransport({ now: () => time, bpm: 120 });
