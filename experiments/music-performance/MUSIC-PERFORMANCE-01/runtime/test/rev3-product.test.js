@@ -270,6 +270,13 @@ test("Mountain King comparison is an accessible inert relative release contract 
   assert.doesNotMatch(app, /listen-contract|sound-comparison-link|\.\/listen\//);
 });
 
+test("setup owns a bounded touch-scroll viewport so Start stays naturally reachable", () => {
+  const css = fs.readFileSync(path.join(runtimeRoot, "styles.css"), "utf8");
+  assert.match(css, /\.setup-card \{[\s\S]*?height: 100dvh;[\s\S]*?max-height: 100dvh;[\s\S]*?min-height: 0;[\s\S]*?touch-action: pan-y;/);
+  assert.match(css, /@media \(max-height: 760px\) \{[\s\S]*?\.setup-card \{ justify-content: flex-start; \}/);
+  assert.match(css, /body \{[\s\S]*?overflow: hidden;/);
+});
+
 test("transport pause, BPM replan and manual advance preserve position explicitly", () => {
   let time = 10;
   const transport = new AudioClockTransport({ now: () => time, bpm: 120 });

@@ -55,6 +55,19 @@ button { -webkit-tap-highlight-color: transparent; }
   overflow-y: auto;
 }
 
+.setup-card {
+  height: 100dvh;
+  max-height: 100dvh;
+  min-height: 0;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-height: 760px) {
+  .setup-card { justify-content: flex-start; }
+}
+
 .eyebrow {
   margin: 0;
   color: #8d9cff;
