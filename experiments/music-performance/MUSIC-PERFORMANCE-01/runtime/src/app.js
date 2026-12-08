@@ -45,6 +45,21 @@ const CALM_RULES = Object.freeze({
   targetHoldShare: 0.05,
   seed: "rev3-calm",
 });
+const UI_IMAGE_PATHS = Object.freeze([
+  "./assets/ui/rev2/observatory-screen-master.png",
+  "./assets/ui/rev2/sprites/short-normal.png",
+  "./assets/ui/rev2/sprites/short-down.png",
+  "./assets/ui/rev2/sprites/hold-normal.png",
+  "./assets/ui/rev2/sprites/hold-active.png",
+  "./assets/ui/rev2/sprites/hold-release.png",
+  "./assets/ui/rev2/sprites/success-consumed.png",
+  "./assets/ui/rev2/sprites/short-miss.png",
+  "./assets/ui/rev2/sprites/empty-tap.png",
+  "./assets/ui/rev2/sprites/contact-left.png",
+  "./assets/ui/rev2/sprites/contact-right.png",
+  "./assets/ui/rev2/sprites/contact-two-finger.png",
+  "./assets/ui/rev2/sprites/interrupted-sigil.png",
+]);
 
 const elements = Object.fromEntries(
   [
@@ -103,6 +118,8 @@ let systemInterrupted = false;
 let activePreview = null;
 let pendingImportedSnapshot = null;
 let latestLayoutDraft = null;
+let preparedUiImages = [];
+let uiImagePreparation = null;
 
 diagnostics.registerProvider("rev3-runtime", () => buildQaRuntimeSnapshot());
 
@@ -293,6 +310,29 @@ function saveSetupPackageControls() {
   });
 }
 
+function prepareUiImages() {
+  if (uiImagePreparation) return uiImagePreparation;
+  const images = UI_IMAGE_PATHS.map((path) => {
+    const image = new Image();
+    image.decoding = "async";
+    image.src = path;
+    return image;
+  });
+  uiImagePreparation = Promise.all(images.map(async (image) => {
+    await image.decode();
+    return image;
+  })).then((readyImages) => {
+    preparedUiImages = readyImages;
+    diagnostics.record("ui_resources_ready", { count: preparedUiImages.length });
+    return preparedUiImages;
+  }).catch((error) => {
+    preparedUiImages = [];
+    uiImagePreparation = null;
+    throw new Error(`UI images were not prepared: ${error.message}`);
+  });
+  return uiImagePreparation;
+}
+
 async function prepareAndStart() {
   const entry = selectedCatalogEntry();
   if (!entry) return;
@@ -317,6 +357,7 @@ async function prepareAndStart() {
   setPreparationDisabled(true);
   elements.setupStatus.textContent = "Активируем звук и готовим музыкальный пакет…";
   try {
+    const uiPreparation = prepareUiImages();
     await engine.activate();
     engine.configure({
       spatialFx: packageSettings.spatialFx,
@@ -329,6 +370,7 @@ async function prepareAndStart() {
       timbreId: packageSettings.timbreId,
       releaseId: packageSettings.releaseId,
     });
+    await uiPreparation;
     applyPreparedAudioOptions();
     applyStoredLayout();
     beginPerformance();

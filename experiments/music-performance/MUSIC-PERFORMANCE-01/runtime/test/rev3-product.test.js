@@ -285,6 +285,20 @@ test("control launcher finishes its touch gesture before revealing Continue", ()
   assert.match(app, /tile\.addEventListener\("pointerdown", \(pointerEvent\) => pressTile/);
 });
 
+test("Start preparation decodes the complete reachable UI image graph before gameplay", () => {
+  const app = fs.readFileSync(path.join(runtimeRoot, "src", "app.js"), "utf8");
+  const css = fs.readFileSync(path.join(runtimeRoot, "styles.css"), "utf8");
+  const uiManifest = JSON.parse(fs.readFileSync(path.join(runtimeRoot, "assets", "ui", "rev2", "ui-manifest.json"), "utf8"));
+  const prepared = new Set([...app.matchAll(/"\.\/assets\/ui\/rev2\/([^"?]+\.png)"/g)].map((match) => match[1]));
+  const expected = new Set([uiManifest.master.file, ...uiManifest.sprites.map((sprite) => sprite.file)]);
+  const cssReachable = new Set([...css.matchAll(/url\("\.\/assets\/ui\/rev2\/([^"?]+\.png)"\)/g)].map((match) => match[1]));
+  assert.deepEqual([...prepared].sort(), [...expected].sort());
+  assert.deepEqual([...cssReachable].filter((file) => !prepared.has(file)), []);
+  assert.match(app, /const uiPreparation = prepareUiImages\(\);[\s\S]*?await uiPreparation;[\s\S]*?beginPerformance\(\);/);
+  assert.match(app, /preparedUiImages = readyImages;/);
+  assert.match(app, /await image\.decode\(\);/);
+});
+
 test("transport pause, BPM replan and manual advance preserve position explicitly", () => {
   let time = 10;
   const transport = new AudioClockTransport({ now: () => time, bpm: 120 });
