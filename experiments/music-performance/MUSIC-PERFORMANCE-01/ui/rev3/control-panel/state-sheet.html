@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>MUSIC-PERFORMANCE-01 rev3 — control panel state sheet</title>
+  <link rel="stylesheet" href="./state-sheet.css" />
+</head>
+<body>
+  <header class="sheet-head">
+    <p class="kicker">MUSIC-PERFORMANCE-01 · REV3 · UI HANDOFF</p>
+    <h1>Пульт внутри принятого v002-мира</h1>
+    <p>Один конкретный portrait-flow: активная игра → intentional pause → применённые настройки / pending rebuild / manual step QA.</p>
+  </header>
+
+  <main class="sheet-grid">
+    <section class="specimen">
+      <div class="specimen-title"><span>A</span><div><strong>ACTIVE GAME · 390×844</strong><small>Пульт заметен, но не становится игровым контролом.</small></div></div>
+      <div class="phone phone-390 game-world" aria-label="Активная игра с кнопкой пульта">
+        <div class="game-hud">
+          <div class="track-copy">
+            <strong>В пещере горного короля</strong>
+            <small>VSCO 2 CE Solo Violin · 96 BPM</small>
+          </div>
+          <button class="control-launcher" type="button" aria-label="Открыть пульт и поставить игру на паузу">
+            <span class="sliders-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+            <b>ПУЛЬТ</b>
+          </button>
+        </div>
+        <div class="lanes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="rhythm-band" aria-hidden="true"><span>РИТМ</span></div>
+        <img class="note note-a" src="../../../runtime/assets/ui/rev2/sprites/short-normal.png" alt="" />
+        <img class="note note-b" src="../../../runtime/assets/ui/rev2/sprites/hold-normal.png" alt="" />
+        <img class="note note-c" src="../../../runtime/assets/ui/rev2/sprites/short-normal.png" alt="" />
+        <div class="lane-numbers" aria-hidden="true"><span>I</span><span>II</span><span>III</span><span>IV</span></div>
+        <div class="in-game-note">тап по плашкам · пульт только вверху</div>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <div class="specimen-title"><span>B</span><div><strong>PAUSE · APPLIED · 390×844</strong><small>Live-настройки применены, preview не возобновляет игру.</small></div></div>
+      <div class="phone phone-390 game-world">
+        <div class="world-veil"></div>
+        <section class="control-shell" aria-label="Пульт на паузе">
+          <header class="panel-head">
+            <div><small>ПАУЗА · 17.250 s</small><strong>Пульт исполнения</strong></div>
+            <button class="continue-button" type="button">Продолжить</button>
+          </header>
+          <nav class="panel-tabs" aria-label="Разделы пульта">
+            <button class="active" type="button">Игра</button><button type="button">Плашки</button><button type="button">Звук</button><button type="button">QA</button>
+          </nav>
+          <div class="panel-scroll">
+            <div class="scope-row"><span class="scope global">УСТРОЙСТВО</span><span class="state applied">✓ ПРИМЕНЕНО</span></div>
+            <div class="control-card">
+              <div class="field-head"><label>BPM</label><output>96</output></div>
+              <div class="segmented"><button>72</button><button class="selected">96</button><button>120</button><button>132</button></div>
+              <div class="range-line"><i style="width:46%"></i><b style="left:46%"></b></div>
+              <small>Музыкальный темп · высота звука не меняется</small>
+            </div>
+            <div class="control-card two-up">
+              <div>
+                <div class="field-head"><label>Визуальная скорость</label><output>2.4 s</output></div>
+                <div class="range-line"><i style="width:58%"></i><b style="left:58%"></b></div>
+                <small>появление → линия · независимо от BPM</small>
+              </div>
+              <div>
+                <div class="field-head"><label>Линия касания</label><output>71% · 599 px</output></div>
+                <div class="range-line"><i style="width:64%"></i><b style="left:64%"></b></div>
+                <small>видимая линия и hit-test используют одно значение</small>
+              </div>
+            </div>
+            <div class="control-card compact">
+              <div class="field-head"><label>Визуальные реакции</label><output>70%</output></div>
+              <div class="range-line"><i style="width:70%"></i><b style="left:70%"></b></div>
+              <small>Созвездия и частицы уменьшены; плашки не меняются</small>
+            </div>
+            <div class="scope-row"><span class="scope song">ЭТО ПРОИЗВЕДЕНИЕ</span><span>Mountain King</span></div>
+            <div class="control-card mix-card">
+              <div class="mini-meter"><span>MASTER</span><i><b style="width:85%"></b></i><output>85</output></div>
+              <div class="mini-meter"><span>СОЛИСТ</span><i><b style="width:100%"></b></i><output>100</output></div>
+              <div class="mini-meter"><span>ОРКЕСТР</span><i><b style="width:68%"></b></i><output>68</output></div>
+              <div class="effect-row"><span>Пространство</span><button class="chip selected">Комната · 18%</button><button class="chip">Сухо</button></div>
+            </div>
+            <div class="preview-card">
+              <div><strong>Быстрая проба</strong><small>эталонная фраза · игра остаётся на паузе</small></div>
+              <div class="preview-actions"><button>Соло</button><button>Оркестр</button><button class="playing">■ Вместе</button></div>
+              <p><span class="pulse"></span> Preview: вместе · 0:06 / 0:12</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <div class="specimen-title"><span>C</span><div><strong>PENDING + CONFLICT · 320×700</strong><small>Черновик не заменяет последнюю рабочую раскладку.</small></div></div>
+      <div class="phone phone-320 game-world">
+        <div class="world-veil"></div>
+        <section class="control-shell compact-shell">
+          <header class="panel-head">
+            <div><small>ПАУЗА · ПОЗИЦИЯ СОХРАНЕНА</small><strong>Пульт исполнения</strong></div>
+            <button class="continue-button" type="button">Продолжить</button>
+          </header>
+          <nav class="panel-tabs"><button>Игра</button><button class="active">Плашки</button><button>Звук</button><button>QA</button></nav>
+          <div class="panel-scroll">
+            <div class="preset-bar"><button>v002 контроль</button><button>Спокойный</button><button class="selected">Мой: руки 1×1</button></div>
+            <div class="scope-row"><span class="scope song">ЭТО ПРОИЗВЕДЕНИЕ</span><span class="state pending">● НЕ ПРИМЕНЕНО</span></div>
+            <div class="draft-grid">
+              <div><span>Частота</span><strong>0.35 / долю</strong></div><div><span>Группа</span><strong>≤2 ноты · 0.5 доли</strong></div>
+              <div><span>Чередование</span><strong>строго · серия ≤1</strong></div><div><span>Колонки</span><strong>только 1–2</strong></div>
+              <div><span>Повтор</span><strong>≥300 ms · 0.48 доли</strong></div><div><span>Перенос</span><strong>≥420 ms · 0.67 доли</strong></div>
+            </div>
+            <div class="conflict-box" role="alert">
+              <strong>Конфликт: строгая смена рук невозможна</strong>
+              <p>Включены только дорожки 1–2, обе принадлежат левой руке. Ничего не изменено автоматически.</p>
+              <button type="button">Предложение: включить 3–4</button>
+            </div>
+            <div class="last-valid">
+              <div><strong>Продолжает действовать: v002 контроль</strong><span class="state applied">✓ РАБОЧАЯ</span></div>
+              <dl><div><dt>Действий</dt><dd>50</dd></div><div><dt>Факт</dt><dd>1.22 tap/s</dd></div><div><dt>Пик</dt><dd>2.00 tap/s</dd></div><div><dt>Л/П</dt><dd>26 / 24</dd></div><div><dt>Повт./перен.</dt><dd>8 / 11</dd></div><div><dt>Пары / hold</dt><dd>3 / 4</dd></div></dl>
+            </div>
+            <div class="inline-actions"><button>Вернуть рабочие</button><button class="primary disabled" disabled>Перестроить и начать заново</button></div>
+            <p class="reason">Недоступно: сначала устраните конфликт. Continue вернёт к последней рабочей раскладке.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <div class="specimen-title"><span>D</span><div><strong>MANUAL STEP QA · 320×700</strong><small>Два контакта остаются зажатыми между шагами.</small></div></div>
+      <div class="phone phone-320 game-world">
+        <div class="world-veil"></div>
+        <section class="control-shell compact-shell qa-shell">
+          <header class="panel-head">
+            <div><small>ДИАГНОСТИЧЕСКАЯ ПАУЗА</small><strong>Логическое время</strong></div>
+            <button class="exit-qa" type="button">Обычный прогон</button>
+          </header>
+          <nav class="panel-tabs"><button>Игра</button><button>Плашки</button><button>Звук</button><button class="active">QA</button></nav>
+          <div class="qa-field" aria-label="Состояние четырёх дорожек">
+            <i></i><i></i><i></i><i></i>
+            <img class="qa-note n1" src="../../../runtime/assets/ui/rev2/sprites/hold-active.png" alt="" />
+            <img class="qa-note n2" src="../../../runtime/assets/ui/rev2/sprites/short-down.png" alt="" />
+            <span class="qa-hitline"></span>
+            <b class="contact-dot left">L · #12</b><b class="contact-dot right">R · #19</b>
+          </div>
+          <div class="qa-scroll">
+            <div class="time-grid"><div><span>Логическое</span><strong>17.250 s</strong></div><div><span>Музыкальное</span><strong>такт 12 · 3.2</strong></div><div><span>Следующее</span><strong>noteOn @ 17.333</strong></div></div>
+            <div class="step-actions"><button>+1 кадр<small>16.67 ms</small></button><label><span>Δt</span><input value="100" /><b>ms</b></label><button>Шаг Δt</button><button class="primary">След. событие</button></div>
+            <div class="held-row">
+              <div><span class="hand left-hand">L</span><p><strong>lane 2 · HOLD #41</strong><small>pointer #12 · удерживается</small></p><button>Отпустить</button></div>
+              <div><span class="hand right-hand">R</span><p><strong>lane 4 · DOWN #42</strong><small>pointer #19 · удерживается</small></p><button>Отпустить</button></div>
+            </div>
+            <div class="log-card">
+              <header><strong>Журнал</strong><span>те же session / hit-test / clocks</span></header>
+              <code><i>17.250</i> INPUT  pointer#12 hold lane2<br><i>17.267</i> STEP   +16.67 ms<br><i>17.333</i> AUDIO  noteOn motif#42<br><i>17.333</i> INPUT  pointer#19 down lane4<br><i>17.350</i> STATE  contacts=2 · voices=3</code>
+            </div>
+            <div class="inline-actions"><button>Сбросить случай</button><button>Повторить запись</button><button>Снимок</button></div>
+            <p class="reason">Step проверяет логический порядок, не задержку устройства и не качество звучания.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <section class="component-board">
+    <header><p class="kicker">COMPONENT STATES · EXACT COPY</p><h2>Сохранение, reset, snapshot и unavailable</h2></header>
+    <div class="component-grid">
+      <article>
+        <div class="scope-row"><strong>Наборы раскладки</strong><span class="scope song">ПЕСНЯ</span></div>
+        <div class="preset-list"><button><b>v002 контроль</b><small>точная сохранённая раскладка</small></button><button><b>Спокойный</b><small>меньше действий · больше групп</small></button><button class="selected"><b>Мой: руки 1×1</b><small>custom · изменён</small></button></div>
+        <div class="inline-actions"><button>Переименовать</button><button>Сбросить этот набор</button></div>
+      </article>
+      <article>
+        <div class="scope-row"><strong>Снимок для QA</strong><span class="state applied">СОВМЕСТИМ</span></div>
+        <p class="snapshot-id">music-layout · rev3 · mountain-v002 · seed 04F2</p>
+        <div class="inline-actions"><button class="primary">Копировать снимок</button><button>Импортировать</button></div>
+        <p class="feedback success">✓ Скопировано · 2.3 kB · применённые значения</p>
+      </article>
+      <article>
+        <div class="scope-row"><strong>Импорт снимка</strong><span class="state conflict">НЕ ПРИМЕНЁН</span></div>
+        <textarea>schema: rev2-layout-snapshot
+package: rondo-rev1</textarea>
+        <p class="feedback error">Несовместимо: нужен schema rev3 и текущий package mountain-v002. Действующие настройки сохранены.</p>
+        <button disabled>Применить снимок</button>
+      </article>
+      <article>
+        <div class="scope-row"><strong>Новый ресурс</strong><span class="state loading">ПОДГОТОВКА 12 / 18</span></div>
+        <div class="loading-line"><i style="width:67%"></i></div>
+        <p>Cello legato загружается один раз. Игра остаётся на паузе; v002 Violin доступен.</p>
+        <div class="inline-actions"><button disabled>Preview Cello</button><button>Оставить Violin</button></div>
+        <p class="reason">Preview недоступен до декодирования нового ресурса.</p>
+      </article>
+      <article>
+        <div class="scope-row"><strong>Где хранится значение</strong><span>автосохранение включено</span></div>
+        <dl class="scope-facts"><div><dt>Устройство</dt><dd>линия · visual speed · master · эффекты</dd></div><div><dt>Mountain King</dt><dd>BPM · раскладка · тембр · solo/orchestra</dd></div><div><dt>Wellerman</dt><dd>восстановится свой набор при A→B→A</dd></div></dl>
+        <p class="feedback success">✓ Сохранено автоматически · сейчас</p>
+      </article>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,76 @@
+{
+  "schema": "r4d.music-performance.ui.control-panel.rev3",
+  "canonCommit": "65f313726394d621d62d92b0ef4d05d478757695",
+  "orientation": "portrait",
+  "targets": [
+    { "width": 390, "height": 844 },
+    { "width": 320, "height": 700 }
+  ],
+  "components": {
+    "ControlLauncher": {
+      "visibleCopy": "ПУЛЬТ",
+      "accessibleName": "Открыть пульт и поставить игру на паузу",
+      "states": ["idle", "focus", "pressed", "pause-requested"],
+      "minTarget": { "default": [54, 58], "narrow": [48, 48] },
+      "scope": "active-game-header-only"
+    },
+    "PauseControlShell": {
+      "states": ["intentional-pause", "diagnostic-pause"],
+      "tabs": ["Игра", "Плашки", "Звук", "QA"],
+      "primaryAction": "Продолжить",
+      "appliedStates": ["applied", "pending-valid", "pending-conflict", "rebuild-loading", "rebuild-failed"],
+      "inputFence": true
+    },
+    "LayoutDraft": {
+      "states": ["clean", "dirty-valid", "dirty-conflict", "building", "failed"],
+      "badges": {
+        "clean": "✓ ПРИМЕНЕНО",
+        "dirty-valid": "● НЕ ПРИМЕНЕНО",
+        "dirty-conflict": "КОНФЛИКТ · НЕ ПРИМЕНЁН",
+        "building": "ПЕРЕСТРОЕНИЕ…",
+        "failed": "Не удалось перестроить"
+      },
+      "buildAction": "Перестроить и начать заново",
+      "lastValidCopy": "Продолжает действовать: {preset}",
+      "atomicApply": true
+    },
+    "SettingsScope": {
+      "globalBadge": "УСТРОЙСТВО",
+      "songBadge": "ЭТО ПРОИЗВЕДЕНИЕ",
+      "global": ["hitLineHeight", "visualWarningSeconds", "masterVolume", "visualEffects"],
+      "perSong": ["bpm", "layout", "soloInstrument", "musicParameters", "soloAccompanimentBalance"]
+    },
+    "PreviewTransport": {
+      "actions": ["Соло", "Сопровождение", "Вместе"],
+      "states": ["idle", "loading", "playing-solo", "playing-accompaniment", "playing-together", "error"],
+      "supportingCopy": "эталонная фраза · игра остаётся на паузе",
+      "gameplayClockFrozen": true
+    },
+    "SnapshotPanel": {
+      "actions": ["Копировать снимок", "Копировать черновик", "Импортировать", "Применить снимок"],
+      "states": ["idle", "copied", "clipboard-failed", "import-compatible", "import-incompatible"],
+      "copyFeedback": "✓ Скопировано · {size} · применённые значения",
+      "incompatibleFeedback": "Несовместимо: нужен schema {schema} и текущий package {package}. Действующие настройки сохранены."
+    },
+    "ManualStepQA": {
+      "actions": ["+1 кадр", "Шаг Δt", "След. событие", "Отпустить", "Сбросить случай", "Повторить запись", "Снимок", "Обычный прогон"],
+      "contactSlots": ["left", "right"],
+      "contactStates": ["empty", "down", "hold", "released", "cancelled"],
+      "logCategories": ["INPUT", "STEP", "STATE", "AUDIO", "MISS", "END"],
+      "limitationCopy": "Step проверяет логический порядок, не задержку устройства и не качество звучания."
+    }
+  },
+  "concreteConflict": {
+    "title": "Конфликт: строгая смена рук невозможна",
+    "body": "Включены только дорожки 1–2, обе принадлежат левой руке. Ничего не изменено автоматически.",
+    "suggestion": "Включить 3–4",
+    "lastValid": "v002 контроль"
+  },
+  "feedback": {
+    "autosave": "✓ Сохранено автоматически · сейчас",
+    "copySuccess": "✓ Скопировано · 2.3 kB · применённые значения",
+    "clipboardFailure": "Не удалось скопировать. Выделите текст вручную.",
+    "loadingExample": "Cello legato · подготовка 12 / 18",
+    "disabledPrefix": "Недоступно:"
+  }
+}
