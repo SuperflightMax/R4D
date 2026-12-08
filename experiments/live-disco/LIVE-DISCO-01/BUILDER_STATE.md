@@ -1,3 +1,29 @@
+# LIVE-DISCO-01 — Builder v007 / rev2: INTERNAL_CANDIDATE_READY
+
+Exact candidate: source04e2a0f3342951dc34de04369dc95cf51852506d; MP4 SHA-256 f7846012e823c3917f2c6c00cc9b394aec2694b04d25baaa7c404771f8a9b95c /10020936 bytes,864×1536/30fps/501frames/16.7s, H.264+AAC48k stereo. Путь K:\Agents\R4D\Live-Disco-01\versions\v007\exports\live-disco-v007.mp4. Полная выдача CANDIDATE-V007.md; exact JSON в K versions\v007\CANDIDATE.json.
+
+Отдельный переносимый проект versions\v007\project\. ZIP versions\v007\live-disco-v007-project.zip — 5923be3a3ef442d9953db0568ada4235e174c21fd358f2c55b2eab4796bfa46d /16243260 bytes/30 files, без node_modules/экспорта/кадров; с оригиналом/новыми локальными подложками/разрешённой музыкой/клипом/кодом/lockfile/README/beat timeline/credits/hashes. Музыка Disco Medusae — Kevin MacLeod, CC BY4.0,115BPM,32доли; атрибуция в MP4 comment и CREDITS. Все медиа только K вне Git.
+
+Корпуса колонок1.7×, семь полных EQ-панелей с верхними ячейками, реальные вращающиеся винилы, все группы rev2 получили независимые световые акценты. Танцы/силуэты/pivots/параметры сохранены, duration16→16.7s. Исходник/characterplate/v006 master и18 baseline-файлов/MP4 совпали без изменений.
+
+Самопроверка: полный decode exit0; переносимый проект и идентичный кадр; отдельная локальная правка параметров дала1s повторный экспорт; ZIP CRC/input hashes PASS. Phone390×844,1×:3 повтора с активным аудиотрактом, затем mute;5 стыков/2587frames/6dropped/errors0/overflowfalse. Канал позволяет визуальные фазы и непрерывную телеметрию, человеческое музыкальное/атмосферное впечатление не заявляется. Независимый QA/приёмка Макса не заявлены и назначаются CTO.
+
+STOP на exact внутреннем кандидате. Публикации/загрузки/серверных изменений нет. CTO сам загружает MP4+ZIP в проверяемый существующий private Drive1DS_GtaYatGN5eSDh1mv7cn8n1Ghym_DO и сверяет права/readback. STATE/канон/QA не тронуты.
+
+---
+
+# LIVE-DISCO-01 — Builder v007 / rev2
+
+Фактический старт LIVE-DISCO-01-REV2-8C1328-RECEIPT-START-ONCE. Полностью прочитаны канон rev2 (точная поставка 8c1328ef51c7c37450987d183af2552106184f36), handoff, продуктовый фидбэк и своё состояние. Требования/STATE/QA не меняются. Предимпортная база checkout 42c1e048cba0d914d98b0188a920293e411286c2, branch codex/r4d-live-disco-01.
+
+Первый checkpoint: НАША техническая база — показанная CTO v006, прежний URL зафиксирован в K:\Agents\R4D\Live-Disco-01\versions\v006\BASELINE-V006.json. Source 929d3ab732f6ef93f52dc96a9156c907f8a191cb; exact MP4 K:\Agents\R4D\Live-Disco-01\versions\v006\exports\live-disco-v006.mp4, f07ed832ef8f2bd9ff600ca69fb17e9582aaa715c7a04be988221a89f4a109e5 /4698234 bytes,864×1536/30fps/16s без звука. Соответствующий открываемый мастер versions\v006\project\ и все его файлы захешированы и frozen. Это не приписывание номера просмотра продуктовому автору.
+
+v007 выполняется отдельно в K:\Agents\R4D\Live-Disco-01\versions\v007\. Медиа/музыка/новые ассеты только там, вне публичного Git. Доставка только внутренняя после проверки CTO существующего доступа; сервер/Review/каталог/publish-review*.py не запускаются. Первый изменяемый слой: целые корпуса колонок с очищенной подложкой; затем полные сетки EQ. Музыкальная опора подбирается на официальном разрешённом источнике, без расходов. Удачные танцы сохраняются; новый сотрудник/пилот не создаётся.
+
+---
+
+Предыдущая выдача v006:
+
 # LIVE-DISCO-01 — Builder v006
 
 **REVIEW_CANDIDATE_PUBLISHED.** Рабочий URL https://superflight.space/review/r4d/live-disco-01/v006/ . Полная выдача DELIVERY-V006.md. Техническое продолжение LIVE-DISCO-V006-PUBLISH-BOUNDED-REVIEW-ONCE и последнее уточнение CTO выполнены; источник/MP4 не менялись, нового рендера нет.
