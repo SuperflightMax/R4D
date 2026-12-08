@@ -79,7 +79,15 @@
             <h2 id="performance-title">—</h2>
             <p class="performance-meta" id="performance-meta">—</p>
           </div>
-          <button class="stop-action" id="stop-button" type="button" aria-label="Остановить исполнение">Ⅱ</button>
+          <button
+            class="control-launcher"
+            id="control-launcher"
+            type="button"
+            aria-label="Открыть пульт и поставить игру на паузу"
+          >
+            <span class="sliders-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+            <b>ПУЛЬТ</b>
+          </button>
         </header>
 
         <div class="playfield" id="playfield" aria-label="Четыре музыкальные колонки">
@@ -95,10 +103,144 @@
           <div class="contact-layer" id="contact-layer" aria-hidden="true"></div>
         </div>
 
+        <div class="control-overlay" id="control-overlay" hidden>
+          <section
+            class="control-shell"
+            id="control-shell"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="control-title"
+          >
+            <header class="control-head">
+              <div>
+                <small id="control-pause-kind">ПАУЗА · 0.000 s</small>
+                <strong id="control-title" tabindex="-1">Пульт исполнения</strong>
+              </div>
+              <button class="continue-action" id="continue-button" type="button">Продолжить</button>
+            </header>
+            <nav class="control-tabs" aria-label="Разделы пульта">
+              <button type="button" data-control-tab="game" aria-selected="true">Игра</button>
+              <button type="button" data-control-tab="layout" aria-selected="false">Плашки</button>
+              <button type="button" data-control-tab="sound" aria-selected="false">Звук</button>
+              <button type="button" data-control-tab="qa" aria-selected="false">QA</button>
+            </nav>
+            <div class="control-scroll">
+              <section class="control-tab-panel" data-control-panel="game">
+                <div class="scope-row"><span class="scope-badge song">ЭТО ПРОИЗВЕДЕНИЕ</span><span id="control-song-name">—</span></div>
+                <label class="control-field" for="control-bpm">
+                  <span><strong>BPM</strong><output id="control-bpm-output">—</output></span>
+                  <input id="control-bpm" type="range" min="72" max="132" step="1" />
+                  <small>Музыкальный темп · высота звука не меняется</small>
+                </label>
+                <div class="quick-chips" id="bpm-chips" aria-label="Быстрый выбор BPM">
+                  <button type="button" data-bpm="72">72</button><button type="button" data-bpm="96">96</button>
+                  <button type="button" data-bpm="120">120</button><button type="button" data-bpm="132">132</button>
+                </div>
+                <div class="scope-row"><span class="scope-badge global">УСТРОЙСТВО</span><span id="autosave-status">✓ Сохранено автоматически · сейчас</span></div>
+                <label class="control-field" for="warning-seconds">
+                  <span><strong>Визуальная скорость</strong><output id="warning-seconds-output">—</output></span>
+                  <input id="warning-seconds" type="range" min="1.5" max="6" step="0.1" />
+                  <small>Появление → линия · независимо от BPM</small>
+                </label>
+                <label class="control-field" for="hit-line-percent">
+                  <span><strong>Линия касания</strong><output id="hit-line-output">—</output></span>
+                  <input id="hit-line-percent" type="range" min="55" max="82" step="1" />
+                  <small>Видимая линия и hit-test используют одно значение</small>
+                </label>
+                <label class="control-field" for="master-gain">
+                  <span><strong>Master</strong><output id="master-gain-output">—</output></span>
+                  <input id="master-gain" type="range" min="0" max="1" step="0.01" />
+                </label>
+                <label class="control-field" for="effects-level">
+                  <span><strong>Визуальные реакции</strong><output id="effects-level-output">—</output></span>
+                  <input id="effects-level" type="range" min="0" max="1" step="0.05" />
+                  <small>Плашки и обязательные состояния остаются видимыми</small>
+                </label>
+                <button class="secondary-action inline-control-action" id="end-attempt-button" type="button">Завершить попытку</button>
+              </section>
+
+              <section class="control-tab-panel" data-control-panel="layout" hidden>
+                <div class="scope-row"><span class="scope-badge song">ЭТО ПРОИЗВЕДЕНИЕ</span><span class="layout-state" id="layout-state">✓ ПРИМЕНЕНО</span></div>
+                <label class="control-field" for="layout-preset">
+                  <span><strong>Набор раскладки</strong></span>
+                  <select id="layout-preset">
+                    <option value="v002-control">v002 контроль · точная сохранённая раскладка</option>
+                    <option value="calm">Спокойный · меньше действий</option>
+                    <option value="custom">Мой набор · custom</option>
+                  </select>
+                </label>
+                <div class="layout-controls" id="layout-controls">
+                  <label class="control-field" for="layout-density"><span><strong>Частота действий</strong><output id="layout-density-output"></output></span><input id="layout-density" type="range" min="0.15" max="2.5" step="0.05" /></label>
+                  <div class="control-grid two">
+                    <label class="control-field" for="layout-max-notes"><span><strong>Нот в группе</strong></span><input id="layout-max-notes" type="number" min="1" max="8" step="1" /></label>
+                    <label class="control-field" for="layout-max-span"><span><strong>Span, долей</strong></span><input id="layout-max-span" type="number" min="0" max="4" step="0.25" /></label>
+                  </div>
+                  <label class="control-field" for="layout-alternation"><span><strong>Чередование рук</strong><output id="layout-alternation-output"></output></span><input id="layout-alternation" type="range" min="0" max="1" step="0.1" /></label>
+                  <label class="control-field" for="layout-max-series"><span><strong>Макс. серия одной рукой</strong></span><input id="layout-max-series" type="number" min="1" max="12" step="1" /></label>
+                  <div class="control-grid two">
+                    <label class="control-field" for="layout-repeat-ms"><span><strong>Повтор</strong><output id="layout-repeat-beats"></output></span><input id="layout-repeat-ms" type="number" min="0" max="2500" step="10" /><small>minimum ms</small></label>
+                    <label class="control-field" for="layout-transfer-ms"><span><strong>Перенос</strong><output id="layout-transfer-beats"></output></span><input id="layout-transfer-ms" type="number" min="0" max="2500" step="10" /><small>minimum ms</small></label>
+                  </div>
+                  <fieldset class="lane-choices"><legend>Доступные колонки</legend><label><input type="checkbox" data-layout-lane="1" />L1</label><label><input type="checkbox" data-layout-lane="2" />L2</label><label><input type="checkbox" data-layout-lane="3" />R3</label><label><input type="checkbox" data-layout-lane="4" />R4</label></fieldset>
+                  <label class="control-field" for="layout-stay-transfer"><span><strong>Оставаться / переходить</strong><output id="layout-stay-transfer-output"></output></span><input id="layout-stay-transfer" type="range" min="-1" max="1" step="1" /></label>
+                  <div class="toggle-row"><label><input id="layout-doubles" type="checkbox" /> Двойные события</label><label for="layout-double-share">target <input id="layout-double-share" type="number" min="0" max="0.5" step="0.01" /></label></div>
+                  <div class="toggle-row"><label><input id="layout-holds" type="checkbox" /> Специальные hold</label><label for="layout-hold-share">target <input id="layout-hold-share" type="number" min="0" max="0.5" step="0.01" /></label></div>
+                  <small class="field-note">Длинные обычные ноты остаются обычными.</small>
+                  <label class="control-field" for="layout-seed"><span><strong>Seed</strong></span><input id="layout-seed" type="text" maxlength="40" /></label>
+                </div>
+                <div class="layout-conflict" id="layout-conflict" role="alert" hidden></div>
+                <div class="layout-facts" id="layout-facts"></div>
+                <div class="inline-actions">
+                  <button type="button" id="layout-revert-button">Вернуть рабочие</button>
+                  <button class="primary-action compact" type="button" id="layout-rebuild-button">Перестроить и начать заново</button>
+                </div>
+                <label class="control-field" for="custom-set-name"><span><strong>Имя custom набора</strong></span><input id="custom-set-name" type="text" maxlength="40" /></label>
+                <div class="snapshot-panel">
+                  <strong>Снимок для QA</strong>
+                  <p id="snapshot-identity">—</p>
+                  <div class="inline-actions"><button type="button" id="snapshot-copy-button">Копировать снимок</button><button type="button" id="snapshot-copy-draft-button">Копировать черновик</button></div>
+                  <textarea id="snapshot-import" rows="5" aria-label="JSON снимка для импорта"></textarea>
+                  <div class="inline-actions"><button type="button" id="snapshot-validate-button">Импортировать</button><button type="button" id="snapshot-apply-button" disabled>Применить снимок</button></div>
+                  <p class="control-feedback" id="snapshot-feedback" role="status"></p>
+                </div>
+              </section>
+
+              <section class="control-tab-panel" data-control-panel="sound" hidden>
+                <div class="scope-row"><span class="scope-badge song">ЭТО ПРОИЗВЕДЕНИЕ</span><span>контрольный звук v002 · музыка не принята</span></div>
+                <label class="control-field" for="control-timbre"><span><strong>Сольный тембр</strong></span><select id="control-timbre"></select></label>
+                <label class="control-field" for="control-release"><span><strong>Характер release</strong></span><select id="control-release"></select></label>
+                <label class="toggle-row"><span><strong>Пространство</strong><small>Умеренная комната</small></span><input id="control-spatial" type="checkbox" /></label>
+                <label class="control-field" for="solo-gain"><span><strong>Солист</strong><output id="solo-gain-output"></output></span><input id="solo-gain" type="range" min="0" max="1" step="0.01" /></label>
+                <label class="control-field" for="accompaniment-gain"><span><strong>Сопровождение</strong><output id="accompaniment-gain-output"></output></span><input id="accompaniment-gain" type="range" min="0" max="1" step="0.01" /></label>
+                <div class="preview-card">
+                  <strong>Быстрая проба</strong><small>эталонная фраза · игра остаётся на паузе</small>
+                  <div class="preview-actions"><button type="button" data-preview="solo">Соло</button><button type="button" data-preview="accompaniment">Сопровождение</button><button type="button" data-preview="together">Вместе</button></div>
+                  <p id="preview-status">Preview остановлен · игровое время заморожено</p>
+                </div>
+              </section>
+
+              <section class="control-tab-panel" data-control-panel="qa" hidden>
+                <div class="scope-row"><span class="scope-badge qa">ДИАГНОСТИКА</span><span id="qa-mode-state">intentional-pause</span></div>
+                <button class="primary-action compact" id="qa-enter-button" type="button">Включить manual step</button>
+                <div id="qa-step-workspace" hidden>
+                  <div class="qa-mini-field" id="qa-mini-field" aria-label="Обычный hit-test четырёх дорожек"><button data-qa-lane="0">1</button><button data-qa-lane="1">2</button><button data-qa-lane="2">3</button><button data-qa-lane="3">4</button></div>
+                  <dl class="qa-time-grid"><div><dt>Логическое</dt><dd id="qa-logical-time">—</dd></div><div><dt>Музыкальное</dt><dd id="qa-musical-position">—</dd></div><div><dt>Следующее</dt><dd id="qa-next-event">—</dd></div></dl>
+                  <div class="step-actions"><button type="button" id="qa-frame-button">+1 кадр<small>16.67 ms</small></button><label>Δt <input id="qa-delta-input" type="number" min="0.1" max="10000" step="0.1" value="100" /> ms</label><button type="button" id="qa-delta-button">Шаг Δt</button><button type="button" id="qa-next-button">След. событие</button></div>
+                  <div class="qa-held" id="qa-held-contacts">Контактов нет</div>
+                  <pre class="qa-log" id="qa-log" aria-label="Журнал manual step"></pre>
+                  <div class="inline-actions"><button type="button" id="qa-reset-button">Сбросить случай</button><button type="button" id="qa-replay-button">Повторить запись</button><button type="button" id="qa-snapshot-button">Снимок</button><button type="button" id="qa-exit-button">Обычный прогон</button></div>
+                </div>
+                <p class="field-note">Step проверяет логический порядок, не задержку устройства и не качество звучания.</p>
+              </section>
+            </div>
+          </section>
+        </div>
+
         <div class="interrupted-overlay" id="interrupted-overlay" hidden>
           <div class="interrupted-panel">
-            <p>Звук приостановлен</p>
-            <button class="primary-action" id="interrupt-restart-button" type="button">Повторить фрагмент</button>
+            <p><strong>Игра приостановлена системой</strong><br />Вернитесь, чтобы продолжить</p>
+            <button class="primary-action" id="interrupt-continue-button" type="button">Продолжить</button>
+            <button class="secondary-action" id="interrupt-control-button" type="button">Открыть пульт</button>
           </div>
         </div>
       </section>
@@ -118,6 +260,6 @@
       </section>
     </main>
 
-    <script type="module" src="./src/app.js"></script>
+    <script type="module" src="./src/app.js?rev=3-product-2"></script>
   </body>
 </html>

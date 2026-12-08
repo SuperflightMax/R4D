@@ -1,6 +1,10 @@
 export function buildPerformanceSummary(snapshot, tempoBpm, settings) {
   const playedNotes = snapshot.notes.filter((note) => note.startBeat !== null);
-  const attackOffsetsMs = playedNotes.map((note) => note.timingErrorBeats * (60_000 / tempoBpm));
+  const attackOffsetsMs = playedNotes.map((note) =>
+    note.timingErrorSeconds === null || note.timingErrorSeconds === undefined
+      ? note.timingErrorBeats * (60_000 / tempoBpm)
+      : note.timingErrorSeconds * 1000,
+  );
   const holds = playedNotes
     .filter((note) => note.kind === "hold" && note.durationErrorBeats !== null)
     .map((note) => ({

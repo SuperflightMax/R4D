@@ -69,14 +69,15 @@ export class FakeAudio {
     this.noteOffs = [];
     this.stopCalls = [];
     this.voiceCounter = 0;
+    this.logicalMode = false;
   }
 
   now() {
     return this.time;
   }
 
-  startAccompaniment(at) {
-    this.accompanimentStarts.push(at);
+  startAccompaniment(at, options = {}) {
+    this.accompanimentStarts.push({ at, ...options });
   }
 
   noteOn(event, pointerId, at) {
@@ -91,5 +92,9 @@ export class FakeAudio {
 
   stopAll(at, reason) {
     this.stopCalls.push({ at, reason });
+  }
+
+  setLogicalMode(enabled) {
+    this.logicalMode = Boolean(enabled);
   }
 }

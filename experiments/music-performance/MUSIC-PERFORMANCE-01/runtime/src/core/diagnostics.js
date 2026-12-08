@@ -9,6 +9,7 @@ export class PassiveDiagnostics {
   #runId;
   #audioNow = null;
   #contextId = null;
+  #providers = new Map();
 
   constructor(location = globalThis.location) {
     const parameters = new URL(location?.href ?? "http://local.invalid/").searchParams;
@@ -72,6 +73,14 @@ export class PassiveDiagnostics {
     return this.#records.map((entry) => ({ ...entry, data: structuredClone(entry.data) }));
   }
 
+  registerProvider(name, provider) {
+    if (!this.#enabled) return;
+    if (typeof name !== "string" || !name || typeof provider !== "function") {
+      throw new TypeError("diagnostic provider requires a name and function");
+    }
+    this.#providers.set(name, provider);
+  }
+
   installGlobal(target = globalThis) {
     if (!this.#enabled) return;
     const diagnostics = this;
@@ -81,6 +90,8 @@ export class PassiveDiagnostics {
         enabled: true,
         trace: () => diagnostics.snapshot(),
         jsonLines: () => diagnostics.snapshot().map((entry) => JSON.stringify(entry)).join("\n"),
+        providers: () => [...diagnostics.#providers.keys()],
+        snapshot: (name) => structuredClone(diagnostics.#providers.get(name)?.() ?? null),
       }),
     });
   }

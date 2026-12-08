@@ -1,21 +1,27 @@
-import { WebAudioMusicEngine } from "./audio/web-audio-engine.js";
-import { PassiveDiagnostics } from "./core/diagnostics.js";
-import { validatePackageCatalog } from "./core/music-package.js";
+import { WebAudioMusicEngine } from "./audio/web-audio-engine.js?rev=3-product-1";
 import {
-  createAuthoredPerformancePlan,
-  createEasyPerformancePlan,
-  selectNearestVisibleAction,
-} from "./core/performance-events.js";
-import { PerformanceSession } from "./core/performance-session.js";
-import { rev2EasyAuthoringFor } from "./core/rev2-authoring.js";
-import { resolveRuntimeSettings, VISUAL_SPEED_OPTIONS } from "./core/settings.js";
-import { buildPerformanceSummary } from "./core/summary.js";
-import { resolveTempoControl } from "./core/tempo-control.js";
-import { AudioClockTransport } from "./core/transport.js";
+  analyzeLayoutFacts,
+  createConfigurablePerformancePlan,
+  LayoutConflictError,
+  v002ControlIdentity,
+} from "./core/configurable-layout.js?rev=3-product-1";
+import { PassiveDiagnostics } from "./core/diagnostics.js?rev=3-product-1";
+import { ManualStepRecorder } from "./core/manual-step.js?rev=3-product-1";
+import { validatePackageCatalog } from "./core/music-package.js";
+import { createAuthoredPerformancePlan, selectNearestVisibleAction } from "./core/performance-events.js";
+import { PerformanceSession } from "./core/performance-session.js?rev=3-product-1";
+import {
+  DEFAULT_LAYOUT_RULES,
+  defaultPackageSettings,
+  RuntimeSettingsStore,
+} from "./core/settings-store.js?rev=3-product-1";
+import { VISUAL_SPEED_OPTIONS } from "./core/settings.js";
+import { buildPerformanceSummary } from "./core/summary.js?rev=3-product-1";
+import { AudioClockTransport } from "./core/transport.js?rev=3-product-1";
 
 const MISS_WINDOW_BEATS = 1.05;
 const START_SAFETY_SECONDS = 0.08;
-const LAYOUT_VERSION = "two-thumb-easy-rev2-product-2";
+const LAYOUT_VERSION = "music-performance-rev3-product-1";
 const KEYBOARD_LANES = Object.freeze({
   Digit1: 0,
   Digit2: 1,
@@ -26,76 +32,80 @@ const KEYBOARD_LANES = Object.freeze({
   Numpad3: 2,
   Numpad4: 3,
 });
+const CALM_RULES = Object.freeze({
+  ...DEFAULT_LAYOUT_RULES,
+  targetActionsPerBeat: 0.5,
+  maxGroupNotes: 4,
+  maxGroupSpanBeats: 2,
+  alternationPreference: 0.8,
+  maxSameHandSeries: 3,
+  minRepeatMs: 300,
+  minTransferMs: 360,
+  targetDoubleShare: 0,
+  targetHoldShare: 0.05,
+  seed: "rev3-calm",
+});
 
-const elements = {
-  setupView: document.querySelector("#setup-view"),
-  setupStatus: document.querySelector("#setup-status"),
-  packageSelect: document.querySelector("#package-select"),
-  tempoSelect: document.querySelector("#tempo-select"),
-  fixedTempoField: document.querySelector("#fixed-tempo-field"),
-  manualTempoInput: document.querySelector("#manual-tempo-input"),
-  manualTempoValue: document.querySelector("#manual-tempo-value"),
-  manualTempoStatus: document.querySelector("#manual-tempo-status"),
-  visualSpeedSelect: document.querySelector("#visual-speed-select"),
-  timbreSelect: document.querySelector("#timbre-select"),
-  releaseSelect: document.querySelector("#release-select"),
-  spatialFxInput: document.querySelector("#spatial-fx-input"),
-  startButton: document.querySelector("#start-button"),
-  performanceView: document.querySelector("#performance-view"),
-  performanceTitle: document.querySelector("#performance-title"),
-  performanceMeta: document.querySelector("#performance-meta"),
-  playfield: document.querySelector("#playfield"),
-  notesLayer: document.querySelector("#notes-layer"),
-  emptyTapLayer: document.querySelector("#empty-tap-layer"),
-  contactLayer: document.querySelector("#contact-layer"),
-  stopButton: document.querySelector("#stop-button"),
-  interruptedOverlay: document.querySelector("#interrupted-overlay"),
-  interruptRestartButton: document.querySelector("#interrupt-restart-button"),
-  summaryView: document.querySelector("#summary-view"),
-  summaryPlayed: document.querySelector("#summary-played"),
-  summaryMissed: document.querySelector("#summary-missed"),
-  summaryTiming: document.querySelector("#summary-timing"),
-  summaryHolds: document.querySelector("#summary-holds"),
-  summarySettings: document.querySelector("#summary-settings"),
-  restartButton: document.querySelector("#restart-button"),
-  backButton: document.querySelector("#back-button"),
-};
+const elements = Object.fromEntries(
+  [
+    "setup-view", "setup-status", "package-select", "tempo-select", "fixed-tempo-field",
+    "manual-tempo-input", "manual-tempo-value", "manual-tempo-status", "visual-speed-select",
+    "timbre-select", "release-select", "spatial-fx-input", "start-button", "performance-view",
+    "performance-title", "performance-meta", "playfield", "notes-layer", "empty-tap-layer",
+    "contact-layer", "control-launcher", "control-overlay", "control-shell", "control-pause-kind",
+    "control-title", "continue-button", "control-song-name", "control-bpm", "control-bpm-output",
+    "warning-seconds", "warning-seconds-output", "hit-line-percent", "hit-line-output",
+    "master-gain", "master-gain-output", "effects-level", "effects-level-output", "autosave-status",
+    "end-attempt-button", "layout-preset", "layout-state", "layout-density", "layout-density-output",
+    "layout-max-notes", "layout-max-span", "layout-alternation", "layout-alternation-output",
+    "layout-max-series", "layout-repeat-ms", "layout-repeat-beats", "layout-transfer-ms",
+    "layout-transfer-beats", "layout-stay-transfer", "layout-stay-transfer-output", "layout-doubles",
+    "layout-double-share", "layout-holds", "layout-hold-share", "layout-seed", "layout-conflict",
+    "layout-facts", "layout-revert-button", "layout-rebuild-button", "custom-set-name",
+    "snapshot-identity", "snapshot-copy-button", "snapshot-copy-draft-button", "snapshot-import",
+    "snapshot-validate-button", "snapshot-apply-button", "snapshot-feedback", "control-timbre",
+    "control-release", "control-spatial", "solo-gain", "solo-gain-output", "accompaniment-gain",
+    "accompaniment-gain-output", "preview-status", "qa-mode-state", "qa-enter-button",
+    "qa-step-workspace", "qa-mini-field", "qa-logical-time", "qa-musical-position", "qa-next-event",
+    "qa-frame-button", "qa-delta-input", "qa-delta-button", "qa-next-button", "qa-held-contacts",
+    "qa-log", "qa-reset-button", "qa-replay-button", "qa-snapshot-button", "qa-exit-button",
+    "interrupted-overlay", "interrupt-continue-button", "interrupt-control-button", "summary-view",
+    "summary-played", "summary-missed", "summary-timing", "summary-holds", "summary-settings",
+    "restart-button", "back-button",
+  ].map((id) => [camel(id), document.querySelector(`#${id}`)]),
+);
 
 const diagnostics = new PassiveDiagnostics();
 diagnostics.installGlobal();
 const engine = new WebAudioMusicEngine({ diagnostics });
+const settingsStore = new RuntimeSettingsStore();
+const stepRecorder = new ManualStepRecorder();
+
 let catalog = null;
+let currentEntry = null;
 let manifest = null;
 let performancePlan = null;
 let layout = null;
+let currentLayoutIdentity = null;
+let currentLayoutFacts = null;
 let session = null;
 let selectedOptions = null;
-let runtimeSettings = null;
+let packageSettings = null;
+let globalSettings = settingsStore.global;
 let animationFrame = null;
 let nextTransportSampleAt = 0;
 let noteElements = new Map();
 let contacts = new Map();
 let activeKeys = new Map();
+let controlOpen = false;
+let systemInterrupted = false;
+let activePreview = null;
+let pendingImportedSnapshot = null;
+let latestLayoutDraft = null;
 
-elements.startButton.addEventListener("click", prepareAndStart);
-elements.restartButton.addEventListener("click", prepareAndStart);
-elements.interruptRestartButton.addEventListener("click", prepareAndStart);
-elements.stopButton.addEventListener("click", () => stopPerformance("manual", { showSummary: false }));
-elements.backButton.addEventListener("click", () => showSetup("Выбери произведение и начни новое исполнение."));
-elements.playfield.addEventListener("pointerdown", handleEmptyPointerDown);
-elements.packageSelect.addEventListener("change", renderPackageOptions);
-elements.tempoSelect.addEventListener("change", renderTempoContractPreview);
-elements.manualTempoInput.addEventListener("input", renderManualTempoValue);
-document.addEventListener("keydown", handleKeyDown);
-document.addEventListener("keyup", handleKeyUp);
-document.addEventListener("visibilitychange", handleVisibilityChange);
-window.addEventListener("pagehide", () => {
-  diagnostics.record("pagehide", {});
-  stopPerformance("pagehide", { showSummary: false });
-});
-window.addEventListener("pageshow", () => diagnostics.record("pageshow", {}));
-engine.setInterruptionHandler(() => interruptPerformance("audio-suspended"));
+diagnostics.registerProvider("rev3-runtime", () => buildQaRuntimeSnapshot());
 
+bindEvents();
 renderStaticOptions();
 loadCatalog();
 
@@ -112,188 +122,273 @@ async function loadCatalog() {
   }
 }
 
-function renderCatalog() {
-  elements.packageSelect.replaceChildren();
-  if (catalog.packages.length === 0) {
-    elements.packageSelect.append(new Option("Пакет ещё не передан", ""));
-    elements.packageSelect.disabled = true;
-    elements.startButton.disabled = true;
-    elements.tempoSelect.disabled = true;
-    elements.timbreSelect.disabled = true;
-    elements.releaseSelect.disabled = true;
-    elements.setupStatus.textContent =
-      "Ждём проверенный web-ready пакет. Runtime не подменяет его генератором тона.";
-    return;
+function bindEvents() {
+  elements.startButton.addEventListener("click", prepareAndStart);
+  elements.restartButton.addEventListener("click", prepareAndStart);
+  elements.backButton.addEventListener("click", () => showSetup("Выбери произведение и начни новое исполнение."));
+  elements.packageSelect.addEventListener("change", () => {
+    settingsStore.setLastPackageId(elements.packageSelect.value);
+    renderPackageOptions(true);
+  });
+  elements.tempoSelect.addEventListener("change", renderTempoContractPreview);
+  elements.manualTempoInput.addEventListener("input", () => {
+    renderManualTempoValue();
+    saveSetupPackageControls();
+  });
+  elements.timbreSelect.addEventListener("change", saveSetupPackageControls);
+  elements.releaseSelect.addEventListener("change", saveSetupPackageControls);
+  elements.spatialFxInput.addEventListener("change", saveSetupPackageControls);
+  elements.visualSpeedSelect.addEventListener("change", () => {
+    globalSettings = settingsStore.updateGlobal({
+      warningSeconds: elements.visualSpeedSelect.value === "compact" ? 2.2 : 3.1,
+    });
+  });
+  elements.playfield.addEventListener("pointerdown", handleEmptyPointerDown);
+
+  elements.controlLauncher.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    openControlPanel();
+  });
+  elements.continueButton.addEventListener("click", continuePerformance);
+  elements.endAttemptButton.addEventListener("click", () => stopPerformance("manual", { showSummary: false }));
+  elements.controlOverlay.addEventListener("pointerdown", (event) => event.stopPropagation());
+  elements.controlOverlay.addEventListener("pointerup", (event) => event.stopPropagation());
+  elements.controlOverlay.addEventListener("pointercancel", (event) => event.stopPropagation());
+  for (const tab of document.querySelectorAll("[data-control-tab]")) {
+    tab.addEventListener("click", () => selectControlTab(tab.dataset.controlTab));
   }
 
-  for (const entry of catalog.packages) elements.packageSelect.append(new Option(entry.title, entry.id));
-  elements.packageSelect.disabled = false;
-  renderPackageOptions();
-  elements.startButton.disabled = false;
-  elements.setupStatus.textContent =
-    "Первая команда активирует звук, проверит файлы по SHA-256 и подготовит выбранное произведение.";
+  elements.controlBpm.addEventListener("input", applyBpmControl);
+  document.querySelector("#bpm-chips").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-bpm]");
+    if (!button || button.disabled) return;
+    elements.controlBpm.value = button.dataset.bpm;
+    applyBpmControl();
+  });
+  elements.warningSeconds.addEventListener("input", applyGlobalControls);
+  elements.hitLinePercent.addEventListener("input", applyGlobalControls);
+  elements.masterGain.addEventListener("input", applyGlobalControls);
+  elements.effectsLevel.addEventListener("input", applyGlobalControls);
+  elements.controlTimbre.addEventListener("change", applySoundControls);
+  elements.controlRelease.addEventListener("change", applySoundControls);
+  elements.controlSpatial.addEventListener("change", applySoundControls);
+  elements.soloGain.addEventListener("input", applySoundControls);
+  elements.accompanimentGain.addEventListener("input", applySoundControls);
+  for (const button of document.querySelectorAll("[data-preview]")) {
+    button.addEventListener("click", () => togglePreview(button.dataset.preview));
+  }
+
+  const layoutInputs = [
+    elements.layoutDensity, elements.layoutMaxNotes, elements.layoutMaxSpan, elements.layoutAlternation,
+    elements.layoutMaxSeries, elements.layoutRepeatMs, elements.layoutTransferMs, elements.layoutStayTransfer,
+    elements.layoutDoubles, elements.layoutDoubleShare, elements.layoutHolds, elements.layoutHoldShare,
+    elements.layoutSeed,
+    ...document.querySelectorAll("[data-layout-lane]"),
+  ];
+  for (const input of layoutInputs) input.addEventListener("input", handleLayoutDraftInput);
+  elements.layoutPreset.addEventListener("change", chooseLayoutPreset);
+  elements.layoutRevertButton.addEventListener("click", revertLayoutDraft);
+  elements.layoutRebuildButton.addEventListener("click", rebuildAndRestart);
+  elements.customSetName.addEventListener("input", saveCustomName);
+
+  elements.snapshotCopyButton.addEventListener("click", () => copySettingsSnapshot(false));
+  elements.snapshotCopyDraftButton.addEventListener("click", () => copySettingsSnapshot(true));
+  elements.snapshotValidateButton.addEventListener("click", validateImportedSnapshot);
+  elements.snapshotApplyButton.addEventListener("click", applyImportedSnapshot);
+
+  elements.qaEnterButton.addEventListener("click", enterManualStep);
+  elements.qaFrameButton.addEventListener("click", () => stepBy(1 / 60, "+1 frame"));
+  elements.qaDeltaButton.addEventListener("click", () => stepBy(Number(elements.qaDeltaInput.value) / 1000, `+${elements.qaDeltaInput.value} ms`));
+  elements.qaNextButton.addEventListener("click", stepToNextEvent);
+  elements.qaResetButton.addEventListener("click", resetManualStepCase);
+  elements.qaReplayButton.addEventListener("click", beginManualReplay);
+  elements.qaSnapshotButton.addEventListener("click", copyManualStepSnapshot);
+  elements.qaExitButton.addEventListener("click", exitManualStep);
+  for (const laneButton of document.querySelectorAll("[data-qa-lane]")) {
+    laneButton.addEventListener("pointerdown", qaLanePointerDown);
+    laneButton.addEventListener("pointerup", (event) => qaLanePointerUp(event, "pointerup"));
+    laneButton.addEventListener("pointercancel", (event) => qaLanePointerUp(event, "pointercancel"));
+  }
+
+  elements.interruptContinueButton.addEventListener("click", resumeSystemInterruption);
+  elements.interruptControlButton.addEventListener("click", openControlFromSystemInterruption);
+  document.addEventListener("keydown", handleKeyDown);
+  document.addEventListener("keyup", handleKeyUp);
+  document.addEventListener("visibilitychange", handleVisibilityChange);
+  window.addEventListener("resize", updateGeometryOutputs);
+  window.addEventListener("pagehide", () => {
+    diagnostics.record("pagehide", {});
+    stopPerformance("pagehide", { showSummary: false });
+  });
+  window.addEventListener("pageshow", () => diagnostics.record("pageshow", {}));
+  engine.setInterruptionHandler(() => interruptPerformance("audio-suspended"));
 }
 
 function renderStaticOptions() {
-  elements.visualSpeedSelect.replaceChildren(
-    ...VISUAL_SPEED_OPTIONS.map((option) => new Option(option.label, option.id)),
-  );
-  elements.visualSpeedSelect.value = "readable";
+  elements.visualSpeedSelect.replaceChildren(...VISUAL_SPEED_OPTIONS.map((option) => new Option(option.label, option.id)));
+  elements.visualSpeedSelect.value = globalSettings.warningSeconds <= 2.5 ? "compact" : "readable";
   elements.spatialFxInput.checked = false;
 }
 
-function renderPackageOptions() {
+function renderCatalog() {
+  elements.packageSelect.replaceChildren();
+  for (const entry of catalog.packages) elements.packageSelect.append(new Option(entry.title, entry.id));
+  const restored = catalog.packages.some((entry) => entry.id === settingsStore.lastPackageId)
+    ? settingsStore.lastPackageId
+    : catalog.packages[0]?.id;
+  if (restored) elements.packageSelect.value = restored;
+  elements.packageSelect.disabled = catalog.packages.length === 0;
+  elements.startButton.disabled = catalog.packages.length === 0;
+  renderPackageOptions(false);
+  elements.setupStatus.textContent = catalog.packages.length
+    ? "Первая команда активирует звук, проверит файлы по SHA-256 и подготовит выбранное произведение."
+    : "Ждём проверенный web-ready пакет. Runtime не подменяет его генератором тона.";
+}
+
+function renderPackageOptions(userSwitch) {
   const entry = selectedCatalogEntry();
-  elements.tempoSelect.replaceChildren(
-    ...(entry?.tempoOptions ?? []).map((option) => new Option(option.label, option.id)),
-  );
-  elements.timbreSelect.replaceChildren(
-    ...(entry?.timbreOptions ?? []).map((option) => new Option(option.label, option.id)),
-  );
-  elements.releaseSelect.replaceChildren(
-    ...(entry?.releaseOptions ?? []).map((option) => new Option(option.label, option.id)),
-  );
-  elements.tempoSelect.disabled = !entry;
-  elements.timbreSelect.disabled = !entry;
-  elements.releaseSelect.disabled = !entry;
-  if (entry) {
-    elements.tempoSelect.value = entry.defaultTempoId;
-    elements.timbreSelect.value = entry.defaultTimbreId;
-    elements.releaseSelect.value = entry.defaultReleaseId;
-  }
-  renderTempoContractPreview();
+  if (!entry) return;
+  const restored = settingsStore.package(entry.id, defaultPackageSettings(entry));
+  elements.tempoSelect.replaceChildren(...entry.tempoOptions.map((option) => new Option(option.label, option.id)));
+  elements.timbreSelect.replaceChildren(...entry.timbreOptions.map((option) => new Option(option.label, option.id)));
+  elements.releaseSelect.replaceChildren(...entry.releaseOptions.map((option) => new Option(option.label, option.id)));
+  elements.tempoSelect.value = entry.defaultTempoId;
+  elements.tempoSelect.disabled = false;
+  elements.timbreSelect.value = restored.timbreId;
+  elements.timbreSelect.disabled = false;
+  elements.releaseSelect.value = restored.releaseId;
+  elements.releaseSelect.disabled = false;
+  elements.spatialFxInput.checked = restored.spatialFx;
+  elements.visualSpeedSelect.value = settingsStore.global.warningSeconds <= 2.5 ? "compact" : "readable";
+  elements.manualTempoInput.min = entry.manualTempo.minBpm;
+  elements.manualTempoInput.max = entry.manualTempo.maxBpm;
+  elements.manualTempoInput.step = entry.manualTempo.stepBpm;
+  elements.manualTempoInput.value = restored.bpm;
+  elements.fixedTempoField.hidden = true;
+  elements.manualTempoInput.disabled = false;
+  renderManualTempoValue();
+  if (userSwitch) elements.setupStatus.textContent = `Восстановлены настройки «${entry.title}».`;
 }
 
 function renderTempoContractPreview() {
-  const entry = selectedCatalogEntry();
-  if (entry?.manualTempo) {
-    const control = entry.manualTempo;
-    elements.fixedTempoField.hidden = true;
-    elements.manualTempoInput.disabled = false;
-    elements.manualTempoInput.min = String(control.minBpm);
-    elements.manualTempoInput.max = String(control.maxBpm);
-    elements.manualTempoInput.step = String(control.stepBpm);
-    elements.manualTempoInput.value = String(control.defaultBpm);
-    renderManualTempoValue();
-    elements.manualTempoStatus.textContent =
-      "Событийный transport: сопровождение, мотивы и визуальное время используют один BPM без смены высоты.";
-    return;
-  }
-  const fixedTempo = entry?.tempoOptions.find((option) => option.id === elements.tempoSelect.value);
-  elements.fixedTempoField.hidden = false;
-  elements.manualTempoInput.disabled = true;
-  elements.manualTempoInput.value = String(fixedTempo?.tempoBpm ?? 100);
-  elements.manualTempoValue.value = fixedTempo ? `${fixedTempo.tempoBpm} BPM · готовый asset` : "—";
-  elements.manualTempoStatus.textContent =
-    "Свободный BPM заблокирован до rev2 music handoff: текущие MP3 имеют только точные готовые темпы.";
+  renderManualTempoValue();
 }
 
 function renderManualTempoValue() {
   elements.manualTempoValue.value = `${elements.manualTempoInput.value} BPM · event timeline`;
+  elements.manualTempoStatus.textContent = "Событийный transport меняет интервалы без изменения высоты; visual warning хранится отдельно.";
+}
+
+function saveSetupPackageControls() {
+  const entry = selectedCatalogEntry();
+  if (!entry) return;
+  settingsStore.updatePackage(entry.id, defaultPackageSettings(entry), {
+    bpm: Number(elements.manualTempoInput.value),
+    timbreId: elements.timbreSelect.value,
+    releaseId: elements.releaseSelect.value,
+    spatialFx: elements.spatialFxInput.checked,
+  });
 }
 
 async function prepareAndStart() {
   const entry = selectedCatalogEntry();
   if (!entry) return;
-  const selection = {
-    tempoId: elements.tempoSelect.value,
-    manualBpm: Number(elements.manualTempoInput.value),
+  currentEntry = entry;
+  settingsStore.setLastPackageId(entry.id);
+  globalSettings = settingsStore.updateGlobal({
+    warningSeconds: elements.visualSpeedSelect.value === "compact" ? 2.2 : 3.1,
+  });
+  packageSettings = settingsStore.updatePackage(entry.id, defaultPackageSettings(entry), {
+    bpm: Number(elements.manualTempoInput.value),
     timbreId: elements.timbreSelect.value,
     releaseId: elements.releaseSelect.value,
-  };
-  runtimeSettings = resolveRuntimeSettings({
-    visualSpeedId: elements.visualSpeedSelect.value,
     spatialFx: elements.spatialFxInput.checked,
   });
   diagnostics.beginSession({
     packageId: entry.id,
     manifestSha256: entry.manifestSha256,
     layoutVersion: LAYOUT_VERSION,
-    settings: {
-      tempo: selection.tempoId,
-      visual_speed: runtimeSettings.visualSpeed.id,
-      timbre: selection.timbreId,
-      release: selection.releaseId,
-      spatial_fx: runtimeSettings.spatialFx,
-    },
+    settings: diagnosticSettings(),
   });
 
-  elements.startButton.disabled = true;
-  elements.restartButton.disabled = true;
-  elements.interruptRestartButton.disabled = true;
+  setPreparationDisabled(true);
   elements.setupStatus.textContent = "Активируем звук и готовим музыкальный пакет…";
-
   try {
     await engine.activate();
-    engine.configure({ spatialFx: runtimeSettings.spatialFx });
-    manifest = await engine.preparePackage(entry, selection);
-    selectedOptions = engine.preparedOptions;
-    performancePlan = manifest.authoredActions
-      ? createAuthoredPerformancePlan(manifest, {
-          leadBeats: runtimeSettings.visualSpeed.leadBeats,
-          missWindowBeats: MISS_WINDOW_BEATS,
-        })
-      : createEasyPerformancePlan(manifest, {
-          ...rev2EasyAuthoringFor(manifest.id),
-          leadBeats: runtimeSettings.visualSpeed.leadBeats,
-          missWindowBeats: MISS_WINDOW_BEATS,
-        });
-    layout = performancePlan.actions;
-    const tempoControl = resolveTempoControl(manifest, selectedOptions.tempo);
-    elements.manualTempoValue.value = `${tempoControl.bpm} BPM · ${tempoControl.manualAvailable ? "event timeline" : "готовый asset"}`;
-    diagnostics.record("layout_snapshot", {
-      snapshot: layout.map((event) => ({
-        action_id: event.id,
-        kind: event.kind,
-        source_note_ids: event.notes.map((note) => note.sourceId),
-        note_count: event.notes.length,
-        authored_lane: event.authoredLane ?? null,
-        product_lane: event.productLane ?? event.lane + 1,
-        source_expected_beat: event.sourceExpectedBeat ?? event.beat,
-        hand: event.hand,
-        column: event.lane,
-        expected_transport_s: (event.beat * 60) / selectedOptions.tempo.tempoBpm,
-        musical_duration_s: (event.musicalDurationBeats * 60) / selectedOptions.tempo.tempoBpm,
-      })),
-      version: LAYOUT_VERSION,
-      source_note_count: performancePlan.sourceNoteCount,
-      action_count: performancePlan.actions.length,
-      manual_tempo: tempoControl,
+    engine.configure({
+      spatialFx: packageSettings.spatialFx,
+      effectsLevel: globalSettings.effectsLevel,
+      masterGain: globalSettings.masterGain,
     });
+    manifest = await engine.preparePackage(entry, {
+      tempoId: entry.defaultTempoId,
+      manualBpm: packageSettings.bpm,
+      timbreId: packageSettings.timbreId,
+      releaseId: packageSettings.releaseId,
+    });
+    applyPreparedAudioOptions();
+    applyStoredLayout();
     beginPerformance();
   } catch (error) {
     showSetup(`Не удалось подготовить пакет: ${error.message}`);
   } finally {
-    elements.startButton.disabled = catalog?.packages.length === 0;
-    elements.restartButton.disabled = false;
-    elements.interruptRestartButton.disabled = false;
+    setPreparationDisabled(false);
   }
+}
+
+function applyStoredLayout() {
+  const leadBeats = visualLeadBeats();
+  if (packageSettings.layoutPreset === "custom") {
+    const built = createConfigurablePerformancePlan(manifest, packageSettings, { leadBeats, missWindowBeats: MISS_WINDOW_BEATS });
+    performancePlan = built.plan;
+    currentLayoutIdentity = built.identity;
+    currentLayoutFacts = built.facts;
+  } else {
+    performancePlan = createAuthoredPerformancePlan(manifest, { leadBeats, missWindowBeats: MISS_WINDOW_BEATS });
+    currentLayoutIdentity = v002ControlIdentity(manifest.id);
+    currentLayoutFacts = analyzeLayoutFacts(performancePlan, packageSettings.bpm, manifest.durationBeats);
+  }
+  layout = performancePlan.actions;
+  if (packageSettings.appliedLayoutIdentity !== currentLayoutIdentity) {
+    packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), {
+      appliedLayoutIdentity: currentLayoutIdentity,
+    });
+  }
+  recordLayoutSnapshot();
+}
+
+function applyPreparedAudioOptions() {
+  selectedOptions = engine.updatePerformanceOptions({
+    bpm: packageSettings.bpm,
+    timbreId: packageSettings.timbreId,
+    releaseId: packageSettings.releaseId,
+    spatialFx: packageSettings.spatialFx,
+    masterGain: globalSettings.masterGain,
+    soloGain: packageSettings.soloGain,
+    accompanimentGain: packageSettings.accompanimentGain,
+    effectsLevel: globalSettings.effectsLevel,
+  });
 }
 
 function beginPerformance() {
   stopPerformance("restart", { showSummary: false, preserveView: true });
-  const transport = new AudioClockTransport({ now: () => engine.now(), bpm: selectedOptions.tempo.tempoBpm });
+  const transport = new AudioClockTransport({ now: () => engine.now(), bpm: packageSettings.bpm });
   session = new PerformanceSession({ manifest, layout, transport, audio: engine, diagnostics });
   buildNoteElements();
-
+  applyGeometry();
   elements.performanceTitle.textContent = manifest.title;
-  elements.performanceMeta.textContent = `${selectedOptions.timbre.label} · ${selectedOptions.tempo.tempoBpm} BPM`;
+  elements.performanceMeta.textContent = `${selectedOptions.timbre.label} · ${packageSettings.bpm} BPM · контроль v002, музыка не принята`;
   elements.setupView.hidden = true;
   elements.summaryView.hidden = true;
   elements.performanceView.hidden = false;
   elements.interruptedOverlay.hidden = true;
-
-  const startAt =
-    engine.now() +
-    (runtimeSettings.visualSpeed.leadBeats * 60) / selectedOptions.tempo.tempoBpm +
-    START_SAFETY_SECONDS;
+  elements.controlOverlay.hidden = true;
+  controlOpen = false;
+  systemInterrupted = false;
+  const startAt = engine.now() + globalSettings.warningSeconds + START_SAFETY_SECONDS;
   session.start(startAt);
-  diagnostics.record("transport_start", {
-    transport_s: 0,
-    tempo: selectedOptions.tempo.tempoBpm,
-    song_id: manifest.id,
-    reason: "performance_start",
-  });
+  diagnostics.record("transport_start", { transport_s: 0, tempo: packageSettings.bpm, song_id: manifest.id, reason: "performance_start" });
   engine.sampleOutputTimestamp();
   nextTransportSampleAt = performance.now();
   animationFrame = requestAnimationFrame(renderFrame);
@@ -302,7 +397,6 @@ function beginPerformance() {
 function buildNoteElements() {
   noteElements = new Map();
   const fragment = document.createDocumentFragment();
-
   for (const event of layout) {
     const tile = document.createElement("button");
     tile.type = "button";
@@ -324,30 +418,23 @@ function buildNoteElements() {
     mark.className = "note-mark";
     head.append(mark);
     tile.append(head);
-    tile.setAttribute(
-      "aria-label",
-      `${event.kind === "hold" ? "Удержание" : event.kind === "motif" ? "Короткий мотив" : "Нота"}, колонка ${event.lane + 1}`,
-    );
+    tile.setAttribute("aria-label", `${event.kind === "hold" ? "Удержание" : event.kind === "motif" ? "Короткий мотив" : "Нота"}, колонка ${event.lane + 1}`);
     tile.setAttribute("aria-keyshortcuts", String(event.lane + 1));
     tile.addEventListener("pointerdown", (pointerEvent) => pressTile(pointerEvent, event, tile));
-    tile.addEventListener("pointermove", (pointerEvent) => moveContact(pointerEvent));
+    tile.addEventListener("pointermove", moveContact);
     tile.addEventListener("pointerup", (pointerEvent) => releaseTile(pointerEvent, tile, "pointerup"));
     tile.addEventListener("pointercancel", (pointerEvent) => releaseTile(pointerEvent, tile, "pointercancel"));
-    tile.addEventListener("lostpointercapture", (pointerEvent) =>
-      releaseTile(pointerEvent, tile, "lostpointercapture"),
-    );
+    tile.addEventListener("lostpointercapture", (pointerEvent) => releaseTile(pointerEvent, tile, "lostpointercapture"));
     noteElements.set(event.id, tile);
     fragment.append(tile);
   }
-
   elements.notesLayer.replaceChildren(fragment);
 }
 
 function pressTile(pointerEvent, event, tile) {
   pointerEvent.preventDefault();
   pointerEvent.stopPropagation();
-  if (!session || session.status !== "running") return;
-
+  if (!session || session.status !== "running" || controlOpen) return;
   recordPointer("pointerdown", pointerEvent);
   const result = session.press(event.id, pointerEvent.pointerId, engine.now());
   if (!result.accepted) return;
@@ -385,7 +472,6 @@ function createContact(pointerEvent, event, tile) {
   effect.append(bloom, tether, anchor);
   elements.contactLayer.append(effect);
   bloom.addEventListener("animationend", () => bloom.remove(), { once: true });
-
   const contact = { effect, tether, anchor, bloom, tile, x: 0, y: 0 };
   contacts.set(pointerEvent.pointerId, contact);
   updateContactPosition(contact, pointerEvent);
@@ -437,10 +523,9 @@ function clearContacts() {
 }
 
 function handleEmptyPointerDown(pointerEvent) {
-  if (pointerEvent.target.closest(".note-tile")) return;
+  if (pointerEvent.target.closest(".note-tile") || pointerEvent.target.closest(".control-launcher")) return;
   pointerEvent.preventDefault();
-  if (!session || session.status !== "running") return;
-
+  if (!session || session.status !== "running" || controlOpen) return;
   recordPointer("pointerdown", pointerEvent);
   diagnostics.record("hit_resolved", { pointer_id: pointerEvent.pointerId, result: "empty" });
   const bounds = elements.playfield.getBoundingClientRect();
@@ -453,17 +538,23 @@ function handleEmptyPointerDown(pointerEvent) {
 }
 
 function handleKeyDown(keyEvent) {
+  if (keyEvent.code === "Escape" && controlOpen && !keyEvent.repeat) {
+    keyEvent.preventDefault();
+    continuePerformance();
+    return;
+  }
   const lane = KEYBOARD_LANES[keyEvent.code];
   if (lane === undefined || keyEvent.repeat || keyEvent.isComposing) return;
-  if (!session || session.status !== "running") return;
+  if (!session || !["running", "stepping"].includes(session.status)) return;
+  if (controlOpen && session.status !== "stepping") return;
   keyEvent.preventDefault();
   if (activeKeys.has(keyEvent.code)) return;
-
   const at = engine.now();
   const snapshot = session.update(at);
   const action = selectNearestVisibleAction(snapshot, lane, snapshot.beat);
   if (!action) {
     diagnostics.record("hit_resolved", { pointer_id: `key:${keyEvent.code}`, result: "empty", lane });
+    if (session.status === "stepping") stepRecorder.recordInput("down", { pointerId: `key:${keyEvent.code}`, lane, actionId: null }, snapshot);
     return;
   }
   const pointerId = `key:${keyEvent.code}`;
@@ -471,8 +562,12 @@ function handleKeyDown(keyEvent) {
   if (!result.accepted) return;
   const tile = noteElements.get(action.id);
   if (tile) tile.dataset.state = "active";
-  activeKeys.set(keyEvent.code, { pointerId, tile });
+  activeKeys.set(keyEvent.code, { pointerId, tile, lane, actionId: action.id });
   diagnostics.record("keyboard_down", { code: keyEvent.code, lane, action_id: action.id });
+  if (session.status === "stepping") {
+    stepRecorder.recordInput("down", { pointerId, lane, actionId: action.id }, session.snapshot(at));
+    renderManualStep(session.snapshot(at));
+  }
 }
 
 function handleKeyUp(keyEvent) {
@@ -483,6 +578,11 @@ function handleKeyUp(keyEvent) {
   const result = session?.release(active.pointerId, engine.now(), "keyup");
   if (result?.accepted && active.tile) active.tile.dataset.state = "released";
   diagnostics.record("keyboard_up", { code: keyEvent.code, accepted: Boolean(result?.accepted) });
+  if (session?.status === "stepping") {
+    const snapshot = session.snapshot(engine.now());
+    stepRecorder.recordInput("up", active, snapshot);
+    renderManualStep(snapshot);
+  }
 }
 
 function recordPointer(event, pointerEvent) {
@@ -496,21 +596,20 @@ function recordPointer(event, pointerEvent) {
 }
 
 function renderFrame() {
-  if (!session || session.status !== "running") return;
+  if (!session || session.status !== "running" || controlOpen) return;
   const at = engine.now();
   const snapshot = session.update(at);
   renderSnapshot(snapshot);
   if (performance.now() >= nextTransportSampleAt) {
     diagnostics.record("transport_sample", {
-      transport_s: (snapshot.beat * 60) / selectedOptions.tempo.tempoBpm,
-      tempo: selectedOptions.tempo.tempoBpm,
+      transport_s: snapshot.logicalSeconds,
+      tempo: packageSettings.bpm,
       song_id: manifest.id,
       reason: "animation_sample",
     });
     engine.sampleOutputTimestamp();
     nextTransportSampleAt = performance.now() + 1000;
   }
-
   if (snapshot.beat > manifest.durationBeats + MISS_WINDOW_BEATS + 0.1) {
     stopPerformance("complete", { showSummary: true });
     return;
@@ -520,26 +619,558 @@ function renderFrame() {
 
 function renderSnapshot(snapshot) {
   const playfieldHeight = elements.playfield.clientHeight;
-  const targetY = Math.max(120, playfieldHeight * 0.71);
-
+  const targetY = Math.max(100, playfieldHeight * (globalSettings.hitLinePercent / 100));
   for (const note of snapshot.notes) {
     const tile = noteElements.get(note.id);
     if (!tile) continue;
     tile.dataset.state = note.state;
-    const travelBeats = note.beat - note.spawnBeat;
+    const travelBeats = Math.max(0.01, note.beat - note.spawnBeat);
     const spawnY = -tile.offsetHeight - 12;
     const targetTop = targetY - tile.offsetHeight;
     const pixelsPerBeat = (targetTop - spawnY) / travelBeats;
     const y = targetTop + (snapshot.beat - note.beat) * pixelsPerBeat;
     tile.style.setProperty("--note-y", `${y}px`);
-
     const beforeSpawn = snapshot.beat < note.spawnBeat;
-    const resolvedAndGone =
-      note.state !== "active" && note.state !== "pending" && snapshot.beat > note.deadlineBeat + 1.1;
+    const resolvedAndGone = !["active", "pending"].includes(note.state) && snapshot.beat > note.deadlineBeat + 1.1;
     tile.hidden = beforeSpawn || resolvedAndGone;
   }
-
   for (const contact of contacts.values()) renderContact(contact);
+}
+
+function openControlPanel() {
+  if (!session || !["running", "paused"].includes(session.status) || controlOpen) return;
+  if (animationFrame !== null) {
+    cancelAnimationFrame(animationFrame);
+    animationFrame = null;
+  }
+  const snapshot = session.status === "running" ? session.pause("intentional-control", engine.now()) : session.snapshot(engine.now());
+  clearContacts();
+  activeKeys.clear();
+  renderSnapshot(snapshot);
+  controlOpen = true;
+  elements.interruptedOverlay.hidden = true;
+  elements.controlOverlay.hidden = false;
+  elements.controlPauseKind.textContent = `ПАУЗА · ${snapshot.logicalSeconds.toFixed(3)} s`;
+  populateControlPanel(snapshot);
+  selectControlTab("game");
+  elements.controlTitle.focus();
+  diagnostics.record("intentional_pause", { beat: snapshot.beat, logical_s: snapshot.logicalSeconds, interrupted_holds: snapshot.interruptedHoldCount });
+}
+
+async function continuePerformance() {
+  if (!session || !controlOpen) return;
+  if (session.status === "stepping") {
+    try {
+      session.leaveStepMode(engine.now());
+    } catch (error) {
+      showControlFeedback(error.message);
+      return;
+    }
+  }
+  engine.stopPreview(engine.now());
+  activePreview = null;
+  await engine.activate();
+  applyPreparedAudioOptions();
+  session.setBpm(packageSettings.bpm, engine.now());
+  session.updateVisualLead(visualLeadBeats());
+  const resumed = session.resume(engine.now());
+  elements.controlOverlay.hidden = true;
+  controlOpen = false;
+  renderSnapshot(resumed);
+  elements.controlLauncher.focus();
+  diagnostics.record("intentional_continue", { beat: resumed.beat, logical_s: resumed.logicalSeconds, pending_layout: Boolean(packageSettings.draftLayoutPreset) });
+  nextTransportSampleAt = performance.now();
+  animationFrame = requestAnimationFrame(renderFrame);
+}
+
+function populateControlPanel(snapshot) {
+  elements.controlSongName.textContent = currentEntry.title;
+  elements.controlBpm.min = currentEntry.manualTempo.minBpm;
+  elements.controlBpm.max = currentEntry.manualTempo.maxBpm;
+  elements.controlBpm.step = currentEntry.manualTempo.stepBpm;
+  elements.controlBpm.value = packageSettings.bpm;
+  elements.warningSeconds.value = globalSettings.warningSeconds;
+  elements.hitLinePercent.value = globalSettings.hitLinePercent;
+  elements.masterGain.value = globalSettings.masterGain;
+  elements.effectsLevel.value = globalSettings.effectsLevel;
+  elements.controlTimbre.replaceChildren(...currentEntry.timbreOptions.map((item) => new Option(item.label, item.id)));
+  elements.controlRelease.replaceChildren(...currentEntry.releaseOptions.map((item) => new Option(item.label, item.id)));
+  elements.controlTimbre.value = packageSettings.timbreId;
+  elements.controlRelease.value = packageSettings.releaseId;
+  elements.controlSpatial.checked = packageSettings.spatialFx;
+  elements.soloGain.value = packageSettings.soloGain;
+  elements.accompanimentGain.value = packageSettings.accompanimentGain;
+  elements.customSetName.value = packageSettings.customSetName;
+  populateLayoutControls();
+  updateControlOutputs();
+  renderAppliedFacts();
+  renderManualStep(snapshot);
+  updateSnapshotIdentity();
+}
+
+function selectControlTab(name) {
+  for (const tab of document.querySelectorAll("[data-control-tab]")) tab.setAttribute("aria-selected", String(tab.dataset.controlTab === name));
+  for (const panel of document.querySelectorAll("[data-control-panel]")) panel.hidden = panel.dataset.controlPanel !== name;
+}
+
+function applyBpmControl() {
+  const bpm = Number(elements.controlBpm.value);
+  packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), { bpm });
+  session.setBpm(bpm, engine.now());
+  session.updateVisualLead(visualLeadBeats());
+  applyPreparedAudioOptions();
+  currentLayoutFacts = analyzeLayoutFacts(performancePlan, bpm, manifest.durationBeats);
+  renderAppliedFacts();
+  updateControlOutputs();
+  markAutosaved();
+  diagnostics.record("bpm_replanned", { bpm, preserved_beat: session.snapshot(engine.now()).beat, pitch_shift: false });
+}
+
+function applyGlobalControls() {
+  globalSettings = settingsStore.updateGlobal({
+    warningSeconds: Number(elements.warningSeconds.value),
+    hitLinePercent: Number(elements.hitLinePercent.value),
+    masterGain: Number(elements.masterGain.value),
+    effectsLevel: Number(elements.effectsLevel.value),
+  });
+  session?.updateVisualLead(visualLeadBeats());
+  if (manifest) applyPreparedAudioOptions();
+  applyGeometry();
+  updateControlOutputs();
+  markAutosaved();
+}
+
+function applySoundControls() {
+  packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), {
+    timbreId: elements.controlTimbre.value,
+    releaseId: elements.controlRelease.value,
+    spatialFx: elements.controlSpatial.checked,
+    soloGain: Number(elements.soloGain.value),
+    accompanimentGain: Number(elements.accompanimentGain.value),
+  });
+  applyPreparedAudioOptions();
+  updateControlOutputs();
+  markAutosaved();
+}
+
+function updateControlOutputs() {
+  elements.controlBpmOutput.value = `${packageSettings.bpm}`;
+  elements.warningSecondsOutput.value = `${globalSettings.warningSeconds.toFixed(1)} s`;
+  elements.masterGainOutput.value = `${Math.round(globalSettings.masterGain * 100)}%`;
+  elements.effectsLevelOutput.value = `${Math.round(globalSettings.effectsLevel * 100)}%`;
+  elements.soloGainOutput.value = `${Math.round(packageSettings.soloGain * 100)}%`;
+  elements.accompanimentGainOutput.value = `${Math.round(packageSettings.accompanimentGain * 100)}%`;
+  updateGeometryOutputs();
+}
+
+function updateGeometryOutputs() {
+  if (!elements.hitLineOutput) return;
+  const pixels = Math.round(elements.playfield.clientHeight * (globalSettings.hitLinePercent / 100));
+  elements.hitLineOutput.value = `${globalSettings.hitLinePercent}% · ${pixels} px`;
+}
+
+function applyGeometry() {
+  elements.performanceView.style.setProperty("--hit-line-percent", `${globalSettings.hitLinePercent}%`);
+  elements.performanceView.style.setProperty("--effects-level", globalSettings.effectsLevel);
+  updateGeometryOutputs();
+}
+
+function togglePreview(kind) {
+  if (!session || !["paused", "stepping"].includes(session.status)) return;
+  if (activePreview === kind) {
+    engine.stopPreview(engine.now());
+    activePreview = null;
+    elements.previewStatus.textContent = "Preview остановлен · игровое время заморожено";
+  } else {
+    engine.stopPreview(engine.now());
+    const preview = engine.preview(kind);
+    activePreview = kind;
+    elements.previewStatus.textContent = `Preview: ${previewLabel(kind)} · ${preview.scheduledSources} подготовленных голосов · игра на паузе`;
+  }
+  for (const button of document.querySelectorAll("[data-preview]")) {
+    const playing = button.dataset.preview === activePreview;
+    button.setAttribute("aria-pressed", String(playing));
+    button.textContent = `${playing ? "■ " : ""}${previewLabel(button.dataset.preview)}`;
+  }
+}
+
+function populateLayoutControls() {
+  const draftPreset = packageSettings.draftLayoutPreset;
+  const rules = packageSettings.draftLayoutRules ?? packageSettings.layoutRules;
+  elements.layoutPreset.value = draftPreset === "v002-control"
+    ? "v002-control"
+    : draftPreset === "custom"
+      ? "custom"
+      : packageSettings.layoutPreset;
+  elements.layoutDensity.value = rules.targetActionsPerBeat;
+  elements.layoutMaxNotes.value = rules.maxGroupNotes;
+  elements.layoutMaxSpan.value = rules.maxGroupSpanBeats;
+  elements.layoutAlternation.value = rules.alternationPreference;
+  elements.layoutMaxSeries.value = rules.maxSameHandSeries;
+  elements.layoutRepeatMs.value = rules.minRepeatMs;
+  elements.layoutTransferMs.value = rules.minTransferMs;
+  elements.layoutStayTransfer.value = rules.stayTransferPreference;
+  elements.layoutDoubles.checked = rules.doublesEnabled;
+  elements.layoutDoubleShare.value = rules.targetDoubleShare;
+  elements.layoutHolds.checked = rules.holdsEnabled;
+  elements.layoutHoldShare.value = rules.targetHoldShare;
+  elements.layoutSeed.value = rules.seed;
+  for (const checkbox of document.querySelectorAll("[data-layout-lane]")) checkbox.checked = rules.enabledLanes.includes(Number(checkbox.dataset.layoutLane));
+  updateLayoutDraftOutputs(rules);
+  evaluateLayoutDraft();
+}
+
+function chooseLayoutPreset() {
+  if (elements.layoutPreset.value === "v002-control") {
+    packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), {
+      draftLayoutPreset: "v002-control",
+      draftLayoutRules: packageSettings.layoutRules,
+    });
+  } else if (elements.layoutPreset.value === "calm") {
+    packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), {
+      draftLayoutPreset: "custom",
+      draftLayoutRules: CALM_RULES,
+    });
+    elements.layoutPreset.value = "custom";
+  } else {
+    packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), {
+      draftLayoutPreset: "custom",
+      draftLayoutRules: packageSettings.draftLayoutRules ?? packageSettings.layoutRules,
+    });
+  }
+  populateLayoutControls();
+  markAutosaved();
+}
+
+function handleLayoutDraftInput() {
+  const rules = readLayoutRules();
+  packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), {
+    draftLayoutPreset: "custom",
+    draftLayoutRules: rules,
+  });
+  elements.layoutPreset.value = "custom";
+  updateLayoutDraftOutputs(rules);
+  evaluateLayoutDraft();
+  markAutosaved();
+}
+
+function readLayoutRules() {
+  return {
+    targetActionsPerBeat: Number(elements.layoutDensity.value),
+    maxGroupNotes: Number(elements.layoutMaxNotes.value),
+    maxGroupSpanBeats: Number(elements.layoutMaxSpan.value),
+    alternationPreference: Number(elements.layoutAlternation.value),
+    maxSameHandSeries: Number(elements.layoutMaxSeries.value),
+    minRepeatMs: Number(elements.layoutRepeatMs.value),
+    minTransferMs: Number(elements.layoutTransferMs.value),
+    enabledLanes: [...document.querySelectorAll("[data-layout-lane]:checked")].map((item) => Number(item.dataset.layoutLane)),
+    stayTransferPreference: Number(elements.layoutStayTransfer.value),
+    doublesEnabled: elements.layoutDoubles.checked,
+    targetDoubleShare: Number(elements.layoutDoubleShare.value),
+    holdsEnabled: elements.layoutHolds.checked,
+    targetHoldShare: Number(elements.layoutHoldShare.value),
+    seed: elements.layoutSeed.value,
+  };
+}
+
+function updateLayoutDraftOutputs(rules) {
+  elements.layoutDensityOutput.value = `${rules.targetActionsPerBeat.toFixed(2)} / долю`;
+  elements.layoutAlternationOutput.value = rules.alternationPreference >= 1 ? "строго" : rules.alternationPreference > 0 ? "предпочитать" : "свободно";
+  elements.layoutRepeatBeats.value = `${((rules.minRepeatMs * packageSettings.bpm) / 60_000).toFixed(2)} доли`;
+  elements.layoutTransferBeats.value = `${((rules.minTransferMs * packageSettings.bpm) / 60_000).toFixed(2)} доли`;
+  elements.layoutStayTransferOutput.value = rules.stayTransferPreference < 0 ? "оставаться" : rules.stayTransferPreference > 0 ? "переходить" : "нейтрально";
+  elements.layoutDoubleShare.disabled = !rules.doublesEnabled;
+  elements.layoutHoldShare.disabled = !rules.holdsEnabled;
+}
+
+function evaluateLayoutDraft() {
+  latestLayoutDraft = null;
+  const draftPreset = packageSettings.draftLayoutPreset;
+  if (!draftPreset) {
+    elements.layoutState.textContent = "✓ ПРИМЕНЕНО";
+    elements.layoutState.className = "layout-state";
+    elements.layoutConflict.hidden = true;
+    elements.layoutRebuildButton.hidden = true;
+    renderAppliedFacts();
+    return;
+  }
+  try {
+    if (draftPreset === "v002-control") {
+      const plan = createAuthoredPerformancePlan(manifest, { leadBeats: visualLeadBeats(), missWindowBeats: MISS_WINDOW_BEATS });
+      latestLayoutDraft = {
+        plan,
+        identity: v002ControlIdentity(manifest.id),
+        facts: analyzeLayoutFacts(plan, packageSettings.bpm, manifest.durationBeats),
+        warnings: [],
+        preset: "v002-control",
+      };
+    } else {
+      const draftSettings = { ...packageSettings, layoutPreset: "custom", layoutRules: packageSettings.draftLayoutRules };
+      latestLayoutDraft = { ...createConfigurablePerformancePlan(manifest, draftSettings, { leadBeats: visualLeadBeats(), missWindowBeats: MISS_WINDOW_BEATS }), preset: "custom" };
+    }
+    elements.layoutState.textContent = "● НЕ ПРИМЕНЕНО · требуется перестроение";
+    elements.layoutState.className = "layout-state pending";
+    elements.layoutConflict.hidden = true;
+    elements.layoutRebuildButton.hidden = false;
+    elements.layoutRebuildButton.disabled = false;
+    elements.layoutFacts.innerHTML = `<div><strong>Черновик валиден</strong><br>${escapeHtml(latestLayoutDraft.identity)}</div><div>Продолжает действовать:<br><strong>${escapeHtml(currentLayoutIdentity)}</strong></div>${latestLayoutDraft.warnings.map((warning) => `<div>${escapeHtml(warning)}</div>`).join("")}`;
+  } catch (error) {
+    const conflicts = error instanceof LayoutConflictError ? error.conflicts : [error.message];
+    elements.layoutState.textContent = "КОНФЛИКТ · НЕ ПРИМЕНЁН";
+    elements.layoutState.className = "layout-state conflict";
+    elements.layoutConflict.hidden = false;
+    elements.layoutConflict.innerHTML = `<strong>Конфликт раскладки</strong><br>${conflicts.map(escapeHtml).join("<br>")}<br><small>Ничего не изменено автоматически. Продолжает действовать ${escapeHtml(currentLayoutIdentity)}.</small>`;
+    elements.layoutRebuildButton.hidden = false;
+    elements.layoutRebuildButton.disabled = true;
+    elements.layoutFacts.innerHTML = `<div>Факты не рассчитаны: черновик конфликтует.</div><div>Последняя рабочая: <strong>${escapeHtml(currentLayoutIdentity)}</strong></div>`;
+  }
+  updateSnapshotIdentity();
+}
+
+function renderAppliedFacts() {
+  if (!currentLayoutFacts) return;
+  const facts = currentLayoutFacts;
+  elements.layoutFacts.innerHTML = [
+    ["ФАКТ · действий", facts.actions],
+    ["Среднее / s", facts.actionsPerSecond.toFixed(2)],
+    ["Пик / s", facts.peakActionsPerSecond.toFixed(2)],
+    ["Л / П", `${facts.hands.left} / ${facts.hands.right}`],
+    ["Серия руки", facts.maxSameHandSeries],
+    ["Повтор / перенос", `${facts.sameLaneRepeats} / ${facts.sameHandTransfers}`],
+    ["Double / hold", `${facts.doubleEvents} / ${facts.holds}`],
+    ["Identity", currentLayoutIdentity],
+  ].map(([label, value]) => `<div><strong>${escapeHtml(String(label))}</strong><br>${escapeHtml(String(value))}</div>`).join("");
+}
+
+function revertLayoutDraft() {
+  packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), {
+    draftLayoutPreset: null,
+    draftLayoutRules: null,
+  });
+  populateLayoutControls();
+  markAutosaved();
+}
+
+function rebuildAndRestart() {
+  if (!latestLayoutDraft) return;
+  elements.layoutState.textContent = "ПЕРЕСТРОЕНИЕ…";
+  elements.layoutRebuildButton.disabled = true;
+  const draftRules = packageSettings.draftLayoutRules ?? packageSettings.layoutRules;
+  performancePlan = latestLayoutDraft.plan;
+  layout = performancePlan.actions;
+  currentLayoutIdentity = latestLayoutDraft.identity;
+  currentLayoutFacts = latestLayoutDraft.facts;
+  const namedSets = latestLayoutDraft.preset === "custom"
+    ? { ...packageSettings.namedSets, [packageSettings.customSetName]: draftRules }
+    : packageSettings.namedSets;
+  packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), {
+    layoutPreset: latestLayoutDraft.preset,
+    layoutRules: draftRules,
+    appliedLayoutIdentity: currentLayoutIdentity,
+    draftLayoutPreset: null,
+    draftLayoutRules: null,
+    namedSets,
+  });
+  latestLayoutDraft = null;
+  recordLayoutSnapshot();
+  beginPerformance();
+}
+
+function saveCustomName() {
+  if (!elements.customSetName.value.trim()) return;
+  packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), {
+    customSetName: elements.customSetName.value,
+  });
+  markAutosaved();
+}
+
+async function copySettingsSnapshot(useDraft) {
+  const settings = useDraft && packageSettings.draftLayoutPreset
+    ? { ...packageSettings, layoutPreset: packageSettings.draftLayoutPreset, layoutRules: packageSettings.draftLayoutRules ?? packageSettings.layoutRules }
+    : packageSettings;
+  const identity = useDraft && latestLayoutDraft ? latestLayoutDraft.identity : currentLayoutIdentity;
+  const snapshot = settingsStore.exportSnapshot({
+    name: useDraft ? `${settings.customSetName} · не применён` : settings.customSetName,
+    packageId: currentEntry.id,
+    packageManifestSha256: currentEntry.manifestSha256,
+    layoutIdentity: identity,
+    packageSettings: settings,
+  });
+  const text = JSON.stringify(snapshot, null, 2);
+  elements.snapshotImport.value = text;
+  try {
+    await navigator.clipboard.writeText(text);
+    elements.snapshotFeedback.textContent = `✓ Скопировано · ${new Blob([text]).size} B · ${useDraft ? "черновик, не применён" : "применённые значения"}`;
+  } catch {
+    elements.snapshotImport.select();
+    elements.snapshotFeedback.textContent = "Не удалось скопировать. Выделите текст вручную.";
+  }
+}
+
+function validateImportedSnapshot() {
+  pendingImportedSnapshot = null;
+  elements.snapshotApplyButton.disabled = true;
+  try {
+    const parsed = JSON.parse(elements.snapshotImport.value);
+    settingsStore.validateSnapshot(parsed, { packageId: currentEntry.id, packageManifestSha256: currentEntry.manifestSha256 });
+    pendingImportedSnapshot = parsed;
+    elements.snapshotApplyButton.disabled = false;
+    elements.snapshotFeedback.textContent = "Совместимо · изменения ещё не применены";
+  } catch (error) {
+    elements.snapshotFeedback.textContent = `Несовместимо: ${error.message}. Действующие настройки сохранены.`;
+  }
+}
+
+function applyImportedSnapshot() {
+  if (!pendingImportedSnapshot) return;
+  settingsStore.importSnapshot(pendingImportedSnapshot, { packageId: currentEntry.id, packageManifestSha256: currentEntry.manifestSha256 });
+  globalSettings = settingsStore.global;
+  packageSettings = settingsStore.package(currentEntry.id, defaultPackageSettings(currentEntry));
+  pendingImportedSnapshot = null;
+  elements.snapshotApplyButton.disabled = true;
+  session.setBpm(packageSettings.bpm, engine.now());
+  session.updateVisualLead(visualLeadBeats());
+  applyPreparedAudioOptions();
+  applyGeometry();
+  populateControlPanel(session.snapshot(engine.now()));
+  elements.snapshotFeedback.textContent = "✓ Импорт применил live-настройки; раскладка осталась черновиком до перестроения.";
+}
+
+function updateSnapshotIdentity() {
+  if (!currentEntry || !packageSettings) return;
+  elements.snapshotIdentity.textContent = `${currentEntry.id} · ${currentLayoutIdentity} · seed ${packageSettings.layoutRules.seed}`;
+  elements.snapshotCopyDraftButton.hidden = !packageSettings.draftLayoutPreset;
+}
+
+function enterManualStep() {
+  if (!session) return;
+  const snapshot = session.enterStepMode(engine.now());
+  stepRecorder.record("STATE", "diagnostic-pause", snapshot);
+  elements.qaModeState.textContent = "diagnostic-pause";
+  elements.qaEnterButton.hidden = true;
+  elements.qaStepWorkspace.hidden = false;
+  elements.controlPauseKind.textContent = "ДИАГНОСТИЧЕСКАЯ ПАУЗА";
+  renderManualStep(snapshot);
+}
+
+function stepBy(seconds, identity) {
+  const before = session.snapshot(engine.now());
+  const snapshot = session.stepBy(seconds, engine.now());
+  stepRecorder.record("STEP", identity, snapshot, { fromBeat: before.beat, toBeat: snapshot.beat });
+  renderSnapshot(snapshot);
+  renderManualStep(snapshot);
+}
+
+function stepToNextEvent() {
+  const before = session.snapshot(engine.now());
+  const snapshot = session.stepToNextEvent(engine.now());
+  stepRecorder.record("STEP", "next-event", snapshot, { fromBeat: before.beat, toBeat: snapshot.beat });
+  renderSnapshot(snapshot);
+  renderManualStep(snapshot);
+}
+
+function qaLanePointerDown(event) {
+  if (session?.status !== "stepping") return;
+  event.preventDefault();
+  event.stopPropagation();
+  const lane = Number(event.currentTarget.dataset.qaLane);
+  const snapshot = session.update(engine.now());
+  const action = selectNearestVisibleAction(snapshot, lane, snapshot.beat);
+  const pointerId = `qa:${event.pointerId}`;
+  stepRecorder.recordInput("down", { pointerId, lane, actionId: action?.id ?? null }, snapshot);
+  if (action) {
+    const result = session.press(action.id, pointerId, engine.now());
+    if (result.accepted) {
+      event.currentTarget.dataset.qaPointerId = pointerId;
+      event.currentTarget.setPointerCapture?.(event.pointerId);
+    }
+  }
+  renderManualStep(session.snapshot(engine.now()));
+}
+
+function qaLanePointerUp(event, reason) {
+  const pointerId = event.currentTarget.dataset.qaPointerId;
+  if (!pointerId || session?.status !== "stepping") return;
+  const result = session.release(pointerId, engine.now(), reason);
+  const snapshot = session.snapshot(engine.now());
+  stepRecorder.recordInput(reason === "pointercancel" ? "cancel" : "up", {
+    pointerId,
+    lane: Number(event.currentTarget.dataset.qaLane),
+    actionId: result.noteId,
+  }, snapshot);
+  delete event.currentTarget.dataset.qaPointerId;
+  renderManualStep(snapshot);
+}
+
+function renderManualStep(snapshot) {
+  if (!snapshot) return;
+  elements.qaLogicalTime.textContent = `${snapshot.logicalSeconds.toFixed(3)} s`;
+  elements.qaMusicalPosition.textContent = `beat ${snapshot.beat.toFixed(3)} · ${snapshot.bpm} BPM`;
+  elements.qaNextEvent.textContent = snapshot.nextMeaningfulBeat === null ? "конец" : `beat ${snapshot.nextMeaningfulBeat.toFixed(3)}`;
+  const active = snapshot.notes.filter((note) => note.pointerId !== null);
+  elements.qaHeldContacts.replaceChildren();
+  if (!active.length) elements.qaHeldContacts.textContent = "Контактов нет";
+  for (const note of active) {
+    const row = document.createElement("div");
+    row.textContent = `${note.hand === "left" ? "L" : "R"} · lane ${note.lane + 1} · ${note.id} · ${note.pointerId}`;
+    const release = document.createElement("button");
+    release.type = "button";
+    release.textContent = "Отпустить";
+    release.addEventListener("click", () => {
+      session.release(note.pointerId, engine.now(), "diagnostic-release");
+      const next = session.snapshot(engine.now());
+      stepRecorder.recordInput("up", { pointerId: note.pointerId, lane: note.lane, actionId: note.id }, next);
+      renderManualStep(next);
+    });
+    row.append(release);
+    elements.qaHeldContacts.append(row);
+  }
+  elements.qaLog.textContent = stepRecorder.entries.slice(-5).map((entry) => `${entry.logicalSeconds.toFixed(3)} ${entry.category.padEnd(5)} ${entry.identity}`).join("\n");
+}
+
+function resetManualStepCase() {
+  session.stop("diagnostic-reset", engine.now());
+  stepRecorder.reset();
+  engine.setLogicalMode(true);
+  const transport = new AudioClockTransport({ now: () => engine.now(), bpm: packageSettings.bpm });
+  session = new PerformanceSession({ manifest, layout, transport, audio: engine, diagnostics });
+  session.start(engine.now());
+  const snapshot = session.enterStepMode(engine.now());
+  activeKeys.clear();
+  buildNoteElements();
+  stepRecorder.record("STATE", "reset", snapshot);
+  renderSnapshot(snapshot);
+  renderManualStep(snapshot);
+}
+
+function beginManualReplay() {
+  const replay = stepRecorder.beginReplay();
+  const snapshot = session.snapshot(engine.now());
+  stepRecorder.record("STATE", `replayStart inputs=${replay.total}`, snapshot);
+  renderManualStep(snapshot);
+}
+
+async function copyManualStepSnapshot() {
+  const text = JSON.stringify(stepRecorder.snapshot(session.snapshot(engine.now())), null, 2);
+  try {
+    await navigator.clipboard.writeText(text);
+    showControlFeedback(`✓ Manual-step снимок скопирован · ${new Blob([text]).size} B`);
+  } catch {
+    elements.snapshotImport.value = text;
+    showControlFeedback("Снимок перенесён в поле импорта; clipboard недоступен.");
+  }
+}
+
+function exitManualStep() {
+  try {
+    const snapshot = session.leaveStepMode(engine.now());
+    elements.qaModeState.textContent = "intentional-pause";
+    elements.qaEnterButton.hidden = false;
+    elements.qaStepWorkspace.hidden = true;
+    elements.controlPauseKind.textContent = `ПАУЗА · ${snapshot.logicalSeconds.toFixed(3)} s`;
+  } catch (error) {
+    showControlFeedback(error.message);
+  }
 }
 
 function stopPerformance(reason, { showSummary, preserveView = false }) {
@@ -547,21 +1178,13 @@ function stopPerformance(reason, { showSummary, preserveView = false }) {
     cancelAnimationFrame(animationFrame);
     animationFrame = null;
   }
-
+  engine.stopPreview();
+  activePreview = null;
   let finalSnapshot = null;
-  if (session && session.status === "running") finalSnapshot = session.stop(reason, engine.now());
+  if (session && session.status !== "stopped") finalSnapshot = session.stop(reason, engine.now());
   if (finalSnapshot) {
-    diagnostics.record("transport_stop", {
-      transport_s: (finalSnapshot.beat * 60) / selectedOptions.tempo.tempoBpm,
-      tempo: selectedOptions.tempo.tempoBpm,
-      song_id: manifest.id,
-      reason,
-    });
-    diagnostics.record("run_end", {
-      reason,
-      transport_s: (finalSnapshot.beat * 60) / selectedOptions.tempo.tempoBpm,
-      active_voice_ids: [],
-    });
+    diagnostics.record("transport_stop", { transport_s: finalSnapshot.logicalSeconds, tempo: packageSettings?.bpm, song_id: manifest?.id, reason });
+    diagnostics.record("run_end", { reason, transport_s: finalSnapshot.logicalSeconds, active_voice_ids: [] });
   }
   session = null;
   elements.notesLayer.replaceChildren();
@@ -569,39 +1192,31 @@ function stopPerformance(reason, { showSummary, preserveView = false }) {
   clearContacts();
   activeKeys.clear();
   elements.interruptedOverlay.hidden = true;
-
+  elements.controlOverlay.hidden = true;
+  controlOpen = false;
+  systemInterrupted = false;
   if (preserveView) return;
   if (showSummary && finalSnapshot) showSummaryView(finalSnapshot);
   else if (reason !== "restart") showSetup(reasonMessage(reason));
 }
 
 function showSummaryView(snapshot) {
-  const settingsSnapshot = {
-    tempo: selectedOptions.tempo.id,
-    tempo_bpm: selectedOptions.tempo.tempoBpm,
-    visual_speed: runtimeSettings.visualSpeed.id,
-    timbre: selectedOptions.timbre.id,
-    release: selectedOptions.release.id,
-    spatial_fx: runtimeSettings.spatialFx,
-  };
-  const summary = buildPerformanceSummary(snapshot, selectedOptions.tempo.tempoBpm, settingsSnapshot);
+  const settingsSnapshot = diagnosticSettings();
+  const summary = buildPerformanceSummary(snapshot, packageSettings.bpm, settingsSnapshot);
   elements.summaryPlayed.textContent = `${summary.played} из ${summary.total}`;
   elements.summaryMissed.textContent = `${summary.missed}`;
-  elements.summaryTiming.textContent =
-    summary.medianAbsoluteAttackErrorMs === null
-      ? "нет сыгранных нот"
-      : `${Math.round(summary.medianAbsoluteAttackErrorMs)} мс`;
-  elements.summaryHolds.textContent = formatHoldFacts(summary.holds);
-  elements.summarySettings.textContent = `${selectedOptions.tempo.tempoBpm} BPM · ${selectedOptions.timbre.label} · ${selectedOptions.release.label} · пространство ${runtimeSettings.spatialFx ? "вкл" : "выкл"}`;
+  elements.summaryTiming.textContent = summary.medianAbsoluteAttackErrorMs === null ? "нет сыгранных нот" : `${Math.round(summary.medianAbsoluteAttackErrorMs)} мс`;
+  elements.summaryHolds.textContent = formatHoldFacts(summary.holds, snapshot.interruptedHoldCount);
+  elements.summarySettings.textContent = `${packageSettings.bpm} BPM · ${selectedOptions.timbre.label} · ${selectedOptions.release.label} · layout ${currentLayoutIdentity}`;
   diagnostics.record("summary_snapshot", { snapshot: summary });
   elements.setupView.hidden = true;
   elements.performanceView.hidden = true;
   elements.summaryView.hidden = false;
 }
 
-function formatHoldFacts(holds) {
-  if (holds.played === 0) return "нет сыгранных удержаний";
-  return `${holds.shorter} короче · ${holds.close} близко · ${holds.longer} дольше`;
+function formatHoldFacts(holds, interrupted = 0) {
+  const base = holds.played === 0 ? "нет завершённых удержаний" : `${holds.shorter} короче · ${holds.close} близко · ${holds.longer} дольше`;
+  return interrupted ? `${base} · ${interrupted} прервано паузой без штрафа` : base;
 }
 
 function showSetup(message) {
@@ -610,12 +1225,13 @@ function showSetup(message) {
   elements.setupView.hidden = false;
   if (message) elements.setupStatus.textContent = message;
   elements.startButton.disabled = catalog?.packages.length === 0;
+  renderPackageOptions(false);
 }
 
 function handleVisibilityChange() {
   diagnostics.record("visibility_change", { state: document.visibilityState });
   if (!document.hidden) return;
-  if (session?.status === "running") interruptPerformance("background");
+  if (session?.status === "running") interruptPerformance("system-background");
   engine.suspend();
 }
 
@@ -625,31 +1241,143 @@ function interruptPerformance(reason) {
     cancelAnimationFrame(animationFrame);
     animationFrame = null;
   }
-  const frozenSnapshot = session.stop(reason, engine.now());
-  diagnostics.record("audio_interruption", { reason });
-  diagnostics.record("transport_stop", {
-    transport_s: (frozenSnapshot.beat * 60) / selectedOptions.tempo.tempoBpm,
-    tempo: selectedOptions.tempo.tempoBpm,
-    song_id: manifest.id,
-    reason,
-  });
-  session = null;
-  renderSnapshot(frozenSnapshot);
+  const frozen = session.pause(reason, engine.now());
+  systemInterrupted = true;
+  controlOpen = false;
+  renderSnapshot(frozen);
   clearContacts();
   activeKeys.clear();
-  elements.setupView.hidden = true;
-  elements.summaryView.hidden = true;
-  elements.performanceView.hidden = false;
+  elements.controlOverlay.hidden = true;
   elements.interruptedOverlay.hidden = false;
+  diagnostics.record("audio_interruption", { reason, distinct_from_intentional_pause: true });
+}
+
+async function resumeSystemInterruption() {
+  if (!systemInterrupted || !session) return;
+  await engine.activate();
+  applyPreparedAudioOptions();
+  const snapshot = session.resume(engine.now());
+  systemInterrupted = false;
+  elements.interruptedOverlay.hidden = true;
+  renderSnapshot(snapshot);
+  animationFrame = requestAnimationFrame(renderFrame);
+}
+
+async function openControlFromSystemInterruption() {
+  if (!systemInterrupted || !session) return;
+  await engine.activate();
+  systemInterrupted = false;
+  elements.interruptedOverlay.hidden = true;
+  openControlPanel();
+}
+
+function recordLayoutSnapshot() {
+  diagnostics.record("layout_snapshot", {
+    snapshot: layout.map((event) => ({
+      action_id: event.id,
+      kind: event.kind,
+      source_note_ids: event.notes.map((note) => note.sourceId),
+      note_count: event.notes.length,
+      hand: event.hand,
+      column: event.lane,
+      expected_transport_s: (event.beat * 60) / packageSettings.bpm,
+    })),
+    version: LAYOUT_VERSION,
+    identity: currentLayoutIdentity,
+    source_note_count: performancePlan.sourceNoteCount,
+    action_count: performancePlan.actions.length,
+    achieved_facts: currentLayoutFacts,
+  });
+}
+
+function diagnosticSettings() {
+  return {
+    bpm: packageSettings?.bpm,
+    visual_warning_seconds: globalSettings.warningSeconds,
+    hit_line_percent: globalSettings.hitLinePercent,
+    timbre: packageSettings?.timbreId,
+    release: packageSettings?.releaseId,
+    spatial_fx: packageSettings?.spatialFx,
+    layout_identity: currentLayoutIdentity,
+    music_acceptance: "not-accepted-control-v002",
+  };
+}
+
+function buildQaRuntimeSnapshot() {
+  const sessionSnapshot = session ? session.snapshot(engine.now()) : null;
+  return {
+    schema: "r4d.music-performance.rev3.runtime-observation.v1",
+    packageId: currentEntry?.id ?? null,
+    packageVersion: currentEntry?.manifestSha256 ?? null,
+    layoutAlgorithmVersion: LAYOUT_VERSION,
+    appliedLayoutIdentity: currentLayoutIdentity,
+    pendingRequiresRebuild: Boolean(packageSettings?.draftLayoutPreset),
+    pendingLayoutIdentity: latestLayoutDraft?.identity ?? null,
+    globalSettings,
+    packageSettings,
+    session: sessionSnapshot,
+    layout: performancePlan ? {
+      sourceAttackCount: performancePlan.sourceNoteCount,
+      sourceAttacks: performancePlan.actions.flatMap((action) => action.notes.map((note) => ({
+        sourceAttackId: note.sourceId,
+        midi: note.midi,
+        beat: action.beat + note.offsetBeats,
+        durationBeats: note.durationBeats,
+        velocity: note.velocity ?? null,
+        articulation: note.articulation ?? note.kind,
+      }))),
+      actions: performancePlan.actions.map((action) => ({
+        actionId: action.id,
+        attackBeat: action.beat,
+        lane: action.lane,
+        hand: action.hand,
+        kind: action.kind === "hold" ? "hold" : "short",
+        holdReleaseBeat: action.kind === "hold" ? action.expectedEndBeat : null,
+        sourceAttackIds: action.notes.map((note) => note.sourceId),
+        hiddenSolo: false,
+      })),
+      achievedFacts: currentLayoutFacts,
+    } : null,
+    manualStep: sessionSnapshot ? stepRecorder.snapshot(sessionSnapshot) : null,
+  };
+}
+
+function visualLeadBeats() {
+  return (globalSettings.warningSeconds * packageSettings.bpm) / 60;
 }
 
 function selectedCatalogEntry() {
   return catalog?.packages.find((entry) => entry.id === elements.packageSelect.value) ?? null;
 }
 
+function setPreparationDisabled(disabled) {
+  elements.startButton.disabled = disabled;
+  elements.restartButton.disabled = disabled;
+}
+
+function markAutosaved() {
+  elements.autosaveStatus.textContent = "✓ Сохранено автоматически · сейчас";
+  updateSnapshotIdentity();
+}
+
+function showControlFeedback(message) {
+  elements.snapshotFeedback.textContent = message;
+}
+
+function previewLabel(kind) {
+  return kind === "solo" ? "Соло" : kind === "accompaniment" ? "Сопровождение" : "Вместе";
+}
+
 function reasonMessage(reason) {
-  if (reason === "background") return "Исполнение остановлено при уходе в фон. Можно начать заново без старых нот.";
   if (reason === "pagehide") return "Исполнение остановлено.";
-  if (reason === "manual") return "Исполнение остановлено. Старые голоса и сопровождение освобождены.";
+  if (reason === "manual") return "Исполнение завершено. Старые голоса и сопровождение освобождены.";
   return "Можно начать новое исполнение.";
+}
+
+function escapeHtml(value) {
+  return value.replace(/[&<>"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[character]);
+}
+
+function camel(id) {
+  return id.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
 }
