@@ -1,22 +1,16 @@
 # LIVE-DISCO-01 — Builder v006
 
-**LOCAL_CANDIDATE_READY / STOP_BEFORE_PUBLICATION.** Поручение LIVE-DISCO-LIGHTING-AFTER-MAX-V005-ONCE выполнено до локальной выдачи. Exact source commit 929d3ab732f6ef93f52dc96a9156c907f8a191cb; полная выдача — CANDIDATE-V006.md и CANDIDATE.json.
+**REVIEW_CANDIDATE_PUBLISHED.** Рабочий URL https://superflight.space/review/r4d/live-disco-01/v006/ . Полная выдача DELIVERY-V006.md. Техническое продолжение LIVE-DISCO-V006-PUBLISH-BOUNDED-REVIEW-ONCE и последнее уточнение CTO выполнены; источник/MP4 не менялись, нового рендера нет.
 
-MP4: K:\Agents\R4D\Live-Disco-01\versions\v006\exports\live-disco-v006.mp4, SHA-256 f07ed832ef8f2bd9ff600ca69fb17e9582aaa715c7a04be988221a89f4a109e5, 4698234 bytes, H.264/yuv420p, 864×1536, 30fps, 480 frames/16s, без звука. Проект: K:\Agents\R4D\Live-Disco-01\versions\v006\project\.
+QA: финальный commit f401934de8915bea3439f00d2d13a4d6ae541cb2, PASS только для наблюдаемых изменений элементов/сохранности сцены. Человеческое впечатление ритма/атмосферы и Max acceptance не заявляются. Предварительный PARTIAL уточнил владелец QA по прежним доказательствам; публикационные qa_reference/qa_verdict ссылаются на финальный отчёт. STATE/QA Builder не менял.
 
-Первый checkpoint: baseline v005 сохранён из a97d0fc3 в versions\v005\project\, 14 файлов/ассетов и BASELINE.json. Прежний K project оставлен v005; 17 файлов проверены. Source/clean plate, локальный и публичный MP4 v005 совпали с прежними SHA. PRESERVATION-V006.json подтверждает неизменные silhouettes/pivots/sprite construction, оба участка формул движения и все characters values. STATE.md/MAX-REVIEW-V005.md и записи приёмки — CTO; не тронуты.
+Exact source 929d3ab732f6ef93f52dc96a9156c907f8a191cb; MP4 f07ed832ef8f2bd9ff600ca69fb17e9582aaa715c7a04be988221a89f4a109e5 / 4698234 bytes, H.264, 864×1536, 30fps,16s без звука. Проект K:\Agents\R4D\Live-Disco-01\versions\v006\project\. Старые K project и baseline v005, арт, lighting/config/characters и все входы CANDIDATE повторно проверены без изменений.
 
-Свет: локальное приглушение и включение запечённых отражений с сохранённой светлой фактурой пола; реальные LED-ячейки исходника и меняющаяся высота столбцов; цветовой свет ламп, звезда/постаменты; более выразительные мембраны. Ранние чёрные пятна исправлены в рамках того же v006. Арт/генерация/музыка/новый редактор не добавлялись.
+Штатная публикация: свежая база music-performance-01-v006 → immutable root r4d-live-disco-01-v006-f07ed832, общий lock и atomic root switch. Три новых public файла, обновление существующих cards в двух каталогах; 2455 прочих файлов и 9 protected hashes сохранены. Rollback/backup /opt/superflight-studio/backups/review-live-disco-01-v006-20261208T152317Z/. Приватные/игровые сервисы и production не менялись.
 
-Самопроверка exact MP4 на 390×844 при 1×: 102.861s/6 стыков, errors [], readyState4, no horizontal overflow, 9 dropped из3148 frames. Просмотрены 8 последовательных playback-кадров за два полных цикла; также 0.3/1.3s в обычном/телефонном размере. Receipts и картинки в versions\v006\selfcheck\. Не физический телефон и не независимый QA.
+Доставка проверена: 8 полных клиентских GET по exact SHA/size/MIME, включая все 3 файла публичной v005. Реальный click из R4D catalog и native Play при390×844: currentTime6.7358, pausedfalse, readyState4, errornull, video864×1536/16s, полные пропорции9:16, overflowfalse, console errors/warnings0. Receipts и снимки в versions\v006\delivery\. Это delivery smoke, не повторный предметный QA.
 
-Следующий шаг только CTO → существующий Visual QA exact v006; затем отдельное техническое продолжение на публикацию. QA Builder не запускал; v006/каталог/production не публиковал. Hardcoded v005 publisher не запускался.
-
-## Подготовка публикации v006
-
-Выдача CANDIDATE-V006.md уже commit/push b337fe60. Зафиксированные MP4/source/lighting/config не менялись; их входные SHA повторно совпали. Подготовлены отдельные review-v006.html / publish-review-v006.py / RELEASE-SPEC-V006.template.json и exact трёхфайловый пакет в K:\Agents\R4D\Live-Disco-01\versions\v006\review-package\; архив/хеши и порядок — RELEASE-PREP-V006.md. Локальный dry-run на текущих GET-копиях каталогов обновил три существующие карточки, сохранив остальной HTML; пакет/ссылки/хеши проверены. Старые v005 templates не менялись.
-
-WAIT_FOR_QA_AND_CTO_TECHNICAL_CONTINUE. Удалённых записей, загрузок, root switch/reload, --activate и публикации v006 не было. STATE/MAX-REVIEW/QA остаются у CTO.
+Следующий шаг — предусмотренный просмотр и оценка атмосферы Максом; новая коррекция/опыт автоматически не запускаются. Сопроводительная локальная выдача b337fe60 и подготовка a2cf3190 сохранены в истории.
 
 ---
 

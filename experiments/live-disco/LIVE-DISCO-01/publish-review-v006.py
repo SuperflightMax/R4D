@@ -20,6 +20,7 @@ import urllib.error
 VERSION = 'v006'
 SOURCE_COMMIT = '929d3ab732f6ef93f52dc96a9156c907f8a191cb'
 MP4_SHA256 = 'f07ed832ef8f2bd9ff600ca69fb17e9582aaa715c7a04be988221a89f4a109e5'
+CTO_CONTINUE = 'LIVE-DISCO-V006-PUBLISH-BOUNDED-REVIEW-ONCE'
 ROOT = Path('/srv/superflight-review/releases/r4d-live-disco-01-v006-f07ed832')
 LEAF = Path('review/r4d/live-disco-01/v006')
 CONF = Path('/etc/nginx/snippets/review.locations.conf')
@@ -44,8 +45,8 @@ def record_for(date):
         'version': VERSION, 'date': date.strftime('%d.%m.%Y'), 'iso_date': date.isoformat(),
         'title': 'Millionko · Live Disco',
         'description': 'Исходная дискотека целиком: пять персонажей, бас и усиленное световое шоу.',
-        'work': 'Коррекция света v006; редактируемый проект сохранён. Приёмка Макса не заявляется.',
-        'publication': 'MP4 · 16 секунд · без звука. v005 сохранена отдельно.',
+        'work': 'Коррекция света v006 — кандидат для просмотра. Приёмка Макса не заявляется.',
+        'publication': 'MP4 · 16 секунд · без звука. QA PASS для наблюдаемых изменений элементов и сохранности сцены. Человеческое восприятие ритма/атмосферы не проверено; v005 сохранена.',
         'owner': 'R4D Live Disco CTO.', 'url': '/review/r4d/live-disco-01/v006/',
         'history_url': '/review/r4d/live-disco-01/v005/',
     }
@@ -107,8 +108,10 @@ def validate_package(spec, archive):
 
 
 def activate(spec, archive, script):
-    assert spec['status'] == 'READY_AFTER_QA_AND_CTO_CONTINUE'
-    assert spec['qa_pass_reference'] and spec['cto_technical_continue_reference']
+    assert spec['status'] == 'CTO_AUTHORIZED_REVIEW_CANDIDATE'
+    assert spec['qa_reference'] and spec['qa_verdict'] == 'PASS'
+    assert spec['qa_reference']['commit'] == 'f401934de8915bea3439f00d2d13a4d6ae541cb2'
+    assert spec['cto_technical_continue_reference'] == CTO_CONTINUE
     assert spec['publication_date']
     assert os.geteuid() == 0 and ROOT.parent.resolve() == Path('/srv/superflight-review/releases').resolve()
     old = Path(spec['previous_root'])
@@ -153,7 +156,7 @@ def activate(spec, archive, script):
         assert all(after['files'][p] == row for p,row in before['files'].items() if p not in catalogs)
         assert all(after['dirs'][p] == row for p,row in before['dirs'].items())
         assert {p:digest(p) for p in protected} == protected
-        manifest = {'release':ROOT.name,'package':{'order':'LIVE-DISCO-01','revision':VERSION,'source_commit':SOURCE_COMMIT,'public_leaf':str(LEAF),'files':spec['files']},
+        manifest = {'release':ROOT.name,'package':{'order':'LIVE-DISCO-01','revision':VERSION,'source_commit':SOURCE_COMMIT,'public_leaf':str(LEAF),'files':spec['files'],'qa_reference':spec['qa_reference'],'qa_verdict':spec['qa_verdict'],'cto_technical_continue_reference':spec['cto_technical_continue_reference']},
                     'previous_root':str(old),'previous_manifest_sha256':spec['previous_manifest_sha256'],
                     'published_files':list(after['files'].values()),'published_dirs':after['dirs'],'changed_existing':sorted(catalogs),'protected':protected}
         d.save_json(ROOT/'RELEASE_MANIFEST.json',manifest)
@@ -182,7 +185,7 @@ def activate(spec, archive, script):
                         time.sleep(.5)
             for name in catalogs: public.append(d.verify_public(f'https://superflight.space/{name}',digest(ROOT/name)))
             assert d.review_inventory(old) == before and {p:digest(p) for p in protected} == protected
-            result={'status':'PUBLISHED_AFTER_QA_AND_CTO_CONTINUE','version':VERSION,'source_commit':SOURCE_COMMIT,'url':f'https://superflight.space/{LEAF}/','root':str(ROOT),'previous_root':str(old),'backup':str(backup),'manifest_sha256':digest(ROOT/'RELEASE_MANIFEST.json'),'snippet_sha256':live_sha,'public_files':public,'preserved_files':len(before['files'])-2}
+            result={'status':'REVIEW_CANDIDATE_PUBLISHED_QA_PASS_OBSERVED_SCOPE','qa_verdict':spec['qa_verdict'],'qa_reference':spec['qa_reference'],'cto_technical_continue_reference':spec['cto_technical_continue_reference'],'version':VERSION,'source_commit':SOURCE_COMMIT,'url':f'https://superflight.space/{LEAF}/','root':str(ROOT),'previous_root':str(old),'backup':str(backup),'manifest_sha256':digest(ROOT/'RELEASE_MANIFEST.json'),'snippet_sha256':live_sha,'public_files':public,'preserved_files':len(before['files'])-2}
             d.save_json(backup/'PUBLISHED.json',result)
             print(json.dumps(result,ensure_ascii=False,indent=2))
         except BaseException:
@@ -196,7 +199,7 @@ def main():
     parser.add_argument('spec',type=Path);parser.add_argument('archive',type=Path)
     parser.add_argument('--catalog-dir',type=Path,help='Local read-only baseline for catalog previews')
     parser.add_argument('--preview-date',default='2026-12-08',help='Client date for local preview only')
-    parser.add_argument('--activate',action='store_true',help='Only after actual QA PASS and CTO technical continuation')
+    parser.add_argument('--activate',action='store_true',help='Only for the bounded v006 continuation, with final narrow-scope QA reference f401934d')
     args=parser.parse_args();spec=json.loads(args.spec.read_bytes())
     validate_package(spec,args.archive)
     if args.activate:
