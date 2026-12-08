@@ -1,0 +1,49 @@
+{
+  "schema": "r4d.music-performance.publication.v3",
+  "status": "ROLLED_BACK_AFTER_PUBLIC_QA_FAIL",
+  "go": "MUSIC-REV3-LISTEN-IN-BUILD-RELEASE-OWNER-ONCE",
+  "runtime_candidate": "44e98524a6e1fb685378338b520bcc2792df0fa3",
+  "runtime_subtree": "9c6e6d64709c0c0d7530361f67f855a0c47b81a4",
+  "audio_commit": "a77090630eabaac52ff322906911543e8b0ed8f1",
+  "audio_package_id": "r4d-music-mountain-king-rev3-comparison-01",
+  "audio_source_manifest_sha256": "fb380daa452c00fefeb2f0512baf31654bf8efa0e98c267920f56c3ef4fcdb78",
+  "local_qa_commit": "d47b50aca15dee803d25116b90d8812591527757",
+  "local_qa_verdict": "COMPOSITE_LOCAL_PASS_WITH_LIMITATIONS",
+  "public_qa_commit": "71e7616348f2e4097e56288bc193ca000eff4469",
+  "public_qa_verdict": "PUBLIC_V003_FAIL_ROLLBACK_REQUIRED",
+  "url": "https://superflight.space/review/r4d/music-performance-01/v003/",
+  "listen_url": "https://superflight.space/review/r4d/music-performance-01/v003/listen/",
+  "release_root": "/srv/superflight-review/releases/music-performance-01-v003",
+  "backup": "/opt/superflight-studio/backups/review-music-performance-01-v003",
+  "rollback": "sudo python3 /opt/superflight-studio/backups/review-music-performance-01-v003/rollback.py",
+  "public_file_count": 303,
+  "public_total_bytes": 35411563,
+  "public_payload_tree_sha256": "293f75f02d8aa7405df058a2ad6208675fb7d0968e784f6d4a1e9490cf1f520f",
+  "build_identity_sha256": "5d177750756c189d93e14efd4ef924ad94d3d71220e7aab6986f241d70366787",
+  "payload_tar_sha256": "c8adb3ce6dd02070b211fb910b9a2d7fe1bad2ba7eb7c3d2d2bca9f3657068cb",
+  "public_payload_manifest_sha256": "92bd27b6a682da774860f651a2e3239c8ea520b695f54a17807fd8e73eb604d3",
+  "release_manifest_sha256": "3a8f08a2ff1add28948a4a0d9c7484c2f1c88e58549962a388c537aec4da69f8",
+  "release_tree_sha256": "e58058804efee54ff191a7e3e452060be8baebb75ac446e3663d05f54cc893b4",
+  "published_snippet_sha256": "d369b899335aec33c4c26d0963a95a0b3edef68d961297f0ae44fee3f515e9e0",
+  "failure": {
+    "scope": "public listener only",
+    "cause": "The v003 listener embedded the byte-exact comparison in an iframe, while the existing Review response sends X-Frame-Options: DENY.",
+    "evidence": "The listener rendered the browser refusal instead of the comparison; the direct /listen/comparison/ entry remained functional.",
+    "substantive_runtime_defect": false
+  },
+  "rollback_result": {
+    "status": "ROLLED_BACK",
+    "restored_root": "/srv/superflight-review/releases/millionko-editor-catalog-01-r02-7a1c4ac0",
+    "restored_snippet_sha256": "12c64c144e669517f8424b038934dd269cbb1901e7f2818b2e93838cb0f6a169",
+    "v003_url_after_rollback": 404,
+    "v001_after_rollback": 200,
+    "v002_after_rollback": 200,
+    "immutable_release_root_retained": true,
+    "backup_retained": true
+  },
+  "successor": {
+    "version": "v004",
+    "policy": "new immutable version; v003 was not overwritten",
+    "remediation": "direct listener markup with the exact comparison dependency graph and preserved byte-exact comparison source"
+  }
+}

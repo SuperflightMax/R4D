@@ -1,0 +1,2018 @@
+{
+  "allowlist_policy": "runtime reachability plus exact listener dependency graph; generated navigation/identity/rights only",
+  "audio_commit": "a77090630eabaac52ff322906911543e8b0ed8f1",
+  "audio_package_id": "r4d-music-mountain-king-rev3-comparison-01",
+  "audio_source_manifest_sha256": "fb380daa452c00fefeb2f0512baf31654bf8efa0e98c267920f56c3ef4fcdb78",
+  "build_identity_sha256": "6379b958ce601b099aa0f0837c479c9e62bf0bcbaf47840b77a5e924504443f7",
+  "excluded_runtime_paths": [
+    ".gitattributes",
+    "README.md",
+    "REV2-GAMEPLAY-BASELINE.md",
+    "assets/audio/r4d-music-mountain-king-rev1/accompaniment/r4d-music-mountain-king-rev1-104bpm-accompaniment.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/accompaniment/r4d-music-mountain-king-rev1-120bpm-accompaniment.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/manifest.json",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/hold/Hohner-Special20_Vib_C4.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/hold/Hohner-Special20_Vib_C5.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/hold/Hohner-Special20_Vib_C6.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/hold/Hohner-Special20_Vib_E4.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/hold/Hohner-Special20_Vib_E5.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/hold/Hohner-Special20_Vib_G4.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/hold/Hohner-Special20_Vib_G5.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/release-natural/Hohner-Special20_Soft_rel_C4.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/release-natural/Hohner-Special20_Soft_rel_C5.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/release-natural/Hohner-Special20_Soft_rel_C6.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/release-natural/Hohner-Special20_Soft_rel_E4.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/release-natural/Hohner-Special20_Soft_rel_E5.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/release-natural/Hohner-Special20_Soft_rel_G4.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/release-natural/Hohner-Special20_Soft_rel_G5.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/release-tight/Hohner-Special20_Normal_rel_C4.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/release-tight/Hohner-Special20_Normal_rel_C5.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/release-tight/Hohner-Special20_Normal_rel_C6.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/release-tight/Hohner-Special20_Normal_rel_E4.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/release-tight/Hohner-Special20_Normal_rel_E5.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/release-tight/Hohner-Special20_Normal_rel_G4.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/release-tight/Hohner-Special20_Normal_rel_G5.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/short/Hohner-Special20_Normal_C4.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/short/Hohner-Special20_Normal_C5.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/short/Hohner-Special20_Normal_C6.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/short/Hohner-Special20_Normal_E4.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/short/Hohner-Special20_Normal_E5.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/short/Hohner-Special20_Normal_G4.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/harmonica/short/Hohner-Special20_Normal_G5.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/recorder/hold/AltRecorder_Sus_A#3_rr1_Main.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/recorder/hold/AltRecorder_Sus_A#4_rr1_Main.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/recorder/hold/AltRecorder_Sus_C4_rr1_Main.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/recorder/hold/AltRecorder_Sus_C5_rr1_Main.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/recorder/hold/AltRecorder_Sus_D4_rr1_Main.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/recorder/hold/AltRecorder_Sus_D5_rr1_Main.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/recorder/hold/AltRecorder_Sus_E4_rr1_Main.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/recorder/hold/AltRecorder_Sus_F#4_rr1_Main.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/recorder/hold/AltRecorder_Sus_G#4_rr1_Main.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/recorder/short/AltRecorder_Stac_A#3_rr1_Main.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/recorder/short/AltRecorder_Stac_A#4_rr1_Main.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/recorder/short/AltRecorder_Stac_C4_rr1_Main.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/recorder/short/AltRecorder_Stac_C5_rr1_Main.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/recorder/short/AltRecorder_Stac_D4_rr1_Main.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/recorder/short/AltRecorder_Stac_D5_rr1_Main.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/recorder/short/AltRecorder_Stac_E4_rr1_Main.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/recorder/short/AltRecorder_Stac_F#4_rr1_Main.mp3",
+    "assets/audio/r4d-music-mountain-king-rev1/solo/recorder/short/AltRecorder_Stac_G#4_rr1_Main.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/accompaniment/r4d-music-rondo-alla-turca-rev1-120bpm-accompaniment.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/accompaniment/r4d-music-rondo-alla-turca-rev1-132bpm-accompaniment.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/manifest.json",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/hold/Hohner-Special20_Vib_C4.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/hold/Hohner-Special20_Vib_C5.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/hold/Hohner-Special20_Vib_C6.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/hold/Hohner-Special20_Vib_E4.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/hold/Hohner-Special20_Vib_E5.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/hold/Hohner-Special20_Vib_G4.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/hold/Hohner-Special20_Vib_G5.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/release-natural/Hohner-Special20_Soft_rel_C4.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/release-natural/Hohner-Special20_Soft_rel_C5.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/release-natural/Hohner-Special20_Soft_rel_C6.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/release-natural/Hohner-Special20_Soft_rel_E4.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/release-natural/Hohner-Special20_Soft_rel_E5.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/release-natural/Hohner-Special20_Soft_rel_G4.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/release-natural/Hohner-Special20_Soft_rel_G5.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/release-tight/Hohner-Special20_Normal_rel_C4.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/release-tight/Hohner-Special20_Normal_rel_C5.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/release-tight/Hohner-Special20_Normal_rel_C6.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/release-tight/Hohner-Special20_Normal_rel_E4.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/release-tight/Hohner-Special20_Normal_rel_E5.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/release-tight/Hohner-Special20_Normal_rel_G4.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/release-tight/Hohner-Special20_Normal_rel_G5.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/short/Hohner-Special20_Normal_C4.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/short/Hohner-Special20_Normal_C5.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/short/Hohner-Special20_Normal_C6.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/short/Hohner-Special20_Normal_E4.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/short/Hohner-Special20_Normal_E5.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/short/Hohner-Special20_Normal_G4.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/harmonica/short/Hohner-Special20_Normal_G5.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/recorder/hold/AltRecorder_Sus_A#3_rr1_Main.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/recorder/hold/AltRecorder_Sus_A#4_rr1_Main.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/recorder/hold/AltRecorder_Sus_C4_rr1_Main.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/recorder/hold/AltRecorder_Sus_C5_rr1_Main.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/recorder/hold/AltRecorder_Sus_D4_rr1_Main.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/recorder/hold/AltRecorder_Sus_D5_rr1_Main.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/recorder/hold/AltRecorder_Sus_E4_rr1_Main.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/recorder/hold/AltRecorder_Sus_F#4_rr1_Main.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/recorder/hold/AltRecorder_Sus_G#4_rr1_Main.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/recorder/short/AltRecorder_Stac_A#3_rr1_Main.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/recorder/short/AltRecorder_Stac_A#4_rr1_Main.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/recorder/short/AltRecorder_Stac_C4_rr1_Main.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/recorder/short/AltRecorder_Stac_C5_rr1_Main.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/recorder/short/AltRecorder_Stac_D4_rr1_Main.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/recorder/short/AltRecorder_Stac_D5_rr1_Main.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/recorder/short/AltRecorder_Stac_E4_rr1_Main.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/recorder/short/AltRecorder_Stac_F#4_rr1_Main.mp3",
+    "assets/audio/r4d-music-rondo-alla-turca-rev1/solo/recorder/short/AltRecorder_Stac_G#4_rr1_Main.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/accompaniment/r4d-music-wellerman-rev1-100bpm-accompaniment.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/accompaniment/r4d-music-wellerman-rev1-112bpm-accompaniment.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/manifest.json",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/hold/Hohner-Special20_Vib_C4.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/hold/Hohner-Special20_Vib_C5.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/hold/Hohner-Special20_Vib_C6.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/hold/Hohner-Special20_Vib_E4.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/hold/Hohner-Special20_Vib_E5.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/hold/Hohner-Special20_Vib_G4.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/hold/Hohner-Special20_Vib_G5.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/release-natural/Hohner-Special20_Soft_rel_C4.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/release-natural/Hohner-Special20_Soft_rel_C5.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/release-natural/Hohner-Special20_Soft_rel_C6.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/release-natural/Hohner-Special20_Soft_rel_E4.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/release-natural/Hohner-Special20_Soft_rel_E5.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/release-natural/Hohner-Special20_Soft_rel_G4.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/release-natural/Hohner-Special20_Soft_rel_G5.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/release-tight/Hohner-Special20_Normal_rel_C4.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/release-tight/Hohner-Special20_Normal_rel_C5.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/release-tight/Hohner-Special20_Normal_rel_C6.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/release-tight/Hohner-Special20_Normal_rel_E4.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/release-tight/Hohner-Special20_Normal_rel_E5.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/release-tight/Hohner-Special20_Normal_rel_G4.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/release-tight/Hohner-Special20_Normal_rel_G5.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/short/Hohner-Special20_Normal_C4.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/short/Hohner-Special20_Normal_C5.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/short/Hohner-Special20_Normal_C6.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/short/Hohner-Special20_Normal_E4.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/short/Hohner-Special20_Normal_E5.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/short/Hohner-Special20_Normal_G4.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/harmonica/short/Hohner-Special20_Normal_G5.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/recorder/hold/AltRecorder_Sus_A#3_rr1_Main.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/recorder/hold/AltRecorder_Sus_A#4_rr1_Main.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/recorder/hold/AltRecorder_Sus_C4_rr1_Main.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/recorder/hold/AltRecorder_Sus_C5_rr1_Main.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/recorder/hold/AltRecorder_Sus_D4_rr1_Main.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/recorder/hold/AltRecorder_Sus_D5_rr1_Main.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/recorder/hold/AltRecorder_Sus_E4_rr1_Main.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/recorder/hold/AltRecorder_Sus_F#4_rr1_Main.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/recorder/hold/AltRecorder_Sus_G#4_rr1_Main.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/recorder/short/AltRecorder_Stac_A#3_rr1_Main.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/recorder/short/AltRecorder_Stac_A#4_rr1_Main.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/recorder/short/AltRecorder_Stac_C4_rr1_Main.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/recorder/short/AltRecorder_Stac_C5_rr1_Main.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/recorder/short/AltRecorder_Stac_D4_rr1_Main.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/recorder/short/AltRecorder_Stac_D5_rr1_Main.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/recorder/short/AltRecorder_Stac_E4_rr1_Main.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/recorder/short/AltRecorder_Stac_F#4_rr1_Main.mp3",
+    "assets/audio/r4d-music-wellerman-rev1/solo/recorder/short/AltRecorder_Stac_G#4_rr1_Main.mp3",
+    "assets/ui/rev2/observatory-state-atlas.png",
+    "assets/ui/rev2/sprites/contact-two-finger.png",
+    "assets/ui/rev2/sprites/success-consumed.png",
+    "assets/ui/rev2/ui-manifest.json",
+    "music-package.contract.json",
+    "package.json",
+    "performance-event.contract.json",
+    "scripts/analyze-action-density.mjs",
+    "scripts/integrate-rev1-packages.mjs",
+    "scripts/integrate-rev2-three-packages.mjs",
+    "scripts/integrate-rev2-ui.ps1",
+    "src/core/layout.js",
+    "src/core/rev2-authoring.js",
+    "test/event-timeline.test.js",
+    "test/fixtures.js",
+    "test/layout.test.js",
+    "test/music-package.test.js",
+    "test/performance-events.test.js",
+    "test/performance-session.test.js",
+    "test/rev2-package.test.js",
+    "test/rev3-product.test.js",
+    "test/summary.test.js",
+    "test/tempo-control.test.js",
+    "test/transport.test.js",
+    "test/web-audio-engine.test.js"
+  ],
+  "files": [
+    {
+      "bytes": 20046,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-spiccato/spic_A2_v1_RR1.mp3",
+      "sha256": "aef09b5e3bf4b7537ace6e39b78c8bcfb9a11cc701e9d4949d950df807ab34a2"
+    },
+    {
+      "bytes": 21123,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-spiccato/spic_B1_v1_RR1.mp3",
+      "sha256": "ea9661f21c354d3e0daff0e5886840eae44faedb5f1eda134a3842d65c41c5e3"
+    },
+    {
+      "bytes": 18956,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-spiccato/spic_B3_v1_RR1.mp3",
+      "sha256": "62ac861e447cc220bb2af2786c121844d7a1bddf195ea1c38f9f6e857d652e56"
+    },
+    {
+      "bytes": 15588,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-spiccato/spic_C3_v1_RR1.mp3",
+      "sha256": "b572586a7513dc5cb08d6084440a5a68025d2979eab69f8e9859d362bde213c9"
+    },
+    {
+      "bytes": 14723,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-spiccato/spic_D2_v1_RR1.mp3",
+      "sha256": "824c86ad1dd5b74e3bafe0a38edc049620aebec0404cc0b574a3978d41399036"
+    },
+    {
+      "bytes": 17074,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-spiccato/spic_E3_v1_RR1.mp3",
+      "sha256": "493235d45608cdd7260f960e543cd4035129b39f54aee54f363e370332731579"
+    },
+    {
+      "bytes": 12670,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-spiccato/spic_F2_v1_RR1.mp3",
+      "sha256": "288a07adbd0233b3d8f268db9d0f46b78d72ec80a1ac2b1bea19e4d88ad04630"
+    },
+    {
+      "bytes": 15457,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-spiccato/spic_G3_v1_RR1.mp3",
+      "sha256": "7293a4cc86dc5fcc21f89538fdc00da6e06eccde0408214c9ba2f7bf384b28ce"
+    },
+    {
+      "bytes": 157580,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-sustain/susvib_A2_v1_1.mp3",
+      "sha256": "efe8095f4c5fd127a04485a7579bbf536c5f072e88ef5c221deacfc8eda5b70b"
+    },
+    {
+      "bytes": 154497,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-sustain/susvib_B1_v1_1.mp3",
+      "sha256": "98c44384a0cd248b9dfd636f6caa8d9d60cf504f6015d25af1ab9333b12a53b4"
+    },
+    {
+      "bytes": 167197,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-sustain/susvib_C3_v1_1.mp3",
+      "sha256": "bf726927384e77ddea6365c90d8565c068497b7e6b7d00771450d1cac070f104"
+    },
+    {
+      "bytes": 153036,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-sustain/susvib_D2_v1_1.mp3",
+      "sha256": "924f8caf0d4f2e0d67625565b42e8181ebbc6c04c253a70c8850aa0ca6ca8c5f"
+    },
+    {
+      "bytes": 144392,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/cello-sustain/susvib_F2_v1_1.mp3",
+      "sha256": "a379854f9c7530d5c3ed3b04ec0f7c3b22dd7a8c005a006cdf5804a081c71f7a"
+    },
+    {
+      "bytes": 350506,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/piano/GrandPno_Main_Sus_A2_v2_rr1.mp3",
+      "sha256": "746b8d07e8b417d50e5c73f58ddf9268403c9493842265771e963cd93f034c02"
+    },
+    {
+      "bytes": 172367,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/piano/GrandPno_Main_Sus_B3_v2_rr1.mp3",
+      "sha256": "eb5f60d6f84e4c2e022eb72a9c15a5b3d8ad31431d1af27e237f7460b0c83a2f"
+    },
+    {
+      "bytes": 248575,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/piano/GrandPno_Main_Sus_C2_v2_rr1.mp3",
+      "sha256": "41cb1711c18dd126e1eea6918f7be05676e7693d5e7956ff237d3774d395b6b0"
+    },
+    {
+      "bytes": 223191,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/piano/GrandPno_Main_Sus_C3_v2_rr1.mp3",
+      "sha256": "fb810b6ff8a9de908121b0ba3b1f88fbcf6ee5ff1e510783e837a3c87cc0614d"
+    },
+    {
+      "bytes": 243023,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/piano/GrandPno_Main_Sus_E3_v2_rr1.mp3",
+      "sha256": "2187803250a75e5aeb68d4384c27bc0ce4fcf6f47b9351b6b75301cbbd345c99"
+    },
+    {
+      "bytes": 342167,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/piano/GrandPno_Main_Sus_F2_v2_rr1.mp3",
+      "sha256": "4e2cb010945c09d76af20ea973e4a189fed20c114830bb4ccb9392dea0af397c"
+    },
+    {
+      "bytes": 578161,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/piano/GrandPno_Main_Sus_G1_v2_rr1.mp3",
+      "sha256": "8156a81c2c70231a7044b3b222f72a38ff468f0a09aedb36b3a25acfe354a5d3"
+    },
+    {
+      "bytes": 260289,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/piano/GrandPno_Main_Sus_G3_v2_rr1.mp3",
+      "sha256": "53d93d39f279dfd73a54c101593fc4807ea9319b800d1b065ed146f9fbb97582"
+    },
+    {
+      "bytes": 54175,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/accompaniment/timpani/Timpani1C_hit_v3_rr1_main.mp3",
+      "sha256": "16bf4352be480224ea70c166221c8b5e6695a13281dc78c5a8fafb6c66870294"
+    },
+    {
+      "bytes": 91944,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_C4.mp3",
+      "sha256": "1feb15704d6295e8aaab4587bfd5c48c7ac28c1b38d62fa218e91f034016db5b"
+    },
+    {
+      "bytes": 89982,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_C5.mp3",
+      "sha256": "001e9ce0b0f2eb5ca70ae8044fb62bd70ab5ace60809b19c9a479944462e9003"
+    },
+    {
+      "bytes": 70993,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_C6.mp3",
+      "sha256": "e651cc296212f6ba1e35853d0115fd202bcf08f7044ce02178d8dfb6e2f7a086"
+    },
+    {
+      "bytes": 71093,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_E4.mp3",
+      "sha256": "a3e3d8035857aab53a8e95f06c92325ea0641f245e0190c54d5d936aa14846f5"
+    },
+    {
+      "bytes": 95485,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_E5.mp3",
+      "sha256": "96244dd26fa86082c8a046bf08f563775b98643dfa2caae922801b9967a81e79"
+    },
+    {
+      "bytes": 82510,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_G4.mp3",
+      "sha256": "528d8b7b4b73517d21e265d01ba5ff5526da84e1e6b12601dc9466b39a1acd98"
+    },
+    {
+      "bytes": 89289,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_G5.mp3",
+      "sha256": "f36377fe3f5280a6936740c0a1f9c9e183cb14070807914be49d9eca1255dca2"
+    },
+    {
+      "bytes": 5398,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_C4.mp3",
+      "sha256": "a3c54d6d8b8592cb66ab41ac87b844eb666abdb767be539f65b8366d4437b353"
+    },
+    {
+      "bytes": 5217,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_C5.mp3",
+      "sha256": "f0e06cc4c7dc029a3eb2e047284e50252e2b6d7ccbbd70c67db52b3dfe1b1fe0"
+    },
+    {
+      "bytes": 4667,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_C6.mp3",
+      "sha256": "bbdad0d459a775fd21585e800c7b1b4016790154243af22527ac24fe3b344799"
+    },
+    {
+      "bytes": 5635,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_E4.mp3",
+      "sha256": "0a23dd0bca1926e687df9cc020be4bba4b33dc0652b36ebbcaa687499131cf03"
+    },
+    {
+      "bytes": 5398,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_E5.mp3",
+      "sha256": "5a2f01e7d6a13cf7e60524aa3458d55693433b47203ffd8078e80b9a7b6ca5e3"
+    },
+    {
+      "bytes": 5217,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_G4.mp3",
+      "sha256": "0acb87b272cc40fe3abfe7234d2f01959178264d85c727e36cea473ea4f456dc"
+    },
+    {
+      "bytes": 5527,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_G5.mp3",
+      "sha256": "4339be897704ab7159ac3286f5541ff6ee87c6b44611f414f414866f09c5f3f7"
+    },
+    {
+      "bytes": 4748,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C4.mp3",
+      "sha256": "a73b0a21ff8d49045cbc0364a72c0d75f395e36dd34b9fc4a2202635ab129d51"
+    },
+    {
+      "bytes": 5660,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C5.mp3",
+      "sha256": "813f6c8321a6548e265a12ae749b28b28c18c115039fe52f7bfcb15f1d133a64"
+    },
+    {
+      "bytes": 5790,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C6.mp3",
+      "sha256": "c92c4018c06d5a853de68e9d2e651f41a746d5833509b5edfab70dc9daf510f3"
+    },
+    {
+      "bytes": 4487,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_E4.mp3",
+      "sha256": "93a6283f7e5e921a4128a813d54eaf2626a4d897afbfb258633e5664f2481fd6"
+    },
+    {
+      "bytes": 5165,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_E5.mp3",
+      "sha256": "78af607a03dc877d6684fdd406fcc24dee95de12a03b0b8aa22706a6d6ab46c2"
+    },
+    {
+      "bytes": 5269,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_G4.mp3",
+      "sha256": "7eae0c7698ca060b03bc4b4d60a1a6a7c583999dc5146bfe6eabe82f15cebccc"
+    },
+    {
+      "bytes": 5165,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_G5.mp3",
+      "sha256": "c46294ec326e2d7f832de71d37765abdb6b8c7ea3cfe4f26a03ed1c98236961d"
+    },
+    {
+      "bytes": 65350,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/short/Hohner-Special20_Normal_C4.mp3",
+      "sha256": "e99976462a16abeed123c374e981009d45c94e5c01b5154252dc315399f96260"
+    },
+    {
+      "bytes": 71431,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/short/Hohner-Special20_Normal_C5.mp3",
+      "sha256": "e99e1cc6a3e8dfce6158144aa17853b34668261cd90aa80c8757386a3ef4aebb"
+    },
+    {
+      "bytes": 61958,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/short/Hohner-Special20_Normal_C6.mp3",
+      "sha256": "f1caceaaf947bf9c4fc27cc8e2ab813fb155e3f7b8a8351670c472fba9383e88"
+    },
+    {
+      "bytes": 70572,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/short/Hohner-Special20_Normal_E4.mp3",
+      "sha256": "8263bf8006d84b33edcb1ae65b4b5aaa45a873fea1dbbd842397fcfb64e8ce02"
+    },
+    {
+      "bytes": 57095,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/short/Hohner-Special20_Normal_E5.mp3",
+      "sha256": "45d13bcc41295b3b0f0f8ad1841a58cb263c006b7b538fd1423069e27457db62"
+    },
+    {
+      "bytes": 62262,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/short/Hohner-Special20_Normal_G4.mp3",
+      "sha256": "0a719d65e1a83c30ec7eb7ff3eafce3bb924c0c40e2a2629ac647efe7ab470eb"
+    },
+    {
+      "bytes": 70119,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-harmonica/short/Hohner-Special20_Normal_G5.mp3",
+      "sha256": "192459dadd66d0a35fda6d324ab8a15cf94cc31d6e0fea075a612e5a7a447afc"
+    },
+    {
+      "bytes": 345010,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/hold/LLVln_ArcoVib_A3_p.mp3",
+      "sha256": "15cde85b139f06fc8af2324db1df48ecfdd090fe21ed5d73b743101ce6bc9519"
+    },
+    {
+      "bytes": 288682,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/hold/LLVln_ArcoVib_A4_p.mp3",
+      "sha256": "72aaba008a6d61b114a24fecafea9786856a44a7c8c7858fd5febcd41ab6ced0"
+    },
+    {
+      "bytes": 325473,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/hold/LLVln_ArcoVib_C4_p.mp3",
+      "sha256": "88f75e0f7b5d2603c20e8e9d8648ec85fee1932516c3c4d3b7b3d7e87538b286"
+    },
+    {
+      "bytes": 269198,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/hold/LLVln_ArcoVib_C5_p.mp3",
+      "sha256": "78ad8ff074c30153ae7df7d7477a5f4f14dbbcdef82cc6f391420d90a8445bac"
+    },
+    {
+      "bytes": 274229,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/hold/LLVln_ArcoVib_E4_p.mp3",
+      "sha256": "7cf86062d27f7498247ac80ba57e0ebdd65732fa403ad6e327f2fa95bf43e943"
+    },
+    {
+      "bytes": 277734,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/hold/LLVln_ArcoVib_E5_p.mp3",
+      "sha256": "3c3e5ef81a71120e5e368c85f33b200d5e4999af115015e31bb46cdf590c5b47"
+    },
+    {
+      "bytes": 303979,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/hold/LLVln_ArcoVib_G4_p.mp3",
+      "sha256": "540f2e30ceac6acb843576da808fcdb37090761ba9b1c7091dcfac77bb788ce2"
+    },
+    {
+      "bytes": 20553,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/short/LLVln_spic_A3_v1_rr1.mp3",
+      "sha256": "f21be74f34e5bcb898ef20ffce3b43c0c86254d9fec66404d6b605ed15b4e572"
+    },
+    {
+      "bytes": 24874,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/short/LLVln_spic_A4_v1_rr1.mp3",
+      "sha256": "b2c52533a0149dde9b4156b284249e309bf7f8cb3df562a9e8784434a389ba1b"
+    },
+    {
+      "bytes": 16534,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/short/LLVln_spic_C4_v1_rr1.mp3",
+      "sha256": "743fa37ae5588b2cf17049865d979c98876e7bc406361ecbbfcc07bc52aa987d"
+    },
+    {
+      "bytes": 19115,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/short/LLVln_spic_C5_v1_rr1.mp3",
+      "sha256": "8e8e3f0cbcf5fa6a5377450aa27ec93253df9e429d730716b8ca6f98dcd16faf"
+    },
+    {
+      "bytes": 31924,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/short/LLVln_spic_E4_v1_rr1.mp3",
+      "sha256": "5538b28bb05d9f3e3ccd4d628445e1c83a4dbb90b97669cf065f173b7726cac4"
+    },
+    {
+      "bytes": 24613,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/short/LLVln_spic_E5_v1_rr1.mp3",
+      "sha256": "ae20923ce618a1d54b86a99f73af5dccfaa3fba52de7b91d4f17ce8bbda63247"
+    },
+    {
+      "bytes": 23207,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/assets/solo-violin/short/LLVln_spic_G4_v1_rr1.mp3",
+      "sha256": "edc88c8e0c514e5e39deeb6f20296f534e885429a9e65a2e47bcaee31430dee3"
+    },
+    {
+      "bytes": 28114,
+      "mime": "application/json",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/data/accompaniment-events.json",
+      "sha256": "3a0cd03ded014de6a61bae653b6d30dc28b5fefa7b5678677b62f1006a516e09"
+    },
+    {
+      "bytes": 14006,
+      "mime": "application/json",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/data/harmonica-mapping.json",
+      "sha256": "aeb19bbbbea58659ad293ae5a3572efdded5bb3b5c775630d77f6c3d660fad33"
+    },
+    {
+      "bytes": 16718,
+      "mime": "application/json",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/data/instrument-map.json",
+      "sha256": "9b228a1a292a2e334339156d302001de2bda524d2ee85ce5c2d6c5cb479a2594"
+    },
+    {
+      "bytes": 23210,
+      "mime": "application/json",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/data/motif-events.json",
+      "sha256": "062000cdb909e48134bc3fa8b7647f992e2be047e93142fc264cc1cfe7a0a000"
+    },
+    {
+      "bytes": 16691,
+      "mime": "application/json",
+      "path": "assets/audio/r4d-music-mountain-king-rev2-slice-01/manifest.json",
+      "sha256": "5387a0245256729cd6de0ee5d0caebacc6947976f799616209a355496ca4bed9"
+    },
+    {
+      "bytes": 20046,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/accompaniment/cello-spiccato/spic_A2_v1_RR1.mp3",
+      "sha256": "aef09b5e3bf4b7537ace6e39b78c8bcfb9a11cc701e9d4949d950df807ab34a2"
+    },
+    {
+      "bytes": 21123,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/accompaniment/cello-spiccato/spic_B1_v1_RR1.mp3",
+      "sha256": "ea9661f21c354d3e0daff0e5886840eae44faedb5f1eda134a3842d65c41c5e3"
+    },
+    {
+      "bytes": 18956,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/accompaniment/cello-spiccato/spic_B3_v1_RR1.mp3",
+      "sha256": "62ac861e447cc220bb2af2786c121844d7a1bddf195ea1c38f9f6e857d652e56"
+    },
+    {
+      "bytes": 15588,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/accompaniment/cello-spiccato/spic_C3_v1_RR1.mp3",
+      "sha256": "b572586a7513dc5cb08d6084440a5a68025d2979eab69f8e9859d362bde213c9"
+    },
+    {
+      "bytes": 14723,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/accompaniment/cello-spiccato/spic_D2_v1_RR1.mp3",
+      "sha256": "824c86ad1dd5b74e3bafe0a38edc049620aebec0404cc0b574a3978d41399036"
+    },
+    {
+      "bytes": 17074,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/accompaniment/cello-spiccato/spic_E3_v1_RR1.mp3",
+      "sha256": "493235d45608cdd7260f960e543cd4035129b39f54aee54f363e370332731579"
+    },
+    {
+      "bytes": 12670,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/accompaniment/cello-spiccato/spic_F2_v1_RR1.mp3",
+      "sha256": "288a07adbd0233b3d8f268db9d0f46b78d72ec80a1ac2b1bea19e4d88ad04630"
+    },
+    {
+      "bytes": 15457,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/accompaniment/cello-spiccato/spic_G3_v1_RR1.mp3",
+      "sha256": "7293a4cc86dc5fcc21f89538fdc00da6e06eccde0408214c9ba2f7bf384b28ce"
+    },
+    {
+      "bytes": 157580,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/accompaniment/cello-sustain/susvib_A2_v1_1.mp3",
+      "sha256": "efe8095f4c5fd127a04485a7579bbf536c5f072e88ef5c221deacfc8eda5b70b"
+    },
+    {
+      "bytes": 154497,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/accompaniment/cello-sustain/susvib_B1_v1_1.mp3",
+      "sha256": "98c44384a0cd248b9dfd636f6caa8d9d60cf504f6015d25af1ab9333b12a53b4"
+    },
+    {
+      "bytes": 167197,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/accompaniment/cello-sustain/susvib_C3_v1_1.mp3",
+      "sha256": "bf726927384e77ddea6365c90d8565c068497b7e6b7d00771450d1cac070f104"
+    },
+    {
+      "bytes": 153036,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/accompaniment/cello-sustain/susvib_D2_v1_1.mp3",
+      "sha256": "924f8caf0d4f2e0d67625565b42e8181ebbc6c04c253a70c8850aa0ca6ca8c5f"
+    },
+    {
+      "bytes": 144392,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/accompaniment/cello-sustain/susvib_F2_v1_1.mp3",
+      "sha256": "a379854f9c7530d5c3ed3b04ec0f7c3b22dd7a8c005a006cdf5804a081c71f7a"
+    },
+    {
+      "bytes": 350506,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/accompaniment/piano/GrandPno_Main_Sus_A2_v2_rr1.mp3",
+      "sha256": "746b8d07e8b417d50e5c73f58ddf9268403c9493842265771e963cd93f034c02"
+    },
+    {
+      "bytes": 172367,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/accompaniment/piano/GrandPno_Main_Sus_B3_v2_rr1.mp3",
+      "sha256": "eb5f60d6f84e4c2e022eb72a9c15a5b3d8ad31431d1af27e237f7460b0c83a2f"
+    },
+    {
+      "bytes": 248575,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/accompaniment/piano/GrandPno_Main_Sus_C2_v2_rr1.mp3",
+      "sha256": "41cb1711c18dd126e1eea6918f7be05676e7693d5e7956ff237d3774d395b6b0"
+    },
+    {
+      "bytes": 223191,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/accompaniment/piano/GrandPno_Main_Sus_C3_v2_rr1.mp3",
+      "sha256": "fb810b6ff8a9de908121b0ba3b1f88fbcf6ee5ff1e510783e837a3c87cc0614d"
+    },
+    {
+      "bytes": 243023,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/accompaniment/piano/GrandPno_Main_Sus_E3_v2_rr1.mp3",
+      "sha256": "2187803250a75e5aeb68d4384c27bc0ce4fcf6f47b9351b6b75301cbbd345c99"
+    },
+    {
+      "bytes": 342167,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/accompaniment/piano/GrandPno_Main_Sus_F2_v2_rr1.mp3",
+      "sha256": "4e2cb010945c09d76af20ea973e4a189fed20c114830bb4ccb9392dea0af397c"
+    },
+    {
+      "bytes": 578161,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/accompaniment/piano/GrandPno_Main_Sus_G1_v2_rr1.mp3",
+      "sha256": "8156a81c2c70231a7044b3b222f72a38ff468f0a09aedb36b3a25acfe354a5d3"
+    },
+    {
+      "bytes": 260289,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/accompaniment/piano/GrandPno_Main_Sus_G3_v2_rr1.mp3",
+      "sha256": "53d93d39f279dfd73a54c101593fc4807ea9319b800d1b065ed146f9fbb97582"
+    },
+    {
+      "bytes": 54175,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/accompaniment/timpani/Timpani1C_hit_v3_rr1_main.mp3",
+      "sha256": "16bf4352be480224ea70c166221c8b5e6695a13281dc78c5a8fafb6c66870294"
+    },
+    {
+      "bytes": 91944,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_C4.mp3",
+      "sha256": "1feb15704d6295e8aaab4587bfd5c48c7ac28c1b38d62fa218e91f034016db5b"
+    },
+    {
+      "bytes": 89982,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_C5.mp3",
+      "sha256": "001e9ce0b0f2eb5ca70ae8044fb62bd70ab5ace60809b19c9a479944462e9003"
+    },
+    {
+      "bytes": 70993,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_C6.mp3",
+      "sha256": "e651cc296212f6ba1e35853d0115fd202bcf08f7044ce02178d8dfb6e2f7a086"
+    },
+    {
+      "bytes": 71093,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_E4.mp3",
+      "sha256": "a3e3d8035857aab53a8e95f06c92325ea0641f245e0190c54d5d936aa14846f5"
+    },
+    {
+      "bytes": 95485,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_E5.mp3",
+      "sha256": "96244dd26fa86082c8a046bf08f563775b98643dfa2caae922801b9967a81e79"
+    },
+    {
+      "bytes": 82510,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_G4.mp3",
+      "sha256": "528d8b7b4b73517d21e265d01ba5ff5526da84e1e6b12601dc9466b39a1acd98"
+    },
+    {
+      "bytes": 89289,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_G5.mp3",
+      "sha256": "f36377fe3f5280a6936740c0a1f9c9e183cb14070807914be49d9eca1255dca2"
+    },
+    {
+      "bytes": 5398,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_C4.mp3",
+      "sha256": "a3c54d6d8b8592cb66ab41ac87b844eb666abdb767be539f65b8366d4437b353"
+    },
+    {
+      "bytes": 5217,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_C5.mp3",
+      "sha256": "f0e06cc4c7dc029a3eb2e047284e50252e2b6d7ccbbd70c67db52b3dfe1b1fe0"
+    },
+    {
+      "bytes": 4667,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_C6.mp3",
+      "sha256": "bbdad0d459a775fd21585e800c7b1b4016790154243af22527ac24fe3b344799"
+    },
+    {
+      "bytes": 5635,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_E4.mp3",
+      "sha256": "0a23dd0bca1926e687df9cc020be4bba4b33dc0652b36ebbcaa687499131cf03"
+    },
+    {
+      "bytes": 5398,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_E5.mp3",
+      "sha256": "5a2f01e7d6a13cf7e60524aa3458d55693433b47203ffd8078e80b9a7b6ca5e3"
+    },
+    {
+      "bytes": 5217,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_G4.mp3",
+      "sha256": "0acb87b272cc40fe3abfe7234d2f01959178264d85c727e36cea473ea4f456dc"
+    },
+    {
+      "bytes": 5527,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_G5.mp3",
+      "sha256": "4339be897704ab7159ac3286f5541ff6ee87c6b44611f414f414866f09c5f3f7"
+    },
+    {
+      "bytes": 4748,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C4.mp3",
+      "sha256": "a73b0a21ff8d49045cbc0364a72c0d75f395e36dd34b9fc4a2202635ab129d51"
+    },
+    {
+      "bytes": 5660,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C5.mp3",
+      "sha256": "813f6c8321a6548e265a12ae749b28b28c18c115039fe52f7bfcb15f1d133a64"
+    },
+    {
+      "bytes": 5790,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C6.mp3",
+      "sha256": "c92c4018c06d5a853de68e9d2e651f41a746d5833509b5edfab70dc9daf510f3"
+    },
+    {
+      "bytes": 4487,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_E4.mp3",
+      "sha256": "93a6283f7e5e921a4128a813d54eaf2626a4d897afbfb258633e5664f2481fd6"
+    },
+    {
+      "bytes": 5165,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_E5.mp3",
+      "sha256": "78af607a03dc877d6684fdd406fcc24dee95de12a03b0b8aa22706a6d6ab46c2"
+    },
+    {
+      "bytes": 5269,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_G4.mp3",
+      "sha256": "7eae0c7698ca060b03bc4b4d60a1a6a7c583999dc5146bfe6eabe82f15cebccc"
+    },
+    {
+      "bytes": 5165,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_G5.mp3",
+      "sha256": "c46294ec326e2d7f832de71d37765abdb6b8c7ea3cfe4f26a03ed1c98236961d"
+    },
+    {
+      "bytes": 65350,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/short/Hohner-Special20_Normal_C4.mp3",
+      "sha256": "e99976462a16abeed123c374e981009d45c94e5c01b5154252dc315399f96260"
+    },
+    {
+      "bytes": 71431,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/short/Hohner-Special20_Normal_C5.mp3",
+      "sha256": "e99e1cc6a3e8dfce6158144aa17853b34668261cd90aa80c8757386a3ef4aebb"
+    },
+    {
+      "bytes": 61958,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/short/Hohner-Special20_Normal_C6.mp3",
+      "sha256": "f1caceaaf947bf9c4fc27cc8e2ab813fb155e3f7b8a8351670c472fba9383e88"
+    },
+    {
+      "bytes": 70572,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/short/Hohner-Special20_Normal_E4.mp3",
+      "sha256": "8263bf8006d84b33edcb1ae65b4b5aaa45a873fea1dbbd842397fcfb64e8ce02"
+    },
+    {
+      "bytes": 57095,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/short/Hohner-Special20_Normal_E5.mp3",
+      "sha256": "45d13bcc41295b3b0f0f8ad1841a58cb263c006b7b538fd1423069e27457db62"
+    },
+    {
+      "bytes": 62262,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/short/Hohner-Special20_Normal_G4.mp3",
+      "sha256": "0a719d65e1a83c30ec7eb7ff3eafce3bb924c0c40e2a2629ac647efe7ab470eb"
+    },
+    {
+      "bytes": 70119,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-harmonica/short/Hohner-Special20_Normal_G5.mp3",
+      "sha256": "192459dadd66d0a35fda6d324ab8a15cf94cc31d6e0fea075a612e5a7a447afc"
+    },
+    {
+      "bytes": 345010,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-violin/hold/LLVln_ArcoVib_A3_p.mp3",
+      "sha256": "15cde85b139f06fc8af2324db1df48ecfdd090fe21ed5d73b743101ce6bc9519"
+    },
+    {
+      "bytes": 288682,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-violin/hold/LLVln_ArcoVib_A4_p.mp3",
+      "sha256": "72aaba008a6d61b114a24fecafea9786856a44a7c8c7858fd5febcd41ab6ced0"
+    },
+    {
+      "bytes": 273624,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-violin/hold/LLVln_ArcoVib_A5_p.mp3",
+      "sha256": "02a1fb2091b6ff7118da7676bd8e8833c5a76308e9f12c83ac23c6b49d69bb42"
+    },
+    {
+      "bytes": 325473,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-violin/hold/LLVln_ArcoVib_C4_p.mp3",
+      "sha256": "88f75e0f7b5d2603c20e8e9d8648ec85fee1932516c3c4d3b7b3d7e87538b286"
+    },
+    {
+      "bytes": 269198,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-violin/hold/LLVln_ArcoVib_C5_p.mp3",
+      "sha256": "78ad8ff074c30153ae7df7d7477a5f4f14dbbcdef82cc6f391420d90a8445bac"
+    },
+    {
+      "bytes": 267517,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-violin/hold/LLVln_ArcoVib_C6_p.mp3",
+      "sha256": "6969206f02aa9e676075b4cacb9a487a4a6a33ed13fb17e4f47bee5540cf2385"
+    },
+    {
+      "bytes": 274229,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-violin/hold/LLVln_ArcoVib_E4_p.mp3",
+      "sha256": "7cf86062d27f7498247ac80ba57e0ebdd65732fa403ad6e327f2fa95bf43e943"
+    },
+    {
+      "bytes": 277734,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-violin/hold/LLVln_ArcoVib_E5_p.mp3",
+      "sha256": "3c3e5ef81a71120e5e368c85f33b200d5e4999af115015e31bb46cdf590c5b47"
+    },
+    {
+      "bytes": 303979,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-violin/hold/LLVln_ArcoVib_G4_p.mp3",
+      "sha256": "540f2e30ceac6acb843576da808fcdb37090761ba9b1c7091dcfac77bb788ce2"
+    },
+    {
+      "bytes": 20553,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-violin/short/LLVln_spic_A3_v1_rr1.mp3",
+      "sha256": "f21be74f34e5bcb898ef20ffce3b43c0c86254d9fec66404d6b605ed15b4e572"
+    },
+    {
+      "bytes": 24874,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-violin/short/LLVln_spic_A4_v1_rr1.mp3",
+      "sha256": "b2c52533a0149dde9b4156b284249e309bf7f8cb3df562a9e8784434a389ba1b"
+    },
+    {
+      "bytes": 20181,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-violin/short/LLVln_spic_A5_v1_rr1.mp3",
+      "sha256": "d5f746fcc3a21ab365c9007dc358211c2be5387c7b91cb40b3dda9691e1f61bc"
+    },
+    {
+      "bytes": 16534,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-violin/short/LLVln_spic_C4_v1_rr1.mp3",
+      "sha256": "743fa37ae5588b2cf17049865d979c98876e7bc406361ecbbfcc07bc52aa987d"
+    },
+    {
+      "bytes": 19115,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-violin/short/LLVln_spic_C5_v1_rr1.mp3",
+      "sha256": "8e8e3f0cbcf5fa6a5377450aa27ec93253df9e429d730716b8ca6f98dcd16faf"
+    },
+    {
+      "bytes": 23468,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-violin/short/LLVln_spic_C6_v1_rr1.mp3",
+      "sha256": "6c0b2b8b0c74d93f4a01b14f682f6dc00c8471f7a2dacb6146de9ce0cf0cce54"
+    },
+    {
+      "bytes": 31924,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-violin/short/LLVln_spic_E4_v1_rr1.mp3",
+      "sha256": "5538b28bb05d9f3e3ccd4d628445e1c83a4dbb90b97669cf065f173b7726cac4"
+    },
+    {
+      "bytes": 24613,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-violin/short/LLVln_spic_E5_v1_rr1.mp3",
+      "sha256": "ae20923ce618a1d54b86a99f73af5dccfaa3fba52de7b91d4f17ce8bbda63247"
+    },
+    {
+      "bytes": 23207,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/assets/solo-violin/short/LLVln_spic_G4_v1_rr1.mp3",
+      "sha256": "edc88c8e0c514e5e39deeb6f20296f534e885429a9e65a2e47bcaee31430dee3"
+    },
+    {
+      "bytes": 29570,
+      "mime": "application/json",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/data/accompaniment-events.json",
+      "sha256": "62d2c5ee81fcf2f1b8267e959c6b36b16999db725666f272e971463636db5a45"
+    },
+    {
+      "bytes": 32373,
+      "mime": "application/json",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/data/instrument-map.json",
+      "sha256": "910bee5875f100019c763864abb5bdf56a519a58fb42718c06b3125a24f352ab"
+    },
+    {
+      "bytes": 43938,
+      "mime": "application/json",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/data/motif-events.json",
+      "sha256": "a17c276366a6643413e6c5d9abd6e52c9cfdb542f473333e3bc287081068fc6c"
+    },
+    {
+      "bytes": 1336,
+      "mime": "application/json",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/data/spatial-processing.json",
+      "sha256": "b83007adcab2c6773d21d429a5d3efaad12c4a5a724bbb91a2d43da8936d2f8d"
+    },
+    {
+      "bytes": 17581,
+      "mime": "application/json",
+      "path": "assets/audio/r4d-music-rondo-alla-turca-rev2-01/manifest.json",
+      "sha256": "434a423471f148149487f5e49ddd1d2f4bc2244832c9c71c4a608daa5eafd750"
+    },
+    {
+      "bytes": 20046,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/accompaniment/cello-spiccato/spic_A2_v1_RR1.mp3",
+      "sha256": "aef09b5e3bf4b7537ace6e39b78c8bcfb9a11cc701e9d4949d950df807ab34a2"
+    },
+    {
+      "bytes": 21123,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/accompaniment/cello-spiccato/spic_B1_v1_RR1.mp3",
+      "sha256": "ea9661f21c354d3e0daff0e5886840eae44faedb5f1eda134a3842d65c41c5e3"
+    },
+    {
+      "bytes": 18956,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/accompaniment/cello-spiccato/spic_B3_v1_RR1.mp3",
+      "sha256": "62ac861e447cc220bb2af2786c121844d7a1bddf195ea1c38f9f6e857d652e56"
+    },
+    {
+      "bytes": 15588,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/accompaniment/cello-spiccato/spic_C3_v1_RR1.mp3",
+      "sha256": "b572586a7513dc5cb08d6084440a5a68025d2979eab69f8e9859d362bde213c9"
+    },
+    {
+      "bytes": 14723,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/accompaniment/cello-spiccato/spic_D2_v1_RR1.mp3",
+      "sha256": "824c86ad1dd5b74e3bafe0a38edc049620aebec0404cc0b574a3978d41399036"
+    },
+    {
+      "bytes": 17074,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/accompaniment/cello-spiccato/spic_E3_v1_RR1.mp3",
+      "sha256": "493235d45608cdd7260f960e543cd4035129b39f54aee54f363e370332731579"
+    },
+    {
+      "bytes": 12670,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/accompaniment/cello-spiccato/spic_F2_v1_RR1.mp3",
+      "sha256": "288a07adbd0233b3d8f268db9d0f46b78d72ec80a1ac2b1bea19e4d88ad04630"
+    },
+    {
+      "bytes": 15457,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/accompaniment/cello-spiccato/spic_G3_v1_RR1.mp3",
+      "sha256": "7293a4cc86dc5fcc21f89538fdc00da6e06eccde0408214c9ba2f7bf384b28ce"
+    },
+    {
+      "bytes": 157580,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/accompaniment/cello-sustain/susvib_A2_v1_1.mp3",
+      "sha256": "efe8095f4c5fd127a04485a7579bbf536c5f072e88ef5c221deacfc8eda5b70b"
+    },
+    {
+      "bytes": 154497,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/accompaniment/cello-sustain/susvib_B1_v1_1.mp3",
+      "sha256": "98c44384a0cd248b9dfd636f6caa8d9d60cf504f6015d25af1ab9333b12a53b4"
+    },
+    {
+      "bytes": 167197,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/accompaniment/cello-sustain/susvib_C3_v1_1.mp3",
+      "sha256": "bf726927384e77ddea6365c90d8565c068497b7e6b7d00771450d1cac070f104"
+    },
+    {
+      "bytes": 153036,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/accompaniment/cello-sustain/susvib_D2_v1_1.mp3",
+      "sha256": "924f8caf0d4f2e0d67625565b42e8181ebbc6c04c253a70c8850aa0ca6ca8c5f"
+    },
+    {
+      "bytes": 144392,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/accompaniment/cello-sustain/susvib_F2_v1_1.mp3",
+      "sha256": "a379854f9c7530d5c3ed3b04ec0f7c3b22dd7a8c005a006cdf5804a081c71f7a"
+    },
+    {
+      "bytes": 350506,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/accompaniment/piano/GrandPno_Main_Sus_A2_v2_rr1.mp3",
+      "sha256": "746b8d07e8b417d50e5c73f58ddf9268403c9493842265771e963cd93f034c02"
+    },
+    {
+      "bytes": 172367,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/accompaniment/piano/GrandPno_Main_Sus_B3_v2_rr1.mp3",
+      "sha256": "eb5f60d6f84e4c2e022eb72a9c15a5b3d8ad31431d1af27e237f7460b0c83a2f"
+    },
+    {
+      "bytes": 248575,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/accompaniment/piano/GrandPno_Main_Sus_C2_v2_rr1.mp3",
+      "sha256": "41cb1711c18dd126e1eea6918f7be05676e7693d5e7956ff237d3774d395b6b0"
+    },
+    {
+      "bytes": 223191,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/accompaniment/piano/GrandPno_Main_Sus_C3_v2_rr1.mp3",
+      "sha256": "fb810b6ff8a9de908121b0ba3b1f88fbcf6ee5ff1e510783e837a3c87cc0614d"
+    },
+    {
+      "bytes": 243023,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/accompaniment/piano/GrandPno_Main_Sus_E3_v2_rr1.mp3",
+      "sha256": "2187803250a75e5aeb68d4384c27bc0ce4fcf6f47b9351b6b75301cbbd345c99"
+    },
+    {
+      "bytes": 342167,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/accompaniment/piano/GrandPno_Main_Sus_F2_v2_rr1.mp3",
+      "sha256": "4e2cb010945c09d76af20ea973e4a189fed20c114830bb4ccb9392dea0af397c"
+    },
+    {
+      "bytes": 578161,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/accompaniment/piano/GrandPno_Main_Sus_G1_v2_rr1.mp3",
+      "sha256": "8156a81c2c70231a7044b3b222f72a38ff468f0a09aedb36b3a25acfe354a5d3"
+    },
+    {
+      "bytes": 260289,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/accompaniment/piano/GrandPno_Main_Sus_G3_v2_rr1.mp3",
+      "sha256": "53d93d39f279dfd73a54c101593fc4807ea9319b800d1b065ed146f9fbb97582"
+    },
+    {
+      "bytes": 54175,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/accompaniment/timpani/Timpani1C_hit_v3_rr1_main.mp3",
+      "sha256": "16bf4352be480224ea70c166221c8b5e6695a13281dc78c5a8fafb6c66870294"
+    },
+    {
+      "bytes": 91944,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_C4.mp3",
+      "sha256": "1feb15704d6295e8aaab4587bfd5c48c7ac28c1b38d62fa218e91f034016db5b"
+    },
+    {
+      "bytes": 89982,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_C5.mp3",
+      "sha256": "001e9ce0b0f2eb5ca70ae8044fb62bd70ab5ace60809b19c9a479944462e9003"
+    },
+    {
+      "bytes": 70993,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_C6.mp3",
+      "sha256": "e651cc296212f6ba1e35853d0115fd202bcf08f7044ce02178d8dfb6e2f7a086"
+    },
+    {
+      "bytes": 71093,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_E4.mp3",
+      "sha256": "a3e3d8035857aab53a8e95f06c92325ea0641f245e0190c54d5d936aa14846f5"
+    },
+    {
+      "bytes": 95485,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_E5.mp3",
+      "sha256": "96244dd26fa86082c8a046bf08f563775b98643dfa2caae922801b9967a81e79"
+    },
+    {
+      "bytes": 82510,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_G4.mp3",
+      "sha256": "528d8b7b4b73517d21e265d01ba5ff5526da84e1e6b12601dc9466b39a1acd98"
+    },
+    {
+      "bytes": 89289,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/hold/Hohner-Special20_Vib_G5.mp3",
+      "sha256": "f36377fe3f5280a6936740c0a1f9c9e183cb14070807914be49d9eca1255dca2"
+    },
+    {
+      "bytes": 5398,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_C4.mp3",
+      "sha256": "a3c54d6d8b8592cb66ab41ac87b844eb666abdb767be539f65b8366d4437b353"
+    },
+    {
+      "bytes": 5217,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_C5.mp3",
+      "sha256": "f0e06cc4c7dc029a3eb2e047284e50252e2b6d7ccbbd70c67db52b3dfe1b1fe0"
+    },
+    {
+      "bytes": 4667,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_C6.mp3",
+      "sha256": "bbdad0d459a775fd21585e800c7b1b4016790154243af22527ac24fe3b344799"
+    },
+    {
+      "bytes": 5635,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_E4.mp3",
+      "sha256": "0a23dd0bca1926e687df9cc020be4bba4b33dc0652b36ebbcaa687499131cf03"
+    },
+    {
+      "bytes": 5398,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_E5.mp3",
+      "sha256": "5a2f01e7d6a13cf7e60524aa3458d55693433b47203ffd8078e80b9a7b6ca5e3"
+    },
+    {
+      "bytes": 5217,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_G4.mp3",
+      "sha256": "0acb87b272cc40fe3abfe7234d2f01959178264d85c727e36cea473ea4f456dc"
+    },
+    {
+      "bytes": 5527,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/release-articulated/Hohner-Special20_Normal_rel_G5.mp3",
+      "sha256": "4339be897704ab7159ac3286f5541ff6ee87c6b44611f414f414866f09c5f3f7"
+    },
+    {
+      "bytes": 4748,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C4.mp3",
+      "sha256": "a73b0a21ff8d49045cbc0364a72c0d75f395e36dd34b9fc4a2202635ab129d51"
+    },
+    {
+      "bytes": 5660,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C5.mp3",
+      "sha256": "813f6c8321a6548e265a12ae749b28b28c18c115039fe52f7bfcb15f1d133a64"
+    },
+    {
+      "bytes": 5790,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_C6.mp3",
+      "sha256": "c92c4018c06d5a853de68e9d2e651f41a746d5833509b5edfab70dc9daf510f3"
+    },
+    {
+      "bytes": 4487,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_E4.mp3",
+      "sha256": "93a6283f7e5e921a4128a813d54eaf2626a4d897afbfb258633e5664f2481fd6"
+    },
+    {
+      "bytes": 5165,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_E5.mp3",
+      "sha256": "78af607a03dc877d6684fdd406fcc24dee95de12a03b0b8aa22706a6d6ab46c2"
+    },
+    {
+      "bytes": 5269,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_G4.mp3",
+      "sha256": "7eae0c7698ca060b03bc4b4d60a1a6a7c583999dc5146bfe6eabe82f15cebccc"
+    },
+    {
+      "bytes": 5165,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/release-natural/Hohner-Special20_Soft_rel_G5.mp3",
+      "sha256": "c46294ec326e2d7f832de71d37765abdb6b8c7ea3cfe4f26a03ed1c98236961d"
+    },
+    {
+      "bytes": 65350,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/short/Hohner-Special20_Normal_C4.mp3",
+      "sha256": "e99976462a16abeed123c374e981009d45c94e5c01b5154252dc315399f96260"
+    },
+    {
+      "bytes": 71431,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/short/Hohner-Special20_Normal_C5.mp3",
+      "sha256": "e99e1cc6a3e8dfce6158144aa17853b34668261cd90aa80c8757386a3ef4aebb"
+    },
+    {
+      "bytes": 61958,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/short/Hohner-Special20_Normal_C6.mp3",
+      "sha256": "f1caceaaf947bf9c4fc27cc8e2ab813fb155e3f7b8a8351670c472fba9383e88"
+    },
+    {
+      "bytes": 70572,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/short/Hohner-Special20_Normal_E4.mp3",
+      "sha256": "8263bf8006d84b33edcb1ae65b4b5aaa45a873fea1dbbd842397fcfb64e8ce02"
+    },
+    {
+      "bytes": 57095,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/short/Hohner-Special20_Normal_E5.mp3",
+      "sha256": "45d13bcc41295b3b0f0f8ad1841a58cb263c006b7b538fd1423069e27457db62"
+    },
+    {
+      "bytes": 62262,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/short/Hohner-Special20_Normal_G4.mp3",
+      "sha256": "0a719d65e1a83c30ec7eb7ff3eafce3bb924c0c40e2a2629ac647efe7ab470eb"
+    },
+    {
+      "bytes": 70119,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-harmonica/short/Hohner-Special20_Normal_G5.mp3",
+      "sha256": "192459dadd66d0a35fda6d324ab8a15cf94cc31d6e0fea075a612e5a7a447afc"
+    },
+    {
+      "bytes": 345010,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-violin/hold/LLVln_ArcoVib_A3_p.mp3",
+      "sha256": "15cde85b139f06fc8af2324db1df48ecfdd090fe21ed5d73b743101ce6bc9519"
+    },
+    {
+      "bytes": 288682,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-violin/hold/LLVln_ArcoVib_A4_p.mp3",
+      "sha256": "72aaba008a6d61b114a24fecafea9786856a44a7c8c7858fd5febcd41ab6ced0"
+    },
+    {
+      "bytes": 273624,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-violin/hold/LLVln_ArcoVib_A5_p.mp3",
+      "sha256": "02a1fb2091b6ff7118da7676bd8e8833c5a76308e9f12c83ac23c6b49d69bb42"
+    },
+    {
+      "bytes": 325473,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-violin/hold/LLVln_ArcoVib_C4_p.mp3",
+      "sha256": "88f75e0f7b5d2603c20e8e9d8648ec85fee1932516c3c4d3b7b3d7e87538b286"
+    },
+    {
+      "bytes": 269198,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-violin/hold/LLVln_ArcoVib_C5_p.mp3",
+      "sha256": "78ad8ff074c30153ae7df7d7477a5f4f14dbbcdef82cc6f391420d90a8445bac"
+    },
+    {
+      "bytes": 267517,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-violin/hold/LLVln_ArcoVib_C6_p.mp3",
+      "sha256": "6969206f02aa9e676075b4cacb9a487a4a6a33ed13fb17e4f47bee5540cf2385"
+    },
+    {
+      "bytes": 274229,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-violin/hold/LLVln_ArcoVib_E4_p.mp3",
+      "sha256": "7cf86062d27f7498247ac80ba57e0ebdd65732fa403ad6e327f2fa95bf43e943"
+    },
+    {
+      "bytes": 277734,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-violin/hold/LLVln_ArcoVib_E5_p.mp3",
+      "sha256": "3c3e5ef81a71120e5e368c85f33b200d5e4999af115015e31bb46cdf590c5b47"
+    },
+    {
+      "bytes": 303979,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-violin/hold/LLVln_ArcoVib_G4_p.mp3",
+      "sha256": "540f2e30ceac6acb843576da808fcdb37090761ba9b1c7091dcfac77bb788ce2"
+    },
+    {
+      "bytes": 20553,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-violin/short/LLVln_spic_A3_v1_rr1.mp3",
+      "sha256": "f21be74f34e5bcb898ef20ffce3b43c0c86254d9fec66404d6b605ed15b4e572"
+    },
+    {
+      "bytes": 24874,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-violin/short/LLVln_spic_A4_v1_rr1.mp3",
+      "sha256": "b2c52533a0149dde9b4156b284249e309bf7f8cb3df562a9e8784434a389ba1b"
+    },
+    {
+      "bytes": 20181,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-violin/short/LLVln_spic_A5_v1_rr1.mp3",
+      "sha256": "d5f746fcc3a21ab365c9007dc358211c2be5387c7b91cb40b3dda9691e1f61bc"
+    },
+    {
+      "bytes": 16534,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-violin/short/LLVln_spic_C4_v1_rr1.mp3",
+      "sha256": "743fa37ae5588b2cf17049865d979c98876e7bc406361ecbbfcc07bc52aa987d"
+    },
+    {
+      "bytes": 19115,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-violin/short/LLVln_spic_C5_v1_rr1.mp3",
+      "sha256": "8e8e3f0cbcf5fa6a5377450aa27ec93253df9e429d730716b8ca6f98dcd16faf"
+    },
+    {
+      "bytes": 23468,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-violin/short/LLVln_spic_C6_v1_rr1.mp3",
+      "sha256": "6c0b2b8b0c74d93f4a01b14f682f6dc00c8471f7a2dacb6146de9ce0cf0cce54"
+    },
+    {
+      "bytes": 31924,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-violin/short/LLVln_spic_E4_v1_rr1.mp3",
+      "sha256": "5538b28bb05d9f3e3ccd4d628445e1c83a4dbb90b97669cf065f173b7726cac4"
+    },
+    {
+      "bytes": 24613,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-violin/short/LLVln_spic_E5_v1_rr1.mp3",
+      "sha256": "ae20923ce618a1d54b86a99f73af5dccfaa3fba52de7b91d4f17ce8bbda63247"
+    },
+    {
+      "bytes": 23207,
+      "mime": "audio/mpeg",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/assets/solo-violin/short/LLVln_spic_G4_v1_rr1.mp3",
+      "sha256": "edc88c8e0c514e5e39deeb6f20296f534e885429a9e65a2e47bcaee31430dee3"
+    },
+    {
+      "bytes": 16792,
+      "mime": "application/json",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/data/accompaniment-events.json",
+      "sha256": "1551b0bd85918766e79e625d226b74374395b28fca98f00431ddb4b8751fae4b"
+    },
+    {
+      "bytes": 32366,
+      "mime": "application/json",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/data/instrument-map.json",
+      "sha256": "a7c832d241e6107f3cabc5c4ed82a522886b7894bf3b425d908489f82ada4c36"
+    },
+    {
+      "bytes": 18281,
+      "mime": "application/json",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/data/motif-events.json",
+      "sha256": "893eab11f9e4cbae81bd6d494a2233d6c0137e1268829a422b6db7828a5b6415"
+    },
+    {
+      "bytes": 1336,
+      "mime": "application/json",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/data/spatial-processing.json",
+      "sha256": "b83007adcab2c6773d21d429a5d3efaad12c4a5a724bbb91a2d43da8936d2f8d"
+    },
+    {
+      "bytes": 17572,
+      "mime": "application/json",
+      "path": "assets/audio/r4d-music-wellerman-rev2-01/manifest.json",
+      "sha256": "361014724cac29531098f622ab4fbcf6099ae2a2efd29f42a75662c8f47aadc8"
+    },
+    {
+      "bytes": 2161972,
+      "mime": "image/png",
+      "path": "assets/ui/rev2/observatory-screen-master.png",
+      "sha256": "7921871007fe02642ed684719edb6f77aca64f5dabe94a5f88994a9c918ed4e7"
+    },
+    {
+      "bytes": 22910,
+      "mime": "image/png",
+      "path": "assets/ui/rev2/sprites/contact-left.png",
+      "sha256": "5372e04d8271b88f31d4770fd55854db0227be157b8fbe5a2f55c87fdb4e5f28"
+    },
+    {
+      "bytes": 23466,
+      "mime": "image/png",
+      "path": "assets/ui/rev2/sprites/contact-right.png",
+      "sha256": "c507b4a99d0fb31334a4f87d7a0d6e302768e5d0cd1dc8c8f248700bf37ea13f"
+    },
+    {
+      "bytes": 16185,
+      "mime": "image/png",
+      "path": "assets/ui/rev2/sprites/empty-tap.png",
+      "sha256": "05e8fc5ff13120569ac89dbde3f7e2ce238a2debc0947525e5904277d07460af"
+    },
+    {
+      "bytes": 59761,
+      "mime": "image/png",
+      "path": "assets/ui/rev2/sprites/hold-active.png",
+      "sha256": "9a13cce155e2f1f02f0155cc8f6cb5c60f0892189e96cb9be3973de1016a3bc1"
+    },
+    {
+      "bytes": 126384,
+      "mime": "image/png",
+      "path": "assets/ui/rev2/sprites/hold-normal.png",
+      "sha256": "f197945135c12e9c801cf63cb01997623a3dce3299671dcad997a9e45bd0db34"
+    },
+    {
+      "bytes": 40326,
+      "mime": "image/png",
+      "path": "assets/ui/rev2/sprites/hold-release.png",
+      "sha256": "c62b269006d5096c0e8c2f22296ebef835596a3ef89abb668b8f889864ffa705"
+    },
+    {
+      "bytes": 106819,
+      "mime": "image/png",
+      "path": "assets/ui/rev2/sprites/interrupted-sigil.png",
+      "sha256": "29a6fbb56321ea72edb71c3365099d5a8987b2cb893ab873442fa20366bb877c"
+    },
+    {
+      "bytes": 64055,
+      "mime": "image/png",
+      "path": "assets/ui/rev2/sprites/short-down.png",
+      "sha256": "cdd19fc651f154bccd3d6d89c3e224bdc9f5d519cdf6cdf38ee47a2c1c5eae9a"
+    },
+    {
+      "bytes": 82457,
+      "mime": "image/png",
+      "path": "assets/ui/rev2/sprites/short-miss.png",
+      "sha256": "6ac45984dc02de8c33f6b8e16719515a3ce7546f3f4c7d7e900b7a35a8102b87"
+    },
+    {
+      "bytes": 59311,
+      "mime": "image/png",
+      "path": "assets/ui/rev2/sprites/short-normal.png",
+      "sha256": "d6f4438c23d0053dfddd858baf49f0467c690c8f1cb8be5c8b279437db2960a8"
+    },
+    {
+      "bytes": 111814,
+      "mime": "application/json",
+      "path": "build-identity.json",
+      "sha256": "6379b958ce601b099aa0f0837c479c9e62bf0bcbaf47840b77a5e924504443f7"
+    },
+    {
+      "bytes": 2491,
+      "mime": "application/json",
+      "path": "credits.json",
+      "sha256": "c8e24b6a3363dc03015ab80b131ac24df34eadd5402eaa8a9f9b48704d5a788e"
+    },
+    {
+      "bytes": 23484,
+      "mime": "text/html",
+      "path": "index.html",
+      "sha256": "59e14f3c054efcbead38b77ba88a42d0f7c18b6941d1c783b15dc5b6175ead58"
+    },
+    {
+      "bytes": 20046,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/accompaniment/cello-spiccato/spic_A2_v1_RR1.mp3",
+      "sha256": "aef09b5e3bf4b7537ace6e39b78c8bcfb9a11cc701e9d4949d950df807ab34a2"
+    },
+    {
+      "bytes": 21123,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/accompaniment/cello-spiccato/spic_B1_v1_RR1.mp3",
+      "sha256": "ea9661f21c354d3e0daff0e5886840eae44faedb5f1eda134a3842d65c41c5e3"
+    },
+    {
+      "bytes": 18956,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/accompaniment/cello-spiccato/spic_B3_v1_RR1.mp3",
+      "sha256": "62ac861e447cc220bb2af2786c121844d7a1bddf195ea1c38f9f6e857d652e56"
+    },
+    {
+      "bytes": 15588,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/accompaniment/cello-spiccato/spic_C3_v1_RR1.mp3",
+      "sha256": "b572586a7513dc5cb08d6084440a5a68025d2979eab69f8e9859d362bde213c9"
+    },
+    {
+      "bytes": 14723,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/accompaniment/cello-spiccato/spic_D2_v1_RR1.mp3",
+      "sha256": "824c86ad1dd5b74e3bafe0a38edc049620aebec0404cc0b574a3978d41399036"
+    },
+    {
+      "bytes": 17074,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/accompaniment/cello-spiccato/spic_E3_v1_RR1.mp3",
+      "sha256": "493235d45608cdd7260f960e543cd4035129b39f54aee54f363e370332731579"
+    },
+    {
+      "bytes": 12670,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/accompaniment/cello-spiccato/spic_F2_v1_RR1.mp3",
+      "sha256": "288a07adbd0233b3d8f268db9d0f46b78d72ec80a1ac2b1bea19e4d88ad04630"
+    },
+    {
+      "bytes": 15457,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/accompaniment/cello-spiccato/spic_G3_v1_RR1.mp3",
+      "sha256": "7293a4cc86dc5fcc21f89538fdc00da6e06eccde0408214c9ba2f7bf384b28ce"
+    },
+    {
+      "bytes": 157580,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/accompaniment/cello-sustain/susvib_A2_v1_1.mp3",
+      "sha256": "efe8095f4c5fd127a04485a7579bbf536c5f072e88ef5c221deacfc8eda5b70b"
+    },
+    {
+      "bytes": 154497,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/accompaniment/cello-sustain/susvib_B1_v1_1.mp3",
+      "sha256": "98c44384a0cd248b9dfd636f6caa8d9d60cf504f6015d25af1ab9333b12a53b4"
+    },
+    {
+      "bytes": 167197,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/accompaniment/cello-sustain/susvib_C3_v1_1.mp3",
+      "sha256": "bf726927384e77ddea6365c90d8565c068497b7e6b7d00771450d1cac070f104"
+    },
+    {
+      "bytes": 153036,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/accompaniment/cello-sustain/susvib_D2_v1_1.mp3",
+      "sha256": "924f8caf0d4f2e0d67625565b42e8181ebbc6c04c253a70c8850aa0ca6ca8c5f"
+    },
+    {
+      "bytes": 144392,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/accompaniment/cello-sustain/susvib_F2_v1_1.mp3",
+      "sha256": "a379854f9c7530d5c3ed3b04ec0f7c3b22dd7a8c005a006cdf5804a081c71f7a"
+    },
+    {
+      "bytes": 350506,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_A2_v2_rr1.mp3",
+      "sha256": "746b8d07e8b417d50e5c73f58ddf9268403c9493842265771e963cd93f034c02"
+    },
+    {
+      "bytes": 172367,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_B3_v2_rr1.mp3",
+      "sha256": "eb5f60d6f84e4c2e022eb72a9c15a5b3d8ad31431d1af27e237f7460b0c83a2f"
+    },
+    {
+      "bytes": 248575,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_C2_v2_rr1.mp3",
+      "sha256": "41cb1711c18dd126e1eea6918f7be05676e7693d5e7956ff237d3774d395b6b0"
+    },
+    {
+      "bytes": 223191,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_C3_v2_rr1.mp3",
+      "sha256": "fb810b6ff8a9de908121b0ba3b1f88fbcf6ee5ff1e510783e837a3c87cc0614d"
+    },
+    {
+      "bytes": 243023,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_E3_v2_rr1.mp3",
+      "sha256": "2187803250a75e5aeb68d4384c27bc0ce4fcf6f47b9351b6b75301cbbd345c99"
+    },
+    {
+      "bytes": 342167,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_F2_v2_rr1.mp3",
+      "sha256": "4e2cb010945c09d76af20ea973e4a189fed20c114830bb4ccb9392dea0af397c"
+    },
+    {
+      "bytes": 578161,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_G1_v2_rr1.mp3",
+      "sha256": "8156a81c2c70231a7044b3b222f72a38ff468f0a09aedb36b3a25acfe354a5d3"
+    },
+    {
+      "bytes": 260289,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/accompaniment/piano/GrandPno_Main_Sus_G3_v2_rr1.mp3",
+      "sha256": "53d93d39f279dfd73a54c101593fc4807ea9319b800d1b065ed146f9fbb97582"
+    },
+    {
+      "bytes": 54175,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/accompaniment/timpani/Timpani1C_hit_v3_rr1_main.mp3",
+      "sha256": "16bf4352be480224ea70c166221c8b5e6695a13281dc78c5a8fafb6c66870294"
+    },
+    {
+      "bytes": 345010,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/solo-violin/hold/LLVln_ArcoVib_A3_p.mp3",
+      "sha256": "15cde85b139f06fc8af2324db1df48ecfdd090fe21ed5d73b743101ce6bc9519"
+    },
+    {
+      "bytes": 288682,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/solo-violin/hold/LLVln_ArcoVib_A4_p.mp3",
+      "sha256": "72aaba008a6d61b114a24fecafea9786856a44a7c8c7858fd5febcd41ab6ced0"
+    },
+    {
+      "bytes": 325473,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/solo-violin/hold/LLVln_ArcoVib_C4_p.mp3",
+      "sha256": "88f75e0f7b5d2603c20e8e9d8648ec85fee1932516c3c4d3b7b3d7e87538b286"
+    },
+    {
+      "bytes": 269198,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/solo-violin/hold/LLVln_ArcoVib_C5_p.mp3",
+      "sha256": "78ad8ff074c30153ae7df7d7477a5f4f14dbbcdef82cc6f391420d90a8445bac"
+    },
+    {
+      "bytes": 274229,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/solo-violin/hold/LLVln_ArcoVib_E4_p.mp3",
+      "sha256": "7cf86062d27f7498247ac80ba57e0ebdd65732fa403ad6e327f2fa95bf43e943"
+    },
+    {
+      "bytes": 277734,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/solo-violin/hold/LLVln_ArcoVib_E5_p.mp3",
+      "sha256": "3c3e5ef81a71120e5e368c85f33b200d5e4999af115015e31bb46cdf590c5b47"
+    },
+    {
+      "bytes": 303979,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/solo-violin/hold/LLVln_ArcoVib_G4_p.mp3",
+      "sha256": "540f2e30ceac6acb843576da808fcdb37090761ba9b1c7091dcfac77bb788ce2"
+    },
+    {
+      "bytes": 20553,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/solo-violin/short/LLVln_spic_A3_v1_rr1.mp3",
+      "sha256": "f21be74f34e5bcb898ef20ffce3b43c0c86254d9fec66404d6b605ed15b4e572"
+    },
+    {
+      "bytes": 24874,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/solo-violin/short/LLVln_spic_A4_v1_rr1.mp3",
+      "sha256": "b2c52533a0149dde9b4156b284249e309bf7f8cb3df562a9e8784434a389ba1b"
+    },
+    {
+      "bytes": 16534,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/solo-violin/short/LLVln_spic_C4_v1_rr1.mp3",
+      "sha256": "743fa37ae5588b2cf17049865d979c98876e7bc406361ecbbfcc07bc52aa987d"
+    },
+    {
+      "bytes": 19115,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/solo-violin/short/LLVln_spic_C5_v1_rr1.mp3",
+      "sha256": "8e8e3f0cbcf5fa6a5377450aa27ec93253df9e429d730716b8ca6f98dcd16faf"
+    },
+    {
+      "bytes": 31924,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/solo-violin/short/LLVln_spic_E4_v1_rr1.mp3",
+      "sha256": "5538b28bb05d9f3e3ccd4d628445e1c83a4dbb90b97669cf065f173b7726cac4"
+    },
+    {
+      "bytes": 24613,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/solo-violin/short/LLVln_spic_E5_v1_rr1.mp3",
+      "sha256": "ae20923ce618a1d54b86a99f73af5dccfaa3fba52de7b91d4f17ce8bbda63247"
+    },
+    {
+      "bytes": 23207,
+      "mime": "audio/mpeg",
+      "path": "listen/assets/current-v002/solo-violin/short/LLVln_spic_G4_v1_rr1.mp3",
+      "sha256": "edc88c8e0c514e5e39deeb6f20296f534e885429a9e65a2e47bcaee31430dee3"
+    },
+    {
+      "bytes": 510630,
+      "mime": "audio/mpeg",
+      "path": "listen/audio/0-v002-control-accompaniment.mp3",
+      "sha256": "f03d4c09725af85455e5fce81a70b22c7c0d45695b41984844e5a141c382719d"
+    },
+    {
+      "bytes": 596669,
+      "mime": "audio/mpeg",
+      "path": "listen/audio/0-v002-control-full.mp3",
+      "sha256": "0960c5afa7d63a4667b78f2b7f9695c6f6215c8fe7b54847f79948e28e99ff07"
+    },
+    {
+      "bytes": 598887,
+      "mime": "audio/mpeg",
+      "path": "listen/audio/0-v002-control-solo.mp3",
+      "sha256": "81dc91147e3e93193c17e3fdbfa99786d823c759277e1eef93411553a4e699bc"
+    },
+    {
+      "bytes": 432058,
+      "mime": "audio/mpeg",
+      "path": "listen/audio/a-event-rendered-accompaniment.mp3",
+      "sha256": "be76113ddb59de8dd5d82d6767184c546711741594b61c2ef499d382454f7d54"
+    },
+    {
+      "bytes": 459050,
+      "mime": "audio/mpeg",
+      "path": "listen/audio/a-event-rendered-full.mp3",
+      "sha256": "80a724bd54d15a3e2262a7e46a0edd751c5c066dcc9eea33ade8c0abe3d2fa22"
+    },
+    {
+      "bytes": 418880,
+      "mime": "audio/mpeg",
+      "path": "listen/audio/a-event-rendered-solo.mp3",
+      "sha256": "a2aaa5bb25b71aa868854145cd15c9082040c0fed48408f22c15d4783ab906fa"
+    },
+    {
+      "bytes": 433332,
+      "mime": "audio/mpeg",
+      "path": "listen/audio/b-prepared-plus-responsive-accompaniment.mp3",
+      "sha256": "53219933cc8c0bca3f59afcb2f93bd536b6cc07032cac55c4917e174bb06f769"
+    },
+    {
+      "bytes": 459755,
+      "mime": "audio/mpeg",
+      "path": "listen/audio/b-prepared-plus-responsive-full.mp3",
+      "sha256": "1975e9edc1c8a598b1d92d00f7917c0fb11b9489f570a2391eb104b5a2f8d843"
+    },
+    {
+      "bytes": 419501,
+      "mime": "audio/mpeg",
+      "path": "listen/audio/b-prepared-plus-responsive-solo.mp3",
+      "sha256": "fc5d90d2cf7b1355d1efc4e547780701cb7d85551372cff40d4f52f1a22d8498"
+    },
+    {
+      "bytes": 7874,
+      "mime": "application/javascript",
+      "path": "listen/comparison/app.js",
+      "sha256": "26d099d5517518f8ec865c44df4af9fddea7eb6ec160fc5d2e36b6a7e883d083"
+    },
+    {
+      "bytes": 433332,
+      "mime": "audio/mpeg",
+      "path": "listen/comparison/b-prepared-accompaniment.mp3",
+      "sha256": "53219933cc8c0bca3f59afcb2f93bd536b6cc07032cac55c4917e174bb06f769"
+    },
+    {
+      "bytes": 4297,
+      "mime": "application/javascript",
+      "path": "listen/comparison/granular-worklet.js",
+      "sha256": "104656124b9b8f8a9e0de16720f4eb312f37c83150b41020ae2ae3eba4c50697"
+    },
+    {
+      "bytes": 4876,
+      "mime": "text/html",
+      "path": "listen/comparison/index.html",
+      "sha256": "b2caf340580f348a922e7c5d21328dfc0941a588e89c6a2dfc7d947708aba7d3"
+    },
+    {
+      "bytes": 1979,
+      "mime": "text/css",
+      "path": "listen/comparison/styles.css",
+      "sha256": "a5fbd57defaee47d8f52de6b8b13038f54974eaf6c9f99c46dbdbb010d670e96"
+    },
+    {
+      "bytes": 40347,
+      "mime": "application/json",
+      "path": "listen/data/candidate-a-accompaniment.json",
+      "sha256": "887c06462a86838d02bb1ea96484fd598ea2a91e26a7e65ae8f22a15e7f57b67"
+    },
+    {
+      "bytes": 31744,
+      "mime": "application/json",
+      "path": "listen/data/candidate-responsive-solo.json",
+      "sha256": "af281fefd844c2ec5ac6a6c52598fb1d69fec33243d255432b55a88864cbdb78"
+    },
+    {
+      "bytes": 16718,
+      "mime": "application/json",
+      "path": "listen/data/instrument-map.json",
+      "sha256": "9b228a1a292a2e334339156d302001de2bda524d2ee85ce5c2d6c5cb479a2594"
+    },
+    {
+      "bytes": 5348,
+      "mime": "text/html",
+      "path": "listen/index.html",
+      "sha256": "9a27449a7ef064437e701d3ce6881abcf5e870aecf2ad2d75c1d9795bd808621"
+    },
+    {
+      "bytes": 19420,
+      "mime": "application/json",
+      "path": "listen/package-manifest.json",
+      "sha256": "a99a66cb3f173a86b8f0ee53ff0ada9981f68cd2b9a869107ea29270588479da"
+    },
+    {
+      "bytes": 1455,
+      "mime": "application/json",
+      "path": "listen/rights.json",
+      "sha256": "529f6af91f9712bd8149c4e9210d59e7191574c4d36a1be8cb94b820d24a2e00"
+    },
+    {
+      "bytes": 4059,
+      "mime": "application/json",
+      "path": "package-catalog.json",
+      "sha256": "143df2a48ca05415ecb4874c3984bbed98eca4f9984af6eb3e022b2f2a0493c1"
+    },
+    {
+      "bytes": 64637,
+      "mime": "application/javascript",
+      "path": "src/app.js",
+      "sha256": "4192e342cacdfdc20d5c223b76b7923db349fd07734ce066ac45daf3c8d94551"
+    },
+    {
+      "bytes": 34109,
+      "mime": "application/javascript",
+      "path": "src/audio/web-audio-engine.js",
+      "sha256": "cfede604339274194d1ca3300f1915ac31ade356f5dfe7f081aaf8ea7f3b874e"
+    },
+    {
+      "bytes": 12973,
+      "mime": "application/javascript",
+      "path": "src/core/configurable-layout.js",
+      "sha256": "da3fd3732f24ef5901d09848971aa4f9be7daf7548184f7938ff15852293ddbd"
+    },
+    {
+      "bytes": 3230,
+      "mime": "application/javascript",
+      "path": "src/core/diagnostics.js",
+      "sha256": "a451ce43f9a2d7ae68e037f2b179ecf0303e966334aa033684018369d398e5ef"
+    },
+    {
+      "bytes": 2414,
+      "mime": "application/javascript",
+      "path": "src/core/event-timeline.js",
+      "sha256": "6472054b3147a3d622cae74265a0b7bd9feef0386a6945c9588641892f6b245e"
+    },
+    {
+      "bytes": 4418,
+      "mime": "application/javascript",
+      "path": "src/core/manual-step.js",
+      "sha256": "edea450d3848851f96d3605239cc659e2f59136fb82d8f4851bcd877dffe506e"
+    },
+    {
+      "bytes": 16381,
+      "mime": "application/javascript",
+      "path": "src/core/music-package.js",
+      "sha256": "4d40833fd2f323db199105572810dc361867bc7680fbb4f72c87dd2e477560c2"
+    },
+    {
+      "bytes": 15377,
+      "mime": "application/javascript",
+      "path": "src/core/performance-events.js",
+      "sha256": "d3c0e334edd6d7c751aebe1c9d7fbb6a90b6448a023228ea7603647c5c76048f"
+    },
+    {
+      "bytes": 13193,
+      "mime": "application/javascript",
+      "path": "src/core/performance-session.js",
+      "sha256": "68c6d911308661fb4e92f2d6cb40570a4d43e4e6f188b3f418d566dd1fe4114f"
+    },
+    {
+      "bytes": 18379,
+      "mime": "application/javascript",
+      "path": "src/core/rev2-package.js",
+      "sha256": "dd563d9256a27c399f98f89874200af9237b6ddca7e96aebb62335e7a5830c7a"
+    },
+    {
+      "bytes": 7725,
+      "mime": "application/javascript",
+      "path": "src/core/rev2-product-chart.js",
+      "sha256": "bef1a5232dd1dbbb68b637ffa08bb9b511f018722c0c1fdc6a4bd6f133b6a2b0"
+    },
+    {
+      "bytes": 15467,
+      "mime": "application/javascript",
+      "path": "src/core/settings-store.js",
+      "sha256": "c8622662c1f47bb02e1618c9f466f7f2e721565717354ec0955a31b496d26edd"
+    },
+    {
+      "bytes": 536,
+      "mime": "application/javascript",
+      "path": "src/core/settings.js",
+      "sha256": "ab76647e816c8a931e265516a2e18da809585fc2a6db9163a5dd9acd6e4ca94d"
+    },
+    {
+      "bytes": 1809,
+      "mime": "application/javascript",
+      "path": "src/core/summary.js",
+      "sha256": "d6b3f953fd5566771048df1cd8258debc92181ea75a106b5805f76c66a6e6f47"
+    },
+    {
+      "bytes": 2246,
+      "mime": "application/javascript",
+      "path": "src/core/tempo-control.js",
+      "sha256": "02f3d4d2ab0e49295fc285a887b3de42b2d3c1f308ad0be1cb8f25401d4cb908"
+    },
+    {
+      "bytes": 2780,
+      "mime": "application/javascript",
+      "path": "src/core/transport.js",
+      "sha256": "113aa5e0489ca1bf33887a80707ba9a2b3f26aa7e0960eca6dcd1e0ad48ae100"
+    },
+    {
+      "bytes": 29270,
+      "mime": "text/css",
+      "path": "styles.css",
+      "sha256": "3b9d3ef7da76546eff51b4bcaa694a2ae8dbb095fc862000167cdbdf160983f1"
+    }
+  ],
+  "listen_url": "https://superflight.space/review/r4d/music-performance-01/v004/listen/",
+  "listener_remediation": "removed iframe; adapted entry uses exact comparison JS/CSS/audio and preserves byte-exact source comparison",
+  "package_id": "MUSIC-PERFORMANCE-01-rev3-composite-v004",
+  "public_file_count": 303,
+  "public_payload_tree_sha256": "f36321d146cc7774662fd749b8f403df0409d9bccacdbb9f2031b96acf25cbf6",
+  "public_total_bytes": 35416004,
+  "public_url": "https://superflight.space/review/r4d/music-performance-01/v004/",
+  "runtime_candidate_commit": "44e98524a6e1fb685378338b520bcc2792df0fa3",
+  "runtime_checkout_tree_sha256": "4a16f68e7ab79d83464a00defa16a7884871e84b57f13096acae2d515d280e0a",
+  "runtime_git_archive_tree_sha256": "b6632ac5184dbb4f00f847e71dbb91566b7faba93db20af858dfed9c655f010f",
+  "runtime_git_subtree": "9c6e6d64709c0c0d7530361f67f855a0c47b81a4",
+  "schema": "r4d.music-performance.public-payload-manifest.v2",
+  "supersedes_rolled_back_review_version": "v003",
+  "v003_source_public_tree_sha256": "293f75f02d8aa7405df058a2ad6208675fb7d0968e784f6d4a1e9490cf1f520f"
+}
