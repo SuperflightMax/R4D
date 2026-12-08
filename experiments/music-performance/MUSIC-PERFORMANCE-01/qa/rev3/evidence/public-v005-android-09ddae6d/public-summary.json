@@ -1,0 +1,20 @@
+{
+  "schema": "r4d.music-performance.rev3.public-v005-android-touch-summary.v1",
+  "verdict": "PUBLIC_ANDROID_TOUCH_FAIL",
+  "candidate_commit": "09ddae6dd6a5a5a57dc4dd012a2042df194f8d97",
+  "runtime_tree": "819c3d91b60226bd3c53e7b02434514a3fa2979e",
+  "independent_qa_commit": "6793b52d89c6a2822ab382baa2f9167986b7f123",
+  "build_identity_sha256": "38d9c9e852a9c60e8f55ce5de5e1d55232d0942b5c6c093e77aafdb2f63f1426",
+  "public_payload_tree_sha256": "a49a49c772e2a1bcc244760a6da375c766456ac6d038c2585da927541e6ff865",
+  "public_resources": { "checked": 303, "passed": 303, "bytes": 35416824 },
+  "profiles": [
+    { "viewport": "360x640", "start_swipes": 1, "post_input_requests": 3, "audio_fetch_decode_after_input": 0, "console_errors": 0, "page_errors": 0, "http_errors": 0 },
+    { "viewport": "320x568", "start_swipes": 2, "post_input_requests": 3, "audio_fetch_decode_after_input": 0, "console_errors": 0, "page_errors": 0, "http_errors": 0 }
+  ],
+  "post_input_request_paths": [
+    "assets/ui/rev2/sprites/short-down.png",
+    "assets/ui/rev2/sprites/contact-left.png",
+    "assets/ui/rev2/sprites/short-miss.png"
+  ],
+  "reproduced": "2/2 cold cache-busted contexts"
+}

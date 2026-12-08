@@ -5,6 +5,12 @@ async (page) => {
   const profile = process.env.ANDROID_QA_PROFILE || "360x640";
   const evidence = process.env.ANDROID_QA_EVIDENCE_DIR;
   const runPackages = process.env.ANDROID_QA_RUN_PACKAGES === "1";
+  const publicMode = process.env.ANDROID_QA_PUBLIC_MODE === "1";
+  const verifyPublicAssets = process.env.ANDROID_QA_VERIFY_PUBLIC_ASSETS === "1";
+  const expectedBuildIdentitySha = process.env.ANDROID_QA_BUILD_IDENTITY_SHA256 || null;
+  const expectedBuildIdentityBytes = Number(process.env.ANDROID_QA_BUILD_IDENTITY_BYTES || "0");
+  const expectedPublicTree = process.env.ANDROID_QA_PUBLIC_TREE_SHA256 || null;
+  const expectedQaCommit = process.env.ANDROID_QA_INDEPENDENT_QA_COMMIT || null;
   const result = {
     schema: "r4d.music-performance.rev3.android-touch-candidate-gate.v2",
     candidate_commit: candidate,
@@ -23,6 +29,7 @@ async (page) => {
     page_errors: [],
     request_failures: [],
     responses_ge_400: [],
+    public: null,
   };
 
   if (!evidence) throw new Error("ANDROID_QA_EVIDENCE_DIR is required");
@@ -223,8 +230,9 @@ async (page) => {
     url.searchParams.set("qa_candidate", candidate);
     url.searchParams.set("qa_tree_sha256", runtimeTree);
     url.searchParams.set("_qa_cb", `${profile}-${suffix}-${Date.now()}`);
-    await page.goto(url.href, { waitUntil: "networkidle" });
+    const response = await page.goto(url.href, { waitUntil: "networkidle" });
     await page.waitForFunction(() => !document.querySelector("#start-button")?.disabled);
+    return { url: page.url(), status: response?.status() ?? null, content_type: response?.headers()["content-type"] ?? null };
   }
 
   async function saveCapture(label, filename) {
@@ -256,7 +264,115 @@ async (page) => {
     });
   }
 
-  await navigateFresh("main");
+  async function verifyPublicDeployment() {
+    return page.evaluate(async ({ rootUrl, expectedBuildIdentitySha, expectedBuildIdentityBytes, expectedPublicTree, expectedQaCommit, candidate, runtimeTree, verifyPublicAssets }) => {
+      const sha256 = async (bytes) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))]
+        .map((value) => value.toString(16).padStart(2, "0")).join("");
+      const fetchBytes = async (url, suffix) => {
+        const target = new URL(url);
+        target.searchParams.set("_qa_cb", `public-v005-android-${suffix}-${Date.now()}`);
+        const response = await fetch(target, { cache: "no-store" });
+        const bytes = await response.arrayBuffer();
+        return { response, bytes, url: target.href };
+      };
+      const identityFetch = await fetchBytes(new URL("build-identity.json", rootUrl), "identity");
+      const identitySha = await sha256(identityFetch.bytes);
+      const identity = JSON.parse(new TextDecoder().decode(identityFetch.bytes));
+      const result = {
+        identity: {
+          status: identityFetch.response.status,
+          content_type: identityFetch.response.headers.get("content-type"),
+          bytes: identityFetch.bytes.byteLength,
+          sha256: identitySha,
+          sha_match: identitySha === expectedBuildIdentitySha,
+          bytes_match: identityFetch.bytes.byteLength === expectedBuildIdentityBytes,
+          runtime_candidate_commit: identity.runtime_candidate_commit,
+          runtime_git_subtree: identity.runtime_git_subtree,
+          independent_qa_commit: identity.independent_qa_commit,
+          independent_qa_verdict: identity.independent_qa_verdict,
+          a_b_integrated_into_game: identity.a_b_integrated_into_game,
+          game_sound: identity.game_sound,
+          musical_selection: identity.musical_selection,
+          runtime_listen_contract: identity.runtime_listen_contract,
+          candidate_match: identity.runtime_candidate_commit === candidate,
+          runtime_tree_match: identity.runtime_git_subtree === runtimeTree,
+          qa_commit_match: identity.independent_qa_commit === expectedQaCommit,
+        },
+        resources: { checked: 0, passed: 0, failures: [], total_bytes: null, tree_sha256: null, tree_match: null },
+        listener: null,
+        catalogs: [],
+        history: [],
+      };
+      if (verifyPublicAssets) {
+        const rows = [...identity.resources_before_identity, {
+          path: "build-identity.json",
+          url: "build-identity.json",
+          bytes: expectedBuildIdentityBytes,
+          sha256: expectedBuildIdentitySha,
+          mime: "application/json",
+        }];
+        const checked = [];
+        for (let start = 0; start < rows.length; start += 12) {
+          checked.push(...await Promise.all(rows.slice(start, start + 12).map(async (row, offset) => {
+            const fetched = await fetchBytes(new URL(row.url, rootUrl), `resource-${start + offset}`);
+            const actualSha = await sha256(fetched.bytes);
+            const contentType = String(fetched.response.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+            return {
+              path: row.path,
+              status: fetched.response.status,
+              bytes: fetched.bytes.byteLength,
+              expected_bytes: row.bytes,
+              sha256: actualSha,
+              expected_sha256: row.sha256,
+              content_type: contentType,
+              expected_mime: row.mime,
+              pass: fetched.response.status === 200 && fetched.bytes.byteLength === row.bytes && actualSha === row.sha256 && contentType === row.mime,
+            };
+          })));
+        }
+        const actualRows = checked.map((row) => ({ path: row.path, bytes: row.bytes, sha256: row.sha256 })).sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
+        const treeText = actualRows.map((row) => `${row.sha256}  ${row.bytes}  ${row.path}\n`).join("");
+        const treeSha = await sha256(new TextEncoder().encode(treeText));
+        result.resources = {
+          checked: checked.length,
+          passed: checked.filter((row) => row.pass).length,
+          failures: checked.filter((row) => !row.pass),
+          total_bytes: checked.reduce((sum, row) => sum + row.bytes, 0),
+          tree_sha256: treeSha,
+          tree_match: treeSha === expectedPublicTree,
+        };
+      }
+      const listenerUrl = new URL("listen/", rootUrl);
+      const listenerFetch = await fetchBytes(listenerUrl, "listener");
+      result.listener = {
+        status: listenerFetch.response.status,
+        content_type: listenerFetch.response.headers.get("content-type"),
+        bytes: listenerFetch.bytes.byteLength,
+        relative_contract: identity.runtime_listen_contract,
+        expected_resolved_url: listenerUrl.href,
+      };
+      for (const [name, url] of [["review", "https://superflight.space/review/"], ["r4d", "https://superflight.space/review/r4d/"]]) {
+        const fetched = await fetchBytes(url, `catalog-${name}`);
+        const html = new TextDecoder().decode(fetched.bytes);
+        const documentCopy = new DOMParser().parseFromString(html, "text/html");
+        const hrefs = [...documentCopy.querySelectorAll('a[href*="music-performance-01/v005"]')].map((anchor) => new URL(anchor.getAttribute("href"), url).href);
+        result.catalogs.push({ name, status: fetched.response.status, content_type: fetched.response.headers.get("content-type"), v005_hrefs: [...new Set(hrefs)], v005_mentions: (html.match(/music-performance-01\/v005/gi) || []).length });
+      }
+      for (const spec of [
+        { version: "v004", sha256: "6379b958ce601b099aa0f0837c479c9e62bf0bcbaf47840b77a5e924504443f7" },
+        { version: "v002", sha256: "12aebad867e555708384624c5dd2f71defa71c713547bccdf5375daf61cf5f02" },
+      ]) {
+        const base = `https://superflight.space/review/r4d/music-performance-01/${spec.version}/`;
+        const rootFetch = await fetchBytes(base, `${spec.version}-root`);
+        const historyIdentity = await fetchBytes(new URL("build-identity.json", base), `${spec.version}-identity`);
+        const historySha = await sha256(historyIdentity.bytes);
+        result.history.push({ version: spec.version, root_status: rootFetch.response.status, identity_status: historyIdentity.response.status, identity_sha256: historySha, expected_sha256: spec.sha256, unchanged: historySha === spec.sha256 });
+      }
+      return result;
+    }, { rootUrl, expectedBuildIdentitySha, expectedBuildIdentityBytes, expectedPublicTree, expectedQaCommit, candidate, runtimeTree, verifyPublicAssets });
+  }
+
+  result.navigation = await navigateFresh("main");
   result.initial = await metrics("initial");
   result.settings_contract = await page.evaluate(() => ({
     package_options: [...document.querySelectorAll("#package-select option")].map((option) => ({ value: option.value, text: option.textContent })),
@@ -267,6 +383,7 @@ async (page) => {
     ab_game_options: [...document.querySelectorAll("select option")].filter((option) => /prepared|current \/ a \/ b|a · event|b · prepared/i.test(`${option.value} ${option.textContent}`)).map((option) => ({ value: option.value, text: option.textContent })),
     manual_bpm: document.querySelector("#manual-bpm-input")?.value ?? document.querySelector("#bpm-input")?.value ?? null,
   }));
+  if (publicMode) result.public = await verifyPublicDeployment();
   await page.screenshot({ path: `${evidence}/initial.png` });
 
   const requestAtStart = requests.length;
@@ -298,6 +415,7 @@ async (page) => {
   const captureLabel = `android-${profile}-current-music-note`;
   await page.waitForFunction(() => window.__MPQA__.snapshot("rev3-runtime").session.beat >= 0, null, { timeout: 15000 });
   const noteTarget = await waitForHittablePendingTile();
+  const requestAtNoteInput = requests.length;
   const probeAt = await page.evaluate(() => window.__MPQACapture.events.length);
   await page.evaluate((label) => {
     for (const name of Object.keys(window.__MPQACapture.peaks)) window.__MPQACapture.peaks[name] = 0;
@@ -339,6 +457,7 @@ async (page) => {
     capture_peaks: capturePeaks,
     decoded,
     trace: captureTrace,
+    requests_after_note_input: requests.slice(requestAtNoteInput),
   };
   result.requests_after_start = requests.slice(requestAtStart);
 
@@ -386,6 +505,7 @@ async (page) => {
     note_pointerdown_trusted: noteTap.pointer_events.some((event) => event.type === "pointerdown" && event.trusted && event.pointer_type === "touch"),
     note_on_solo_pcm_nonzero: capturePeaks.soloDry > 0 && decoded.peak > 0 && decoded.nonzero_samples > 0,
     no_fetch_decode_after_note_input: !captureTrace.some((event) => ["fetch_start", "decode_start"].includes(event.event)),
+    no_network_after_note_input: result.audio.requests_after_note_input.length === 0,
     no_ab_game_options: result.settings_contract.ab_game_options.length === 0,
     touch_events_trusted: result.touch_trace.events.length > 0 && result.touch_trace.events.every((event) => event.trusted),
     no_page_errors: result.page_errors.length === 0,
@@ -393,5 +513,13 @@ async (page) => {
     no_request_failures: result.request_failures.length === 0,
     no_http_errors: result.responses_ge_400.length === 0,
   };
+  if (publicMode) {
+    result.assertions.public_identity_exact = result.public.identity.status === 200 && result.public.identity.sha_match && result.public.identity.bytes_match && result.public.identity.candidate_match && result.public.identity.runtime_tree_match && result.public.identity.qa_commit_match;
+    result.assertions.public_ab_not_integrated = result.public.identity.a_b_integrated_into_game === false && result.settings_contract.ab_game_options.length === 0;
+    result.assertions.public_listener_relative = result.public.listener.status === 200 && result.public.listener.relative_contract === "./listen/" && result.settings_contract.comparison_links.length > 0 && result.settings_contract.comparison_links.every((link) => link.href === "./listen/");
+    result.assertions.public_catalogs_current_v005 = result.public.catalogs.every((catalog) => catalog.status === 200 && catalog.v005_hrefs.some((href) => href === rootUrl));
+    result.assertions.public_history_unchanged = result.public.history.every((item) => item.root_status === 200 && item.identity_status === 200 && item.unchanged);
+    if (verifyPublicAssets) result.assertions.public_payload_exact = result.public.resources.checked === 303 && result.public.resources.passed === 303 && result.public.resources.failures.length === 0 && result.public.resources.tree_match;
+  }
   return result;
 }
