@@ -1,4 +1,4 @@
-// v006 lighting only. All masks are derived in memory from the unchanged art.
+// v007 lighting; full perspective grids and the v006 material-preserving floor. All masks are derived in memory from the unchanged art.
 // No sprite geometry, pivot, character parameter, or motion is defined here.
 const TAU=Math.PI*2;
 const clamp=x=>Math.max(0,Math.min(1,x));
@@ -12,9 +12,11 @@ export const panels=[
   {id:'dj',quad:[[374,406],[494,405],[494,435],[374,435]],cols:12,rows:4,phase:1.4},
   {id:'bottom',quad:[[231,1415],[638,1415],[639,1489],[231,1489]],cols:11,rows:7,phase:2.7},
   {id:'left',quad:[[115,914],[250,999],[245,1041],[106,991]],cols:5,rows:6,phase:4.1},
+  {id:'footLeft',quad:[[26,1397],[87,1415],[87,1465],[25,1448]],cols:4,rows:6,phase:2.3},
+  {id:'footRight',quad:[[783,1415],[839,1397],[840,1448],[784,1465]],cols:4,rows:6,phase:3.5},
   {id:'right',quad:[[615,997],[755,914],[765,991],[616,1044]],cols:5,rows:6,phase:5.6}
 ];
-export function createLighting({createCanvas,Path2D},source,config){
+export function createLighting({createCanvas,Path2D},source,config,eqPlate){
   const W=config.width,H=config.height,L=config.lighting;
   const canvas=()=>createCanvas(W,H);
   function polygon(ctx,pts){ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();}
@@ -73,61 +75,6 @@ export function createLighting({createCanvas,Path2D},source,config){
     const x=Math.max(0,minX-18),y=Math.max(0,minY-18),w=Math.min(W-x,maxX-minX+37),h=Math.min(H-y,maxY-minY+37);
     tiles.push({x,y,w,h,cx:x+w/2,cy:y+h/2,phase:(tiles.length*2.37)%8});
   }
-  const eqData=new Map();
-  // Extract the actual illuminated LED cells. Their native shapes, colours and
-  // perspective remain source pixels; only emission is switched, not the panel.
-  for(const panel of panels){
-    const p=panel.quad,minX=Math.floor(Math.min(...p.map(a=>a[0]))),maxX=Math.ceil(Math.max(...p.map(a=>a[0])));
-    const minY=Math.floor(Math.min(...p.map(a=>a[1]))),maxY=Math.ceil(Math.max(...p.map(a=>a[1])));
-    const area=canvas(),ax=area.getContext('2d');polygon(ax,p);ax.fillStyle='#fff';ax.fill();
-    const inside=ax.getImageData(0,0,W,H).data,selected=new Uint8Array(W*H),visited=new Uint8Array(W*H);
-    for(let y=minY;y<=maxY;y++)for(let x=minX;x<=maxX;x++){
-      const k=y*W+x,i=k*4,r=original.data[i],g=original.data[i+1],b=original.data[i+2];
-      const dj=panel.id==='dj';if(inside[i+3]>200&&((g>(dj?160:205)&&b>(dj?195:225)&&g-r>50)||(r>(dj?190:235)&&b>(dj?170:205)&&r-g>70)))selected[k]=1;
-    }
-    const off=canvas(),ox=off.getContext('2d'),columns=Array.from({length:panel.cols},()=>[]);
-    for(let y=minY;y<=maxY;y++)for(let x=minX;x<=maxX;x++){
-      const seed=y*W+x;if(!selected[seed]||visited[seed])continue;
-      const queue=[seed];visited[seed]=1;let at=0,x0=W,x1=0,y0=H,y1=0;
-      while(at<queue.length){const k=queue[at++],xx=k%W,yy=Math.floor(k/W);x0=Math.min(x0,xx);x1=Math.max(x1,xx);y0=Math.min(y0,yy);y1=Math.max(y1,yy);
-        for(const n of [k-1,k+1,k-W,k+W])if(n>=0&&n<W*H&&selected[n]&&!visited[n]){visited[n]=1;queue.push(n);}
-      }
-      if(queue.length<3||x1-x0>(maxX-minX)/panel.cols*1.7||y1-y0>(maxY-minY)*.4)continue;
-      const cx=(x0+x1)/2,cy=(y0+y1)/2;
-      let u=.5,v=.5;
-      for(let n=0;n<7;n++){
-        const q=quad(p,u,v),du=[(p[1][0]-p[0][0])*(1-v)+(p[2][0]-p[3][0])*v,(p[1][1]-p[0][1])*(1-v)+(p[2][1]-p[3][1])*v],dv=[(p[3][0]-p[0][0])*(1-u)+(p[2][0]-p[1][0])*u,(p[3][1]-p[0][1])*(1-u)+(p[2][1]-p[1][1])*u];
-        const det=du[0]*dv[1]-du[1]*dv[0],ex=cx-q[0],ey=cy-q[1];u+=(ex*dv[1]-ey*dv[0])/det;v+=(du[0]*ey-du[1]*ex)/det;
-      }
-      columns[Math.min(panel.cols-1,Math.max(0,Math.floor(u*panel.cols)))].push({points:queue,v});
-    }
-    for(let col=0;col<columns.length;col++){
-      const pieces=columns[col].sort((a,b)=>b.v-a.v),groups=[];
-      for(const piece of pieces){const last=groups.at(-1);if(last&&Math.abs(last.v-piece.v)<.52/panel.rows)last.points.push(...piece.points);else groups.push({v:piece.v,points:[...piece.points]});}
-      columns[col]=groups.map(group=>{
-        let u0=1,u1=0,v0=1,v1=0,x0=W,x1=0,y0=H,y1=0;
-        for(const k of group.points){const xx=k%W,yy=Math.floor(k/W);x0=Math.min(x0,xx);x1=Math.max(x1,xx);y0=Math.min(y0,yy);y1=Math.max(y1,yy);
-          let u=.5,v=.5;for(let n=0;n<6;n++){const q=quad(p,u,v),du=[(p[1][0]-p[0][0])*(1-v)+(p[2][0]-p[3][0])*v,(p[1][1]-p[0][1])*(1-v)+(p[2][1]-p[3][1])*v],dv=[(p[3][0]-p[0][0])*(1-u)+(p[2][0]-p[1][0])*u,(p[3][1]-p[0][1])*(1-u)+(p[2][1]-p[1][1])*u],det=du[0]*dv[1]-du[1]*dv[0],ex=xx-q[0],ey=yy-q[1];u+=(ex*dv[1]-ey*dv[0])/det;v+=(du[0]*ey-du[1]*ex)/det;}
-          u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,v);v1=Math.max(v1,v);
-        }
-        // A complete real LED face includes its white specular centre as well.
-        const du=.6/(maxX-minX),dv=.6/(maxY-minY);u0-=du;u1+=du;v0-=dv;v1+=dv;
-        const pts=[quad(p,u0,v0),quad(p,u1,v0),quad(p,u1,v1),quad(p,u0,v1)];
-        const xx=Math.floor(Math.min(...pts.map(q=>q[0])))-3,yy=Math.floor(Math.min(...pts.map(q=>q[1])))-3,w=Math.ceil(Math.max(...pts.map(q=>q[0])))-xx+4,h=Math.ceil(Math.max(...pts.map(q=>q[1])))-yy+4;
-        const soft=createCanvas(w,h),sc=soft.getContext('2d');sc.translate(-xx,-yy);sc.fillStyle='#fff';sc.filter='blur(.6px)';polygon(sc,pts);sc.fill();sc.filter='none';sc.fill();
-        let rr=0,gg=0,bb=0,nn=0;
-        for(let sy=y0-4;sy<=y1+4;sy++)for(let sx=x0-4;sx<=x1+4;sx++){
-          if(sx<0||sx>=W||sy<0||sy>=H)continue;const i=(sy*W+sx)*4,r=original.data[i],g=original.data[i+1],b=original.data[i+2];
-          if(Math.max(r,g,b)<115){rr+=r;gg+=g;bb+=b;nn++;}
-        }
-        const unlit=createCanvas(w,h),uc=unlit.getContext('2d');uc.drawImage(soft,0,0);uc.globalCompositeOperation='source-in';uc.fillStyle=nn?`rgb(${rr/nn},${gg/nn},${bb/nn})`:'#3a1d52';uc.fillRect(0,0,w,h);ox.drawImage(unlit,xx,yy);
-        const lit=createCanvas(w,h),lc=lit.getContext('2d');lc.drawImage(soft,0,0);lc.globalCompositeOperation='source-in';lc.drawImage(source,-xx,-yy,W,H);
-        return {bitmap:lit,x:xx,y:yy,v:group.v};
-      });
-    }
-    eqData.set(panel.id,{off,columns});
-  }
-  if(typeof process!=='undefined'&&process.env.DISCO_LIGHT_DIAGNOSTICS)console.log('Native EQ cells',Object.fromEntries([...eqData].map(([id,p])=>[id,p.columns.map(c=>c.length)])));
   const fixtures=[];
   function addLamp(x,y,color,phase,rx=5,ry=5,spread=36){fixtures.push({x,y,color,phase,rx,ry,spread});}
   for(const [i,x,y] of [[0,296,433],[1,337,452],[2,383,460],[3,434,463],[4,485,460],[5,537,451],[6,574,432]])addLamp(x,y,'#ffd55b',i*.37,5,4,43);
@@ -159,14 +106,23 @@ export function createLighting({createCanvas,Path2D},source,config){
     }ctx.restore();
   }
   function equalizers(ctx,t,group){
-    const beat=t*config.bpm/60;
+    const beat=t/config.duration*32, step=Math.floor(beat*2), kick=Math.max(0,1-(beat%1)/.55);
     for(const p of panels.filter(p=>group==='wall'?p.id==='wall':p.id!=='wall')){
-      const data=eqData.get(p.id);ctx.save();polygon(ctx,p.quad);ctx.clip();ctx.drawImage(data.off,0,0);
-      data.columns.forEach((column,col)=>{
-        const energy=clamp(.48+.31*Math.sin(TAU*t*.5+col*1.73+p.phase)+.2*Math.sin(TAU*t+col*.87+p.phase)+.12*Math.max(0,Math.cos(TAU*beat-col*.36)));
-        const level=Math.min(column.length,Math.floor(energy*(column.length+1)));
-        column.forEach((cell,row)=>{if(row>=level)return;ctx.globalAlpha=L.eqIntensity;ctx.drawImage(cell.bitmap,cell.x,cell.y);});
-      });ctx.restore();
+      ctx.save();polygon(ctx,p.quad);ctx.clip();ctx.drawImage(eqPlate,0,0,W,H);
+      for(let col=0;col<p.cols;col++){
+        // Every column can reach every row. Heights change discretely on half-beats.
+        const wave=.5+.5*Math.sin(step*1.19+col*1.67+p.phase);
+        const fill=(Math.floor(beat)%8===0)? .75+.25*kick : .08+.76*wave+.18*kick;
+        const level=Math.min(p.rows,Math.max(0,Math.round(fill*p.rows)));
+        for(let row=0;row<p.rows;row++){
+          const on=(p.rows-1-row)<level, pink=(col+Math.floor(beat/4))%5<2;
+          const pts=[quad(p.quad,(col+.12)/p.cols,(row+.14)/p.rows),quad(p.quad,(col+.88)/p.cols,(row+.14)/p.rows),quad(p.quad,(col+.88)/p.cols,(row+.86)/p.rows),quad(p.quad,(col+.12)/p.cols,(row+.86)/p.rows)];
+          polygon(ctx,pts);ctx.fillStyle=on?(pink?'#f458e9':'#35d8f3'):(pink?'#61375f':'#294d66');
+          ctx.globalAlpha=on?L.eqIntensity:.72;ctx.shadowColor=pink?'#ff3be9':'#38dfff';ctx.shadowBlur=on?4:0;ctx.fill();
+          ctx.shadowBlur=0;
+          if(on){ctx.globalAlpha=.66;ctx.strokeStyle=pink?'#ffd9fa':'#c5ffff';ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(...pts[0]);ctx.lineTo(...pts[1]);ctx.stroke();}
+        }
+      }ctx.restore();
     }
   }
   function fixturesPass(ctx,t){
