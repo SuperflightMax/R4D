@@ -1,6 +1,6 @@
 # MUSIC-PERFORMANCE-01 rev3 — гейт Lead
 
-Состояние: `REV3_RECEIVED / PRODUCT_QA_PASS_WITH_LIMITATIONS / MUSIC_COMPARISON_TECHNICAL_PASS_AWAIT_MAX / NO_RELEASE`.
+Состояние: `REV3_V004_PUBLIC_PASS_WITH_LIMITATIONS / CURRENT_MUSIC_SELECTED / ANDROID_START_UI_QA_PASS_WITH_LIMITATIONS / V005_RELEASE_FREEZE_IN_PROGRESS`.
 
 Lead: `lead-r4d-music-performance-01` · заказчик: `cto-r4d-music-performance-01`.
 
@@ -8,7 +8,7 @@ Lead: `lead-r4d-music-performance-01` · заказчик: `cto-r4d-music-perfor
 
 Lead полностью прочитал через `git show` единственный канон rev3: `65f313726394d621d62d92b0ef4d05d478757695:orders/music-performance/MUSIC-PERFORMANCE-01.md`, редакция 3, blob `996b9a344a7a6b26b969ccf8ef87bded37191340`, статус «Передача CTO: МОЖНО». Этот файл фиксирует только исполнение и зависимости; требований не дублирует.
 
-Игровой принцип v002 принят Max, музыка не принята. Неподвижный контроль:
+Игровой принцип v002 принят Max; на момент получения rev3 музыка ещё не была принята. Позднейшее решение Max выбрать current зафиксировано в §7 и заменяет только прежний статус музыкального выбора. Неподвижный контроль:
 
 - public URL: <https://superflight.space/review/r4d/music-performance-01/v002/>;
 - source candidate: `1dd0681a3ce406f97a57c838b6e34da85917ffc2`;
@@ -65,11 +65,18 @@ A доказывает event-based путь с более качественны
 
 Безопасная commit-очередь общего worktree: `Lead coordination → UI rev3 handoff → QA rev3 baseline/harness → Music rev3 comparison → Product runtime candidate → read-only reviews/QA → Product fixes if confirmed → QA retest → Lead release`. Содержательная работа параллельна; commit/push — сериализованы и всегда поверх фактического нового HEAD без rebase/force.
 
-## 5. Будущая доставка — сейчас reservation only
+## 5. Доставка rev3 — фактическая история
 
-Первый прошедший rev3 runtime candidate может получить только новый immutable URL `https://superflight.space/review/r4d/music-performance-01/v003/`. Если последующая интеграция выбранной музыки меняет публичные байты, она получает следующую отдельную versioned версию, а не перезаписывает v003. V001/v002 не меняются ни при каком исходе.
+Первый composite был один раз опубликован как отдельная v003, затем штатно откатан: существующий `X-Frame-Options: DENY` блокировал iframe-listener. V003 не перезаписывалась; её immutable root и rollback evidence сохранены. Исправленный direct-listener был выпущен отдельной v004, а не заменой v003:
 
-Сейчас нет staging, server preflight, release commit, catalog edit или deploy. Production containers, DNS, права, чужие Review routes/releases и соседние R4D-проекты не затрагиваются.
+- game: <https://superflight.space/review/r4d/music-performance-01/v004/>;
+- listener: <https://superflight.space/review/r4d/music-performance-01/v004/listen/>;
+- runtime candidate `44e98524a6e1fb685378338b520bcc2792df0fa3`;
+- public tree `f36321d146cc7774662fd749b8f403df0409d9bccacdbb9f2031b96acf25cbf6`;
+- independent public QA `5d81952ec9ad41017fd5fd150966d97cd16aabb1`: `PUBLIC_V004_PASS_WITH_LIMITATIONS`;
+- release record `ee89689b8c6426214c71c2f5a0e20483f36d8f21`.
+
+V001/v002/v003/v004, их manifests, public leaves и QA evidence immutable. Следующее изменение публичных bytes получает только новую отдельную versioned версию. Production containers, DNS, права, чужие Review routes/releases и соседние R4D-проекты не затрагиваются.
 
 ## 6. Фактический rev3 gate
 
@@ -87,7 +94,37 @@ A доказывает event-based путь с более качественны
 
 Исправленный Product candidate проходит 42/42 tests, static/integration checks, three-song zero-lane managed conflicts без page/console errors, narrow conflict/pending без horizontal overflow и живой manual-step projection с двумя независимыми trusted contacts. QA также подтвердил ненулевой browser solo PCM, post-input fetch/decode `0/0`, pause/continue/hold, source conservation и realtime/step logical equivalence. Это технический desktop-browser gate, не физический телефон, проводной тракт, mobile OS background или музыкальная приёмка Max.
 
-Music comparison остаётся отдельным от runtime: exact current v002 + A event + B prepared для одного 12-тактового Mountain King slice; девять full/accompaniment/solo outputs, права, hashes, tempo/pause/browser PCM проверены. Победитель не выбран. Следующая разрешённая зависимость — слуховой выбор Max: current, A, B либо отклонить все. Только после выбора Product может интегрировать exact handoff и распространить способ на две остальные композиции с новым candidate/QA cycle.
+Music comparison был сохранён отдельно от основной игры: exact current v002 + A event + B prepared для одного 12-тактового Mountain King slice; девять full/accompaniment/solo outputs, права, hashes, tempo/pause/browser PCM проверены. Позднее Max выбрал current. A/B не интегрируются в основную игру и не открывают новый Product cycle; исторический comparison может сохраняться побайтно только как уже существующий package material.
 
-Публикация не выполнялась. Технический PASS текущего пульта не открывает автоматический v003: до release нужен явный выбор дальнейшего показываемого candidate, новый immutable manifest и существующий release gate. V001/v002 и их evidence остаются неизменными.
+Rev3 publication завершилась v004 и independent public QA, как записано в §5. Технический PASS не снимает ограничения physical phone/wired path/mobile background и не заменяет вкусовое решение Max.
+
+## 7. DREAM-PIANO-V004-ANDROID — bounded follow-on route
+
+Действующий direct order: `DREAM-PIANO-V004-ANDROID-START-ONCE`. Scope ровно один: на основной Android-like высоте `360×640` и стресс-высоте `320×568` пользователь с `scrollY=0` максимум двумя обычными touch-swipe естественно добирается до полностью видимого Start не меньше `44×44` CSS px, обычным tap запускает игру, затем открывает «Пульт» и продолжает через Continue. DOM click, `scrollIntoView`, присваивание `scrollTop`, скрытый auto-scroll и подмена touch keyboard/mouse вводом не считаются доказательством. Gameplay screen, три произведения, пульт, audio/control contracts и current music не должны измениться.
+
+### Фактические turns и зависимости
+
+| Владелец | Текущий turn | Фактическое состояние |
+| --- | --- | --- |
+| Product Builder | `01a255e2-a298-79e3-a777-b23ee318458b` | `SUPERSEDING_CANDIDATE_READY`: commit `09ddae6dd6a5a5a57dc4dd012a2042df194f8d97`, runtime tree `819c3d91b60226bd3c53e7b02434514a3fa2979e`; setup-scroll сохранён, touch-through исправлен, 45/45/check/integration PASS |
+| UI Designer | recheck exact `09ddae6d…` | `UI_IMPLEMENTATION_PASS`: natural Start и отдельные Пульт/Continue прошли на `360×640` и `320×568`; runtime не менялся |
+| Technical QA | independent exact `09ddae6d…` | commit `6793b52d89c6a2822ab382baa2f9167986b7f123`, `ANDROID_TOUCH_CANDIDATE_PASS_WITH_LIMITATIONS`; pushed |
+| Lead | этот update | `RELEASE_GATE_OPEN / FREEZE_IN_PROGRESS`: собирает только новую immutable v005; до guarded preflight server mutation отсутствует |
+
+Product остаётся единственным владельцем `runtime/`. UI делает read-only implementation review exact SHA; QA пишет только `qa/rev3/` и не исправляет продукт. Lead пишет `coordination/`, а `release/` открывает только после обоих gates. Никаких новых людей, второго Product fix, музыкального handoff или A/B-интеграции нет.
+
+### Gate chain
+
+1. QA зафиксировал exact `360×640` natural-touch baseline v004: Start bounds `y=870…928`; три trusted swipe не изменили scroll position; `body { overflow:hidden }`, а `#setup-view` имеет `clientHeight == scrollHeight == 1085`, поэтому реального scroll container нет. Evidence commit `e79b2ef9847cacfe7dccc72b2aa371a511aa091f`. Это defect evidence immutable v004, не verdict будущего кандидата.
+2. Первый Product candidate `7f167f1ea119d4762fa0d62721ca44c89c83fde6`, runtime tree `2d82f83a19b631be5560f889fd85ccdadd887b33`, исправил естественную достижимость Start и сохранил current/A-B границу, но UI выдал `NEEDS_PRODUCT_FIX`: `pointerdown` Пульта открывал overlay и ставил intentional pause, затем завершающий click того же жеста попадал в появившийся под пальцем Continue и немедленно делал intentional continue. Этот SHA superseded, не публикуется и не может открыть QA/release gate.
+3. Superseding Product candidate `09ddae6dd6a5a5a57dc4dd012a2042df194f8d97`, runtime tree `819c3d91b60226bd3c53e7b02434514a3fa2979e`, сохраняет setup-scroll и открывает Пульт завершённым button click; note tiles сохраняют обязательный note-on по `pointerdown`. Fresh UI verdict: `UI_IMPLEMENTATION_PASS`. Independent QA commit `6793b52d89c6a2822ab382baa2f9167986b7f123`: `ANDROID_TOUCH_CANDIDATE_PASS_WITH_LIMITATIONS`, 45/45/check/integration, четыре touch viewport, три произведения, ненулевой browser PCM, post-input fetch/decode `0/0`, errors `0`.
+4. UI на exact Product SHA проверяет тем же viewport/gesture sequence: Start видим либо естественно достижим; tap запускает; «Пульт» и Continue работают; running gameplay не получил clipping/overlay/overflow regression. Browser touch emulation не называется физическим телефоном.
+5. Independent QA получает только этот exact SHA и повторяет baseline/candidate A→B: raw touch swipe/tap, Start → running → Пульт → Continue, 320×700 и 390×844 regression, три произведения, console/network/audio smoke и отсутствие catch-up/state reset. Confirmed defect возвращается только Product; UI/QA/Lead runtime не правят.
+6. Только `UI_IMPLEMENTATION_PASS` и достаточный independent QA verdict открывают Lead freeze. До этого нет payload build, server preflight, catalog patch или publication.
+7. Lead собирает selective allowlist из exact Product runtime candidate. Основная игра использует только current. Уже входящий в composite comparison package допустимо сохранить byte-exact как historical material, если его требует существующий `./listen/` contract; A/B не выбираются и не подключаются к игре.
+8. Будущая доставка зарезервирована как новая immutable v005: `https://superflight.space/review/r4d/music-performance-01/v005/`, root `/srv/superflight-review/releases/music-performance-01-v005`, fresh backup `/opt/superflight-studio/backups/review-music-performance-01-v005`. V004/v002 leaves и их catalog/history source bytes не перезаписываются; canonical catalog update выполняется только внутри нового full immutable Review root и сохраняет v004 в истории.
+9. Preflight повторно сверяет exact active root/snippet/protected hashes, свободное место, lock, `nginx -t`, отсутствие v005 root/backup/URL и rollback baseline. Текущее SSH host-key warning нельзя обходить: `known_hosts` не меняется, а server mutation остаётся заблокированной до доверенной сверки ключа через штатный согласованный route.
+10. После guarded switch независимый QA получает exact cache-busted public v005 URL и проверяет тот же natural-touch flow, resources/MIME/hashes, каталоги и неизменность v001/v002/v004. Rollback разрешён только guarded script с exact post-switch snippet hash; releases не удаляются.
+
+Безопасная commit-очередь этого follow-on: `Product candidate → UI exact read-only review → independent QA exact candidate → Product fix only if confirmed → UI/QA recheck → Lead release manifest/publisher → one v005 switch → independent public QA`. Local gates exact `09ddae6d…` завершены положительно; Lead freeze v005 открыт. Финальный verdict остаётся закрыт до independent cache-busted public QA.
 
