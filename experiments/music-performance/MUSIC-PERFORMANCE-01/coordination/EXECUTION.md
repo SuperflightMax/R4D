@@ -1,6 +1,6 @@
 # MUSIC-PERFORMANCE-01 — пакет исполнения Lead
 
-Состояние: `V001_V002_IMMUTABLE / REV3_EXECUTION_STARTED / PRODUCT_AND_MUSIC_OUTPUTS_PENDING / NO_REV3_RELEASE`
+Состояние: `V001_V002_IMMUTABLE / REV3_PRODUCT_QA_PASS_WITH_LIMITATIONS / MUSIC_COMPARISON_AWAIT_MAX / NO_REV3_RELEASE`
 
 Актуальный исполнимый пакет продолжения: `coordination/REV3-EXECUTION.md`. Разделы ниже и `coordination/REV2-EXECUTION.md` сохраняют историю rev1/rev2; для текущей работы их операционные шаги заменены rev3-пакетом, но immutable v001/v002 и evidence не переписываются.
 

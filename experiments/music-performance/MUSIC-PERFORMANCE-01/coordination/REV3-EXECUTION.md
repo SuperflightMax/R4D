@@ -1,6 +1,6 @@
 # MUSIC-PERFORMANCE-01 rev3 — гейт Lead
 
-Состояние: `REV3_RECEIVED / PRODUCT_AND_MUSIC_RUNNING_IN_PARALLEL / EXACT_OUTPUTS_PENDING / NO_RELEASE`.
+Состояние: `REV3_RECEIVED / PRODUCT_QA_PASS_WITH_LIMITATIONS / MUSIC_COMPARISON_TECHNICAL_PASS_AWAIT_MAX / NO_RELEASE`.
 
 Lead: `lead-r4d-music-performance-01` · заказчик: `cto-r4d-music-performance-01`.
 
@@ -70,4 +70,24 @@ A доказывает event-based путь с более качественны
 Первый прошедший rev3 runtime candidate может получить только новый immutable URL `https://superflight.space/review/r4d/music-performance-01/v003/`. Если последующая интеграция выбранной музыки меняет публичные байты, она получает следующую отдельную versioned версию, а не перезаписывает v003. V001/v002 не меняются ни при каком исходе.
 
 Сейчас нет staging, server preflight, release commit, catalog edit или deploy. Production containers, DNS, права, чужие Review routes/releases и соседние R4D-проекты не затрагиваются.
+
+## 6. Фактический rev3 gate
+
+Точная линейная цепочка после стартового coordination commit `85111ef589f75892ee7c232d309cb7fb6cd1248f`:
+
+- UI handoff: `fac94ab0d4a2e7558ff408f4d7ef1b45f419532b`;
+- QA preflight contract: `67f8758a2598575797e486aefe8d783625855ade`, только `PREFLIGHT_ONLY`;
+- Music comparison: `a77090630eabaac52ff322906911543e8b0ed8f1`, package `r4d-music-mountain-king-rev3-comparison-01`;
+- первый Product candidate: `089fbda617b62453b50b8a1ba4561bafc30b6800`;
+- UI review `2d03a7b3b493ab067476baa1e4edc170ed51b91b`: `NEEDS_PRODUCT_FIX` по narrow overflow и неполному manual-step visual state;
+- independent QA `d2185f0cce4091b8359ba61fc0310e88c7327a93`: Product `PARTIAL` из-за uncaught zero-lane error; Music `TECHNICAL_PASS_WITH_LIMITATIONS`;
+- исправленный Product candidate: `b86ec81716bea9d7f46e003980ec440f57aae97c`, runtime subtree `b91559cbd69dd3e37e2acb86f4e4835549e0cce7`;
+- UI recheck `42c2d63a004db105ff5bd1acb6768b4815954f94`: `UI_IMPLEMENTATION_PASS`;
+- independent QA recheck `2ad688f891984b12071f1ab9aa958b8d950461ce`: Product `PASS_WITH_LIMITATIONS`; Music package unchanged and its `TECHNICAL_PASS_WITH_LIMITATIONS` confirmed.
+
+Исправленный Product candidate проходит 42/42 tests, static/integration checks, three-song zero-lane managed conflicts без page/console errors, narrow conflict/pending без horizontal overflow и живой manual-step projection с двумя независимыми trusted contacts. QA также подтвердил ненулевой browser solo PCM, post-input fetch/decode `0/0`, pause/continue/hold, source conservation и realtime/step logical equivalence. Это технический desktop-browser gate, не физический телефон, проводной тракт, mobile OS background или музыкальная приёмка Max.
+
+Music comparison остаётся отдельным от runtime: exact current v002 + A event + B prepared для одного 12-тактового Mountain King slice; девять full/accompaniment/solo outputs, права, hashes, tempo/pause/browser PCM проверены. Победитель не выбран. Следующая разрешённая зависимость — слуховой выбор Max: current, A, B либо отклонить все. Только после выбора Product может интегрировать exact handoff и распространить способ на две остальные композиции с новым candidate/QA cycle.
+
+Публикация не выполнялась. Технический PASS текущего пульта не открывает автоматический v003: до release нужен явный выбор дальнейшего показываемого candidate, новый immutable manifest и существующий release gate. V001/v002 и их evidence остаются неизменными.
 
