@@ -1,9 +1,10 @@
 {
-  "manifestVersion": 1,
-  "packageId": "music-rev4-beethoven-op67-mvt1-mutopia-941-source-preflight-v001",
-  "status": "BLOCKED_NO_QUALIFYING_OFFLINE_RENDER_TRACT",
+  "manifestVersion": 2,
+  "packageId": "music-rev4-beethoven-op67-mvt1-ms-basic-slice-v001",
+  "status": "FIRST_OFFLINE_RENDER_OBSERVABLE_COMPLETE_TOOLCHAIN_C_WRITE_BLOCKER_NOT_FOR_MAX_REVIEW",
   "cardCommit": "8c1328ef51c7c37450987d183af2552106184f36",
   "startAuthority": "Sentinel_08ab60dc75b88191b8d2e7da4bdd9233",
+  "root": "K:\\Agents\\R4D\\Music-Performance-01\\music\\rev4\\beethoven-op67-mvt1-mutopia-941",
   "work": {
     "composer": "Ludwig van Beethoven",
     "title": "Symphony No. 5 in C minor, Op. 67, movement I",
@@ -14,12 +15,57 @@
     "rights": "Public Domain",
     "rightsUrl": "https://www.mutopiaproject.org/legal.html"
   },
-  "root": "K:\\Agents\\R4D\\Music-Performance-01\\music\\rev4\\beethoven-op67-mvt1-mutopia-941",
-  "inspectionTool": {
-    "path": "experiments/music-performance/MUSIC-PERFORMANCE-01/music/rev4/inspect_midi.py",
-    "sha256": "a43fa8f6b9c5825942ccf4956da7fc762ac0d804763bf57403894a6077cae9af"
+  "toolchain": {
+    "application": "MuseScore Studio 4.7.8 portable PAF",
+    "officialDownloadPage": "https://musescore.org/en/download",
+    "installerUrl": "https://cdn.jsdelivr.net/musescore/v4.7.8/MuseScore-Studio-4.7.8.261202124-x86_64.paf.exe",
+    "installerPath": "K:\\Agents\\R4D\\Music-Performance-01\\music\\rev4\\toolchain\\musescore-portable-4.7.8\\download\\MuseScore-Studio-4.7.8.261202124-x86_64.paf.exe",
+    "installerBytes": 120264376,
+    "installerSha256": "1dde31d45c4cd4322cc51314260dbcfb8399f5ec0a33d02b517b1d54b519515b",
+    "applicationLicense": "GPL-3.0",
+    "applicationLicenseUrl": "https://github.com/musescore/MuseScore/blob/main/LICENSE.txt",
+    "portableRoot": "K:\\Agents\\R4D\\Music-Performance-01\\music\\rev4\\toolchain\\musescore-portable-4.7.8\\MuseScorePortable",
+    "systemInstall": false,
+    "administratorRights": false,
+    "accountOrActivation": false,
+    "museHubInstalled": false,
+    "runtimeWritesOnC": true,
+    "runtimeCWriteEvidence": [
+      {
+        "path": "C:\\Users\\user\\Documents\\MuseScore4",
+        "createdThisRun": true,
+        "payload": "Empty standard subdirectories plus Styles\\Built-in styles.lnk (1771 bytes)",
+        "removedAfterClose": true,
+        "postCleanupExists": false
+      },
+      {
+        "path": "C:\\Users\\user\\AppData\\Local\\MuseScore",
+        "createdThisRun": true,
+        "payload": "MuseScore4\\cache\\qtpipelinecache-x86_64-little_endian-llp64\\qqpc_d3d11 (1762 bytes)",
+        "removedAfterClose": true,
+        "postCleanupExists": false
+      },
+      {
+        "path": "C:\\Users\\user\\AppData\\Roaming\\Microsoft\\Windows\\Recent\\beethoven-op67-mvt1-bars131-148-accompaniment.mscz.lnk",
+        "createdThisRun": true,
+        "payload": "Windows Recent shortcut (1827 bytes)",
+        "removedAfterClose": true,
+        "postCleanupExists": false
+      }
+    ],
+    "allowedToRunAgainUnderZeroCWriteConstraint": false,
+    "soundProfile": "MuseScore Basic",
+    "soundFont": {
+      "path": "K:\\Agents\\R4D\\Music-Performance-01\\music\\rev4\\toolchain\\musescore-portable-4.7.8\\MuseScorePortable\\App\\MuseScore\\sound\\MS Basic.sf3",
+      "bytes": 51278610,
+      "sha256": "5ea2375e8bd7d8e71def1036978c1621e85b66934169b6a2744b27b9b3c2d99c",
+      "license": "MIT",
+      "licensePath": "K:\\Agents\\R4D\\Music-Performance-01\\music\\rev4\\toolchain\\musescore-portable-4.7.8\\MuseScorePortable\\App\\MuseScore\\sound\\MS Basic_License.md",
+      "licenseBytes": 3419,
+      "licenseSha256": "5ad8d737e13c7f01f5b9674872a82a92b4ba253603e8ed14b9db12293550b4b9"
+    }
   },
-  "files": [
+  "sourceFiles": [
     {
       "role": "rights-page",
       "path": "source\\mutopia-legal.html",
@@ -56,52 +102,166 @@
       "sha256": "0ce1bca911ba8e6234fd2e474a9b6da4c968c5cfe85b0cccfe7e56505df52046"
     },
     {
-      "role": "event-level-analysis",
+      "role": "event-level-source-analysis",
       "path": "analysis\\source-midi-analysis.json",
       "bytes": 1542271,
       "sha256": "6a6ad3a87aba0cd8813c66a5de7451883bc89cfaa9d6186aaf0293aac4ed0473"
     }
   ],
-  "midiFacts": {
-    "format": 1,
-    "declaredTracks": 13,
-    "musicalTracks": 12,
-    "ticksPerQuarter": 384,
+  "phrase": {
+    "sourceStartTick": 99840,
+    "sourceEndTick": 113664,
+    "sourceStartSeconds": 81.25,
+    "sourceEndSeconds": 92.5,
+    "scoreDurationSeconds": 11.25,
+    "renderDurationSeconds": 14.25,
+    "bars": "131-148 (1-based under source bar-one origin)",
+    "tempoBpm": 192.0,
     "timeSignature": "2/4",
-    "bpm": 192.0,
-    "durationSeconds": 316.5625,
-    "completedNoteOnOffPairs": 8295,
-    "mappingWarning": "Horn and trumpet staves are both embedded as GM English Horn (program 69 zero-based); trumpet source also carries an incorrect Corni in Es. staff label. Correct both before rendering."
+    "featuredPart": "Violin I",
+    "featuredSourceTrackIndex": 8,
+    "featuredNoteOnCount": 41,
+    "featuredMidiRange": [71, 84],
+    "exactSamePitchAndTickEventsInAccompaniment": 0,
+    "soloVelocityScale": 1.1,
+    "accompanimentVelocityScale": 0.72,
+    "mappingCorrections": [
+      {"trackIndex": 5, "part": "Horns in E-flat", "sourceProgram": 69, "renderProgram": 60},
+      {"trackIndex": 6, "part": "Trumpets", "sourceProgram": 69, "renderProgram": 56}
+    ],
+    "activeRenderedParts": [
+      "Clarinet in B-flat",
+      "Bassoon",
+      "Horn in E-flat",
+      "Violin I",
+      "Violin II",
+      "Viola",
+      "Cello",
+      "Double bass"
+    ]
   },
-  "trackFacts": [
-    {"index": 1, "scorePart": "Flutes", "embeddedProgram": 73, "noteOnCount": 659, "midiRange": [63, 93]},
-    {"index": 2, "scorePart": "Oboes", "embeddedProgram": 68, "noteOnCount": 669, "midiRange": [65, 86]},
-    {"index": 3, "scorePart": "Clarinets in B-flat", "embeddedProgram": 71, "noteOnCount": 874, "midiRange": [55, 84]},
-    {"index": 4, "scorePart": "Bassoons", "embeddedProgram": 70, "noteOnCount": 902, "midiRange": [36, 69]},
-    {"index": 5, "scorePart": "Horns in E-flat", "embeddedProgram": 69, "noteOnCount": 471, "midiRange": [46, 70]},
-    {"index": 6, "scorePart": "Trumpets", "embeddedProgram": 69, "noteOnCount": 442, "midiRange": [55, 79]},
-    {"index": 7, "scorePart": "Timpani", "embeddedProgram": 47, "noteOnCount": 239, "midiRange": [43, 48]},
-    {"index": 8, "scorePart": "Violin I", "embeddedProgram": 40, "noteOnCount": 1033, "midiRange": [55, 89]},
-    {"index": 9, "scorePart": "Violin II", "embeddedProgram": 40, "noteOnCount": 995, "midiRange": [55, 87]},
-    {"index": 10, "scorePart": "Viola", "embeddedProgram": 41, "noteOnCount": 845, "midiRange": [48, 77]},
-    {"index": 11, "scorePart": "Cello", "embeddedProgram": 42, "noteOnCount": 640, "midiRange": [36, 69]},
-    {"index": 12, "scorePart": "Double bass", "embeddedProgram": 43, "noteOnCount": 526, "midiRange": [38, 67]}
-  ],
-  "installedTract": {
-    "audacity": {
-      "version": "3.7.7.0",
-      "path": "C:\\Program Files\\Audacity\\Audacity.exe",
-      "qualifiesForOfflineOrchestralRender": false,
-      "reason": "MIDI Note Track playback is not an instrument-mapped multitrack orchestral offline render; no external orchestral VST/VST3 was registered or found."
+  "productionFiles": [
+    {
+      "role": "full-midi",
+      "path": "production\\v001\\midi\\beethoven-op67-mvt1-bars131-148-full.mid",
+      "bytes": 2067,
+      "sha256": "c83c46046f80804257f28478804a2d1fcdc7b702c7cecbdc876cb14f6bc27c94"
     },
-    "qualifyingRendererFound": false
+    {
+      "role": "accompaniment-midi",
+      "path": "production\\v001\\midi\\beethoven-op67-mvt1-bars131-148-accompaniment.mid",
+      "bytes": 1616,
+      "sha256": "8364db5dc0d5287d7bc8c26d040217cb9ae8116a06669f23912ea399c0d1c9d8"
+    },
+    {
+      "role": "solo-midi",
+      "path": "production\\v001\\midi\\beethoven-op67-mvt1-bars131-148-violin1-solo.mid",
+      "bytes": 516,
+      "sha256": "0e4befe66d2e53378c6027ee4a1e25523f0a8253a28e6cebc9a94cc524f12d5f"
+    },
+    {
+      "role": "event-evidence",
+      "path": "production\\v001\\midi\\slice-events.json",
+      "bytes": 17229,
+      "sha256": "65fc5dcb35989b21a131d229468dcadd0d45240a57477fc0edb0fb58b3d82453"
+    },
+    {
+      "role": "full-midi-inspection",
+      "path": "production\\v001\\midi\\full-midi-inspection.json",
+      "bytes": 42840,
+      "sha256": "57e3c0ef68a2c12f8a1aa8f54d2fb474142246ed388c726df1add39ffe82afd5"
+    },
+    {
+      "role": "full-project",
+      "path": "production\\v001\\projects\\beethoven-op67-mvt1-bars131-148-full.mscz",
+      "bytes": 82890,
+      "sha256": "27cab85f415682a921db3b4d8010e20bad269fb621250708e4e95077c1d99928"
+    },
+    {
+      "role": "accompaniment-project",
+      "path": "production\\v001\\projects\\beethoven-op67-mvt1-bars131-148-accompaniment.mscz",
+      "bytes": 78578,
+      "sha256": "c08ccc5980c43392183eb00bcf311c8b931ac4874c0d967d72a426d140e6f241"
+    },
+    {
+      "role": "full-wav",
+      "path": "production\\v001\\renders\\ms-basic\\beethoven-op67-mvt1-bars131-148-full-ms-basic.wav",
+      "bytes": 5027446,
+      "sha256": "f1d0705d7e9acab419fa6dce9c24ee53c4346eb2216a7c1ed4a28fa0c384ef90",
+      "durationSeconds": 14.25,
+      "sampleRate": 44100,
+      "channels": 2,
+      "bitDepth": 32,
+      "encoding": "IEEE_FLOAT",
+      "peakDbfs": -5.839,
+      "rmsDbfs": -20.788
+    },
+    {
+      "role": "accompaniment-wav",
+      "path": "production\\v001\\renders\\ms-basic\\beethoven-op67-mvt1-bars131-148-accompaniment-ms-basic.wav",
+      "bytes": 5027446,
+      "sha256": "d096e6700eaf715a898c859618215dfab48b779ae092d3a4bf51c569d1c61376",
+      "durationSeconds": 14.25,
+      "sampleRate": 44100,
+      "channels": 2,
+      "bitDepth": 32,
+      "encoding": "IEEE_FLOAT",
+      "peakDbfs": -6.33,
+      "rmsDbfs": -21.76
+    },
+    {
+      "role": "solo-wav",
+      "path": "production\\v001\\renders\\ms-basic\\beethoven-op67-mvt1-bars131-148-violin1-solo.wav",
+      "bytes": 5027446,
+      "sha256": "2f4795b382fb95259f49a89ded1358ba20f9c79358aed16e94dc6b716e1e056e",
+      "durationSeconds": 14.25,
+      "sampleRate": 44100,
+      "channels": 2,
+      "bitDepth": 32,
+      "encoding": "IEEE_FLOAT",
+      "peakDbfs": -11.733,
+      "rmsDbfs": -27.718
+    },
+    {
+      "role": "render-analysis",
+      "path": "production\\v001\\analysis\\render-analysis.json",
+      "bytes": 30997,
+      "sha256": "87c2a516fe06a377a9b93acb30a8fe1e7c9df1698efb7897d4f1f8205962d944"
+    }
+  ],
+  "validation": {
+    "allExpectedSoloOnsetsPresent": true,
+    "soloOnsetsPresent": 41,
+    "expectedSoloOnsets": 41,
+    "allExpectedFullWindowsNonSilent": true,
+    "fullWindowsNonSilent": 41,
+    "renderSampleCountsEqual": true,
+    "mixMinusAccompanimentCorrelationWithSolo": 1.0,
+    "mixMinusAccompanimentBestFitSoloGain": 0.999999985,
+    "mixMinusAccompanimentResidualEnergyRatio": 0.0,
+    "limiterOrNormalizationAdded": false
   },
-  "outputs": {
-    "fullMix": null,
-    "accompanimentStem": null,
-    "soloStem": null,
-    "renderProject": null
-  },
-  "blocker": "No already installed qualifying orchestral notation/DAW renderer or orchestral instrument library is available. Installation, activation, account creation, accepting terms and purchases are outside this run's authority.",
-  "nextAllowedAlternative": "Provide an already installed offline-capable MuseScore plus Muse Sounds Core tract or an existing licensed orchestral DAW/library, then import the pinned source, correct horn/trumpet mappings, render a finished phrase and validate events, stems, masking and headroom."
+  "repoTools": [
+    {
+      "path": "experiments/music-performance/MUSIC-PERFORMANCE-01/music/rev4/inspect_midi.py",
+      "bytes": 8627,
+      "sha256": "a43fa8f6b9c5825942ccf4956da7fc762ac0d804763bf57403894a6077cae9af"
+    },
+    {
+      "path": "experiments/music-performance/MUSIC-PERFORMANCE-01/music/rev4/build_beethoven_slice.py",
+      "bytes": 9313,
+      "sha256": "ed032896a782865c68c60003e3c659651aaa6ccb7b4eda67653cfebb4e3ecde8"
+    },
+    {
+      "path": "experiments/music-performance/MUSIC-PERFORMANCE-01/music/rev4/analyze_render.py",
+      "bytes": 8610,
+      "sha256": "a0697d18bea363fabaf23a5972a1dd5c0d22ee7036f60deb2bdb83c654a6758f"
+    }
+  ],
+  "limitations": [
+    "MS Basic is the official bundled MIT-licensed SoundFont, not Muse Sounds or BBCSO.",
+    "The official PAF application launch created Documents and Local AppData artifacts on C despite K-based TEMP/TMP; they were removed, but the route fails a strict zero-C-write requirement and must not be run again without a supported redirection method.",
+    "This package establishes technical rendering, event presence, separation and headroom; it does not replace Max's musical taste decision.",
+    "The package is local only and has not been integrated into runtime or published for Review."
+  ]
 }
