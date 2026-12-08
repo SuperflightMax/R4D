@@ -1,0 +1,14 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Millionko · Live Disco</title>
+<style>html,body{margin:0;background:#100a20;color:#efe9ff;font:15px system-ui}main{display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px}canvas{height:calc(100dvh - 80px);max-width:100%;width:auto;aspect-ratio:9/16;object-fit:contain}button,a{font:inherit;color:inherit;background:#332047;border:1px solid #725280;border-radius:8px;padding:8px 14px}nav{display:flex;gap:10px;align-items:center}input{width:160px}</style>
+<main><canvas width="864" height="1536"></canvas><nav><button id="pause">Пауза</button><input id="time" aria-label="Время" type="range" min="0" max="16" step="0.01" value="0"><a href="exports/live-disco-v005.mp4">MP4</a></nav></main>
+<script type="module">
+import{createScene}from './scene.js';
+const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+const [source,plate,config]=await Promise.all([load('./assets/source.webp'),load('./assets/clean-plate.png'),fetch('./config.json').then(r=>r.json())]);
+const canvas=document.querySelector('canvas'),createCanvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const render=createScene({createCanvas,Path2D},source,plate,config);let time=0,last=performance.now(),playing=true;
+window.disco={config,renderAt:t=>{time=t;render(canvas,t)},get time(){return time}};
+pause.onclick=()=>{playing=!playing;pause.textContent=playing?'Пауза':'Продолжить'};
+document.querySelector('#time').oninput=e=>{playing=false;pause.textContent='Продолжить';time=+e.target.value;render(canvas,time)};
+function tick(now){if(playing){time=(time+(now-last)/1000)%config.duration;render(canvas,time);document.querySelector('#time').value=time}last=now;requestAnimationFrame(tick)}requestAnimationFrame(tick);
+</script></html>
