@@ -1,0 +1,99 @@
+{
+  "schema": "r4d.music-performance.rev3.browser-feasibility.v1",
+  "packageId": "r4d-music-mountain-king-rev3-comparison-01",
+  "observedDate": "2026-12-08",
+  "runner": "Playwright CLI / Chromium",
+  "url": "http://127.0.0.1:8873/comparison/",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "physicalPhone": false
+  },
+  "controlCapture": {
+    "engine": "Chromium OfflineAudioContext",
+    "sampleRate": 44100,
+    "channels": 2,
+    "durationSeconds": 32.8,
+    "settings": {
+      "bpm": 96,
+      "timbre": "VSCO violin",
+      "release": "natural",
+      "spatialFx": false
+    },
+    "sourceIdentity": {
+      "candidateCommit": "1dd0681a3ce406f97a57c838b6e34da85917ffc2",
+      "runtimeTreeSha256": "ce78e31c5b8d0d6712eb1631e74b7acb952acd2e788bbfe696360725a4be9e27",
+      "manifestSha256": "5387a0245256729cd6de0ee5d0caebacc6947976f799616209a355496ca4bed9"
+    },
+    "float32Wav": {
+      "fullSha256": "d9486ffff16ec427ee8b35fc92c03390d129aa6bb416a46279b0bd78ce0af8b8",
+      "accompanimentSha256": "f0806798d6ce65cfa603a293af28fc44b8fc0949e57f7c2e1c5ecf291701bef5",
+      "soloSha256": "2f846f20c45ddf33a20164886b9dda6605d3a19c54be46b8d55698c3ab3578de"
+    }
+  },
+  "candidateA": {
+    "bpm": 96,
+    "manualTempoPath": "individual AudioBufferSourceNode event scheduling; BPM changes attack/gate time only",
+    "responsiveTap": {
+      "motifId": "mk-action-01",
+      "noteCount": 4,
+      "isolatedSoloAnalyserPeak": 0.2079709768295288,
+      "resourceCountBefore": 51,
+      "resourceCountAfter": 51,
+      "decodedBufferCountBefore": 37,
+      "decodedBufferCountAfter": 37,
+      "postInputFetches": 0,
+      "postInputDecodes": 0
+    },
+    "pauseResume": {
+      "pausedContextTimeBeforeWallWait": 112.8518820861678,
+      "pausedContextTimeAfterTwoSecondsWallWait": 112.8518820861678,
+      "resumedContextTime": 115.91111111111111,
+      "motifIndexBeforePause": 1,
+      "motifIndexAfterResume": 1,
+      "repeatedMotifAttackObserved": false
+    }
+  },
+  "candidateB": {
+    "supportedBpm": {
+      "minimum": 84,
+      "maximum": 108,
+      "source": 96
+    },
+    "manualTempoPath": "realtime WSOLA-style AudioWorklet; no AudioBufferSourceNode playbackRate on the prepared accompaniment and no whole-file rerender on slider input",
+    "responsiveTapAt84Bpm": {
+      "motifId": "mk-action-01",
+      "noteCount": 4,
+      "isolatedSoloAnalyserPeak": 0.2079709768295288,
+      "resourceCountBefore": 51,
+      "resourceCountAfter": 51,
+      "decodedBufferCountBefore": 37,
+      "decodedBufferCountAfter": 37,
+      "postInputFetches": 0,
+      "postInputDecodes": 0
+    },
+    "pauseResumeAt84Bpm": {
+      "workletFrameBeforeWallWait": 1476480,
+      "workletFrameAfterTwoSecondsWallWait": 1476480,
+      "workletFrameAfterResume": 1497088,
+      "motifIndexBeforePause": 1,
+      "motifIndexAfterResume": 1,
+      "repeatedMotifAttackObserved": false
+    },
+    "liveTempoChange": {
+      "fromBpm": 84,
+      "toBpm": 108,
+      "resourceCountBefore": 51,
+      "resourceCountAfter": 51,
+      "wholeFileRerenderObserved": false
+    }
+  },
+  "consoleErrors": 0,
+  "limitations": [
+    "Desktop Chromium at a mobile viewport is not a physical phone test.",
+    "Browser graph/analyser evidence ends before OS mixer, DAC, headphones and acoustic listening.",
+    "The WSOLA-style path has bounded correlation search, not mastering-grade phase-vocoder transient quality.",
+    "No public HTTPS comparison URL was published by this Builder.",
+    "No musical preference or Max acceptance is inferred."
+  ]
+}

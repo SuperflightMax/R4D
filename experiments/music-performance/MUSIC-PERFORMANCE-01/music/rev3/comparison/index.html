@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>Mountain King — rev3 audio comparison</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">MUSIC-PERFORMANCE-01 · техническое A/B, не Review</p>
+      <h1>12 тактов «В пещере горного короля»</h1>
+      <p>Одна фраза, 96 BPM, сопоставимая perceived loudness. Сначала слушайте full, затем accompaniment-only и solo-only. Вкус и выбор остаются за Max.</p>
+      <a href="https://superflight.space/review/r4d/music-performance-01/v002/" target="_blank" rel="noreferrer">Открыть живой exact v002 control</a>
+    </header>
+
+    <section class="cards" aria-label="Сравнение вариантов">
+      <article>
+        <span class="badge">0 · exact v002 data/assets</span>
+        <h2>Текущий контроль</h2>
+        <p>Идеальные authored taps поверх неизменённых публичных event data, samples и v002 bus/envelope settings; spatial off.</p>
+        <label>Full reference<audio controls preload="metadata" src="../audio/0-v002-control-full.mp3"></audio></label>
+        <label>Accompaniment only<audio controls preload="metadata" src="../audio/0-v002-control-accompaniment.mp3"></audio></label>
+        <label>Solo only<audio controls preload="metadata" src="../audio/0-v002-control-solo.mp3"></audio></label>
+      </article>
+      <article>
+        <span class="badge">A · event scheduled</span>
+        <h2>Более музыкальное событие</h2>
+        <p>Новая собственная гармония/бас/пульсация, фразировка и crescendo. Обычные taps с нотами ≥0.9 beat получают arco sustain; BPM меняет только расписание.</p>
+        <label>Full reference<audio controls preload="metadata" src="../audio/a-event-rendered-full.mp3"></audio></label>
+        <label>Accompaniment only<audio controls preload="metadata" src="../audio/a-event-rendered-accompaniment.mp3"></audio></label>
+        <label>Solo only<audio controls preload="metadata" src="../audio/a-event-rendered-solo.mp3"></audio></label>
+      </article>
+      <article>
+        <span class="badge">B · prepared + responsive</span>
+        <h2>Подготовленное сопровождение</h2>
+        <p>Отдельный polished accompaniment без solo; responsive solo остаётся событийным. Manual BPM — realtime WSOLA-style AudioWorklet, не playbackRate.</p>
+        <label>Full reference<audio controls preload="metadata" src="../audio/b-prepared-plus-responsive-full.mp3"></audio></label>
+        <label>Accompaniment only<audio controls preload="metadata" src="../audio/b-prepared-plus-responsive-accompaniment.mp3"></audio></label>
+        <label>Solo only<audio controls preload="metadata" src="../audio/b-prepared-plus-responsive-solo.mp3"></audio></label>
+      </article>
+    </section>
+
+    <section class="lab" aria-labelledby="lab-title">
+      <p class="eyebrow">Feasibility lab</p>
+      <h2 id="lab-title">Manual BPM, pause/resume, responsive solo</h2>
+      <p id="lab-note">A планирует каждую sampled note заново. B выбирает коррелированные входные окна в worklet; крайние BPM могут смягчать атаки.</p>
+      <div class="controls">
+        <label>Path
+          <select id="path-select"><option value="a">A · event</option><option value="b">B · prepared</option></select>
+        </label>
+        <label>BPM <output id="bpm-output">96</output>
+          <input id="bpm" type="range" min="84" max="108" step="1" value="96">
+        </label>
+      </div>
+      <div class="transport">
+        <button id="start">Start / restart</button>
+        <button id="pause" disabled>Pause</button>
+        <button id="resume" disabled>Resume</button>
+        <button id="stop" disabled>Stop</button>
+      </div>
+      <button id="tap" class="tap" disabled>Tap next responsive motif</button>
+      <p id="status" role="status">Не загружено.</p>
+      <details><summary>Техническое ограничение</summary><p>A сохраняет высоту по определению событийного scheduler. B делает bounded WSOLA-style correlation search, но это не mastering-grade phase vocoder; поэтому это честная feasibility-ветка, а не обещание студийного time-stretch.</p></details>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
