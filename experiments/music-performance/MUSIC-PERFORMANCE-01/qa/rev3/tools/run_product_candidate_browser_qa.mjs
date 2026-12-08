@@ -16,7 +16,18 @@ const browser = await chromium.launch({
   headless: false,
   executablePath: process.env.PLAYWRIGHT_EXECUTABLE || undefined,
 });
-const context = await browser.newContext({ acceptDownloads: true, viewport: { width: 390, height: 844 } });
+const contextOptions = {
+  acceptDownloads: true,
+  viewport: {
+    width: Number(process.env.QA_VIEWPORT_WIDTH || "390"),
+    height: Number(process.env.QA_VIEWPORT_HEIGHT || "844"),
+  },
+};
+if (process.env.QA_IS_MOBILE === "1") contextOptions.isMobile = true;
+if (process.env.QA_HAS_TOUCH === "1") contextOptions.hasTouch = true;
+if (process.env.QA_DEVICE_SCALE_FACTOR) contextOptions.deviceScaleFactor = Number(process.env.QA_DEVICE_SCALE_FACTOR);
+if (process.env.QA_USER_AGENT) contextOptions.userAgent = process.env.QA_USER_AGENT;
+const context = await browser.newContext(contextOptions);
 const page = await context.newPage();
 try {
   const result = await scenario(page);
