@@ -80,6 +80,40 @@ h2 { margin-bottom: 0; line-height: 1; }
 .setup-copy,
 .status-message { color: #bdc4e1; line-height: 1.5; }
 
+.sound-comparison-card {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+  border: 1px solid #8f7040;
+  border-radius: 13px;
+  padding: 11px;
+  background: linear-gradient(135deg, #352714e8, #111d39ee 72%);
+  box-shadow: inset 0 0 0 1px #ffdb8a18, 0 8px 24px #0207132e;
+}
+.sound-comparison-kicker { color: #ffd98b; font-size: 9px; font-weight: 950; letter-spacing: .08em; }
+.sound-comparison-card p { min-width: 0; margin: 0; color: #bdcbe0; font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
+.sound-comparison-card p strong { color: #f7f1df; }
+.sound-comparison-link {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid #e4b963;
+  border-radius: 9px;
+  padding: 9px 11px;
+  background: #5b401e;
+  color: #fff2c9;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.25;
+  text-decoration: none;
+  touch-action: manipulation;
+  overflow-wrap: anywhere;
+}
+.sound-comparison-link > span { flex: 0 0 auto; font-size: 16px; }
+.setup-comparison-card { margin: -2px 0 2px; }
+
 .setting-field {
   display: grid;
   gap: 6px;
@@ -692,6 +726,8 @@ h2 { margin-bottom: 0; line-height: 1; }
 .control-scroll { width: 100%; max-width: 100%; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 10px; }
 .control-tab-panel { display: grid; min-width: 0; max-width: 100%; gap: 8px; }
 .control-tab-panel > *, .layout-facts > div { min-width: 0; max-width: 100%; }
+.control-comparison-card { border-radius: 9px; padding: 9px; }
+.control-comparison-card .sound-comparison-link { min-height: 44px; font-size: 11px; }
 
 .scope-row { min-height: 30px; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #9eb0c8; font-size: 10px; }
 .scope-badge { display: inline-flex; align-items: center; min-height: 24px; padding: 0 7px; border: 1px solid #3f5c82; border-radius: 999px; color: #d9e7fa; font-size: 9px; font-weight: 900; letter-spacing: .06em; }
@@ -822,7 +858,7 @@ h2 { margin-bottom: 0; line-height: 1; }
 .performance-view { --hit-line-percent: 71%; --effects-level: 1; }
 .performance-view .aurora-waves, .performance-view .contact-bloom { opacity: var(--effects-level); }
 
-button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .sound-comparison-link:focus-visible, [tabindex]:focus-visible {
   outline: 2px solid #ffd88b;
   outline-offset: 2px;
   box-shadow: 0 0 0 2px #071224;

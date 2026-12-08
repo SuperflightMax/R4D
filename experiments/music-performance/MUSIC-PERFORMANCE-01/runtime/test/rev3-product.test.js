@@ -253,6 +253,23 @@ test("narrow control shell contains long layout identities and manual-step visua
   assert.match(html, /id="qa-mini-guide"/);
 });
 
+test("Mountain King comparison is an accessible inert relative release contract in setup and pause", () => {
+  const html = fs.readFileSync(path.join(runtimeRoot, "index.html"), "utf8");
+  const app = fs.readFileSync(path.join(runtimeRoot, "src", "app.js"), "utf8");
+  const links = [...html.matchAll(/<a\s+[\s\S]*?data-listen-contract="mountain-king-current-a-b"[\s\S]*?>/g)].map((match) => match[0]);
+  assert.equal(links.length, 2);
+  for (const link of links) {
+    assert.match(link, /href="\.\/listen\/"/);
+    assert.match(link, /target="_blank"/);
+    assert.match(link, /rel="noopener"/);
+    assert.match(link, /aria-label="Сравнить звук Mountain King: current \/ A \/ B \(откроется в новой вкладке\)"/);
+    assert.doesNotMatch(link, /onclick=|onpointer|data-(?:bpm|preview|control-tab)=/);
+  }
+  assert.match(html, /Основной игровой звук остаётся контрольным v002/);
+  assert.match(html, /Выбор ещё не сделан; сравнение содержит current, A и B/);
+  assert.doesNotMatch(app, /listen-contract|sound-comparison-link|\.\/listen\//);
+});
+
 test("transport pause, BPM replan and manual advance preserve position explicitly", () => {
   let time = 10;
   const transport = new AudioClockTransport({ now: () => time, bpm: 120 });
