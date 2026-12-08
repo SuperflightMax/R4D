@@ -15,6 +15,7 @@ async (page) => {
   const expectedPublicFiles = Number(process.env.ANDROID_QA_EXPECTED_PUBLIC_FILES || "303");
   const preloadMode = process.env.ANDROID_QA_PRELOAD_MODE === "1";
   const assetOnly = process.env.ANDROID_QA_ASSET_ONLY === "1";
+  const dataUiMode = process.env.ANDROID_QA_DATA_UI_MODE === "1";
   const publicUiPreloadPaths = [
     "assets/ui/rev2/observatory-screen-master.png",
     "assets/ui/rev2/sprites/short-normal.png",
@@ -29,6 +30,21 @@ async (page) => {
     "assets/ui/rev2/sprites/contact-right.png",
     "assets/ui/rev2/sprites/contact-two-finger.png",
     "assets/ui/rev2/sprites/interrupted-sigil.png",
+  ];
+  const uiSourceSpecs = [
+    { property: "--ui-observatory-screen-image", kind: "blob" },
+    { property: "--ui-short-normal-image", kind: "data" },
+    { property: "--ui-short-down-image", kind: "data" },
+    { property: "--ui-hold-normal-image", kind: "data" },
+    { property: "--ui-hold-active-image", kind: "data" },
+    { property: "--ui-hold-release-image", kind: "data" },
+    { property: "--ui-success-consumed-image", kind: "data" },
+    { property: "--ui-short-miss-image", kind: "data" },
+    { property: "--ui-empty-tap-image", kind: "data" },
+    { property: "--ui-contact-left-image", kind: "data" },
+    { property: "--ui-contact-right-image", kind: "data" },
+    { property: "--ui-contact-two-finger-image", kind: "data" },
+    { property: "--ui-interrupted-sigil-image", kind: "data" },
   ];
   const result = {
     schema: "r4d.music-performance.rev3.android-touch-candidate-gate.v2",
@@ -138,6 +154,44 @@ async (page) => {
       };
     }),
   }));
+  const readUiSourceContract = () => page.evaluate(async (specs) => {
+    const rootStyle = document.documentElement.style;
+    const rows = [];
+    for (const spec of specs) {
+      const cssValue = rootStyle.getPropertyValue(spec.property).trim();
+      const match = cssValue.match(/^url\(["']?(.*?)["']?\)$/);
+      const source = match?.[1] ?? null;
+      const image = new Image();
+      let decoded = false;
+      let decodeError = null;
+      if (source) {
+        image.src = source;
+        try {
+          await image.decode();
+          decoded = image.naturalWidth > 0 && image.naturalHeight > 0;
+        } catch (error) {
+          decodeError = String(error);
+        }
+      }
+      rows.push({
+        ...spec,
+        css_value: cssValue,
+        source,
+        installed: Boolean(source),
+        source_kind_match: spec.kind === "blob" ? source?.startsWith("blob:") === true : source?.startsWith("data:image/png") === true,
+        decoded,
+        decode_error: decodeError,
+        natural_width: image.naturalWidth,
+        natural_height: image.naturalHeight,
+      });
+    }
+    const pendingHead = document.querySelector('.note-tile[data-state="pending"] .note-head');
+    return {
+      rows,
+      performance_background: getComputedStyle(document.querySelector(".playfield")).backgroundImage,
+      pending_note_background: pendingHead ? getComputedStyle(pendingHead).backgroundImage : null,
+    };
+  }, uiSourceSpecs);
 
   async function rawSwipe(label, x, fromY, toY, steps = 10) {
     const before = await metrics(`${label}-before`);
@@ -180,13 +234,22 @@ async (page) => {
     await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ id: 2, x: target.x, y: target.y, radiusX: 8, radiusY: 8, force: 1 }] });
     await sleep(80);
     const contactCountDuringDown = await page.locator(".contact-effect").count();
+    const visualDuringDown = await page.evaluate((selector) => {
+      const target = document.querySelector(selector);
+      const visual = target?.matches?.(".note-tile") ? target.querySelector(".note-head") : target;
+      const contact = document.querySelector(".contact-effect .contact-anchor");
+      return {
+        target_background_image: visual ? getComputedStyle(visual).backgroundImage : null,
+        contact_background_image: contact ? getComputedStyle(contact).backgroundImage : null,
+      };
+    }, selector);
     await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
     await sleep(120);
     const trace = await page.evaluate((at) => ({
       touch_events: window.__androidCandidateTouchQA.events.slice(at.touch),
       pointer_events: window.__androidCandidateTouchQA.pointerEvents.slice(at.pointer),
     }), traceAt);
-    return { label, ...target, contact_count_during_down: contactCountDuringDown, ...trace };
+    return { label, ...target, contact_count_during_down: contactCountDuringDown, visual_during_down: visualDuringDown, ...trace };
   }
 
   async function rawTapPoint(x, y, label, id = 31) {
@@ -196,13 +259,17 @@ async (page) => {
     }));
     await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ id, x, y, radiusX: 8, radiusY: 8, force: 1 }] });
     await sleep(80);
+    const visualDuringDown = await page.evaluate(() => {
+      const empty = document.querySelector(".empty-tap:last-child");
+      return { empty_background_image: empty ? getComputedStyle(empty).backgroundImage : null };
+    });
     await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
     await sleep(120);
     const trace = await page.evaluate((at) => ({
       touch_events: window.__androidCandidateTouchQA.events.slice(at.touch),
       pointer_events: window.__androidCandidateTouchQA.pointerEvents.slice(at.pointer),
     }), traceAt);
-    return { label, x, y, ...trace };
+    return { label, x, y, visual_during_down: visualDuringDown, ...trace };
   }
 
   async function findEmptyPlayfieldPoint() {
@@ -257,13 +324,21 @@ async (page) => {
     await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ id: 51, x: point.x, y: point.y, radiusX: 8, radiusY: 8, force: 1 }] });
     await sleep(holdMs);
     const contactCountDuringHold = await page.locator(".contact-effect").count();
+    const visualDuringHold = await page.evaluate((actionId) => {
+      const head = document.querySelector(`.note-tile[data-action-id="${actionId}"] .note-head`);
+      const contact = document.querySelector(".contact-effect .contact-anchor");
+      return {
+        head_background_image: head ? getComputedStyle(head).backgroundImage : null,
+        contact_background_image: contact ? getComputedStyle(contact).backgroundImage : null,
+      };
+    }, point.action_id);
     await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
     await sleep(250);
     const trace = await page.evaluate((at) => ({
       touch_events: window.__androidCandidateTouchQA.events.slice(at.touch),
       pointer_events: window.__androidCandidateTouchQA.pointerEvents.slice(at.pointer),
     }), traceAt);
-    return { label, ...point, hold_ms: holdMs, contact_count_during_hold: contactCountDuringHold, ...trace };
+    return { label, ...point, hold_ms: holdMs, contact_count_during_hold: contactCountDuringHold, visual_during_hold: visualDuringHold, ...trace };
   }
 
   async function waitForHittablePendingTile(timeoutMs = 20000) {
@@ -540,6 +615,7 @@ async (page) => {
   await page.screenshot({ path: `${evidence}/initial.png` });
 
   const requestAtStart = requests.length;
+  const responseAtStart = responses.length;
   const preloadTraceAt = preloadMode ? await page.evaluate(() => window.__MPQA__.trace().length) : null;
   result.start_reachability = await naturallyReach("#start-button", 2, "start");
   await page.screenshot({ path: `${evidence}/start-reached.png` });
@@ -568,8 +644,12 @@ async (page) => {
     return result;
   }
   const runningBeforeControl = await runtime();
+  const uiSourceAuditRequestAt = requests.length;
+  const uiSourceBefore = dataUiMode ? await readUiSourceContract() : null;
+  const uiSourceAuditRequests = requests.slice(uiSourceAuditRequestAt);
   const postPerformanceRequestAt = requests.length;
   const postPerformanceResponseAt = responses.length;
+  const postPerformanceTraceAt = preloadMode ? await page.evaluate(() => window.__MPQA__.trace().length) : null;
   if (preloadMode) {
     const preloadTrace = await page.evaluate((at) => window.__MPQA__.trace().slice(at), preloadTraceAt);
     const ready = preloadTrace.find((entry) => entry.event === "ui_resources_ready");
@@ -582,6 +662,10 @@ async (page) => {
       expected_paths: expectedUiImages,
       requested_paths_before_performance: requestedPaths,
       successful_paths_before_performance: successfulPaths,
+      source_responses_before_performance: responses.filter((entry) => {
+        const path = runtimeRelativePath(entry.url);
+        return path.startsWith("assets/ui/rev2/") && path.endsWith(".png");
+      }),
       ready_event: ready ?? null,
       transport_start_event: transportStart ?? null,
       ready_before_transport: Boolean(ready && transportStart && ready.seq < transportStart.seq),
@@ -589,6 +673,14 @@ async (page) => {
       interactions: null,
       post_input_requests: null,
       post_input_responses: null,
+      post_input_trace: null,
+      ui_source_contract_before: uiSourceBefore,
+      pre_transport_non_http_requests: requests.slice(requestAtStart, uiSourceAuditRequestAt)
+        .filter((entry) => !/^https?:/i.test(entry.url)),
+      pre_transport_non_http_responses: responses.slice(responseAtStart)
+        .filter((entry) => !/^https?:/i.test(entry.url)),
+      ui_source_audit_requests: uiSourceAuditRequests,
+      resource_lifetime: null,
     };
   }
   await page.screenshot({ path: `${evidence}/after-start.png` });
@@ -676,8 +768,34 @@ async (page) => {
       hold_hit: interactionTrace.find((entry) => entry.event === "hit_resolved" && entry.data?.action_id === "mk-action-08") ?? null,
       hold_voice_release: interactionTrace.find((entry) => entry.event === "voice_release_request" && entry.data?.action_id === "mk-action-08") ?? null,
     };
+    if (dataUiMode) {
+      const lifetimeRequestAt = requests.length;
+      const lifetimeLauncherTap = await rawTapSelector("#control-launcher", "lifetime-control-launcher");
+      await page.locator("#control-overlay").waitFor({ state: "visible" });
+      const endReachability = await naturallyReach("#end-attempt-button", 4, "lifetime-end-attempt");
+      const endTap = await rawTapSelector("#end-attempt-button", "lifetime-end-attempt");
+      await page.locator("#setup-view").waitFor({ state: "visible" });
+      const restartReachability = await naturallyReach("#start-button", 2, "lifetime-restart");
+      const restartTap = await rawTapSelector("#start-button", "lifetime-restart");
+      await page.locator("#performance-view").waitFor({ state: "visible", timeout: 60000 });
+      const restartedSnapshot = await runtime();
+      const uiSourceAfter = await readUiSourceContract();
+      await page.screenshot({ path: `${evidence}/after-restart.png` });
+      result.preload.resource_lifetime = {
+        launcher_tap: lifetimeLauncherTap,
+        end_reachability: endReachability,
+        end_tap: endTap,
+        restart_reachability: restartReachability,
+        restart_tap: restartTap,
+        restarted_status: restartedSnapshot.session.status,
+        ui_source_contract_after: uiSourceAfter,
+        sources_unchanged: uiSourceBefore.rows.every((row, index) => row.source === uiSourceAfter.rows[index]?.source),
+        requests: requests.slice(lifetimeRequestAt),
+      };
+    }
     result.preload.post_input_requests = requests.slice(postPerformanceRequestAt);
     result.preload.post_input_responses = responses.slice(postPerformanceResponseAt);
+    result.preload.post_input_trace = await page.evaluate((at) => window.__MPQA__.trace().slice(at), postPerformanceTraceAt);
   }
 
   result.user_flow_error_counts = {
@@ -757,10 +875,41 @@ async (page) => {
     const requestedPaths = [...result.preload.requested_paths_before_performance].sort();
     const successfulPaths = [...result.preload.successful_paths_before_performance].sort();
     result.assertions.preload_expected_13 = expectedPaths.length === 13 && JSON.stringify(requestedPaths) === JSON.stringify(expectedPaths) && JSON.stringify(successfulPaths) === JSON.stringify(expectedPaths);
+    result.assertions.preload_source_responses_no_store = result.preload.source_responses_before_performance.length === 13
+      && result.preload.source_responses_before_performance.every((entry) => entry.status === 200
+        && /(?:^|,)\s*no-store\s*(?:,|$)/i.test(entry.cache_control ?? "")
+        && /^image\/png(?:;|$)/i.test(entry.content_type ?? ""));
     result.assertions.preload_decoded_before_transport = result.preload.ready_event?.data?.count === 13 && result.preload.ready_before_transport;
     result.assertions.preload_no_atlas = result.preload.atlas_requested === false;
     result.assertions.preload_representative_interactions = result.preload.interactions.motif_contact_count_during_down > 0 && result.preload.interactions.motif_buffer_source_starts > 0 && result.preload.interactions.empty_resolved && result.preload.interactions.miss_resolved && result.preload.interactions.hold_release.contact_count_during_hold > 0 && Boolean(result.preload.interactions.hold_hit) && Boolean(result.preload.interactions.hold_voice_release);
     result.assertions.preload_total_post_input_network_zero = result.preload.post_input_requests.length === 0;
+    result.assertions.preload_post_input_http_zero = result.preload.post_input_requests.filter((entry) => /^https?:/i.test(entry.url)).length === 0;
+    result.assertions.preload_post_input_audio_fetch_decode_zero = !result.preload.post_input_trace.some((entry) => ["fetch_start", "decode_start"].includes(entry.event));
+    if (dataUiMode) {
+      const sourceRows = result.preload.ui_source_contract_before.rows;
+      const visualBackgrounds = [
+        result.preload.ui_source_contract_before.performance_background,
+        result.preload.ui_source_contract_before.pending_note_background,
+        result.audio.note_tap.visual_during_down.target_background_image,
+        result.audio.note_tap.visual_during_down.contact_background_image,
+        result.preload.interactions.empty_tap.visual_during_down.empty_background_image,
+        result.preload.interactions.hold_release.visual_during_hold.head_background_image,
+        result.preload.interactions.hold_release.visual_during_hold.contact_background_image,
+      ];
+      result.assertions.ui_sources_12_data_one_blob = sourceRows.length === 13
+        && sourceRows.filter((row) => row.kind === "data" && row.source_kind_match).length === 12
+        && sourceRows.filter((row) => row.kind === "blob" && row.source_kind_match).length === 1;
+      result.assertions.ui_sources_installed_and_decoded = sourceRows.every((row) => row.installed && row.decoded && row.natural_width > 0 && row.natural_height > 0);
+      result.assertions.ui_source_post_install_audit_emits_no_request = result.preload.ui_source_audit_requests.length === 0;
+      result.assertions.ui_master_blob_event_is_pre_transport_non_http = result.preload.pre_transport_non_http_requests.length === 1
+        && result.preload.pre_transport_non_http_requests[0].type === "image"
+        && /^blob:/i.test(result.preload.pre_transport_non_http_requests[0].url)
+        && result.preload.post_input_requests.length === 0;
+      result.assertions.ui_visual_backgrounds_applied = visualBackgrounds.every((value) => /(?:blob:|data:image\/png)/i.test(value ?? ""));
+      result.assertions.ui_sources_survive_stop_restart = result.preload.resource_lifetime?.sources_unchanged === true
+        && result.preload.resource_lifetime?.restarted_status === "running"
+        && result.preload.resource_lifetime?.requests.length === 0;
+    }
   }
   return result;
 }

@@ -1,0 +1,70 @@
+{
+  "schema": "r4d.music-performance.rev3.android-nostore-candidate-summary.v1",
+  "candidate_commit": "ac9f079a3feabc39a09d5b5bdb02b54d55a32aab",
+  "runtime_tree": "6aab085a3ac31b04beeb60297d5c8d07e8af232f",
+  "verdict": "ANDROID_NOSTORE_CANDIDATE_PASS_WITH_LIMITATIONS",
+  "server_contract": {
+    "origin": "http://127.0.0.1:8891/",
+    "cache_control": "no-store",
+    "runtime_read_only": true
+  },
+  "static_gates": {
+    "npm_test": "46/46 PASS",
+    "npm_run_check": "PASS",
+    "npm_run_integration_check": "PASS",
+    "package_action_counts": [24, 53, 23]
+  },
+  "profiles": [
+    {
+      "viewport": "360x640",
+      "assertions": "36/36",
+      "natural_start_swipes": 1,
+      "start_target_css_px": [320, 58],
+      "ui_png_200_no_store": 13,
+      "ui_ready_count": 13,
+      "ui_sources": { "data_png": 12, "master_blob": 1, "atlas": 0 },
+      "pre_transport_blob_image_events": 1,
+      "post_input_requests_any_scheme": 0,
+      "post_input_http": 0,
+      "post_input_fetch_decode_events": 0,
+      "decoded_pcm_peak": 0.397537,
+      "solo_dry_peak": 0.217318,
+      "decoded_nonzero_samples": 158531,
+      "pointerdown_to_source_start_same_clock_ms": 41.4,
+      "package_actions_and_tiles": [24, 53, 23],
+      "errors": 0
+    },
+    {
+      "viewport": "320x568",
+      "assertions": "36/36",
+      "natural_start_swipes": 2,
+      "start_target_css_px": [280, 58],
+      "ui_png_200_no_store": 13,
+      "ui_ready_count": 13,
+      "ui_sources": { "data_png": 12, "master_blob": 1, "atlas": 0 },
+      "pre_transport_blob_image_events": 1,
+      "post_input_requests_any_scheme": 0,
+      "post_input_http": 0,
+      "post_input_fetch_decode_events": 0,
+      "decoded_pcm_peak": 0.466849,
+      "solo_dry_peak": 0.217115,
+      "decoded_nonzero_samples": 153243,
+      "pointerdown_to_source_start_same_clock_ms": 41.3,
+      "package_actions_and_tiles": [24, 53, 23],
+      "errors": 0
+    }
+  ],
+  "bounded_blob_observation": {
+    "observation": "Chromium emitted one internal blob: image request/200 response while the master image was installed and decoded before transport.",
+    "http": false,
+    "external_network_transfer_observed": false,
+    "post_install_audit_requests": 0,
+    "post_input_requests": 0,
+    "survived_stop_restart_without_requests": true
+  },
+  "limitations": [
+    "Headed desktop Chromium Android/touch emulation is not a physical Android device.",
+    "Captured browser PCM and same-clock scheduling do not prove wired-headphone audibility or physical DAC latency.",
+    "This is a local candidate gate; no public Review URL was tested or published."
+  ]
+}
