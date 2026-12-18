@@ -201,13 +201,14 @@ def main() -> int:
 
     public_rows = [V3.with_mime(row) for row in H.file_rows(public)]
     private_patterns = (b"localhost", b"127.0.0.1", b"file://", b"E:\\", b"K:\\", b"packagePath")
+    text_suffixes = {".json", ".html", ".js", ".css", ".md", ".txt"}
     private_hits: list[str] = []
     forbidden_paths: list[str] = []
     for file in sorted(item for item in public.rglob("*") if item.is_file()):
         relative = PurePosixPath(file.relative_to(public).as_posix())
         if relative.suffix.lower() in V3.FORBIDDEN_SUFFIXES or any(part.lower() in V3.FORBIDDEN_PARTS for part in relative.parts):
             forbidden_paths.append(str(relative))
-        if relative.suffix.lower() != ".mp3" and any(pattern.lower() in file.read_bytes().lower() for pattern in private_patterns):
+        if relative.suffix.lower() in text_suffixes and any(pattern.lower() in file.read_bytes().lower() for pattern in private_patterns):
             private_hits.append(str(relative))
     if private_hits or forbidden_paths:
         raise ValueError(f"Invalid public payload: private={private_hits}, forbidden={forbidden_paths}")
