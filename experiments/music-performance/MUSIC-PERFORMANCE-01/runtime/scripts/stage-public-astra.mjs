@@ -18,7 +18,79 @@ const SHA256 = /^[a-f0-9]{64}$/;
 const FORBIDDEN_SUFFIXES = new Set([".wav", ".flac", ".ogg", ".zip", ".sf2", ".mid", ".midi"]);
 const FORBIDDEN_PARTS = new Set(["source", "sources", "private", "bank", "banks", "stems", "qa-reference"]);
 const FORBIDDEN_TEXT = ["localhost", "127.0.0.1", "file://", "k:\\", "e:\\", "packagepath", ".wav", ".flac", ".zip", ".sf2"];
-const FORBIDDEN_RUNTIME_TEXT = ["localhost", "127.0.0.1", "file://", "k:\\", "e:\\", "packagepath"];
+const FORBIDDEN_RUNTIME_TEXT = [
+  "localhost",
+  "127.0.0.1",
+  "file://",
+  "k:\\",
+  "e:\\",
+  "packagepath",
+  "/srv/",
+  "__private-astra__",
+  "privateastraoverlay",
+  "private local candidate",
+  "private local overlay",
+  "private risk slice",
+  "rolled_back_v003_root",
+  "independent_qa_commit",
+  "independent_qa_verdict",
+  "android_nostore_candidate",
+  "unchanged v002 control",
+];
+const PUBLIC_RUNTIME_REPLACEMENTS = Object.freeze([
+  Object.freeze({
+    relative: "src/core/astra-catalog-delivery.js",
+    from: `export function resolveAstraCatalogDelivery({ search = "", publicCatalogUrl = "" } = {}) {
+  const privateRequested = new URLSearchParams(search).get("privateAstraOverlay") === "1";
+  if (privateRequested) {
+    return Object.freeze({ mode: "private", catalogUrl: "./__private-astra__/catalog.json" });
+  }
+  if (!publicCatalogUrl) return Object.freeze({ mode: "control", catalogUrl: null });`,
+    to: `export function resolveAstraCatalogDelivery({ publicCatalogUrl = "" } = {}) {
+  if (!publicCatalogUrl) return Object.freeze({ mode: "control", catalogUrl: null });`,
+  }),
+  Object.freeze({
+    relative: "src/app.js",
+    from: `      : ASTRA_CATALOG_DELIVERY.mode === "private"
+        ? "PRIVATE LOCAL CANDIDATE · шесть полных уровней Astra с K:. Start проверит SHA и подготовит выбранный пакет."
+        : ASTRA_CATALOG_DELIVERY.mode === "public"
+          ? "PUBLIC v009 CANDIDATE · шесть уровней Astra и три контрольных произведения. Start проверит SHA и подготовит выбранный пакет."
+          : "Первая команда активирует звук, проверит файлы по SHA-256 и подготовит выбранное произведение."`,
+    to: `      : ASTRA_CATALOG_DELIVERY.mode === "public"
+        ? "PUBLIC v009 CANDIDATE · шесть уровней Astra и три контрольных произведения. Start проверит SHA и подготовит выбранный пакет."
+        : "Первая команда активирует звук, проверит файлы по SHA-256 и подготовит выбранное произведение."`,
+  }),
+  Object.freeze({
+    relative: "src/app.js",
+    from: `  elements.controlSoundState.textContent = isAstraCatalogEntry(currentEntry)
+    ? ASTRA_CATALOG_DELIVERY.mode === "public"
+      ? "Astra authored package · public Review derivative · слуховая приёмка не заявлена"
+      : "Astra authored package · private local candidate"
+    : "контрольный звук v002 · выбор Max сохранён";`,
+    to: `  elements.controlSoundState.textContent = isAstraCatalogEntry(currentEntry)
+    ? "Astra authored package · public Review derivative · слуховая приёмка не заявлена"
+    : "контрольный звук v002 · выбор Max сохранён";`,
+  }),
+  Object.freeze({
+    relative: "src/app.js",
+    from: "Private risk slice сохраняет exact authored tempo map; ручное масштабирование откроется только с pitch-preserving Music handoff.",
+    to: "Этот authored package сохраняет exact tempo map; ручное масштабирование доступно только при pitch-preserving handoff.",
+  }),
+  Object.freeze({
+    relative: "src/audio/web-audio-engine.js",
+    from: `      const delivery = handoff.soundProvenance.privateLocalOverlay ? "private" : "public";
+      const assetPrefix = delivery === "private" ? "./__private-astra__/" : "./";`,
+    to: `      const delivery = "public";
+      const assetPrefix = "./";`,
+  }),
+  Object.freeze({
+    relative: "src/core/astra-package.js",
+    from: `      const allowedAudio = file.path.endsWith(".mp3") || (privateLocalOverlay && file.path.endsWith(".wav"));
+      assert(allowedAudio, \`\${path} audio must be MP3, or exact WAV inside the private local overlay\`);`,
+    to: `      const allowedAudio = file.path.endsWith(".mp3");
+      assert(allowedAudio, \`\${path} audio must be MP3 in the public build\`);`,
+  }),
+]);
 
 export function stagePublicAstra({
   sourceRoot,
@@ -26,18 +98,22 @@ export function stagePublicAstra({
   expectedAllowlistSha256,
   expectedCatalogSha256,
   expectedValidationSha256,
+  expectedNoticesSha256,
 } = {}) {
   sourceRoot = resolveDirectory(sourceRoot, "source root");
   publicRoot = resolveDirectory(publicRoot, "public root");
-  for (const value of [expectedAllowlistSha256, expectedCatalogSha256, expectedValidationSha256]) {
+  materializePublicOnlyRuntime(publicRoot);
+  for (const value of [expectedAllowlistSha256, expectedCatalogSha256, expectedValidationSha256, expectedNoticesSha256]) {
     assert(SHA256.test(value), "expected derivative identities must be lowercase SHA-256");
   }
   const allowlistPath = path.join(sourceRoot, "PUBLIC-ASSET-ALLOWLIST.json");
   const catalogPath = path.join(sourceRoot, "catalog.json");
   const validationPath = path.join(sourceRoot, "validation.json");
+  const noticesPath = path.join(sourceRoot, "NOTICES.json");
   assert(sha256File(allowlistPath) === expectedAllowlistSha256, "public Audio allowlist identity mismatch");
   assert(sha256File(catalogPath) === expectedCatalogSha256, "public Audio catalog identity mismatch");
   assert(sha256File(validationPath) === expectedValidationSha256, "public Audio validation identity mismatch");
+  assert(sha256File(noticesPath) === expectedNoticesSha256, "public Audio NOTICES identity mismatch");
   const allowlist = readJson(allowlistPath);
   const audioCatalog = readJson(catalogPath);
   const validation = readJson(validationPath);
@@ -106,19 +182,37 @@ export function stagePublicAstra({
   injectCatalogMeta(path.join(publicRoot, "index.html"), `./${runtimeCatalogRelative}`);
 
   const stagedFiles = inventory(publicRoot);
-  scanTextFiles(publicRoot, stagedFiles, FORBIDDEN_RUNTIME_TEXT);
+  assertPublicTextInventory(publicRoot, stagedFiles);
   for (const relative of stagedFiles) assertPublicPath(relative);
   return Object.freeze({
     collectionId: PUBLIC_ASTRA_COLLECTION_ID,
     allowlistSha256: expectedAllowlistSha256,
     catalogSha256: expectedCatalogSha256,
     validationSha256: expectedValidationSha256,
+    noticesSha256: expectedNoticesSha256,
     sourceFileCount: listed.size + 1,
     sourceAudioFileCount: [...listed.keys()].filter((value) => value.endsWith(".mp3")).length,
     runtimeManifestCount: runtimeManifests.length,
     runtimeCatalog: runtimeCatalogRelative,
     defaultPackageId: runtimeCatalog.packages[0].id,
+    publicRuntimeTransforms: [...new Set(PUBLIC_RUNTIME_REPLACEMENTS.map((item) => item.relative))].sort(),
   });
+}
+
+export function materializePublicOnlyRuntime(publicRoot) {
+  publicRoot = resolveDirectory(publicRoot, "public root");
+  for (const replacement of PUBLIC_RUNTIME_REPLACEMENTS) {
+    const file = path.join(publicRoot, ...replacement.relative.split("/"));
+    const before = fs.readFileSync(file, "utf8").replaceAll("\r\n", "\n");
+    const occurrences = before.split(replacement.from).length - 1;
+    assert(occurrences === 1, `public runtime transform expected one exact match in ${replacement.relative}, got ${occurrences}`);
+    fs.writeFileSync(file, before.replace(replacement.from, replacement.to), "utf8");
+  }
+  assertPublicTextInventory(publicRoot);
+}
+
+export function assertPublicTextInventory(publicRoot, relatives = inventory(publicRoot)) {
+  scanTextFiles(publicRoot, relatives, FORBIDDEN_RUNTIME_TEXT);
 }
 
 function validateAllowlist(root, allowlist) {
@@ -227,6 +321,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       expectedAllowlistSha256: args["allowlist-sha256"],
       expectedCatalogSha256: args["catalog-sha256"],
       expectedValidationSha256: args["validation-sha256"],
+      expectedNoticesSha256: args["notices-sha256"],
     });
     process.stdout.write(`${JSON.stringify({ status: "PUBLIC_ASTRA_STAGED", ...result }, null, 2)}\n`);
   } catch (error) {

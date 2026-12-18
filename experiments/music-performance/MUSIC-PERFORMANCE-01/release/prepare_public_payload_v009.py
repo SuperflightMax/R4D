@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import re
 import shutil
 import subprocess
 import urllib.parse
@@ -20,10 +21,31 @@ SOURCE_TAR_SHA256 = "9fb0ca90cd45d4a8fd315bcaffa11ea94ab012f743a7aa513e497200bfd
 SOURCE_MANIFEST_SHA256 = "d85263b6ab468aa666e19346ed9af40533d212009f787f19572acf1336d59a23"
 BASE_PRODUCT_CANDIDATE = "2095f8fbbab9189228c7ec774fa4946abf0a027f"
 COLLECTION_ID = "r4d-music-astra-v009-audio-01"
+AUDIO_HANDOFF_COMMIT = "73d7a322b0453e677caae08586ccd33995e912b0"
+AUDIO_NOTICES_SHA256 = "914a6f6c882ad0373c02a45bcab21d682254d08ada18ceb6dd780b67f7314c3e"
+PUBLIC_RIGHTS_CONFIRMATION = "Sentinel_1eca83e9bd7c8191a633985dab7412d1"
+PUBLIC_GO = "Sentinel_ae4c1dfbe8e0819195b0c6fc030e28e0"
 PUBLIC_URL = "https://superflight.space/review/r4d/music-performance-01/v009/"
 LISTEN_URL = PUBLIC_URL + "listen/"
 PACKAGE_ID = "MUSIC-PERFORMANCE-01-astra-public-nine-v009"
 REVIEW_ROOT = Path(r"K:\Agents\R4D\Music-Performance-01\Review\v009")
+TEXT_SUFFIXES = {".json", ".html", ".js", ".css", ".md", ".txt"}
+PUBLIC_TEXT_LEAKAGE = {
+    "loopback": re.compile(r"\blocalhost\b|\b127\.0\.0\.1\b", re.I),
+    "file_url": re.compile(r"\bfile://", re.I),
+    "windows_path": re.compile(r"(?<![A-Za-z])[A-Za-z]:[\\/]"),
+    "server_path": re.compile(r"(?<![A-Za-z0-9_])/srv/", re.I),
+    "private_route": re.compile(
+        r"__private-astra__|privateAstraOverlay|PRIVATE LOCAL CANDIDATE|private local candidate|"
+        r"private local overlay|private risk slice",
+        re.I,
+    ),
+    "stale_candidate": re.compile(
+        r"rolled_back_v003_root|independent_qa_commit|independent_qa_verdict|"
+        r"ANDROID_NOSTORE_CANDIDATE|unchanged v002 control",
+        re.I,
+    ),
+}
 
 
 def load_helper(filename: str, name: str):
@@ -77,6 +99,19 @@ def assert_under(path: Path, parent: Path, label: str) -> None:
         raise ValueError(f"{label} must stay under {parent}: {path}") from error
 
 
+def assert_public_text_inventory(root: Path) -> None:
+    hits: list[str] = []
+    for file in sorted(item for item in root.rglob("*") if item.is_file() and item.suffix.lower() in TEXT_SUFFIXES):
+        relative = file.relative_to(root).as_posix()
+        text = file.read_text(encoding="utf-8", errors="replace")
+        for line_number, line in enumerate(text.splitlines(), start=1):
+            for kind, pattern in PUBLIC_TEXT_LEAKAGE.items():
+                if pattern.search(line):
+                    hits.append(f"{relative}:{line_number}:{kind}")
+    if hits:
+        raise ValueError(f"Public text leakage: {hits}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", required=True, type=Path)
@@ -85,6 +120,7 @@ def main() -> int:
     parser.add_argument("--audio-allowlist-sha256", required=True)
     parser.add_argument("--audio-catalog-sha256", required=True)
     parser.add_argument("--audio-validation-sha256", required=True)
+    parser.add_argument("--audio-notices-sha256", required=True)
     parser.add_argument("--candidate-commit", required=True)
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
@@ -103,9 +139,13 @@ def main() -> int:
     if candidate != args.candidate_commit.lower():
         raise ValueError("Candidate commit must be an exact full Git SHA")
     subprocess.run(["git", "merge-base", "--is-ancestor", BASE_PRODUCT_CANDIDATE, candidate], cwd=repo, check=True)
+    subprocess.run(["git", "merge-base", "--is-ancestor", AUDIO_HANDOFF_COMMIT, candidate], cwd=repo, check=True)
     subprocess.run(["git", "merge-base", "--is-ancestor", candidate, "HEAD"], cwd=repo, check=True)
     subprocess.run(["git", "merge-base", "--is-ancestor", candidate, "origin/codex/r4d-music-performance-01"], cwd=repo, check=True)
     candidate_runtime_subtree = git_value(repo, "rev-parse", f"{candidate}:{RUNTIME_PREFIX}")
+    candidate_tree = git_value(repo, "rev-parse", f"{candidate}^{{tree}}")
+    if args.audio_notices_sha256 != AUDIO_NOTICES_SHA256:
+        raise ValueError("public Audio NOTICES identity mismatch")
     if git_value(repo, "rev-parse", f"{SOURCE_CANDIDATE}:{RUNTIME_PREFIX}") != SOURCE_RUNTIME_SUBTREE:
         raise ValueError("v008 source runtime Git subtree mismatch")
     subprocess.run(["git", "diff", "--quiet", candidate, "--", RUNTIME_PREFIX], cwd=repo, check=True)
@@ -158,6 +198,7 @@ def main() -> int:
         "--allowlist-sha256", args.audio_allowlist_sha256,
         "--catalog-sha256", args.audio_catalog_sha256,
         "--validation-sha256", args.audio_validation_sha256,
+        "--notices-sha256", args.audio_notices_sha256,
     ]
     stage_result = subprocess.run(stage_command, cwd=repo, text=True, capture_output=True)
     if stage_result.returncode != 0:
@@ -165,62 +206,92 @@ def main() -> int:
     stage_summary = json.loads(stage_result.stdout)
     if stage_summary.get("collectionId") != COLLECTION_ID or stage_summary.get("runtimeManifestCount") != 6:
         raise ValueError("Public Astra staging summary is incomplete")
+    if stage_summary.get("noticesSha256") != args.audio_notices_sha256:
+        raise ValueError("Public Astra staging summary omitted the exact NOTICES identity")
 
     identity_path = public / "build-identity.json"
-    identity = json.loads(identity_path.read_text(encoding="utf-8"))
     identity_path.unlink()
     checkout_tree = H.tree_sha256(H.file_rows(repo / RUNTIME_PREFIX))
     archive_tree = H.tree_sha256(H.file_rows(new_runtime))
     checkout_matches_archive = checkout_tree == archive_tree
     pre_identity_rows = [V3.with_mime(row) for row in H.file_rows(public)]
-    identity.update({
+    content_without_identity_tar = work / "public-content-without-build-identity.tar"
+    H.create_deterministic_tar(public, content_without_identity_tar)
+    identity = {
+        "schema": "r4d.music-performance.public-build-identity.v009",
         "package_id": PACKAGE_ID,
-        "runtime_candidate_commit": candidate,
-        "runtime_git_subtree": candidate_runtime_subtree,
-        "runtime_checkout_tree_sha256": checkout_tree,
-        "runtime_git_archive_tree_sha256": archive_tree,
-        "runtime_checkout_matches_archive": checkout_matches_archive,
         "public_url": PUBLIC_URL,
         "listen_url": LISTEN_URL,
-        "source_v008_public_tree_sha256": SOURCE_PUBLIC_TREE,
         "default_package_id": stage_summary["defaultPackageId"],
         "public_package_count": 9,
-        "astra_audio_collection_id": COLLECTION_ID,
-        "astra_audio_allowlist_sha256": args.audio_allowlist_sha256,
-        "astra_audio_catalog_sha256": args.audio_catalog_sha256,
-        "astra_audio_validation_sha256": args.audio_validation_sha256,
-        "astra_audio_file_count": stage_summary["sourceAudioFileCount"],
-        "astra_runtime_manifest_count": stage_summary["runtimeManifestCount"],
-        "public_rights_confirmation": "Sentinel_1eca83e9bd7c8191a633985dab7412d1",
-        "public_go": "Sentinel_ae4c1dfbe8e0819195b0c6fc030e28e0",
-        "resources_before_identity": [
+        "product": {
+            "commit": candidate,
+            "git_tree": candidate_tree,
+            "runtime_git_subtree": candidate_runtime_subtree,
+            "runtime_git_archive_tree_sha256": archive_tree,
+            "runtime_checkout_tree_sha256": checkout_tree,
+            "runtime_checkout_matches_archive": checkout_matches_archive,
+        },
+        "audio": {
+            "handoff_commit": AUDIO_HANDOFF_COMMIT,
+            "collection_id": COLLECTION_ID,
+            "allowlist_sha256": args.audio_allowlist_sha256,
+            "catalog_sha256": args.audio_catalog_sha256,
+            "validation_sha256": args.audio_validation_sha256,
+            "notices_sha256": args.audio_notices_sha256,
+            "file_count": stage_summary["sourceAudioFileCount"],
+            "runtime_manifest_count": stage_summary["runtimeManifestCount"],
+            "bytes_reencoded": False,
+        },
+        "source_v008": {
+            "runtime_commit": SOURCE_CANDIDATE,
+            "runtime_subtree": SOURCE_RUNTIME_SUBTREE,
+            "public_tree_sha256": SOURCE_PUBLIC_TREE,
+            "payload_manifest_sha256": SOURCE_MANIFEST_SHA256,
+            "payload_tar_sha256": SOURCE_TAR_SHA256,
+        },
+        "content_without_build_identity": {
+            "self_referential": False,
+            "file_count": len(pre_identity_rows),
+            "total_bytes": sum(int(row["bytes"]) for row in pre_identity_rows),
+            "tree_sha256": H.tree_sha256(pre_identity_rows),
+            "deterministic_tar_sha256": H.sha256_file(content_without_identity_tar),
+        },
+        "declared_public_runtime_transforms": stage_summary["publicRuntimeTransforms"],
+        "release_boundary": {
+            "delivery": "public candidate",
+            "public_go": PUBLIC_GO,
+            "public_rights_confirmation": PUBLIC_RIGHTS_CONFIRMATION,
+            "independent_qa": "pending for this exact candidate",
+            "listening_acceptance": "not claimed",
+            "physical_phone_and_headphones": "not tested",
+            "publication": "not performed",
+        },
+        "resources_without_build_identity": [
             dict(row, url=urllib.parse.quote(str(row["path"]), safe="/")) for row in pre_identity_rows
         ],
-    })
+    }
     H.write_json(identity_path, identity)
+    assert_public_text_inventory(public)
 
     public_rows = [V3.with_mime(row) for row in H.file_rows(public)]
-    private_patterns = (b"localhost", b"127.0.0.1", b"file://", b"E:\\", b"K:\\", b"packagePath")
-    text_suffixes = {".json", ".html", ".js", ".css", ".md", ".txt"}
-    private_hits: list[str] = []
     forbidden_paths: list[str] = []
     for file in sorted(item for item in public.rglob("*") if item.is_file()):
         relative = PurePosixPath(file.relative_to(public).as_posix())
         if relative.suffix.lower() in V3.FORBIDDEN_SUFFIXES or any(part.lower() in V3.FORBIDDEN_PARTS for part in relative.parts):
             forbidden_paths.append(str(relative))
-        if relative.suffix.lower() in text_suffixes and any(pattern.lower() in file.read_bytes().lower() for pattern in private_patterns):
-            private_hits.append(str(relative))
-    if private_hits or forbidden_paths:
-        raise ValueError(f"Invalid public payload: private={private_hits}, forbidden={forbidden_paths}")
+    if forbidden_paths:
+        raise ValueError(f"Invalid public payload paths: {forbidden_paths}")
     if b'r4d-astra-public-catalog' not in (public / "index.html").read_bytes():
         raise ValueError("Public Astra catalog marker is absent from staged index")
 
     public_tree = H.tree_sha256(public_rows)
     new_runtime_paths = {PurePosixPath(str(row["path"])) for row in H.file_rows(new_runtime)}
-    manifest = dict(source_manifest)
-    manifest.update({
+    manifest = {
+        "schema": "r4d.music-performance.public-payload-manifest.v009",
         "package_id": PACKAGE_ID,
         "runtime_candidate_commit": candidate,
+        "runtime_candidate_tree": candidate_tree,
         "runtime_git_subtree": candidate_runtime_subtree,
         "runtime_checkout_tree_sha256": checkout_tree,
         "runtime_git_archive_tree_sha256": archive_tree,
@@ -233,6 +304,9 @@ def main() -> int:
         "build_identity_sha256": H.sha256_file(identity_path),
         "allowlist_policy": "exact v009 runtime reachability plus exact public Audio derivative allowlist and byte-preserved v008 listener",
         "excluded_runtime_paths": sorted(str(path) for path in new_runtime_paths - new_selected),
+        "declared_public_runtime_transforms": stage_summary["publicRuntimeTransforms"],
+        "source_v008_manifest_sha256": SOURCE_MANIFEST_SHA256,
+        "source_v008_tar_sha256": SOURCE_TAR_SHA256,
         "source_v008_public_tree_sha256": SOURCE_PUBLIC_TREE,
         "default_package_id": stage_summary["defaultPackageId"],
         "public_package_count": 9,
@@ -240,12 +314,22 @@ def main() -> int:
         "astra_audio_allowlist_sha256": args.audio_allowlist_sha256,
         "astra_audio_catalog_sha256": args.audio_catalog_sha256,
         "astra_audio_validation_sha256": args.audio_validation_sha256,
+        "astra_audio_notices_sha256": args.audio_notices_sha256,
+        "astra_audio_handoff_commit": AUDIO_HANDOFF_COMMIT,
         "astra_audio_file_count": stage_summary["sourceAudioFileCount"],
         "astra_runtime_manifest_count": stage_summary["runtimeManifestCount"],
+        "public_rights_confirmation": PUBLIC_RIGHTS_CONFIRMATION,
+        "public_go": PUBLIC_GO,
+        "independent_qa": "pending for this exact candidate",
+        "listening_acceptance": "not claimed",
+        "physical_phone_and_headphones": "not tested",
+        "publication": "not performed",
         "files": public_rows,
-    })
+    }
+    payload_tar = out / "public-payload.tar"
+    H.create_deterministic_tar(public, payload_tar)
+    manifest["public_payload_tar_sha256"] = H.sha256_file(payload_tar)
     H.write_json(out / "public-payload-manifest.json", manifest)
-    H.create_deterministic_tar(public, out / "public-payload.tar")
     shutil.rmtree(work)
     print(json.dumps({
         "status": "V009_COMPOSITE_READY_FOR_LOCAL_QA",
