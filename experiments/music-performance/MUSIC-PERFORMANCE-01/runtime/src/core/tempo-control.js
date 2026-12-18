@@ -39,7 +39,11 @@ export function validateManualTempoCapability(capability) {
       throw new RangeError(`${key} must be positive`);
     }
   }
-  if (capability.minBpm >= capability.maxBpm) throw new RangeError("manual BPM range is empty");
+  if (capability.lockedToAuthoredMap === true) {
+    if (capability.minBpm !== capability.maxBpm || capability.defaultBpm !== capability.minBpm) {
+      throw new RangeError("locked authored tempo must expose exactly its reference BPM");
+    }
+  } else if (capability.minBpm >= capability.maxBpm) throw new RangeError("manual BPM range is empty");
   if (capability.defaultBpm < capability.minBpm || capability.defaultBpm > capability.maxBpm) {
     throw new RangeError("default BPM must be inside the manual range");
   }

@@ -22,6 +22,13 @@ import {
   validateRev5LevelRegistry,
 } from "../src/core/rev5-levels.js";
 import { defaultPackageSettings, RuntimeSettingsStore } from "../src/core/settings-store.js";
+import {
+  buildPrivateShchedrykCatalogEntry,
+  buildPrivateShchedrykManifest,
+  PRIVATE_SHCHEDRYK_RISK_GATE_SHA256,
+  PRIVATE_SHCHEDRYK_SCORE_SHA256,
+} from "../src/core/private-astra-overlay.js";
+import { createAuthoredPerformancePlan } from "../src/core/performance-events.js";
 
 test("rev5 registry keeps the three controls unchanged and gives all six Astra arrangements stable identities", () => {
   const registry = validateRev5LevelRegistry();
@@ -90,6 +97,9 @@ test("authored tempo map preserves internal changes and pauses while manual BPM 
   audioTime = 41;
   assert.ok(transport.beatAt() > frozen);
   assert.equal(transport.preservesPitch, true);
+  transport.setBeat(map.durationBeats, audioTime);
+  audioTime += 1;
+  assert.ok(transport.beatAt() > map.durationBeats, "post-window transport must advance so an attempt can complete");
 });
 
 test("manual step uses the same authored clock and does not advance through a pause twice", () => {
@@ -163,6 +173,35 @@ test("Astra seam rejects hidden solo, technical tones and private source materia
   assert.throws(() => adaptShchedrykRuntimeHandoff(wrongArrangement), /only accepts/);
 });
 
+test("private Shchedryk overlay preserves exact Music motifs and exposes one locked authored chart without public files", () => {
+  const riskGate = privateRiskFixture();
+  const manifest = buildPrivateShchedrykManifest({
+    riskGate,
+    score: { score: { tempos: [[0, 108], [32, 112], [64, 105], [78, 96], [80, 106], [96, 114]] } },
+  });
+  assert.equal(manifest.actions.length, 10);
+  assert.deepEqual(manifest.actions.map((action) => action.id), riskGate.motifGroups.map((motif) => motif.id));
+  assert.equal(manifest.actions.flatMap((action) => action.notes[0].internalEvents).length, 40);
+  assert.deepEqual(manifest.actions.filter((action) => action.type === "hold").map((action) => action.id), ["shchedryk-role-02"]);
+  assert.equal(manifest.manualTempo.lockedToAuthoredMap, true);
+  assert.equal(manifest.roles.automaticPlayerRole, false);
+  assert.equal(manifest.soundProvenance.privateLocalOverlay, true);
+  assert.equal(manifest.runtimeFiles.length, 13);
+  assert.ok(manifest.runtimeFiles.every((file) => file.path.endsWith(".wav")));
+  assert.ok(manifest.tempoMap.segments.length > 1);
+
+  const runtimeManifest = { ...manifest, id: manifest.packageId, authoredActions: manifest.actions, runtimeMode: "astra-private-risk" };
+  const plan = createAuthoredPerformancePlan(runtimeManifest, { leadBeats: 4 });
+  assert.equal(plan.actions.length, 10);
+  assert.equal(plan.actions[0].kind, "motif");
+  assert.equal(plan.actions[0].notes[0].phraseClip, true);
+  assert.equal(plan.actions[1].kind, "hold");
+
+  const catalogEntry = buildPrivateShchedrykCatalogEntry("a".repeat(64), manifest);
+  assert.equal(catalogEntry.manualTempo.minBpm, catalogEntry.manualTempo.maxBpm);
+  assert.equal(catalogEntry.manualTempo.lockedToAuthoredMap, true);
+});
+
 function packageDefaults() {
   return defaultPackageSettings({
     manualTempo: { defaultBpm: 100 },
@@ -206,6 +245,7 @@ function astraFixture() {
       defaultBpm: 100,
       preservesPitch: true,
       scalesAuthoredTempoMap: true,
+      lockedToAuthoredMap: false,
     },
     tempoMap: {
       schema: AUTHORED_TEMPO_MAP_SCHEMA,
@@ -261,6 +301,14 @@ function astraFixture() {
       origin: "authored-astra-arrangement",
       oscillatorsOrGeneratedTones: false,
       sourceArchivesPublished: false,
+      privateLocalOverlay: false,
+    },
+    handoff: {
+      musicCommit: "12241c2e49416b0e9bd5591345baf8dafce73bd7",
+      sourcePackageId: "music-rev5-astra-shchedryk-industrial-risk-v001",
+      riskGateSha256: "f".repeat(64),
+      scoreSha256: "e".repeat(64),
+      windowSeconds: [7.5, 55.75],
     },
   };
 }
@@ -277,4 +325,39 @@ class MemoryStorage {
   #values = new Map();
   getItem(key) { return this.#values.get(key) ?? null; }
   setItem(key, value) { this.#values.set(key, String(value)); }
+}
+
+function privateRiskFixture() {
+  const output = (name, hashCharacter) => ({
+    path: `K:\\private\\${name}.wav`,
+    bytes: 100,
+    sha256: hashCharacter.repeat(64),
+    durationSeconds: 48.25,
+  });
+  const starts = [16, 20, 64, 68, 72, 76, 84, 88, 92, 96];
+  return {
+    packageId: "music-rev5-astra-shchedryk-industrial-risk-v001",
+    source: { scoreSha256: PRIVATE_SHCHEDRYK_SCORE_SHA256 },
+    riskWindow: { startSeconds: 7.5, endSeconds: 55.75 },
+    outputs: {
+      fullReference: output("reference", "1"),
+      playerRole: output("player", "2"),
+      backing: output("backing", "3"),
+    },
+    motifGroups: starts.map((startBeat, index) => ({
+      id: `shchedryk-role-${String(index + 1).padStart(2, "0")}`,
+      startBeat,
+      endBeat: startBeat + 4,
+      clipLeadingSecondsBeforeFirstAttack: 0.025,
+      events: [0, 0.55, 0.83, 1.11].map((relativeAttackSeconds, eventIndex) => ({
+        track: index < 2 ? "Steel" : "Bells",
+        relativeAttackSeconds,
+        durationSeconds: 0.2 + eventIndex * 0.1,
+        midi: 65 + eventIndex,
+        velocity: 90 + eventIndex,
+      })),
+      audio: output(`motif-${index + 1}`, (index + 4).toString(16)),
+    })),
+    riskGateSha256: PRIVATE_SHCHEDRYK_RISK_GATE_SHA256,
+  };
 }

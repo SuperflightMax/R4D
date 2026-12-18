@@ -18,9 +18,12 @@ import {
 import { VISUAL_SPEED_OPTIONS } from "./core/settings.js";
 import { buildPerformanceSummary } from "./core/summary.js?rev=3-product-1";
 import { AudioClockTransport } from "./core/transport.js?rev=3-product-1";
+import { AuthoredTempoTransport } from "./core/authored-tempo-map.js?rev=5-astra-risk-1";
+import { PRIVATE_ASTRA_CATALOG_URL } from "./core/private-astra-overlay.js?rev=5-astra-risk-1";
 
 const MISS_WINDOW_BEATS = 1.05;
 const START_SAFETY_SECONDS = 0.08;
+const PRIVATE_ASTRA_MODE = new URLSearchParams(globalThis.location?.search ?? "").get("privateAstraOverlay") === "1";
 const LAYOUT_VERSION = "music-performance-rev3-product-fix-1";
 const KEYBOARD_LANES = Object.freeze({
   Digit1: 0,
@@ -121,6 +124,7 @@ let latestLayoutDraft = null;
 let preparedUiImages = [];
 let preparedUiObjectUrls = [];
 let uiImagePreparation = null;
+let privateOverlayError = null;
 
 diagnostics.registerProvider("rev3-runtime", () => buildQaRuntimeSnapshot());
 
@@ -132,7 +136,22 @@ async function loadCatalog() {
   try {
     const response = await fetch("./package-catalog.json", { cache: "no-store" });
     if (!response.ok) throw new Error(`catalog HTTP ${response.status}`);
-    catalog = validatePackageCatalog(await response.json());
+    const publicCatalog = validatePackageCatalog(await response.json());
+    catalog = publicCatalog;
+    if (PRIVATE_ASTRA_MODE) {
+      try {
+        const privateResponse = await fetch(PRIVATE_ASTRA_CATALOG_URL, { cache: "no-store" });
+        if (!privateResponse.ok) throw new Error(`private overlay HTTP ${privateResponse.status}`);
+        const privateCatalog = validatePackageCatalog(await privateResponse.json());
+        if (privateCatalog.packages.length !== 1) throw new Error("private overlay must expose exactly one risk package");
+        catalog = Object.freeze({
+          catalogVersion: publicCatalog.catalogVersion,
+          packages: Object.freeze([...privateCatalog.packages, ...publicCatalog.packages]),
+        });
+      } catch (error) {
+        privateOverlayError = error;
+      }
+    }
     renderCatalog();
   } catch (error) {
     elements.setupStatus.textContent = `Каталог музыкальных пакетов не загрузился: ${error.message}`;
@@ -262,7 +281,11 @@ function renderCatalog() {
   elements.startButton.disabled = catalog.packages.length === 0;
   renderPackageOptions(false);
   elements.setupStatus.textContent = catalog.packages.length
-    ? "Первая команда активирует звук, проверит файлы по SHA-256 и подготовит выбранное произведение."
+    ? privateOverlayError
+      ? `Private Astra overlay недоступен: ${privateOverlayError.message}. Public build остаётся трёхпакетным.`
+      : PRIVATE_ASTRA_MODE
+        ? "PRIVATE LOCAL CANDIDATE · Щедрик с K: · права для public Review не подтверждены. Start проверит SHA и декодирует весь risk package."
+        : "Первая команда активирует звук, проверит файлы по SHA-256 и подготовит выбранное произведение."
     : "Ждём проверенный web-ready пакет. Runtime не подменяет его генератором тона.";
 }
 
@@ -286,7 +309,12 @@ function renderPackageOptions(userSwitch) {
   elements.manualTempoInput.step = entry.manualTempo.stepBpm;
   elements.manualTempoInput.value = restored.bpm;
   elements.fixedTempoField.hidden = true;
-  elements.manualTempoInput.disabled = false;
+  elements.manualTempoInput.disabled = Boolean(entry.manualTempo.lockedToAuthoredMap);
+  elements.tempoSelect.disabled = Boolean(entry.manualTempo.lockedToAuthoredMap);
+  elements.timbreSelect.disabled = entry.timbreOptions.length === 1;
+  elements.releaseSelect.disabled = entry.releaseOptions.length === 1;
+  const referencePreview = document.querySelector('[data-preview="reference"]');
+  if (referencePreview) referencePreview.hidden = !entry.manualTempo.lockedToAuthoredMap;
   renderManualTempoValue();
   if (userSwitch) elements.setupStatus.textContent = `Восстановлены настройки «${entry.title}».`;
 }
@@ -296,8 +324,14 @@ function renderTempoContractPreview() {
 }
 
 function renderManualTempoValue() {
-  elements.manualTempoValue.value = `${elements.manualTempoInput.value} BPM · event timeline`;
-  elements.manualTempoStatus.textContent = "Событийный transport меняет интервалы без изменения высоты; visual warning хранится отдельно.";
+  const entry = selectedCatalogEntry();
+  if (entry?.manualTempo.lockedToAuthoredMap) {
+    elements.manualTempoValue.value = `${elements.manualTempoInput.value} BPM anchor · авторская карта 100%`;
+    elements.manualTempoStatus.textContent = "Private risk slice сохраняет exact authored tempo map; ручное масштабирование откроется только с pitch-preserving Music handoff.";
+  } else {
+    elements.manualTempoValue.value = `${elements.manualTempoInput.value} BPM · event timeline`;
+    elements.manualTempoStatus.textContent = "Событийный transport меняет интервалы без изменения высоты; visual warning хранится отдельно.";
+  }
 }
 
 function saveSetupPackageControls() {
@@ -436,12 +470,14 @@ function applyPreparedAudioOptions() {
 
 function beginPerformance() {
   stopPerformance("restart", { showSummary: false, preserveView: true });
-  const transport = new AudioClockTransport({ now: () => engine.now(), bpm: packageSettings.bpm });
+  const transport = createTransport();
   session = new PerformanceSession({ manifest, layout, transport, audio: engine, diagnostics });
   buildNoteElements();
   applyGeometry();
   elements.performanceTitle.textContent = manifest.title;
-  elements.performanceMeta.textContent = `${selectedOptions.timbre.label} · ${packageSettings.bpm} BPM · контроль v002, музыка не принята`;
+  elements.performanceMeta.textContent = manifest.runtimeMode === "astra-private-risk"
+    ? `${selectedOptions.timbre.label} · authored tempo map · PRIVATE risk slice, public rights pending`
+    : `${selectedOptions.timbre.label} · ${packageSettings.bpm} BPM · контроль v002, музыка не принята`;
   elements.setupView.hidden = true;
   elements.summaryView.hidden = true;
   elements.performanceView.hidden = false;
@@ -752,6 +788,8 @@ function populateControlPanel(snapshot) {
   elements.controlBpm.max = currentEntry.manualTempo.maxBpm;
   elements.controlBpm.step = currentEntry.manualTempo.stepBpm;
   elements.controlBpm.value = packageSettings.bpm;
+  elements.controlBpm.disabled = Boolean(currentEntry.manualTempo.lockedToAuthoredMap);
+  for (const chip of document.querySelectorAll("#bpm-chips [data-bpm]")) chip.disabled = Boolean(currentEntry.manualTempo.lockedToAuthoredMap);
   elements.warningSeconds.value = globalSettings.warningSeconds;
   elements.hitLinePercent.value = globalSettings.hitLinePercent;
   elements.masterGain.value = globalSettings.masterGain;
@@ -777,6 +815,7 @@ function selectControlTab(name) {
 }
 
 function applyBpmControl() {
+  if (currentEntry.manualTempo.lockedToAuthoredMap) return;
   const bpm = Number(elements.controlBpm.value);
   packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), { bpm });
   session.setBpm(bpm, engine.now());
@@ -1247,7 +1286,7 @@ function resetManualStepCase() {
   session.stop("diagnostic-reset", engine.now());
   stepRecorder.reset();
   engine.setLogicalMode(true);
-  const transport = new AudioClockTransport({ now: () => engine.now(), bpm: packageSettings.bpm });
+  const transport = createTransport();
   session = new PerformanceSession({ manifest, layout, transport, audio: engine, diagnostics });
   session.start(engine.now());
   const snapshot = session.enterStepMode(engine.now());
@@ -1461,6 +1500,17 @@ function visualLeadBeats() {
   return (globalSettings.warningSeconds * packageSettings.bpm) / 60;
 }
 
+function createTransport() {
+  if (manifest?.runtimeMode === "astra-private-risk") {
+    return new AuthoredTempoTransport({
+      now: () => engine.now(),
+      tempoMap: manifest.tempoMap,
+      manualBpm: packageSettings.bpm,
+    });
+  }
+  return new AudioClockTransport({ now: () => engine.now(), bpm: packageSettings.bpm });
+}
+
 function selectedCatalogEntry() {
   return catalog?.packages.find((entry) => entry.id === elements.packageSelect.value) ?? null;
 }
@@ -1480,7 +1530,7 @@ function showControlFeedback(message) {
 }
 
 function previewLabel(kind) {
-  return kind === "solo" ? "Соло" : kind === "accompaniment" ? "Сопровождение" : "Вместе";
+  return kind === "reference" ? "Оригинал" : kind === "solo" ? "Соло" : kind === "accompaniment" ? "Сопровождение" : "Вместе";
 }
 
 function reasonMessage(reason) {

@@ -11,13 +11,14 @@ export const ASTRA_PHRASE_CONTRACT = Object.freeze({
 });
 
 const SHA256 = /^[a-f0-9]{64}$/;
-const PRIVATE_OR_SOURCE_PATH = /(?:^|\/)(?:source|sources|private|project|bank|qa-reference)(?:\/|$)|\.(?:zip|wav|ogg|flac|sf2)$/i;
+const PRIVATE_OR_SOURCE_PATH = /(?:^|\/)(?:source|sources|private|project|bank|qa-reference)(?:\/|$)|\.(?:zip|flac|sf2)$/i;
+const NON_PUBLIC_AUDIO_PATH = /\.(?:wav|ogg)$/i;
 
 export function validateAstraRuntimePackage(value) {
   record(value, "Astra package");
   exactKeys(value, [
     "schema", "packageId", "title", "durationBeats", "manualTempo", "tempoMap", "roles", "phraseContract",
-    "actions", "backingEvents", "preview", "runtimeFiles", "soundProvenance",
+    "actions", "backingEvents", "preview", "runtimeFiles", "soundProvenance", "handoff",
   ], "Astra package");
   assert(value.schema === ASTRA_RUNTIME_PACKAGE_SCHEMA, "unsupported Astra runtime package schema");
   assert(REV5_ASTRA_PACKAGE_IDS.includes(value.packageId), "Astra package id is not registered for rev5");
@@ -29,8 +30,9 @@ export function validateAstraRuntimePackage(value) {
   const manualTempo = validateManualTempo(value.manualTempo, tempoMap.referenceBpm);
   validatePhraseContract(value.phraseContract);
   const roles = validateRoles(value.roles);
-  const runtimeFiles = validateRuntimeFiles(value.runtimeFiles, value.packageId);
-  validateSoundProvenance(value.soundProvenance);
+  const soundProvenance = validateSoundProvenance(value.soundProvenance);
+  const handoff = validateHandoff(value.handoff);
+  const runtimeFiles = validateRuntimeFiles(value.runtimeFiles, value.packageId, soundProvenance.privateLocalOverlay);
   const actions = validateActions(value.actions, value.durationBeats, roles.player, runtimeFiles);
   const backingEvents = validateBacking(value.backingEvents, value.durationBeats, roles.backing, runtimeFiles);
   const preview = validatePreview(value.preview, value.durationBeats, runtimeFiles);
@@ -45,7 +47,8 @@ export function validateAstraRuntimePackage(value) {
     preview,
     runtimeFiles,
     phraseContract: ASTRA_PHRASE_CONTRACT,
-    soundProvenance: Object.freeze({ ...value.soundProvenance }),
+    soundProvenance,
+    handoff,
   });
 }
 
@@ -107,14 +110,15 @@ export function buildTriggeredPhraseSchedule(action, {
 
 function validateManualTempo(value, referenceBpm) {
   record(value, "Astra package.manualTempo");
-  exactKeys(value, ["minBpm", "maxBpm", "stepBpm", "defaultBpm", "preservesPitch", "scalesAuthoredTempoMap"], "Astra package.manualTempo");
+  exactKeys(value, ["minBpm", "maxBpm", "stepBpm", "defaultBpm", "preservesPitch", "scalesAuthoredTempoMap", "lockedToAuthoredMap"], "Astra package.manualTempo");
   for (const key of ["minBpm", "maxBpm", "stepBpm", "defaultBpm"]) positive(value[key], `Astra package.manualTempo.${key}`);
-  assert(value.minBpm < value.maxBpm, "Astra manual BPM range is empty");
+  if (value.lockedToAuthoredMap) assert(value.minBpm === value.maxBpm, "locked Astra tempo must expose one authored value");
+  else assert(value.minBpm < value.maxBpm, "Astra manual BPM range is empty");
   assert(value.defaultBpm >= value.minBpm && value.defaultBpm <= value.maxBpm, "Astra default BPM is outside its range");
   assert(value.defaultBpm === referenceBpm, "Astra default BPM must represent the authored 100% tempo map");
   assert(value.preservesPitch === true, "Astra manual tempo must preserve pitch");
   assert(value.scalesAuthoredTempoMap === true, "Astra manual tempo must scale rather than replace the authored map");
-  return Object.freeze({ ...value });
+  return Object.freeze({ ...value, lockedToAuthoredMap: Boolean(value.lockedToAuthoredMap) });
 }
 
 function validatePhraseContract(value) {
@@ -163,7 +167,13 @@ function validateActions(value, durationBeats, playerRoles, runtimeFiles) {
     const notes = action.notes.map((note, noteIndex) => {
       const notePath = `${path}.notes[${noteIndex}]`;
       record(note, notePath);
-      exactKeys(note, ["id", "roleId", "assetId", "offsetBeats", "durationBeats", "velocity"], notePath);
+      allowedKeys(note, [
+        "id", "roleId", "assetId", "offsetBeats", "durationBeats", "velocity",
+        "phraseClip", "clipLeadingSeconds", "internalEvents",
+      ], notePath);
+      for (const required of ["id", "roleId", "assetId", "offsetBeats", "durationBeats", "velocity"]) {
+        assert(Object.hasOwn(note, required), `${notePath}.${required} is required`);
+      }
       text(note.id, `${notePath}.id`);
       assert(playerRoles.includes(note.roleId), `${notePath}.roleId is not an authored player role`);
       assert(runtimeFiles.some((file) => file.id === note.assetId && file.kind === "audio"), `${notePath}.assetId is not an allowed audio file`);
@@ -174,7 +184,17 @@ function validateActions(value, durationBeats, playerRoles, runtimeFiles) {
       positive(note.durationBeats, `${notePath}.durationBeats`);
       assert(action.expectedBeat + note.offsetBeats + note.durationBeats <= durationBeats + 1e-9, `${notePath} extends past the performance`);
       assert(Number.isFinite(note.velocity) && note.velocity > 0 && note.velocity <= 1, `${notePath}.velocity must be 0..1`);
-      return Object.freeze({ ...note });
+      if (note.phraseClip !== undefined) assert(note.phraseClip === true, `${notePath}.phraseClip must be true when present`);
+      if (note.phraseClip) {
+        finite(note.clipLeadingSeconds, `${notePath}.clipLeadingSeconds`);
+        assert(note.clipLeadingSeconds >= 0, `${notePath}.clipLeadingSeconds must be non-negative`);
+        assert(Array.isArray(note.internalEvents) && note.internalEvents.length > 0, `${notePath}.internalEvents must not be empty`);
+        for (const [eventIndex, event] of note.internalEvents.entries()) validateInternalEvent(event, `${notePath}.internalEvents[${eventIndex}]`);
+      }
+      return Object.freeze({
+        ...note,
+        ...(note.internalEvents ? { internalEvents: Object.freeze(note.internalEvents.map((event) => Object.freeze({ ...event }))) } : {}),
+      });
     });
     return Object.freeze({ ...action, notes: Object.freeze(notes) });
   }));
@@ -210,7 +230,7 @@ function validatePreview(value, durationBeats, runtimeFiles) {
   return Object.freeze({ ...value, modes: Object.freeze([...value.modes]) });
 }
 
-function validateRuntimeFiles(value, packageId) {
+function validateRuntimeFiles(value, packageId, privateLocalOverlay) {
   assert(Array.isArray(value) && value.length > 0, "Astra package.runtimeFiles must not be empty");
   const ids = new Set();
   const paths = new Set();
@@ -224,12 +244,16 @@ function validateRuntimeFiles(value, packageId) {
     text(file.path, `${path}.path`);
     assert(file.path.startsWith(`assets/audio/${packageId}/`), `${path}.path must stay inside its runtime package`);
     assert(!file.path.includes("\\") && !file.path.includes("..") && !PRIVATE_OR_SOURCE_PATH.test(file.path), `${path}.path contains a private or source asset`);
+    assert(privateLocalOverlay || !NON_PUBLIC_AUDIO_PATH.test(file.path), `${path}.path is not a public web-ready asset`);
     assert(!paths.has(file.path), `${path}.path is duplicated`);
     paths.add(file.path);
     assert(SHA256.test(file.sha256), `${path}.sha256 must be lowercase SHA-256`);
     assert(Number.isInteger(file.bytes) && file.bytes > 0, `${path}.bytes must be positive`);
     assert(file.kind === "audio" || file.kind === "data", `${path}.kind must be audio or data`);
-    if (file.kind === "audio") assert(file.path.endsWith(".mp3"), `${path} audio must be a web-ready MP3 handoff file`);
+    if (file.kind === "audio") {
+      const allowedAudio = file.path.endsWith(".mp3") || (privateLocalOverlay && file.path.endsWith(".wav"));
+      assert(allowedAudio, `${path} audio must be MP3, or exact WAV inside the private local overlay`);
+    }
     if (file.kind === "data") assert(file.path.endsWith(".json"), `${path} data must be JSON`);
     return Object.freeze({ ...file });
   }));
@@ -237,10 +261,36 @@ function validateRuntimeFiles(value, packageId) {
 
 function validateSoundProvenance(value) {
   record(value, "Astra package.soundProvenance");
-  exactKeys(value, ["origin", "oscillatorsOrGeneratedTones", "sourceArchivesPublished"], "Astra package.soundProvenance");
+  exactKeys(value, ["origin", "oscillatorsOrGeneratedTones", "sourceArchivesPublished", "privateLocalOverlay"], "Astra package.soundProvenance");
   assert(value.origin === "authored-astra-arrangement", "Astra runtime sound must come from the authored arrangement");
   assert(value.oscillatorsOrGeneratedTones === false, "technical tones are not product sound");
   assert(value.sourceArchivesPublished === false, "private Astra source archives must not enter the webroot");
+  return Object.freeze({ ...value, privateLocalOverlay: Boolean(value.privateLocalOverlay) });
+}
+
+function validateHandoff(value) {
+  record(value, "Astra package.handoff");
+  exactKeys(value, ["musicCommit", "sourcePackageId", "riskGateSha256", "scoreSha256", "windowSeconds"], "Astra package.handoff");
+  assert(value.musicCommit === "12241c2e49416b0e9bd5591345baf8dafce73bd7", "Astra package must pin the exact Music handoff commit");
+  assert(value.sourcePackageId === "music-rev5-astra-shchedryk-industrial-risk-v001", "unexpected private Shchedryk source package");
+  assert(SHA256.test(value.riskGateSha256), "Astra handoff risk gate SHA-256 is invalid");
+  assert(SHA256.test(value.scoreSha256), "Astra handoff score SHA-256 is invalid");
+  assert(Array.isArray(value.windowSeconds) && value.windowSeconds.length === 2, "Astra handoff window must contain start/end seconds");
+  finite(value.windowSeconds[0], "Astra handoff window start");
+  finite(value.windowSeconds[1], "Astra handoff window end");
+  assert(value.windowSeconds[0] >= 0 && value.windowSeconds[1] > value.windowSeconds[0], "Astra handoff window is invalid");
+  return Object.freeze({ ...value, windowSeconds: Object.freeze([...value.windowSeconds]) });
+}
+
+function validateInternalEvent(value, path) {
+  record(value, path);
+  exactKeys(value, ["track", "relativeAttackSeconds", "durationSeconds", "midi", "velocity"], path);
+  text(value.track, `${path}.track`);
+  finite(value.relativeAttackSeconds, `${path}.relativeAttackSeconds`);
+  positive(value.durationSeconds, `${path}.durationSeconds`);
+  assert(value.relativeAttackSeconds >= 0, `${path}.relativeAttackSeconds must be non-negative`);
+  assert(Number.isInteger(value.midi) && value.midi >= 0 && value.midi <= 127, `${path}.midi is invalid`);
+  assert(Number.isInteger(value.velocity) && value.velocity > 0 && value.velocity <= 127, `${path}.velocity is invalid`);
 }
 
 function stringList(value, path) {
@@ -255,6 +305,11 @@ function exactKeys(value, keys, path) {
   const expected = new Set(keys);
   for (const key of Object.keys(value)) assert(expected.has(key), `${path}.${key} is not allowed`);
   for (const key of keys) assert(Object.hasOwn(value, key), `${path}.${key} is required`);
+}
+
+function allowedKeys(value, keys, path) {
+  const allowed = new Set(keys);
+  for (const key of Object.keys(value)) assert(allowed.has(key), `${path}.${key} is not allowed`);
 }
 
 function record(value, name) {

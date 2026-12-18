@@ -7,6 +7,11 @@ import { fileURLToPath } from "node:url";
 
 import { WebAudioMusicEngine } from "../src/audio/web-audio-engine.js";
 import { makePackage } from "./fixtures.js";
+import {
+  buildPrivateShchedrykCatalogEntry,
+  buildPrivateShchedrykManifest,
+  PRIVATE_SHCHEDRYK_SCORE_SHA256,
+} from "../src/core/private-astra-overlay.js";
 
 test("note-on uses only prepared buffers and performs no fetch or decode", async () => {
   const accompanimentBytes = new TextEncoder().encode("accompaniment");
@@ -234,6 +239,119 @@ test("all rev2 pieces prepare both timbres and releases before play and stay off
   }
 });
 
+test("private Shchedryk prepares every exact WAV before input and resumes a phrase without replaying its attack", async () => {
+  const audioBytes = new Map();
+  const output = (id, name) => {
+    const bytes = new TextEncoder().encode(`private-audio:${id}`);
+    audioBytes.set(id, bytes);
+    return { path: `K:\\private\\${name}.wav`, bytes: bytes.byteLength, sha256: hash(bytes), durationSeconds: 4 };
+  };
+  const starts = [16, 20, 64, 68, 72, 76, 84, 88, 92, 96];
+  const riskGate = {
+    packageId: "music-rev5-astra-shchedryk-industrial-risk-v001",
+    source: { scoreSha256: PRIVATE_SHCHEDRYK_SCORE_SHA256 },
+    riskWindow: { startSeconds: 7.5, endSeconds: 55.75 },
+    outputs: {
+      fullReference: output("reference", "reference"),
+      playerRole: output("player-role-reference", "player"),
+      backing: output("backing", "backing"),
+    },
+    motifGroups: starts.map((startBeat, index) => {
+      const id = `shchedryk-role-${String(index + 1).padStart(2, "0")}`;
+      return {
+        id,
+        startBeat,
+        endBeat: startBeat + 4,
+        clipLeadingSecondsBeforeFirstAttack: 0.025,
+        events: [{ track: "Steel", relativeAttackSeconds: 0, durationSeconds: 0.5, midi: 65, velocity: 100 }],
+        audio: output(`motif:${id}`, `motif-${index + 1}`),
+      };
+    }),
+  };
+  const manifestSource = buildPrivateShchedrykManifest({
+    riskGate,
+    score: { score: { tempos: [[0, 108], [32, 112], [64, 105], [78, 96], [80, 106], [96, 114]] } },
+  });
+  const manifestBytes = new TextEncoder().encode(`${JSON.stringify(manifestSource, null, 2)}\n`);
+  const entry = buildPrivateShchedrykCatalogEntry(hash(manifestBytes), manifestSource);
+  const files = new Map([["https://runtime.test/__private-astra__/manifest.json", manifestBytes]]);
+  for (const file of manifestSource.runtimeFiles) {
+    files.set(`https://runtime.test/__private-astra__/${file.path}`, audioBytes.get(file.id));
+  }
+
+  const context = new FakeAudioContext();
+  let fetchCount = 0;
+  const engine = new WebAudioMusicEngine({
+    contextFactory: () => context,
+    cryptoImpl: webcrypto,
+    fetchImpl: async (url) => {
+      fetchCount += 1;
+      const bytes = files.get(url);
+      return {
+        ok: Boolean(bytes),
+        status: bytes ? 200 : 404,
+        arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
+      };
+    },
+  });
+  const previousLocation = globalThis.location;
+  Object.defineProperty(globalThis, "location", { configurable: true, value: new URL("https://runtime.test/index.html?privateAstraOverlay=1") });
+  try {
+    await engine.activate();
+    const manifest = await engine.preparePackage(entry, {
+      tempoId: entry.defaultTempoId,
+      manualBpm: entry.manualTempo.defaultBpm,
+      timbreId: entry.defaultTimbreId,
+      releaseId: entry.defaultReleaseId,
+    });
+    const fetchesAfterPrepare = fetchCount;
+    const decodesAfterPrepare = context.decodeCount;
+    assert.equal(fetchesAfterPrepare, 14);
+    assert.equal(decodesAfterPrepare, 13);
+    assert.equal(manifest.runtimeMode, "astra-private-risk");
+
+    engine.startAccompaniment(0.1);
+    const motif = manifest.authoredActions[0];
+    const motifNote = motif.notes[0];
+    engine.noteOn({
+      id: motifNote.id,
+      actionId: motif.id,
+      kind: "short",
+      assetId: motifNote.assetId,
+      clipLeadingSeconds: motifNote.clipLeadingSeconds,
+      velocity: motifNote.velocity,
+    }, 7, 0.2);
+    engine.stopAll(0.4, "intentional-control");
+    assert.equal(engine.resumeInterruptedPhrases(0.5), 1);
+    const resumed = context.startedSources.filter((entry) => entry.type === "start").at(-1);
+    assert.equal(Number(resumed.offset.toFixed(3)), 0.225);
+    engine.stopAll(0.55, "reset");
+
+    const hold = manifest.authoredActions.find((action) => action.type === "hold");
+    const holdNote = hold.notes[0];
+    const holdVoice = engine.noteOn({
+      id: holdNote.id,
+      actionId: hold.id,
+      kind: "hold",
+      assetId: holdNote.assetId,
+      clipLeadingSeconds: holdNote.clipLeadingSeconds,
+      velocity: holdNote.velocity,
+    }, 8, 0.6);
+    engine.noteOff(holdVoice, 0.8, "pointerup");
+    engine.stopAll(0.9, "intentional-control");
+    assert.equal(engine.resumeInterruptedPhrases(1), 0);
+
+    const preview = engine.preview("together", { when: 1.1 });
+    assert.equal(preview.scheduledSources, 2);
+    engine.stopPreview(1.2);
+    assert.equal(fetchCount, fetchesAfterPrepare);
+    assert.equal(context.decodeCount, decodesAfterPrepare);
+  } finally {
+    if (previousLocation === undefined) delete globalThis.location;
+    else Object.defineProperty(globalThis, "location", { configurable: true, value: previousLocation });
+  }
+});
+
 function hash(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
 }
@@ -278,8 +396,8 @@ class FakeAudioContext {
       connect(node) {
         return node;
       },
-      start(at) {
-        context.startedSources.push({ type: "start", at, source: this });
+      start(at, offset = 0, duration = undefined) {
+        context.startedSources.push({ type: "start", at, offset, duration, source: this });
       },
       stop(at) {
         context.startedSources.push({ type: "stop", at, source: this });

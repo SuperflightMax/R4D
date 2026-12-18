@@ -55,12 +55,11 @@ export class PerformanceSession {
       return this.#reject(pointerId, "note-not-visible", noteId);
     }
 
-    const secondsPerBeat = 60 / this.#transport.bpm;
     const voiceIds = note.event.notes.map((musicalNote) => this.#startMusicalNote({
       note,
       musicalNote,
       pointerId,
-      when: at + musicalNote.offsetBeats * secondsPerBeat,
+      when: at + this.#durationBetweenBeats(note.event.beat, note.event.beat + musicalNote.offsetBeats),
     }));
     note.state = "active";
     note.pointerId = pointerId;
@@ -68,7 +67,7 @@ export class PerformanceSession {
     note.startedAt = at;
     note.startBeat = beat;
     note.startBpm = this.#transport.bpm;
-    note.timingErrorSeconds = (beat - note.event.beat) * secondsPerBeat;
+    note.timingErrorSeconds = this.#durationBetweenBeats(note.event.beat, beat);
     this.#activePointers.set(pointerId, noteId);
     this.#diagnostics?.record("hit_resolved", {
       pointer_id: pointerId,
@@ -76,9 +75,10 @@ export class PerformanceSession {
       action_id: noteId,
       source_note_ids: note.event.notes.map((musicalNote) => musicalNote.sourceId),
       kind: note.event.kind,
-      expected_transport_s: (note.event.beat * 60) / this.#transport.bpm,
+      expected_transport_s: this.#secondsAtBeat(note.event.beat),
       voice_ids: voiceIds,
-      internal_offsets_s: note.event.notes.map((musicalNote) => musicalNote.offsetBeats * secondsPerBeat),
+      internal_offsets_s: note.event.notes.map((musicalNote) =>
+        this.#durationBetweenBeats(note.event.beat, note.event.beat + musicalNote.offsetBeats)),
     });
 
     return Object.freeze({
@@ -161,14 +161,14 @@ export class PerformanceSession {
     this.#audio.setLogicalMode?.(false);
     this.#audio.startAccompaniment(at, { fromBeat: frozenBeat });
     this.#transport.resumeAt(at);
-    const secondsPerBeat = 60 / this.#transport.bpm;
+    this.#audio.resumeInterruptedPhrases?.(at);
     for (const pending of this.#futureMotifNotes) {
       if (pending.targetBeat <= frozenBeat) continue;
       const voiceId = this.#startMusicalNote({
         note: pending.note,
         musicalNote: pending.musicalNote,
         pointerId: `resume:${pending.note.event.id}`,
-        when: at + (pending.targetBeat - frozenBeat) * secondsPerBeat,
+        when: at + this.#durationBetweenBeats(frozenBeat, pending.targetBeat),
       });
       pending.note.voiceIds = Object.freeze([...pending.note.voiceIds, voiceId]);
     }
@@ -219,7 +219,7 @@ export class PerformanceSession {
     }
     const next = candidates.sort((left, right) => left - right)[0];
     if (next === undefined) return this.snapshot(at);
-    this.#transport.advanceSeconds(((next - current) * 60) / this.#transport.bpm);
+    this.#transport.advanceSeconds(this.#durationBetweenBeats(current, next));
     return this.update(at);
   }
 
@@ -283,7 +283,7 @@ export class PerformanceSession {
       pauseReason: this.#pauseReason,
       beat,
       bpm: this.#transport.bpm,
-      logicalSeconds: (beat * 60) / this.#transport.bpm,
+      logicalSeconds: this.#transport.logicalSecondsAt?.(at) ?? (beat * 60) / this.#transport.bpm,
       durationBeats: this.#manifest.durationBeats,
       notes: Object.freeze(notes),
       activePointerCount: this.#activePointers.size,
@@ -308,7 +308,7 @@ export class PerformanceSession {
         note.state = "missed";
         this.#diagnostics?.record("action_missed", {
           action_id: note.event.id,
-          expected_transport_s: (note.event.beat * 60) / this.#transport.bpm,
+          expected_transport_s: this.#secondsAtBeat(note.event.beat),
         });
       }
     }
@@ -334,11 +334,27 @@ export class PerformanceSession {
       kind: musicalNote.kind,
       gain: musicalNote.gain,
       durationBeats: musicalNote.durationBeats,
-      durationSeconds: musicalNote.durationBeats * (60 / this.#transport.bpm),
+      durationSeconds: this.#durationBetweenBeats(
+        note.event.beat + musicalNote.offsetBeats,
+        note.event.beat + musicalNote.offsetBeats + musicalNote.durationBeats,
+      ),
       velocity: musicalNote.velocity,
       articulation: musicalNote.articulation ?? musicalNote.kind,
       noteName: musicalNote.noteName,
+      assetId: musicalNote.assetId,
+      phraseClip: musicalNote.phraseClip,
+      clipLeadingSeconds: musicalNote.clipLeadingSeconds,
+      internalEvents: musicalNote.internalEvents,
     }, pointerId, when);
+  }
+
+  #durationBetweenBeats(fromBeat, toBeat) {
+    return this.#transport.durationSecondsBetweenBeats?.(fromBeat, toBeat)
+      ?? ((toBeat - fromBeat) * 60) / this.#transport.bpm;
+  }
+
+  #secondsAtBeat(beat) {
+    return this.#transport.secondsAtBeat?.(beat) ?? (beat * 60) / this.#transport.bpm;
   }
 
   #reject(pointerId, reason, noteId = null) {

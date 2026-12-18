@@ -6,6 +6,8 @@ import {
   validateRev2RuntimeManifest,
 } from "../core/rev2-package.js";
 import { snapManualBpm } from "../core/tempo-control.js";
+import { validateAstraRuntimePackage, ASTRA_RUNTIME_PACKAGE_SCHEMA } from "../core/astra-package.js";
+import { AuthoredTempoMap } from "../core/authored-tempo-map.js";
 
 const MASTER_HEADROOM_GAIN = 0.82;
 const ACCOMPANIMENT_BUS_GAIN = 0.82;
@@ -25,6 +27,7 @@ export class WebAudioMusicEngine {
   #releaseTails = new Set();
   #accompaniment = null;
   #previewSources = new Set();
+  #interruptedPhrases = [];
   #voiceCounter = 0;
   #interruptionHandler = null;
   #spatialFx = false;
@@ -130,6 +133,15 @@ export class WebAudioMusicEngine {
     const manifestUrl = this.#sameOriginUrl(catalogEntry.manifest, globalThis.location?.href);
     const manifestBytes = await this.#fetchBytes(manifestUrl, catalogEntry.manifestSha256, "manifest");
     const manifestSource = JSON.parse(new TextDecoder().decode(manifestBytes));
+    if (manifestSource.schema === ASTRA_RUNTIME_PACKAGE_SCHEMA) {
+      return this.#prepareAstraRiskPackage({
+        catalogEntry,
+        selection,
+        preparedKey,
+        manifestUrl,
+        manifestSource,
+      });
+    }
     if (manifestSource.contractVersion === 3) {
       return this.#prepareRev2Package({
         catalogEntry,
@@ -185,6 +197,63 @@ export class WebAudioMusicEngine {
     this.#preparedCache.set(preparedKey, this.#prepared);
     this.#applyPreparedGains(this.#context.currentTime);
     return manifest;
+  }
+
+  async #prepareAstraRiskPackage({ catalogEntry, selection, preparedKey, manifestUrl, manifestSource }) {
+    const handoff = validateAstraRuntimePackage(manifestSource);
+    if (handoff.packageId !== catalogEntry.id) {
+      throw new Error(`catalog id ${catalogEntry.id} does not match Astra package id ${handoff.packageId}`);
+    }
+    if (selection.manualBpm !== handoff.manualTempo.defaultBpm) {
+      throw new Error("private Shchedryk risk slice is locked to its authored tempo map");
+    }
+    if (selection.timbreId !== catalogEntry.defaultTimbreId || selection.releaseId !== catalogEntry.defaultReleaseId) {
+      throw new Error("private Shchedryk risk slice only exposes its authored sound");
+    }
+    const audioBuffers = new Map();
+    for (const file of handoff.runtimeFiles.filter((item) => item.kind === "audio")) {
+      const url = this.#sameOriginUrl(`./${file.path}`, manifestUrl);
+      const bytes = await this.#fetchBytes(url, file.sha256, "astra-private-audio");
+      audioBuffers.set(file.id, await this.#decode(bytes, `astra-private:${file.id}`));
+    }
+    const runtimeManifest = Object.freeze({
+      ...handoff,
+      id: handoff.packageId,
+      patternId: `${handoff.packageId}:authored-private-risk-v1`,
+      authoredActions: handoff.actions,
+      runtimeMode: "astra-private-risk",
+    });
+    const options = Object.freeze({
+      tempo: Object.freeze({
+        id: "authored-tempo-map",
+        label: `Авторская карта · ${handoff.manualTempo.defaultBpm} BPM anchor`,
+        tempoBpm: handoff.manualTempo.defaultBpm,
+        mode: "authored-tempo-map",
+      }),
+      timbre: Object.freeze({ id: catalogEntry.defaultTimbreId, label: catalogEntry.timbreOptions[0].label }),
+      release: Object.freeze({
+        id: catalogEntry.defaultReleaseId,
+        label: catalogEntry.releaseOptions[0].label,
+        gainRampSeconds: 0.08,
+        sampleRole: null,
+        releaseSampleGain: 0,
+        samples: Object.freeze([]),
+      }),
+    });
+    this.#prepared = Object.freeze({
+      mode: "astra-private-risk",
+      key: preparedKey,
+      entry: catalogEntry,
+      manifest: runtimeManifest,
+      handoff,
+      options,
+      tempoMap: new AuthoredTempoMap(handoff.tempoMap),
+      audioBuffers,
+      baseGains: Object.freeze({ masterGain: MASTER_HEADROOM_GAIN, accompanimentBusGain: 1, soloBusGain: 1 }),
+    });
+    this.#preparedCache.set(preparedKey, this.#prepared);
+    this.#applyPreparedGains(this.#context.currentTime);
+    return runtimeManifest;
   }
 
   async #prepareRev2Package({ catalogEntry, selection, preparedKey, manifestUrl, manifestSource }) {
@@ -274,6 +343,30 @@ export class WebAudioMusicEngine {
     effectsLevel = this.#effectsLevel,
   } = {}) {
     this.#assertPrepared();
+    if (this.#prepared.mode === "astra-private-risk") {
+      if (bpm !== this.#prepared.handoff.manualTempo.defaultBpm) {
+        throw new Error("private Shchedryk risk slice is locked to its authored tempo map");
+      }
+      if (timbreId !== this.#prepared.entry.defaultTimbreId || releaseId !== this.#prepared.entry.defaultReleaseId) {
+        throw new Error("private Shchedryk risk slice only exposes its authored sound");
+      }
+      this.#spatialFx = Boolean(spatialFx);
+      this.#effectsLevel = clamp(effectsLevel, 0, 1);
+      this.#mix = Object.freeze({
+        master: clamp(masterGain, 0, 1.2),
+        solo: clamp(soloGain, 0, 1.4),
+        accompaniment: clamp(accompanimentGain, 0, 1.4),
+      });
+      this.#applyPreparedGains(this.#context.currentTime);
+      this.#diagnostics?.record("runtime_options_changed", {
+        bpm,
+        timbre_id: timbreId,
+        release_id: releaseId,
+        authored_tempo_map: true,
+        pitch_shift: false,
+      });
+      return this.#prepared.options;
+    }
     if (this.#prepared.mode !== "event-timeline") {
       throw new Error("live option changes require an event-timeline package");
     }
@@ -344,6 +437,28 @@ export class WebAudioMusicEngine {
       this.#diagnostics?.record("logical_accompaniment_start", { from_beat: fromBeat });
       return;
     }
+    if (this.#prepared.mode === "astra-private-risk") {
+      const source = this.#context.createBufferSource();
+      const gain = this.#context.createGain();
+      source.buffer = this.#prepared.audioBuffers.get("backing");
+      gain.gain.value = 1;
+      source.connect(gain).connect(this.#graph.accompanimentBus);
+      const startAt = Math.max(when, this.#context.currentTime);
+      const offsetSeconds = this.#prepared.tempoMap.sourceSecondsAtBeat(fromBeat);
+      source.start(startAt, Math.min(offsetSeconds, Math.max(0, source.buffer.duration - 0.001)));
+      this.#accompaniment = { source, gain };
+      source.onended = () => {
+        if (this.#accompaniment?.source === source) this.#accompaniment = null;
+      };
+      this.#diagnostics?.record("resource_ready", {
+        resource_id: "astra-private:backing",
+        kind: "authored-backing",
+        decoded: true,
+        from_beat: fromBeat,
+        source_offset_s: offsetSeconds,
+      });
+      return;
+    }
     if (this.#prepared.mode === "event-timeline") {
       this.#startTimelineAccompaniment(when, fromBeat);
       return;
@@ -383,6 +498,7 @@ export class WebAudioMusicEngine {
       });
       return voiceId;
     }
+    if (this.#prepared.mode === "astra-private-risk") return this.#astraRiskNoteOn(event, pointerId, when);
     if (this.#prepared.mode === "event-timeline") return this.#timelineNoteOn(event, pointerId, when);
     const sample = selectSample(this.#prepared.options.timbre.samples, event.midi, event.kind);
     if (!sample) throw new Error(`no prepared sample for MIDI ${event.midi}`);
@@ -458,6 +574,22 @@ export class WebAudioMusicEngine {
   stopAll(when = this.#context?.currentTime ?? 0, reason = "stop") {
     if (!this.#context) return;
     const stopAt = Math.max(when, this.#context.currentTime);
+    if (this.#prepared?.mode !== "astra-private-risk" || reason !== "intentional-control") {
+      this.#interruptedPhrases = [];
+    } else {
+      this.#interruptedPhrases = [...this.#voices.values()]
+        .filter((voice) => voice.astraPhrase && voice.resumable && !voice.released)
+        .map((voice) => Object.freeze({
+          buffer: voice.source.buffer,
+          assetId: voice.assetId,
+          sourceOffset: voice.sourceOffset + Math.max(0, stopAt - voice.startedAt),
+          gainValue: voice.gainValue,
+          pointerId: voice.pointerId,
+          noteId: voice.noteId,
+          actionId: voice.actionId,
+        }))
+        .filter((voice) => voice.sourceOffset < voice.buffer.duration - 0.001);
+    }
     this.stopPreview(stopAt);
     this.#stopAccompaniment(stopAt, reason);
     const activeVoiceIds = [...this.#voices.keys(), ...this.#logicalVoices.keys()];
@@ -477,6 +609,15 @@ export class WebAudioMusicEngine {
     for (const tail of this.#releaseTails) stopTail(tail, stopAt);
     this.#releaseTails.clear();
     this.#diagnostics?.record("voices_all_stopped", { active_voice_ids: activeVoiceIds, reason });
+  }
+
+  resumeInterruptedPhrases(when = this.#context?.currentTime ?? 0) {
+    if (!this.#context || this.#prepared?.mode !== "astra-private-risk" || this.#interruptedPhrases.length === 0) return 0;
+    const interrupted = this.#interruptedPhrases;
+    this.#interruptedPhrases = [];
+    for (const pending of interrupted) this.#startAstraPhraseSource(pending, when);
+    this.#diagnostics?.record("astra_phrase_resume", { resumed_sources: interrupted.length, repeated_attack: false });
+    return interrupted.length;
   }
 
   #startTimelineAccompaniment(when, fromBeat = 0, targetSet = null, maxBeat = Number.POSITIVE_INFINITY) {
@@ -556,8 +697,66 @@ export class WebAudioMusicEngine {
     return voiceId;
   }
 
+  #astraRiskNoteOn(event, pointerId, when) {
+    const buffer = this.#prepared.audioBuffers.get(event.assetId);
+    if (!buffer) throw new Error(`private Shchedryk phrase asset ${event.assetId} was not prepared`);
+    const sourceOffset = Math.min(event.clipLeadingSeconds ?? 0, Math.max(0, buffer.duration - 0.001));
+    return this.#startAstraPhraseSource({
+      buffer,
+      assetId: event.assetId,
+      sourceOffset,
+      gainValue: event.velocity ?? event.gain ?? 1,
+      pointerId,
+      noteId: event.id,
+      actionId: event.actionId ?? event.id,
+      resumable: event.kind !== "hold",
+    }, when);
+  }
+
+  #startAstraPhraseSource(pending, when) {
+    const source = this.#context.createBufferSource();
+    const gain = this.#context.createGain();
+    source.buffer = pending.buffer;
+    gain.gain.value = pending.gainValue;
+    source.connect(gain);
+    gain.connect(this.#graph.soloDryBus);
+    gain.connect(this.#graph.wetSend);
+    const startAt = Math.max(when, this.#context.currentTime);
+    const voiceId = `${pending.actionId}:${pending.pointerId}:${this.#voiceCounter++}`;
+    const voice = {
+      source,
+      gain,
+      released: false,
+      astraPhrase: true,
+      resumable: pending.resumable !== false,
+      assetId: pending.assetId,
+      sourceOffset: pending.sourceOffset,
+      startedAt: startAt,
+      gainValue: pending.gainValue,
+      pointerId: pending.pointerId,
+      noteId: pending.noteId,
+      actionId: pending.actionId,
+      midi: null,
+    };
+    this.#voices.set(voiceId, voice);
+    source.onended = () => this.#voices.delete(voiceId);
+    source.start(startAt, pending.sourceOffset);
+    this.#diagnostics?.record("voice_start_request", {
+      voice_id: voiceId,
+      pointer_id: pending.pointerId,
+      note_id: pending.noteId,
+      action_id: pending.actionId,
+      asset_id: pending.assetId,
+      source_offset_s: pending.sourceOffset,
+      scheduled_audio_s: startAt,
+      method: "AudioBufferSourceNode.start-authored-phrase",
+    });
+    return voiceId;
+  }
+
   preview(kind, { when = this.#context.currentTime + 0.04, durationBeats = 6 } = {}) {
     this.#assertPrepared();
+    if (this.#prepared.mode === "astra-private-risk") return this.#previewAstraRisk(kind, when);
     if (this.#prepared.mode !== "event-timeline") throw new Error("preview requires an event-timeline package");
     if (!['solo', 'accompaniment', 'together'].includes(kind)) throw new Error(`unknown preview kind ${kind}`);
     this.stopPreview(this.#context.currentTime);
@@ -582,6 +781,37 @@ export class WebAudioMusicEngine {
       separate_transport: true,
     });
     return Object.freeze({ kind, scheduledSources: this.#previewSources.size, durationBeats });
+  }
+
+  #previewAstraRisk(kind, when) {
+    if (!["reference", "solo", "accompaniment", "together"].includes(kind)) throw new Error(`unknown preview kind ${kind}`);
+    this.stopPreview(this.#context.currentTime);
+    const startAt = Math.max(when, this.#context.currentTime);
+    const preview = this.#prepared.handoff.preview;
+    const sourceOffset = this.#prepared.tempoMap.sourceSecondsAtBeat(preview.startBeat);
+    const durationSeconds = this.#prepared.tempoMap.sourceDurationSeconds(preview.startBeat, preview.startBeat + preview.durationBeats);
+    if (kind === "reference") this.#startAstraPreviewSource("reference", startAt, sourceOffset, durationSeconds, this.#graph.soloDryBus);
+    if (kind === "solo" || kind === "together") this.#startAstraPreviewSource("player-role-reference", startAt, sourceOffset, durationSeconds, this.#graph.soloDryBus);
+    if (kind === "accompaniment" || kind === "together") this.#startAstraPreviewSource("backing", startAt, sourceOffset, durationSeconds, this.#graph.accompanimentBus);
+    this.#diagnostics?.record("preview_start", {
+      kind,
+      scheduled_sources: this.#previewSources.size,
+      separate_transport: true,
+      aligned_source_offset_s: sourceOffset,
+    });
+    return Object.freeze({ kind, scheduledSources: this.#previewSources.size, durationBeats: preview.durationBeats });
+  }
+
+  #startAstraPreviewSource(assetId, when, sourceOffset, durationSeconds, destination) {
+    const source = this.#context.createBufferSource();
+    const gain = this.#context.createGain();
+    source.buffer = this.#prepared.audioBuffers.get(assetId);
+    gain.gain.value = 1;
+    source.connect(gain).connect(destination);
+    const voice = { source, gain, released: false };
+    this.#previewSources.add(voice);
+    source.onended = () => this.#previewSources.delete(voice);
+    source.start(when, sourceOffset, durationSeconds);
   }
 
   stopPreview(when = this.#context?.currentTime ?? 0) {
@@ -685,6 +915,7 @@ export class WebAudioMusicEngine {
 
   #startReleaseTail(midi, when) {
     const profile = this.#prepared.options.release;
+    if (this.#prepared.mode === "astra-private-risk") return;
     if (this.#prepared.mode === "event-timeline") {
       if (!profile.sampleRole) return;
       const sample = selectNearestSample(this.#prepared.instruments.roles[profile.sampleRole], midi);

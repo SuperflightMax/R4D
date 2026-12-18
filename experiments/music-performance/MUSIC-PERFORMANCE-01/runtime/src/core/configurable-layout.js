@@ -22,6 +22,9 @@ export function createConfigurablePerformancePlan(
   packageSettings,
   { leadBeats, missWindowBeats = 1.05 } = {},
 ) {
+  if (manifest.runtimeMode === "astra-private-risk") {
+    throw new LayoutConflictError(["Private Shchedryk risk slice сохраняет exact authored motif groups; перестроение откроется только с полным Music package"]);
+  }
   if (!Array.isArray(manifest.authoredActions) || !manifest.authoredActions.length) {
     throw new LayoutConflictError(["У пакета нет authored source attacks для перестроения"]);
   }

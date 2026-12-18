@@ -68,7 +68,15 @@ export function createAuthoredPerformancePlan(
     throw new PerformanceEventError("authored performance plan requires actions");
   }
 
-  const productChart = projectRev2ProductChart(manifest.id, manifest.authoredActions);
+  const productChart = manifest.runtimeMode === "astra-private-risk"
+    ? manifest.authoredActions.map((source, chartIndex) => Object.freeze({
+      ...source,
+      sourceExpectedBeat: source.expectedBeat,
+      sourceLane: source.lane,
+      sourceHand: source.hand,
+      chartIndex,
+    }))
+    : projectRev2ProductChart(manifest.id, manifest.authoredActions);
   const actions = productChart.map((authored, actionIndex) => {
     if (!Number.isInteger(authored.lane) || authored.lane < 1 || authored.lane > 4) {
       throw new PerformanceEventError(`${authored.id} authored lane must be in 1..4`);
@@ -80,26 +88,36 @@ export function createAuthoredPerformancePlan(
     }
     const notes = authored.notes.map((note, noteIndex) =>
       Object.freeze({
-        sourceId: `${authored.id}-note-${String(noteIndex + 1).padStart(2, "0")}`,
+        sourceId: note.id ?? `${authored.id}-note-${String(noteIndex + 1).padStart(2, "0")}`,
         noteName: note.note,
         offsetBeats: note.offsetBeats,
         durationBeats: note.durationBeats,
-        midi: note.midi,
-        kind: note.articulation === "hold" ? "hold" : "short",
-        articulation: note.articulation,
+        midi: note.midi ?? note.internalEvents?.[0]?.midi,
+        kind: authored.type === "hold" || note.articulation === "hold" ? "hold" : "short",
+        articulation: authored.type === "hold" || note.articulation === "hold" ? "hold" : "short",
         velocity: note.velocity,
         gain: 1,
+        assetId: note.assetId,
+        phraseClip: Boolean(note.phraseClip),
+        clipLeadingSeconds: note.clipLeadingSeconds,
+        internalEvents: note.internalEvents,
       }),
     );
     const authoredType = authored.type;
-    const kind = authoredType === "hold" ? "hold" : notes.length > 1 ? "motif" : "note";
+    const kind = authoredType === "hold"
+      ? "hold"
+      : manifest.runtimeMode === "astra-private-risk" && authoredType === "motif"
+        ? "motif"
+        : notes.length > 1
+          ? "motif"
+          : "note";
     const durationBeats = kind === "hold" ? notes[0].durationBeats : null;
     return Object.freeze({
       id: authored.id,
       beat: authored.expectedBeat,
       kind,
       authoredType,
-      authoredLane: authored.sourceLane,
+      authoredLane: authored.sourceLane ?? authored.lane,
       productLane: authored.lane,
       sourceExpectedBeat: authored.sourceExpectedBeat,
       hand: authored.hand,
@@ -114,6 +132,7 @@ export function createAuthoredPerformancePlan(
       deadlineBeat: authored.expectedBeat + missWindowBeats,
       expectedEndBeat: authored.expectedBeat + (durationBeats ?? 0),
       authoredIndex: actionIndex,
+      phraseClip: notes.length === 1 && notes[0].phraseClip,
     });
   });
   const plan = Object.freeze({
@@ -327,7 +346,7 @@ function validateAction(action) {
   if (!Array.isArray(action.notes) || action.notes.length === 0) {
     throw new PerformanceEventError(`${action.id} has no musical notes`);
   }
-  if (action.kind === "motif" && action.notes.length < 2) {
+  if (action.kind === "motif" && action.notes.length < 2 && !action.phraseClip) {
     throw new PerformanceEventError(`${action.id} motif must contain at least two notes`);
   }
   if (action.kind !== "motif" && action.notes.length !== 1) {

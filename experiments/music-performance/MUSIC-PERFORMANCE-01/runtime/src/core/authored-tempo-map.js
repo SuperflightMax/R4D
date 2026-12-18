@@ -157,13 +157,30 @@ export class AuthoredTempoTransport {
   }
 
   beatAt(audioTime = this.#now()) {
-    return this.#map.beatAtSourceSeconds(this.sourceSecondsAt(audioTime));
+    return this.#beatAtSourceSeconds(this.sourceSecondsAt(audioTime));
+  }
+
+  logicalSecondsAt(audioTime = this.#now()) {
+    return this.sourceSecondsAt(audioTime) / this.tempoScale;
+  }
+
+  secondsAtBeat(beat) {
+    return this.#map.sourceSecondsAtBeat(beat) / this.tempoScale;
+  }
+
+  durationSecondsBetweenBeats(fromBeat, toBeat) {
+    if (toBeat >= fromBeat) return this.#map.sourceDurationSeconds(fromBeat, toBeat) / this.tempoScale;
+    return -this.#map.sourceDurationSeconds(toBeat, fromBeat) / this.tempoScale;
   }
 
   pauseAt(audioTime = this.#now()) {
     this.#anchorSourceSeconds = this.sourceSecondsAt(audioTime);
     this.#anchorAudioTime = null;
-    return this.#map.beatAtSourceSeconds(this.#anchorSourceSeconds);
+    return this.#beatAtSourceSeconds(this.#anchorSourceSeconds);
+  }
+
+  stopAt(audioTime = this.#now()) {
+    return this.pauseAt(audioTime);
   }
 
   resumeAt(audioTime = this.#now()) {
@@ -202,6 +219,13 @@ export class AuthoredTempoTransport {
     const currentSourceSeconds = this.sourceSecondsAt(audioTime);
     if (targetSourceSeconds < currentSourceSeconds - 1e-9) return null;
     return audioTime + (targetSourceSeconds - currentSourceSeconds) / this.tempoScale;
+  }
+
+  #beatAtSourceSeconds(sourceSeconds) {
+    const endSourceSeconds = this.#map.sourceSecondsAtBeat(this.#map.durationBeats);
+    if (sourceSeconds <= endSourceSeconds) return this.#map.beatAtSourceSeconds(sourceSeconds);
+    const finalBpm = this.#map.definition.segments.at(-1).bpm;
+    return this.#map.durationBeats + ((sourceSeconds - endSourceSeconds) * finalBpm) / 60;
   }
 }
 
