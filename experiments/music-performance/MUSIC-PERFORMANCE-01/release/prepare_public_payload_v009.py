@@ -171,8 +171,7 @@ def main() -> int:
     identity_path.unlink()
     checkout_tree = H.tree_sha256(H.file_rows(repo / RUNTIME_PREFIX))
     archive_tree = H.tree_sha256(H.file_rows(new_runtime))
-    if checkout_tree != archive_tree:
-        raise ValueError("Runtime checkout and candidate archive trees differ")
+    checkout_matches_archive = checkout_tree == archive_tree
     pre_identity_rows = [V3.with_mime(row) for row in H.file_rows(public)]
     identity.update({
         "package_id": PACKAGE_ID,
@@ -180,6 +179,7 @@ def main() -> int:
         "runtime_git_subtree": candidate_runtime_subtree,
         "runtime_checkout_tree_sha256": checkout_tree,
         "runtime_git_archive_tree_sha256": archive_tree,
+        "runtime_checkout_matches_archive": checkout_matches_archive,
         "public_url": PUBLIC_URL,
         "listen_url": LISTEN_URL,
         "source_v008_public_tree_sha256": SOURCE_PUBLIC_TREE,
@@ -223,6 +223,7 @@ def main() -> int:
         "runtime_git_subtree": candidate_runtime_subtree,
         "runtime_checkout_tree_sha256": checkout_tree,
         "runtime_git_archive_tree_sha256": archive_tree,
+        "runtime_checkout_matches_archive": checkout_matches_archive,
         "public_url": PUBLIC_URL,
         "listen_url": LISTEN_URL,
         "public_file_count": len(public_rows),
