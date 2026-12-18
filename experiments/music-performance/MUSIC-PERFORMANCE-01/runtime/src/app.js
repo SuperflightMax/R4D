@@ -6,6 +6,14 @@ import {
   v002ControlIdentity,
 } from "./core/configurable-layout.js?rev=3-product-1";
 import { PassiveDiagnostics } from "./core/diagnostics.js?rev=3-product-1";
+import {
+  applyDifficultyDraft,
+  cancelDifficultyDraft,
+  changeDifficultyAxis,
+  classifyDifficultyChange,
+  setDifficultyLinked,
+  validateDifficultyCalibration,
+} from "./core/difficulty.js?rev=6-product-foundation-1";
 import { ManualStepRecorder, projectManualStepVisual } from "./core/manual-step.js?rev=3-product-fix-1";
 import { validatePackageCatalog } from "./core/music-package.js";
 import { createAuthoredPerformancePlan, selectNearestVisibleAction } from "./core/performance-events.js";
@@ -82,6 +90,7 @@ const elements = Object.fromEntries(
     "performance-title", "performance-meta", "playfield", "notes-layer", "empty-tap-layer",
     "contact-layer", "control-launcher", "control-overlay", "control-shell", "control-pause-kind",
     "control-title", "continue-button", "control-song-name", "control-bpm", "control-bpm-output",
+    "difficulty-cancel-button", "difficulty-apply-button",
     "warning-seconds", "warning-seconds-output", "hit-line-percent", "hit-line-output",
     "master-gain", "master-gain-output", "effects-level", "effects-level-output", "autosave-status",
     "end-attempt-button", "layout-preset", "layout-state", "layout-density", "layout-density-output",
@@ -137,6 +146,7 @@ let uiImagePreparation = null;
 let astraCatalogError = null;
 let tempoPreparation = Promise.resolve();
 let tempoPreparationError = null;
+let difficultyCalibration = null;
 
 diagnostics.registerProvider("rev3-runtime", () => buildQaRuntimeSnapshot());
 
@@ -184,6 +194,12 @@ function bindEvents() {
   elements.timbreSelect.addEventListener("change", saveSetupPackageControls);
   elements.releaseSelect.addEventListener("change", saveSetupPackageControls);
   elements.spatialFxInput.addEventListener("change", saveSetupPackageControls);
+  for (const input of document.querySelectorAll("[data-difficulty-axis]")) {
+    input.addEventListener("input", () => updateDifficultyDraft(input.closest("[data-difficulty-scope]"), input.dataset.difficultyAxis, input.value));
+  }
+  for (const input of document.querySelectorAll("[data-difficulty-link]")) {
+    input.addEventListener("change", () => updateDifficultyLink(input.closest("[data-difficulty-scope]"), input.checked));
+  }
   elements.visualSpeedSelect.addEventListener("change", () => {
     globalSettings = settingsStore.updateGlobal({
       warningSeconds: elements.visualSpeedSelect.value === "compact" ? 2.2 : 3.1,
@@ -198,6 +214,8 @@ function bindEvents() {
     openControlPanel();
   });
   elements.continueButton.addEventListener("click", continuePerformance);
+  elements.difficultyCancelButton.addEventListener("click", cancelDifficultyChanges);
+  elements.difficultyApplyButton.addEventListener("click", applyDifficultyChanges);
   elements.endAttemptButton.addEventListener("click", () => stopPerformance("manual", { showSummary: false }));
   elements.controlOverlay.addEventListener("pointerdown", (event) => event.stopPropagation());
   elements.controlOverlay.addEventListener("pointerup", (event) => event.stopPropagation());
@@ -309,6 +327,7 @@ function renderPackageOptions(userSwitch) {
   const entry = selectedCatalogEntry();
   if (!entry) return;
   const restored = settingsStore.package(entry.id, defaultPackageSettings(entry));
+  difficultyCalibration = readDifficultyCalibration(entry, null);
   elements.tempoSelect.replaceChildren(...entry.tempoOptions.map((option) => new Option(option.label, option.id)));
   elements.timbreSelect.replaceChildren(...entry.timbreOptions.map((option) => new Option(option.label, option.id)));
   elements.releaseSelect.replaceChildren(...entry.releaseOptions.map((option) => new Option(option.label, option.id)));
@@ -332,6 +351,7 @@ function renderPackageOptions(userSwitch) {
   const referencePreview = document.querySelector('[data-preview="reference"]');
   if (referencePreview) referencePreview.hidden = !isAstraCatalogEntry(entry);
   renderManualTempoValue();
+  renderDifficultyBlocks(entry, restored);
   if (userSwitch) elements.setupStatus.textContent = `Восстановлены настройки «${entry.title}».`;
 }
 
@@ -362,6 +382,176 @@ function saveSetupPackageControls() {
     releaseId: elements.releaseSelect.value,
     spatialFx: elements.spatialFxInput.checked,
   });
+}
+
+function updateDifficultyDraft(block, axis, value) {
+  const entry = block?.dataset.difficultyScope === "control" ? currentEntry : selectedCatalogEntry();
+  if (!entry) return;
+  const current = settingsStore.package(entry.id, defaultPackageSettings(entry));
+  const draft = changeDifficultyAxis(current.difficulty.draft, axis, Number(value));
+  const updated = settingsStore.updatePackage(entry.id, defaultPackageSettings(entry), {
+    difficulty: { applied: current.difficulty.applied, draft },
+  });
+  if (currentEntry?.id === entry.id) packageSettings = updated;
+  renderDifficultyBlocks(entry, updated);
+  if (block?.dataset.difficultyScope === "control") markAutosaved();
+}
+
+function updateDifficultyLink(block, linked) {
+  const entry = block?.dataset.difficultyScope === "control" ? currentEntry : selectedCatalogEntry();
+  if (!entry) return;
+  const current = settingsStore.package(entry.id, defaultPackageSettings(entry));
+  const draft = setDifficultyLinked(current.difficulty.draft, linked);
+  const updated = settingsStore.updatePackage(entry.id, defaultPackageSettings(entry), {
+    difficulty: { applied: current.difficulty.applied, draft },
+  });
+  if (currentEntry?.id === entry.id) packageSettings = updated;
+  renderDifficultyBlocks(entry, updated);
+  if (block?.dataset.difficultyScope === "control") markAutosaved();
+}
+
+function cancelDifficultyChanges() {
+  if (!currentEntry || !packageSettings) return;
+  packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), {
+    difficulty: cancelDifficultyDraft(packageSettings.difficulty),
+  });
+  renderDifficultyBlocks(currentEntry, packageSettings);
+  showControlFeedback("Черновик сложности отменён; позиция, score и применённые значения не изменились.");
+  markAutosaved();
+}
+
+function applyDifficultyChanges() {
+  if (!currentEntry || !packageSettings) return;
+  const change = classifyDifficultyChange(packageSettings.difficulty.applied, packageSettings.difficulty.draft);
+  if (change.kind === "none") return;
+  if (["tempo-only", "rebuild"].includes(change.kind) && !difficultyCalibration) {
+    showControlFeedback("Нельзя применить: exact Audio rev6 calibration для этого arrangement ещё не передана. Текущий v009 не изменён.");
+    return;
+  }
+  if (["tempo-only", "rebuild"].includes(change.kind)) {
+    // The exact handoff adapter resolves here; musical mutation is deliberately gated until
+    // its real authored moments/layouts and pitch-preserving tempo targets are present.
+    applyDifficultyDraft(packageSettings.difficulty, difficultyCalibration);
+    showControlFeedback("Калибровка распознана, но её runtime adapter ещё не интегрирован в этот foundation candidate.");
+    return;
+  }
+  const applied = applyDifficultyDraft(packageSettings.difficulty);
+  packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), {
+    difficulty: applied.bundle,
+  });
+  renderDifficultyBlocks(currentEntry, packageSettings);
+  showControlFeedback("Связь осей применена без restart; музыкальные значения и позиция не изменились.");
+  markAutosaved();
+}
+
+function renderDifficultyBlocks(entry, settings) {
+  if (!entry || !settings?.difficulty) return;
+  const { applied, draft } = settings.difficulty;
+  const change = classifyDifficultyChange(applied, draft);
+  const calibrationReady = Boolean(difficultyCalibration?.packageId === entry.id);
+  const metrics = calibrationReady ? difficultyMetrics(entry, draft.values) : null;
+  for (const block of document.querySelectorAll("[data-difficulty-scope]")) {
+    for (const input of block.querySelectorAll("[data-difficulty-axis]")) {
+      const axis = input.dataset.difficultyAxis;
+      input.value = draft.values[axis];
+      input.setAttribute("aria-valuetext", `${difficultyAxisLabel(axis)} ${draft.values[axis]}. ${metrics?.[axis] ?? "Точная rev6-калибровка ещё не передана"}`);
+    }
+    for (const output of block.querySelectorAll("[data-difficulty-output]")) output.value = draft.values[output.dataset.difficultyOutput];
+    for (const metric of block.querySelectorAll("[data-difficulty-metrics]")) {
+      metric.textContent = metrics?.[metric.dataset.difficultyMetrics] ?? (
+        metric.dataset.difficultyMetrics === "frequency"
+          ? "Недоступно: ждём точные attack moments"
+          : metric.dataset.difficultyMetrics === "fingerWork"
+            ? "Недоступно: ждём точные руки и пары"
+            : "Недоступно: ждём authored tempo map"
+      );
+    }
+    const sourceMarker = block.querySelector("[data-difficulty-source-marker]");
+    const sourceLevel = calibrationReady
+      ? difficultyCalibration.tempoLevels.find((level) => Math.abs(level.authoredTempoScale - 1) < 1e-9)?.level ?? null
+      : null;
+    sourceMarker.hidden = sourceLevel === null;
+    if (sourceLevel !== null) sourceMarker.style.setProperty("--source-marker-left", `${((sourceLevel - 1) / 9) * 100}%`);
+    const link = block.querySelector("[data-difficulty-link]");
+    link.checked = draft.linked;
+    const state = block.querySelector("[data-difficulty-state]");
+    const exactManual = `exact ${settings.bpm} BPM · layout ${settings.appliedLayoutIdentity ?? settings.layoutPreset}`;
+    if (change.kind === "none") {
+      state.dataset.state = applied.manualTuning ? "manual" : calibrationReady ? "ready" : "pending";
+      state.textContent = applied.manualTuning
+        ? `Ручная донастройка: ${exactManual}. Уровни 1–10 не округляют эти значения.`
+        : calibrationReady
+          ? `Применено ${formatDifficultyValues(applied.values)} · ${difficultyCalibration.calibrationId}`
+          : `Сохранено ${formatDifficultyValues(applied.values)}, но exact Audio rev6 calibration ещё не передана; звучит ${exactManual}.`;
+    } else {
+      state.dataset.state = "pending";
+      const action = change.kind === "tempo-only"
+        ? "после Apply продолжение с той же позиции"
+        : change.kind === "rebuild"
+          ? "после Apply требуется перестроение и restart"
+          : "изменится только связь осей, без restart";
+      state.textContent = `Черновик ${formatDifficultyValues(draft.values)} · ${action}. ${calibrationReady ? "Калибровка найдена." : `Пока не применяется: Audio handoff отсутствует; продолжает действовать ${exactManual}.`}`;
+    }
+    const hint = block.querySelector("[data-difficulty-link-hint]");
+    hint.textContent = draft.linked
+      ? `Связано · последнее ручное изменение: ${difficultyAxisLabel(draft.lastUserChanged)}.`
+      : `При повторном связывании все три станут ${draft.values[draft.lastUserChanged]} — по «${difficultyAxisLabel(draft.lastUserChanged)}».`;
+  }
+  if (elements.difficultyCancelButton) elements.difficultyCancelButton.disabled = change.kind === "none";
+  if (elements.difficultyApplyButton) {
+    elements.difficultyApplyButton.disabled = change.kind === "none" || (["tempo-only", "rebuild"].includes(change.kind) && !calibrationReady);
+    elements.difficultyApplyButton.textContent = change.kind === "tempo-only"
+      ? "Применить и продолжить"
+      : change.kind === "rebuild"
+        ? "Перестроить и начать заново"
+        : "Применить без restart";
+  }
+}
+
+function readDifficultyCalibration(entry, preparedManifest) {
+  const candidate = preparedManifest?.difficultyCalibration ?? entry?.difficultyCalibration ?? null;
+  if (!candidate) return null;
+  try {
+    const calibration = validateDifficultyCalibration(candidate);
+    if (calibration.packageId !== entry.id || calibration.packageVersion !== entry.manifestSha256) {
+      throw new Error("package identity не совпадает");
+    }
+    return calibration;
+  } catch (error) {
+    diagnostics.record("difficulty_calibration_rejected", { package_id: entry?.id, reason: error.message });
+    return null;
+  }
+}
+
+function formatDifficultyValues(values) {
+  return `${values.frequency}/${values.fingerWork}/${values.tempo}`;
+}
+
+function difficultyAxisLabel(axis) {
+  return axis === "frequency" ? "Частота плашек" : axis === "fingerWork" ? "Работа пальцев" : "Темп музыки";
+}
+
+function difficultyMetrics(entry, values) {
+  const frequency = difficultyCalibration.frequencyLevels[values.frequency - 1];
+  const layout = difficultyCalibration.fingerWorkLevels[values.fingerWork - 1].layouts[values.frequency - 1];
+  const tempo = difficultyCalibration.tempoLevels[values.tempo - 1];
+  const presses = layout.moments.reduce((sum, moment) => sum + moment.attacks.length, 0);
+  const pairs = layout.moments.filter((moment) => moment.attacks.length === 2).length;
+  let series = 0;
+  let maxSeries = 0;
+  let previousHand = null;
+  for (const moment of layout.moments) {
+    const hand = moment.attacks.length === 1 ? moment.attacks[0].hand : "pair";
+    series = hand === previousHand && hand !== "pair" ? series + 1 : 1;
+    maxSeries = Math.max(maxSeries, series);
+    previousHand = hand;
+  }
+  const sourceBpm = entry.manualTempo?.defaultBpm ?? entry.tempoOptions?.[0]?.tempoBpm ?? 100;
+  return {
+    frequency: `${frequency.momentIds.length} моментов · ${presses} нажатий`,
+    fingerWork: `${pairs} пар · серия рукой ≤${maxSeries}`,
+    tempo: `${Math.round(tempo.authoredTempoScale * 100)}% исходного · ≈${Math.round(sourceBpm * tempo.authoredTempoScale)} BPM`,
+  };
 }
 
 function blobToDataUrl(blob) {
@@ -444,6 +634,8 @@ async function prepareAndStart() {
       timbreId: packageSettings.timbreId,
       releaseId: packageSettings.releaseId,
     });
+    difficultyCalibration = readDifficultyCalibration(entry, manifest);
+    renderDifficultyBlocks(entry, packageSettings);
     await uiPreparation;
     applyPreparedAudioOptions();
     applyStoredLayout();
@@ -468,9 +660,14 @@ function applyStoredLayout() {
     currentLayoutFacts = analyzeLayoutFacts(performancePlan, packageSettings.bpm, manifest.durationBeats);
   }
   layout = performancePlan.actions;
-  if (packageSettings.appliedLayoutIdentity !== currentLayoutIdentity) {
+  if (packageSettings.appliedLayoutIdentity !== currentLayoutIdentity
+    || packageSettings.difficulty.applied.layoutIdentity !== currentLayoutIdentity) {
     packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), {
       appliedLayoutIdentity: currentLayoutIdentity,
+      difficulty: {
+        applied: { ...packageSettings.difficulty.applied, layoutIdentity: currentLayoutIdentity },
+        draft: { ...packageSettings.difficulty.draft, layoutIdentity: currentLayoutIdentity },
+      },
     });
   }
   recordLayoutSnapshot();
@@ -811,6 +1008,7 @@ async function continuePerformance() {
 
 function populateControlPanel(snapshot) {
   elements.controlSongName.textContent = currentEntry.title;
+  renderDifficultyBlocks(currentEntry, packageSettings);
   elements.controlSoundState.textContent = isAstraCatalogEntry(currentEntry)
     ? ASTRA_CATALOG_DELIVERY.mode === "public"
       ? "Astra authored package · public Review derivative · слуховая приёмка не заявлена"
@@ -1546,6 +1744,9 @@ function diagnosticSettings() {
     release: packageSettings?.releaseId,
     spatial_fx: packageSettings?.spatialFx,
     layout_identity: currentLayoutIdentity,
+    difficulty_applied: packageSettings?.difficulty?.applied ?? null,
+    difficulty_draft: packageSettings?.difficulty?.draft ?? null,
+    difficulty_calibration_id: difficultyCalibration?.calibrationId ?? null,
     music_acceptance: "not-accepted-control-v002",
   };
 }
@@ -1560,6 +1761,12 @@ function buildQaRuntimeSnapshot() {
     appliedLayoutIdentity: currentLayoutIdentity,
     pendingRequiresRebuild: Boolean(packageSettings?.draftLayoutPreset),
     pendingLayoutIdentity: latestLayoutDraft?.identity ?? null,
+    difficulty: packageSettings?.difficulty ? {
+      applied: packageSettings.difficulty.applied,
+      draft: packageSettings.difficulty.draft,
+      change: classifyDifficultyChange(packageSettings.difficulty.applied, packageSettings.difficulty.draft),
+      calibrationId: difficultyCalibration?.calibrationId ?? null,
+    } : null,
     globalSettings,
     packageSettings,
     session: sessionSnapshot,

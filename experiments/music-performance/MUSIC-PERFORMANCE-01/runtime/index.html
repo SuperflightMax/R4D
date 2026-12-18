@@ -42,6 +42,18 @@
           </select>
         </label>
 
+        <section class="difficulty-block setup-difficulty-block" data-difficulty-scope="setup" aria-labelledby="setup-difficulty-title">
+          <header class="difficulty-head">
+            <div><small>БЫСТРАЯ СЛОЖНОСТЬ · ЭТО ПРОИЗВЕДЕНИЕ</small><strong id="setup-difficulty-title">Три независимые оси</strong></div>
+            <label class="difficulty-link"><input type="checkbox" data-difficulty-link aria-label="Двигать три параметра сложности вместе" aria-describedby="setup-difficulty-link-hint" /> Двигать вместе</label>
+          </header>
+          <label class="difficulty-axis"><span><span><strong>Частота плашек</strong><small data-difficulty-metrics="frequency">Ждём точную калибровку моментов</small></span><output data-difficulty-output="frequency">5</output></span><span class="difficulty-range"><input aria-label="Частота плашек" type="range" min="1" max="10" step="1" value="5" data-difficulty-axis="frequency" /><span class="difficulty-detents" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></label>
+          <label class="difficulty-axis"><span><span><strong>Работа пальцев</strong><small data-difficulty-metrics="fingerWork">Ждём точную калибровку рук и пар</small></span><output data-difficulty-output="fingerWork">5</output></span><span class="difficulty-range"><input aria-label="Работа пальцев" type="range" min="1" max="10" step="1" value="5" data-difficulty-axis="fingerWork" /><span class="difficulty-detents" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></label>
+          <label class="difficulty-axis"><span><span><strong>Темп музыки</strong><small data-difficulty-metrics="tempo">Ждём точную authored tempo map</small></span><output data-difficulty-output="tempo">5</output></span><span class="difficulty-range"><input aria-label="Темп музыки" type="range" min="1" max="10" step="1" value="5" data-difficulty-axis="tempo" /><span class="difficulty-source-marker" data-difficulty-source-marker hidden>100%</span><span class="difficulty-detents" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></label>
+          <p class="difficulty-state" data-difficulty-state role="status"></p>
+          <small class="difficulty-link-hint" id="setup-difficulty-link-hint" data-difficulty-link-hint></small>
+        </section>
+
         <div class="settings-grid" aria-label="Настройки исполнения">
           <label class="setting-field" id="fixed-tempo-field" for="tempo-select">
             <span>Музыкальный темп</span>
@@ -142,6 +154,21 @@
             <div class="control-scroll">
               <section class="control-tab-panel" data-control-panel="game">
                 <div class="scope-row"><span class="scope-badge song">ЭТО ПРОИЗВЕДЕНИЕ</span><span id="control-song-name">—</span></div>
+                <section class="difficulty-block control-difficulty-block" data-difficulty-scope="control" aria-labelledby="control-difficulty-title">
+                  <header class="difficulty-head">
+                    <div><small>ПЕРВЫЙ БЛОК ПУЛЬТА</small><strong id="control-difficulty-title">Сложность исполнения</strong></div>
+                    <label class="difficulty-link"><input type="checkbox" data-difficulty-link aria-label="Двигать три параметра сложности вместе" aria-describedby="control-difficulty-link-hint" /> Двигать вместе</label>
+                  </header>
+                  <label class="difficulty-axis"><span><span><strong>Частота плашек</strong><small data-difficulty-metrics="frequency">Ждём точную калибровку моментов</small></span><output data-difficulty-output="frequency">5</output></span><span class="difficulty-range"><input aria-label="Частота плашек" type="range" min="1" max="10" step="1" value="5" data-difficulty-axis="frequency" /><span class="difficulty-detents" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></label>
+                  <label class="difficulty-axis"><span><span><strong>Работа пальцев</strong><small data-difficulty-metrics="fingerWork">Ждём точную калибровку рук и пар</small></span><output data-difficulty-output="fingerWork">5</output></span><span class="difficulty-range"><input aria-label="Работа пальцев" type="range" min="1" max="10" step="1" value="5" data-difficulty-axis="fingerWork" /><span class="difficulty-detents" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></label>
+                  <label class="difficulty-axis"><span><span><strong>Темп музыки</strong><small data-difficulty-metrics="tempo">Ждём точную authored tempo map</small></span><output data-difficulty-output="tempo">5</output></span><span class="difficulty-range"><input aria-label="Темп музыки" type="range" min="1" max="10" step="1" value="5" data-difficulty-axis="tempo" /><span class="difficulty-source-marker" data-difficulty-source-marker hidden>100%</span><span class="difficulty-detents" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span></label>
+                  <p class="difficulty-state" data-difficulty-state role="status"></p>
+                  <small class="difficulty-link-hint" id="control-difficulty-link-hint" data-difficulty-link-hint></small>
+                  <div class="inline-actions difficulty-actions">
+                    <button type="button" id="difficulty-cancel-button">Отменить черновик</button>
+                    <button class="primary-action compact" type="button" id="difficulty-apply-button">Применить</button>
+                  </div>
+                </section>
                 <aside class="sound-comparison-card control-comparison-card" aria-label="Сравнение звука Mountain King">
                   <span class="sound-comparison-kicker">MOUNTAIN KING · CURRENT / A / B</span>
                   <p><strong>Основной игровой звук остаётся контрольным v002.</strong> Выбор ещё не сделан; сравнение содержит current, A и B.</p>

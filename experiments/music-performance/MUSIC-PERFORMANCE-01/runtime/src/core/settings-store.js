@@ -1,4 +1,5 @@
 import { REV5_ASTRA_PACKAGE_IDS, REV5_DEFAULT_PACKAGE_ID } from "./rev5-levels.js";
+import { createDifficultyBundle, validateDifficultyBundle } from "./difficulty.js";
 
 export const SETTINGS_SCHEMA = "r4d.music-performance.runtime-settings.v3";
 export const SETTINGS_VERSION = 1;
@@ -45,6 +46,7 @@ export function defaultPackageSettings(entry) {
     soloGain: 1,
     accompanimentGain: 1,
     namedSets: {},
+    difficulty: createDifficultyBundle(),
   });
 }
 
@@ -98,6 +100,7 @@ export class RuntimeSettingsStore {
           ? null
           : current.draftLayoutRules,
       namedSets: patch.namedSets ? { ...current.namedSets, ...patch.namedSets } : current.namedSets,
+      difficulty: patch.difficulty ?? current.difficulty,
     });
     this.#state.packages[packageId] = clone(next);
     this.#state.lastPackageId = packageId;
@@ -144,6 +147,7 @@ export class RuntimeSettingsStore {
       spatialFx: validated.package.spatialFx,
       soloGain: validated.package.soloGain,
       accompanimentGain: validated.package.accompanimentGain,
+      difficulty: validated.package.difficulty,
       draftLayoutPreset: validated.package.layoutPreset,
       draftLayoutRules: validated.package.layoutRules,
       namedSets: validated.package.namedSets,
@@ -245,6 +249,7 @@ export function validatePackageSettings(value) {
     soloGain: range(value.soloGain, 0, 1.4, "soloGain"),
     accompanimentGain: range(value.accompanimentGain, 0, 1.4, "accompanimentGain"),
     namedSets: recordOrEmpty(value.namedSets),
+    difficulty: validateDifficultyBundle(value.difficulty),
   });
 }
 
