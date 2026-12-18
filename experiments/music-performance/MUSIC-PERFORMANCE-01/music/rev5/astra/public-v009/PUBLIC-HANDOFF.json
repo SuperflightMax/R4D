@@ -1,0 +1,111 @@
+{
+  "schema": "r4d.music-performance.public-audio-handoff.v009",
+  "collectionId": "r4d-music-astra-v009-audio-01",
+  "collectionIdentity": {
+    "kind": "PUBLIC-ASSET-ALLOWLIST.json SHA-256",
+    "sha256": "19859654bee6fdc29034d8d3869a3577b0105c73a1911bc2842d7ba1d3857504"
+  },
+  "publicRoot": "r4d-music-astra-v009-audio-01/",
+  "catalog": {
+    "path": "catalog.json",
+    "sha256": "62e33c8ae517e0f36e3d205cdde83959bd208630e2cae04e68c300b6c99384d4"
+  },
+  "validation": {
+    "path": "validation.json",
+    "sha256": "08bcd4d16a5a99e0a705bb47da999973ecba213b6d1e237972ac80e1c5e3ebe5"
+  },
+  "notices": {
+    "path": "NOTICES.json",
+    "sha256": "914a6f6c882ad0373c02a45bcab21d682254d08ada18ceb6dd780b67f7314c3e"
+  },
+  "contents": {
+    "packageCount": 6,
+    "audioFileCount": 534,
+    "audioBytes": 51799412,
+    "allowlistedFileCountExcludingAllowlist": 543,
+    "format": "audio/mpeg; MPEG Layer III; constant nominal 192 kb/s; stereo 44.1 kHz",
+    "normalizationApplied": false,
+    "limiterApplied": false
+  },
+  "browserDecode": {
+    "status": "PASS",
+    "engine": "Chromium AudioContext.decodeAudioData",
+    "expectedAssets": 534,
+    "decodedAssets": 534,
+    "errorCount": 0,
+    "sourceEncodingSampleRate": 44100,
+    "audioContextSampleRate": 48000,
+    "channels": 2,
+    "maxDurationDeltaMilliseconds": 0.021,
+    "totalDecodedSeconds": 2122.94425
+  },
+  "lossyValidation": {
+    "durationDeltaSamplesAbsMax": 0,
+    "onsetDeltaSamplesAbsMax": 95,
+    "tailDeltaSamplesAbsMax": 1400,
+    "peakDeltaDbAbsMax": 0.859945,
+    "decodedPeakLinearMax": 0.9093853425960609,
+    "assetSnrDbMin": 20.716498,
+    "recombinationSnrDbMin": 23.311782
+  },
+  "packages": [
+    {
+      "packageId": "r4d-music-shchedryk-industrial-rev5-01",
+      "manifestSha256": "319f80345ec0f03bf23e51523ec65209ca8fadd3f858adc53f0d85c7ba2c8b15",
+      "audioFileCount": 70,
+      "phraseCount": 67,
+      "durationSeconds": 84.871293
+    },
+    {
+      "packageId": "r4d-music-jingle-western-rev5-01",
+      "manifestSha256": "fd907933499db0a8a821bd0cae628fc7cacdeca69b249ef98be41c0675c755b7",
+      "audioFileCount": 88,
+      "phraseCount": 85,
+      "durationSeconds": 64.354218
+    },
+    {
+      "packageId": "r4d-music-mozart-power-rev5-01",
+      "manifestSha256": "c1f34257f0e6e311537bd801fbbef5a566b14ddb6042f3ee54a5d2875486c27c",
+      "audioFileCount": 131,
+      "phraseCount": 128,
+      "durationSeconds": 101.128367
+    },
+    {
+      "packageId": "r4d-music-mozart-orchestra-rev5-01",
+      "manifestSha256": "81863987827a2f5b3f7a340ac2dda80aaab4a66e997e706dc01cfa530ef65a60",
+      "audioFileCount": 131,
+      "phraseCount": 128,
+      "durationSeconds": 124.433787
+    },
+    {
+      "packageId": "r4d-music-jingle-swing-rev5-01",
+      "manifestSha256": "483624ff7334c2b1aad64a5ebb459d654282517ca4510813a85a12c34ad7cbd8",
+      "audioFileCount": 67,
+      "phraseCount": 64,
+      "durationSeconds": 59.826621
+    },
+    {
+      "packageId": "r4d-music-dog-waltz-polka-rev5-01",
+      "manifestSha256": "4a711e341f877f9a724cc6ee79ca0c57a7b414e66fddee75223895575b538116",
+      "audioFileCount": 47,
+      "phraseCount": 44,
+      "durationSeconds": 51.637823
+    }
+  ],
+  "rights": {
+    "scope": "open-review-exact-six-astra-masters-and-runtime-derivatives-only",
+    "confirmationSentinel": "Sentinel_1eca83e9bd7c8191a633985dab7412d1",
+    "rightsQuestionSentinel": "Sentinel_a7c2f20173508191b7a8b3308a7b1836",
+    "publicGoSentinel": "Sentinel_ae4c1dfbe8e0819195b0c6fc030e28e0",
+    "excluded": [
+      "source ZIP/FLAC/WAV",
+      "stems and source locks",
+      "sample banks and soundfonts",
+      "project/source JSON and code",
+      "private filesystem paths",
+      "unrelated materials"
+    ]
+  },
+  "publicationState": "STAGED_NOT_PUBLISHED",
+  "listeningPass": "NOT_CLAIMED"
+}

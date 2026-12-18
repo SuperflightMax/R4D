@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "collectionId": "r4d-music-astra-v009-audio-01",
+  "rightsScope": "open-review-exact-six-astra-masters-and-runtime-derivatives-only",
+  "permissionSentinels": [
+    "Sentinel_1eca83e9bd7c8191a633985dab7412d1",
+    "Sentinel_a7c2f20173508191b7a8b3308a7b1836",
+    "Sentinel_ae4c1dfbe8e0819195b0c6fc030e28e0"
+  ],
+  "publicPathPattern": "assets/audio/<runtime-package-id>/<reference|player-role-reference|backing|motifs/phrase-NNN>.mp3",
+  "mime": "audio/mpeg",
+  "encoding": "MPEG Layer III, constant nominal 192 kb/s, stereo 44.1 kHz",
+  "normalizationApplied": false,
+  "limiterApplied": false,
+  "tolerances": {
+    "decodedDurationDeltaSamplesAbsMax": 0,
+    "onsetDeltaSamplesAbsMax": 1152,
+    "tailDeltaSamplesAbsMax": 2304,
+    "assetSnrDbMin": 15.0,
+    "assetPeakDeltaDbAbsMax": 2.0,
+    "decodedPeakLinearMax": 1.0,
+    "recombinationSnrDbMin": 15.0,
+    "recombinationResidualPeakMax": 0.25,
+    "relativeLevelDeltaDbAbsMax": 1.0
+  },
+  "browserDecodeGate": {
+    "api": "Chromium AudioContext.decodeAudioData",
+    "allStagedMp3MustDecode": true,
+    "channels": 2,
+    "maxDurationDeltaMilliseconds": 0.05,
+    "audioContextSampleRateMayDifferFromSourceEncodingRate": true
+  },
+  "excluded": [
+    "source ZIP/FLAC/WAV",
+    "stems and source locks",
+    "sample banks and soundfonts",
+    "project/source JSON and code",
+    "private filesystem paths",
+    "unrelated materials"
+  ]
+}
