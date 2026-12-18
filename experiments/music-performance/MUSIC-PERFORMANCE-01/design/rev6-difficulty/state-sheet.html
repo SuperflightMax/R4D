@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>MUSIC-PERFORMANCE-01 rev6 — difficulty state sheet</title>
+  <link rel="stylesheet" href="./state-sheet.css" />
+</head>
+<body>
+  <header class="sheet-head">
+    <p class="kicker">MUSIC-PERFORMANCE-01 · REV6 · UI HANDOFF</p>
+    <h1>Три ручки одной сложности</h1>
+    <p class="lede">Один и тот же компактный блок до Start и первым экраном Пульта: частота событий, работа пальцев и темп остаются разными, но могут двигаться вместе.</p>
+    <div class="non-go">Конкретный UI direction · мир v002/v009 сохранён · не художественная приёмка Max</div>
+  </header>
+
+  <main class="sheet-grid">
+    <section class="specimen">
+      <header class="specimen-title"><span>A</span><div><strong>SETUP · LINKED · 390×844</strong><small>Первый вход: три оси видны одновременно; Start в том же scroll.</small></div></header>
+      <div class="phone phone-390 setup-world">
+        <div class="setup-mini-head"><small>R4D · MUSIC PERFORMANCE 01</small><strong>Щедрик</strong><span>Индастриал-метал · Astra</span></div>
+        <section class="difficulty-card" aria-label="Сложность">
+          <header class="difficulty-head">
+            <div><small>БЫСТРЫЙ ВЫБОР</small><h2>Сложность</h2></div>
+            <label class="link-switch on"><input type="checkbox" checked /><span class="switch-glyph"></span><b>Двигать вместе</b></label>
+          </header>
+          <div class="link-status"><span class="chain">⌁</span><b>СВЯЗАНО</b><span>7 / 7 / 7</span></div>
+          <div class="axis freq" style="--value:66.66%">
+            <div class="axis-top"><span><b>Частота плашек</b><small>музыкальные моменты</small></span><output>7</output></div>
+            <div class="slider" role="slider" aria-label="Частота плашек" aria-valuemin="1" aria-valuemax="10" aria-valuenow="7"><div class="fill"></div><div class="thumb"></div><div class="detents"><i></i><i></i><i></i><i></i><i></i><i></i><i class="active"></i><i></i><i></i><i></i></div></div>
+            <div class="axis-foot"><span>1 · легче</span><b>40 моментов · 45 нажатий</b><span>10</span></div>
+          </div>
+          <div class="axis hands" style="--value:66.66%">
+            <div class="axis-top"><span><b>Работа пальцев</b><small>руки, пары и переносы</small></span><output>7</output></div>
+            <div class="slider" role="slider" aria-label="Работа пальцев" aria-valuemin="1" aria-valuemax="10" aria-valuenow="7"><div class="fill"></div><div class="thumb"></div><div class="detents"><i></i><i></i><i></i><i></i><i></i><i></i><i class="active"></i><i></i><i></i><i></i></div></div>
+            <div class="axis-foot"><span>1 · легче</span><b>5 пар · серия рукой ≤3</b><span>10</span></div>
+          </div>
+          <div class="axis tempo" style="--value:66.66%;--native:55.55%">
+            <div class="axis-top"><span><b>Темп музыки</b><small>масштаб исходной карты</small></span><output>7</output></div>
+            <div class="native-marker" style="left:var(--native)">100%</div>
+            <div class="slider" role="slider" aria-label="Темп музыки" aria-valuemin="1" aria-valuemax="10" aria-valuenow="7"><div class="fill"></div><div class="thumb"></div><div class="detents"><i></i><i></i><i></i><i></i><i></i><i class="native"></i><i class="active"></i><i></i><i></i><i></i></div></div>
+            <div class="axis-foot"><span>1 · легче</span><b>110% исходного · ≈130 BPM</b><span>10</span></div>
+          </div>
+          <p class="axis-note">Шаги не уменьшают окно нажатия и не ухудшают читаемость.</p>
+        </section>
+        <button class="start-button">Подготовить и начать «Щедрик»</button>
+        <p class="autosave">✓ Выбор сохраняется автоматически</p>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <header class="specimen-title"><span>B</span><div><strong>SETUP SCROLLED · 320×700</strong><small>Обычный touch-scroll; Start полностью достижим и ≥52 px.</small></div></header>
+      <div class="phone phone-320 setup-world scrolled">
+        <div class="scroll-origin"><span>↑</span> прокручено пальцем от scrollY 0</div>
+        <section class="difficulty-card compact">
+          <header class="difficulty-head"><div><small>БЫСТРЫЙ ВЫБОР</small><h2>Сложность</h2></div><label class="link-switch on"><input type="checkbox" checked /><span class="switch-glyph"></span><b>Вместе</b></label></header>
+          <div class="mini-axis"><span>Частота плашек<small>40 моментов · 45 нажатий</small></span><b>7</b><div class="mini-rail"><i style="width:66.66%"></i><em style="left:66.66%"></em></div></div>
+          <div class="mini-axis"><span>Работа пальцев<small>5 пар · серия ≤3</small></span><b>7</b><div class="mini-rail"><i style="width:66.66%"></i><em style="left:66.66%"></em></div></div>
+          <div class="mini-axis tempo-mini"><span>Темп музыки<small>110% исходного</small></span><b>7</b><div class="mini-rail"><i style="width:66.66%"></i><em style="left:66.66%"></em><strong style="left:55.55%">100%</strong></div></div>
+          <div class="link-status small"><b>СВЯЗАНО</b><span>7 / 7 / 7</span></div>
+        </section>
+        <button class="fine-button">Ручная донастройка <span>›</span></button>
+        <button class="start-button">Подготовить и начать</button>
+        <p class="natural-scroll">Start не sticky и не перекрывает настройки. Он входит в тот же document scroll.</p>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <header class="specimen-title"><span>C</span><div><strong>PULT · TEMPO-ONLY DRAFT · 390×844</strong><small>Пауза сохраняется; Continue применяет только темп и ту же позицию.</small></div></header>
+      <div class="phone phone-390 game-world">
+        <div class="lane-ghost"><i></i><i></i><i></i><i></i></div>
+        <div class="world-veil"></div>
+        <section class="pult-shell">
+          <header class="pult-head"><div><small>ПАУЗА · 42.600 s · ИГРА ЗАМОРОЖЕНА</small><strong>Пульт исполнения</strong></div><button class="continue">Продолжить</button></header>
+          <nav class="tabs"><button class="active">Игра</button><button>Плашки</button><button>Звук</button><button>QA</button></nav>
+          <div class="pult-scroll">
+            <div class="scope-line"><span>ЩЕДРИК · ЭТОТ УРОВЕНЬ</span><b class="draft">● ЧЕРНОВИК</b></div>
+            <section class="difficulty-card compact pult-card">
+              <header class="difficulty-head"><div><small>ПЕРВЫЙ БЛОК ПУЛЬТА</small><h2>Сложность</h2></div><label class="link-switch off"><input type="checkbox" /><span class="switch-glyph"></span><b>Двигать вместе</b></label></header>
+              <div class="mini-axis"><span>Частота плашек<small>40 моментов · 45 нажатий</small></span><b>7</b><div class="mini-rail"><i style="width:66.66%"></i><em style="left:66.66%"></em></div></div>
+              <div class="mini-axis"><span>Работа пальцев<small>5 пар · серия ≤3</small></span><b>7</b><div class="mini-rail"><i style="width:66.66%"></i><em style="left:66.66%"></em></div></div>
+              <div class="mini-axis changed tempo-mini"><span>Темп музыки<small>90% исходного · было 110%</small></span><b>4</b><div class="mini-rail"><i style="width:33.33%"></i><em style="left:33.33%"></em><strong style="left:55.55%">100%</strong></div></div>
+            </section>
+            <div class="apply-card tempo-apply"><div><b>Только темп: 7 / 7 / 4</b><small>Позиция 42.600 s и раскладка сохранятся.</small></div><span>Continue применит</span></div>
+            <div class="pult-actions"><button class="cancel">Отменить черновик</button><button class="primary">Продолжить с темпом 4</button></div>
+            <button class="fine-button dark">Ручная донастройка <span>›</span></button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <header class="specimen-title"><span>D</span><div><strong>UNLINK → RELINK PREVIEW · 320×700</strong><small>Источник синхронизации — последняя ось, изменённая рукой.</small></div></header>
+      <div class="phone phone-320 game-world">
+        <div class="lane-ghost"><i></i><i></i><i></i><i></i></div><div class="world-veil"></div>
+        <section class="pult-shell compact-shell">
+          <header class="pult-head"><div><small>ПАУЗА · ЧЕРНОВИК</small><strong>Пульт исполнения</strong></div><button class="continue">Продолжить</button></header>
+          <nav class="tabs"><button class="active">Игра</button><button>Плашки</button><button>Звук</button><button>QA</button></nav>
+          <div class="pult-scroll">
+            <div class="scope-line"><span>ПРИМЕНЕНО 7 / 7 / 7</span><b class="draft">ЧЕРНОВИК 7 / 7 / 4</b></div>
+            <section class="difficulty-card compact pult-card">
+              <header class="difficulty-head"><div><small>НЕ СВЯЗАНО</small><h2>Сложность</h2></div><label class="link-switch off"><input type="checkbox" /><span class="switch-glyph"></span><b>Двигать вместе</b></label></header>
+              <div class="number-strip"><span>Частота <b>7</b></span><span>Пальцы <b>7</b></span><span class="changed">Темп <b>4</b></span></div>
+              <div class="manual-badge">Ручная донастройка</div>
+              <p class="manual-copy">Движение быстрой шкалы заменит ручной профиль только этой оси.</p>
+              <div class="relink-preview"><span class="chain">⌁</span><div><small>ЕСЛИ ВКЛЮЧИТЬ СВЯЗЬ</small><strong>Вместе: 4 / 4 / 4</strong><p>Последним вручную: Темп музыки · 4</p></div></div>
+            </section>
+            <div class="relink-facts"><span>Связь сама не запускает игру</span><b>будет новый draft 4 / 4 / 4</b></div>
+            <div class="pult-actions"><button class="cancel">Оставить 7 / 7 / 4</button><button class="primary">Связать по темпу 4</button></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <header class="specimen-title"><span>E</span><div><strong>LAYOUT DRAFT · RESTART REQUIRED · 390×844</strong><small>Частота/пальцы меняют раскладку; Continue не подменяет явный restart.</small></div></header>
+      <div class="phone phone-390 game-world">
+        <div class="lane-ghost"><i></i><i></i><i></i><i></i></div><div class="world-veil"></div>
+        <section class="pult-shell">
+          <header class="pult-head"><div><small>ПАУЗА · ПОЗИЦИЯ 42.600 s СОХРАНЕНА</small><strong>Пульт исполнения</strong></div><button class="continue">Продолжить</button></header>
+          <nav class="tabs"><button class="active">Игра</button><button>Плашки</button><button>Звук</button><button>QA</button></nav>
+          <div class="pult-scroll">
+            <div class="scope-line"><span>ЩЕДРИК · ЭТОТ УРОВЕНЬ</span><b class="draft">● ЧЕРНОВИК</b></div>
+            <section class="difficulty-card compact pult-card">
+              <header class="difficulty-head"><div><small>ДВЕ ОСИ ИЗМЕНЕНЫ</small><h2>Сложность</h2></div><label class="link-switch off"><input type="checkbox" /><span class="switch-glyph"></span><b>Вместе</b></label></header>
+              <div class="number-strip"><span class="changed">Частота <b>8</b><small>было 7</small></span><span class="changed">Пальцы <b>8</b><small>было 7</small></span><span>Темп <b>4</b></span></div>
+              <div class="metrics-grid"><span><b>48</b> моментов</span><span><b>54</b> нажатия</span><span><b>7</b> пар</span><span><b>≤3</b> серия</span></div>
+            </section>
+            <section class="state-compare"><div><small>ПРИМЕНЕНО · МОЖНО ПРОДОЛЖИТЬ</small><b>7 / 7 / 4</b><span>40 моментов · 45 нажатий</span></div><div class="pending"><small>ЧЕРНОВИК · НУЖНА ПЕРЕСТРОЙКА</small><b>8 / 8 / 4</b><span>48 моментов · 54 нажатия</span></div></section>
+            <button class="restart">Перестроить и начать заново</button>
+            <div class="pult-actions"><button class="cancel">Отменить черновик</button><button class="keep">Продолжить с 7 / 7 / 4</button></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <header class="specimen-title"><span>F</span><div><strong>CONFLICT · LAST VALID · 320×700</strong><small>Ничего не исправляется молча; ближайшее значение — отдельное предложение.</small></div></header>
+      <div class="phone phone-320 game-world">
+        <div class="lane-ghost"><i></i><i></i><i></i><i></i></div><div class="world-veil"></div>
+        <section class="pult-shell compact-shell">
+          <header class="pult-head"><div><small>ПАУЗА · КОНФЛИКТ НЕ ПРИМЕНЁН</small><strong>Пульт исполнения</strong></div><button class="continue">Продолжить</button></header>
+          <nav class="tabs"><button class="active">Игра</button><button>Плашки</button><button>Звук</button><button>QA</button></nav>
+          <div class="pult-scroll">
+            <div class="scope-line"><span>ЧЕРНОВИК 9 / 10 / 4</span><b class="conflict">КОНФЛИКТ</b></div>
+            <section class="conflict-card"><strong>Пары не помещаются в выбранный рисунок</strong><p>Работа пальцев 10 требует 9 пар; при частоте 9 в этой фразе доступны 7. Темп 4 не менялся.</p><div class="suggest"><small>БЛИЖАЙШИЙ РАБОЧИЙ</small><b>9 / 8 / 4</b><span>7 пар · серия рукой ≤3</span></div><button>Применить предложение 9 / 8 / 4</button><small>Оси не изменятся, пока игрок не нажмёт кнопку.</small></section>
+            <section class="last-valid"><header><strong>Продолжает действовать</strong><b>✓ ПРИМЕНЕНО</b></header><div><span>7 / 7 / 4</span><small>40 моментов · 45 нажатий · 5 пар</small></div></section>
+            <button class="restart disabled" disabled>Перестроить и начать заново</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <header class="specimen-title"><span>G</span><div><strong>PREPARING / DISABLED / ERROR · 390×844</strong><small>Назван конкретный профиль; applied и saved state не пропадают.</small></div></header>
+      <div class="phone phone-390 setup-world status-world">
+        <div class="setup-mini-head"><small>ЩЕДРИК · ИНДАСТРИАЛ-МЕТАЛ</small><strong>Сложность 8 / 8 / 4</strong><span>Подготовка профиля раскладки</span></div>
+        <section class="prepare-panel"><header><span class="spinner"></span><div><strong>Готовим сложность 8 / 8 / 4</strong><small>Щедрик · фраза 6 из 9</small></div></header><div class="progress"><i style="width:67%"></i></div><p>Игра откроется после проверки всех фраз. Пакет музыки уже готов.</p></section>
+        <section class="disabled-panel"><span>НЕДОСТУПНО</span><div><strong>Работа пальцев 10</strong><p>Профиль этой ступени ещё не подготовлен для «Щедрик».</p></div></section>
+        <section class="error-panel"><strong>Не удалось подготовить 8 / 8 / 4</strong><p>Фраза 6: не найдено допустимое распределение пар. Применённые 7 / 7 / 4 сохранены.</p><div><button>Повторить</button><button>Вернуться к 7 / 7 / 4</button></div></section>
+        <p class="status-note">Без полноэкранной красной тревоги, сброса песни или фиктивной загрузки audio.</p>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <header class="specimen-title"><span>H</span><div><strong>SAVED / RELOAD · 320×700</strong><small>Per-song values, link и ручная настройка возвращаются отдельно.</small></div></header>
+      <div class="phone phone-320 setup-world saved-world">
+        <div class="setup-mini-head"><small>R4D · MUSIC PERFORMANCE 01</small><strong>Щедрик</strong><span>Индастриал-метал · Astra</span></div>
+        <div class="restored-banner">✓ Восстановлено для «Щедрик»</div>
+        <section class="difficulty-card compact">
+          <header class="difficulty-head"><div><small>СОХРАНЕНО АВТОМАТИЧЕСКИ</small><h2>Сложность</h2></div><label class="link-switch off"><input type="checkbox" /><span class="switch-glyph"></span><b>Вместе</b></label></header>
+          <div class="number-strip"><span>Частота <b>7</b></span><span>Пальцы <b>7</b></span><span>Темп <b>4</b></span></div>
+          <div class="manual-badge">Ручная донастройка</div>
+          <div class="saved-facts"><span><small>СВЯЗЬ</small><b>выкл.</b></span><span><small>ТЕМП</small><b>90%</b></span><span><small>ПРОФИЛЬ</small><b>shch-774</b></span></div>
+        </section>
+        <div class="restore-copy"><b>A → B → A и reload</b><p>Возвращают эти applied значения. Незавершённый draft не перезаписывает их.</p></div>
+        <button class="start-button">Начать с 7 / 7 / 4</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="component-board">
+    <header><p class="kicker">BUILDER COPY · EXACT TRANSITIONS</p><h2>Статусы, действия и touch‑контракт</h2></header>
+    <div class="component-grid">
+      <article><span class="state-chip applied">✓ ПРИМЕНЕНО</span><h3>7 / 7 / 4</h3><p>Продолжить с текущей позиции</p><small>Никакого restart, если изменился только tempo.</small></article>
+      <article><span class="state-chip draft">● ЧЕРНОВИК</span><h3>8 / 8 / 4</h3><p>Перестроить и начать заново</p><small>Frequency/finger change требует одной атомарной перестройки.</small></article>
+      <article><span class="state-chip conflict">КОНФЛИКТ</span><h3>9 / 10 / 4</h3><p>Ближайший рабочий: 9 / 8 / 4</p><small>Предложение применяется только отдельным touch.</small></article>
+      <article><span class="state-chip loading">ПОДГОТОВКА</span><h3>Щедрик · 8 / 8 / 4</h3><p>Фраза 6 из 9</p><small>Кнопка запуска disabled с текстовой причиной.</small></article>
+      <article><span class="state-chip saved">✓ СОХРАНЕНО</span><h3>7 / 7 / 4 · связь выкл.</h3><p>Ручная донастройка</p><small>Сохранять по stable song ID, без отдельной Save.</small></article>
+      <article class="touch-contract"><h3>Touch и доступность</h3><div><b>44 px</b><span>минимум row / toggle / action</span></div><div><b>52 px</b><span>Start / restart</span></div><div><b>10 шагов</b><span>стрелки клавиатуры + aria-valuenow</span></div></article>
+    </div>
+  </section>
+</body>
+</html>

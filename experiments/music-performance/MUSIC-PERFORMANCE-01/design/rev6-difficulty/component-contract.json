@@ -1,0 +1,61 @@
+{
+  "version": "music-performance-rev6-difficulty-ui-v1",
+  "canonicalCard": "c6f9bc0f006efb2260196a164cd6c7cb75fee6c2",
+  "placements": ["setup-before-start", "pult-game-first-block"],
+  "axes": [
+    {
+      "id": "frequency",
+      "label": "Частота плашек",
+      "range": [1, 10],
+      "metrics": "{moments} моментов · {presses} нажатий"
+    },
+    {
+      "id": "fingerWork",
+      "label": "Работа пальцев",
+      "range": [1, 10],
+      "metrics": "{pairs} пар · серия рукой ≤{maxSeries}"
+    },
+    {
+      "id": "musicTempo",
+      "label": "Темп музыки",
+      "range": [1, 10],
+      "metrics": "{sourcePercent}% исходного · ≈{localBpm} BPM",
+      "requiredMarker": "100%"
+    }
+  ],
+  "touch": {
+    "sliderHitBandPx": 44,
+    "toggleMinPx": 44,
+    "actionMinPx": 44,
+    "startMinPx": 52,
+    "integerDetents": 10,
+    "horizontalOverflowAllowed": false
+  },
+  "states": {
+    "applied": "✓ ПРИМЕНЕНО",
+    "draft": "● ЧЕРНОВИК",
+    "tempoOnly": "ТОЛЬКО ТЕМП · ПОЗИЦИЯ СОХРАНИТСЯ",
+    "layoutRestart": "НУЖНА ПЕРЕСТРОЙКА",
+    "manual": "Ручная донастройка",
+    "conflict": "КОНФЛИКТ · НЕ ПРИМЕНЁН",
+    "preparing": "ПОДГОТОВКА",
+    "disabled": "НЕДОСТУПНО",
+    "saved": "✓ СОХРАНЕНО АВТОМАТИЧЕСКИ",
+    "restored": "✓ Восстановлено"
+  },
+  "actions": {
+    "setup": "Подготовить и начать",
+    "tempoOnlyApply": "Продолжить с темпом {step}",
+    "layoutApply": "Перестроить и начать заново",
+    "continueApplied": "Продолжить с {frequency} / {fingerWork} / {musicTempo}",
+    "cancel": "Отменить черновик",
+    "applySuggestion": "Применить предложение {frequency} / {fingerWork} / {musicTempo}"
+  },
+  "exampleStates": [
+    {"id": "linked", "applied": [7, 7, 7], "linked": true},
+    {"id": "unlinked-tempo-draft", "applied": [7, 7, 7], "draft": [7, 7, 4], "linked": false, "lastManualAxis": "musicTempo"},
+    {"id": "relink-preview", "draft": [7, 7, 4], "preview": [4, 4, 4]},
+    {"id": "layout-restart", "applied": [7, 7, 4], "draft": [8, 8, 4]},
+    {"id": "conflict", "applied": [7, 7, 4], "draft": [9, 10, 4], "suggestion": [9, 8, 4]}
+  ]
+}
