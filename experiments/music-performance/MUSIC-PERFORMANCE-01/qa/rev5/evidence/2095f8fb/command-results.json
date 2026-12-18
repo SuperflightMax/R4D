@@ -1,0 +1,65 @@
+{
+  "schema": "r4d.music-performance.rev5.independent-command-results.v1",
+  "candidate_commit": "2095f8fbbab9189228c7ec774fa4946abf0a027f",
+  "candidate_tree": "15d332feb81680f180f37d8b5e4610995f57b99e",
+  "runtime_tree": "0c6ca8c878e688112b8fdc5ff77a89fcb283ee6c",
+  "parent_commit": "a2fdf4796d14dd51753e3c300293acb36863bbf4",
+  "music_commit": "2378350b5c41ebfcea158015f5b34dec1805379a",
+  "collection_id": "music-rev5-astra-full-six-v001",
+  "aggregate_manifest_sha256": "dadc3c72eec8245106b66b4e718233b261453ed573458f6a2d806e653fa49311",
+  "validation_sha256": "00ffd87f3d61d3015fcfb882a9ee38aa824261c940ea3de6772b885100fff336",
+  "commands": [
+    {
+      "command": "npm test",
+      "result": "PASS",
+      "facts": "58 passed, 0 failed"
+    },
+    {
+      "command": "npm run check",
+      "result": "PASS"
+    },
+    {
+      "command": "npm run integration-check",
+      "result": "PASS",
+      "facts": "three control packages and 12-sprite UI integration unchanged"
+    },
+    {
+      "command": "npm run private-astra-check",
+      "result": "PASS",
+      "facts": "6 packages, 534 WAV, 561756036 bytes, publicAudioCopied=false"
+    },
+    {
+      "command": "python validate_astra_full_packages.py <PRIVATE_COLLECTION>/full-six-manifest.json",
+      "result": "PASS",
+      "facts": "534/534 hash+decode, exact phrase coverage, structural anchors; listeningPass=NOT_CLAIMED"
+    },
+    {
+      "command": "run_product_candidate_browser_qa.mjs with full_six_private_browser_gate_playwright.js (six package IDs)",
+      "result": "PASS",
+      "facts": "23/23 assertions true for each package"
+    },
+    {
+      "command": "run_product_candidate_browser_qa.mjs with persistence_manual_viewport_gate_playwright.js",
+      "result": "PASS_WITH_ENVIRONMENT_LIMITATION",
+      "facts": "11 product assertions true; desktop tab switch did not produce document.hidden"
+    },
+    {
+      "command": "python analyze_private_group_pcm.py <PRIVATE_COLLECTION>/full-six-manifest.json",
+      "result": "PASS",
+      "facts": "six representative grouped motifs have nonzero PCM and a detected transient inside each 40 ms diagnostic onset window"
+    }
+  ],
+  "boundary": {
+    "candidate_diff_paths": [
+      "experiments/music-performance/MUSIC-PERFORMANCE-01/runtime/src/app.js",
+      "experiments/music-performance/MUSIC-PERFORMANCE-01/runtime/test/rev5-product.test.js"
+    ],
+    "release_diff_from_parent_count": 0,
+    "runtime_private_wav_ogg_archive_count": 0,
+    "runtime_rev5_private_payload_path_count": 0,
+    "ordinary_catalog_count": 3,
+    "v008_publication_blob_unchanged": true
+  },
+  "rights": "BLOCKED_PENDING_WRITTEN_PERMISSION",
+  "public_review_tested": false
+}

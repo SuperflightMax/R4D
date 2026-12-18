@@ -1,0 +1,109 @@
+{
+  "schema": "r4d.music-performance.rev5.independent-browser-summary.v1",
+  "candidate_commit": "2095f8fbbab9189228c7ec774fa4946abf0a027f",
+  "runtime_tree": "0c6ca8c878e688112b8fdc5ff77a89fcb283ee6c",
+  "viewport": "390x844",
+  "packages": [
+    {
+      "id": "r4d-music-shchedryk-industrial-rev5-01",
+      "actions": 67,
+      "holds": 2,
+      "bpm": [86, 108, 130],
+      "pointer_to_browser_pcm_ms": 130.612,
+      "solo_dry_peak": 0.0900153071,
+      "fast_completion_transport_s": 71.166531,
+      "restart_bpm": 130,
+      "assertions_passed": 23
+    },
+    {
+      "id": "r4d-music-jingle-western-rev5-01",
+      "actions": 85,
+      "holds": 0,
+      "bpm": [98, 122, 146],
+      "pointer_to_browser_pcm_ms": 130.612,
+      "solo_dry_peak": 0.1830806583,
+      "fast_completion_transport_s": 54.302044,
+      "restart_bpm": 146,
+      "assertions_passed": 23
+    },
+    {
+      "id": "r4d-music-mozart-power-rev5-01",
+      "actions": 128,
+      "holds": 0,
+      "bpm": [124, 155, 186],
+      "pointer_to_browser_pcm_ms": 139.32,
+      "solo_dry_peak": 0.3162628412,
+      "fast_completion_transport_s": 84.732011,
+      "restart_bpm": 186,
+      "assertions_passed": 23
+    },
+    {
+      "id": "r4d-music-mozart-orchestra-rev5-01",
+      "actions": 128,
+      "holds": 0,
+      "bpm": [101, 126, 151],
+      "pointer_to_browser_pcm_ms": 130.612,
+      "solo_dry_peak": 0.1022218615,
+      "fast_completion_transport_s": 104.403533,
+      "restart_bpm": 151,
+      "assertions_passed": 23
+    },
+    {
+      "id": "r4d-music-jingle-swing-rev5-01",
+      "actions": 64,
+      "holds": 1,
+      "bpm": [134, 168, 202],
+      "pointer_to_browser_pcm_ms": 130.667,
+      "solo_dry_peak": 0.1596357524,
+      "fast_completion_transport_s": 50.162323,
+      "restart_bpm": 202,
+      "assertions_passed": 23
+    },
+    {
+      "id": "r4d-music-dog-waltz-polka-rev5-01",
+      "actions": 44,
+      "holds": 0,
+      "bpm": [89, 111, 133],
+      "pointer_to_browser_pcm_ms": 127.71,
+      "solo_dry_peak": 0.2141231596,
+      "fast_completion_transport_s": 43.626745,
+      "restart_bpm": 133,
+      "assertions_passed": 23
+    }
+  ],
+  "common_observations": {
+    "hands_off_solo_dry_peak": 0,
+    "empty_tap_solo_dry_peak": 0,
+    "miss_solo_dry_peak": 0,
+    "miss_backing_nonzero": true,
+    "four_previews_each_nonzero": true,
+    "pause_clock_frozen": true,
+    "pause_resume_repeated_voice_starts": 0,
+    "pitch_preserving_slow_fast": true,
+    "voice_playback_rate_one": true,
+    "post_input_request_events": 0,
+    "post_input_fetch_decode_events": 0,
+    "console_page_request_http_errors": 0
+  },
+  "persistence": {
+    "a_shchedryk_bpm": 130,
+    "b_jingle_western_bpm": 146,
+    "a_restored_bpm": 130,
+    "b_restored_bpm": 146,
+    "reload_package": "r4d-music-jingle-western-rev5-01",
+    "reload_bpm": 146
+  },
+  "manual_step": {
+    "same_realtime_first_action": "custom-note:phrase-001-clip",
+    "two_independent_contacts": true,
+    "survived_frame_delta_and_next_event": true,
+    "independent_release_and_cancel": true,
+    "extra_synthetic_hits": 0
+  },
+  "limitations": [
+    "The latency values share the browser audio clock and stop before the OS mixer/DAC.",
+    "Desktop touch emulation is not a physical Android or a human two-thumb test.",
+    "A desktop lifecycle probe did not produce a genuine system background/visibility transition.",
+    "No human listening, wired-headphone, acoustic or musical-taste verdict is claimed."
+  ]
+}
