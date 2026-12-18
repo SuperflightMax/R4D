@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020/schema",
+  "$id": "r4d.music-performance.rev5.evidence.schema.v1",
+  "type": "object",
+  "required": ["schema", "fixtureKind", "candidate", "selection", "levels", "manualStep", "regression", "public", "verdict"],
+  "properties": {
+    "schema": {"const": "r4d.music-performance.rev5.evidence.v1"},
+    "fixtureKind": {"enum": ["synthetic-preflight", "candidate-evidence"]},
+    "levels": {"type": "array", "minItems": 6, "maxItems": 6},
+    "verdict": {"type": "string"}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "r4d.music-performance.rev5.candidate-contract.schema.v1",
+  "type": "object",
+  "required": ["schema", "cardCommit", "fixtureKind", "candidate", "selection", "levels", "inventory", "webroot"],
+  "properties": {
+    "schema": {"const": "r4d.music-performance.rev5.candidate-contract.v1"},
+    "cardCommit": {"const": "d482da3d2231d2e5290461fda63c54274d04535f"},
+    "fixtureKind": {"enum": ["synthetic-preflight", "candidate-contract"]},
+    "candidate": {"type": "object", "required": ["present", "commit", "runtimeTreeSha256"]},
+    "selection": {"type": "object", "required": ["levelCount", "defaultCanonicalKey", "restoreLastSelection"]},
+    "levels": {"type": "array", "minItems": 9, "maxItems": 9},
+    "inventory": {"type": "array"},
+    "webroot": {"type": "object", "required": ["forbiddenExtensions", "forbiddenFragments"]}
+  },
+  "additionalProperties": true
+}

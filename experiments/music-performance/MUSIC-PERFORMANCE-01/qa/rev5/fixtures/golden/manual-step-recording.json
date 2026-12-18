@@ -1,0 +1,96 @@
+{
+  "autoTap": false,
+  "coverage": [
+    "exact",
+    "early",
+    "late",
+    "miss",
+    "empty",
+    "double",
+    "two-held-contacts",
+    "hold-across-steps",
+    "frame",
+    "delta",
+    "next-event",
+    "event-boundary",
+    "tempo-boundary",
+    "pause",
+    "reset",
+    "replay"
+  ],
+  "events": [
+    {
+      "actionToken": "exact-left",
+      "kind": "pointerDown",
+      "logicalMs": 100,
+      "pointerId": "p-left",
+      "seq": 1
+    },
+    {
+      "actionToken": "double-right",
+      "kind": "pointerDown",
+      "logicalMs": 100,
+      "pointerId": "p-right",
+      "seq": 2
+    },
+    {
+      "kind": "pointerUp",
+      "logicalMs": 180,
+      "pointerId": "p-left",
+      "seq": 3
+    },
+    {
+      "kind": "pointerUp",
+      "logicalMs": 240,
+      "pointerId": "p-right",
+      "seq": 4
+    },
+    {
+      "actionToken": "hold",
+      "kind": "pointerDown",
+      "logicalMs": 300,
+      "pointerId": "p-hold",
+      "seq": 5
+    },
+    {
+      "kind": "pause",
+      "logicalMs": 420,
+      "seq": 6
+    },
+    {
+      "kind": "continue",
+      "logicalMs": 420,
+      "seq": 7
+    },
+    {
+      "kind": "pointerUp",
+      "logicalMs": 800,
+      "pointerId": "p-hold",
+      "seq": 8
+    },
+    {
+      "kind": "emptyTap",
+      "logicalMs": 900,
+      "seq": 9
+    },
+    {
+      "kind": "miss",
+      "logicalMs": 1000,
+      "seq": 10
+    },
+    {
+      "kind": "reset",
+      "logicalMs": 1100,
+      "seq": 11
+    },
+    {
+      "kind": "replay",
+      "logicalMs": 1200,
+      "seq": 12
+    }
+  ],
+  "fixtureOnly": true,
+  "identity": "0a9ce591b45b1f986057649bbc6e6d17c71acfff03d95ba14465cc3b60c93a9a",
+  "operator": "manual",
+  "schema": "r4d.music-performance.rev5.manual-input-recording.v1"
+}

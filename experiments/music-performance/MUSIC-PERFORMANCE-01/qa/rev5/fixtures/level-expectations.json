@@ -1,0 +1,78 @@
+{
+  "schema": "r4d.music-performance.rev5.level-expectations.v1",
+  "cardCommit": "d482da3d2231d2e5290461fda63c54274d04535f",
+  "baseRuntimeCandidate": "ac9f079a3feabc39a09d5b5bdb02b54d55a32aab",
+  "basePublicUrl": "https://superflight.space/review/r4d/music-performance-01/v008/",
+  "baseBuildIdentitySha256": "ac82dcf8b0d685ec577e5c0d7dd04b1aad71ae74f8af14696911d3e6418503e4",
+  "archives": [
+    {"name": "Guitar-Sessions.zip", "bytes": 36102150, "sha256": "4bb117426cab3c827dee428f038085b1d95ec9ab1eb163088bd72d3e5d49477c"},
+    {"name": "Astra-Sessions.zip", "bytes": 64018937, "sha256": "7728011bc57aaf74dbf16b51f8c560017257c2abf0234e7388622879f265822b"}
+  ],
+  "frozenControlLevels": [
+    {"canonicalKey": "control-mountain-king", "runtimeId": "r4d-music-mountain-king-rev2-slice-01"},
+    {"canonicalKey": "control-rondo", "runtimeId": "r4d-music-rondo-alla-turca-rev2-01"},
+    {"canonicalKey": "control-wellerman", "runtimeId": "r4d-music-wellerman-rev2-01"}
+  ],
+  "newLevels": [
+    {
+      "canonicalKey": "shchedryk-industrial",
+      "title": "Щедрик — индастриал-метал",
+      "referenceFile": "Shchedryk-Industrial.mp3",
+      "approxDurationSeconds": 85,
+      "archive": "Guitar-Sessions.zip",
+      "sourceProject": "Project/heavy/built/panzer.json",
+      "cardAnchors": ["theme-double-0:09", "player-role-0:34-0:53", "heavy-return"]
+    },
+    {
+      "canonicalKey": "jingle-western-surf",
+      "title": "Jingle Bells — вестерн → сёрф-рок",
+      "referenceFile": "Jingle-Western.mp3",
+      "approxDurationSeconds": 64,
+      "archive": "Guitar-Sessions.zip",
+      "sourceProject": "Project/heavy/built/surf.json",
+      "cardAnchors": ["transition-0:32", "tremolo-80ms-0:52-0:57"]
+    },
+    {
+      "canonicalKey": "mozart-power-metal",
+      "title": "Моцарт, Турецкий марш — пауэр-метал",
+      "referenceFile": "Mozart-Power.mp3",
+      "approxDurationSeconds": 101,
+      "archive": "Guitar-Sessions.zip",
+      "sourceProject": "Project/heavy/built/gallop.json",
+      "cardAnchors": ["opening-97ms", "red-blue-role-handoff"]
+    },
+    {
+      "canonicalKey": "mozart-orchestra-march",
+      "title": "Моцарт, Турецкий марш — Янычарский оркестр · Шествие",
+      "referenceFile": "01-Mozart-Orchestra.mp3",
+      "approxDurationSeconds": 124,
+      "archive": "Astra-Sessions.zip",
+      "sourceProject": "Project/build/mozart-a.json",
+      "cardAnchors": ["march-opening", "oboe-clarinet-flute-trumpet-0:08-0:24"]
+    },
+    {
+      "canonicalKey": "jingle-swing-last-train",
+      "title": "Jingle Bells — свинг Последний поезд",
+      "referenceFile": "03-Jingle-Swing.mp3",
+      "approxDurationSeconds": 60,
+      "archive": "Astra-Sessions.zip",
+      "sourceProject": "Project/build/jingle-a.json",
+      "cardAnchors": ["sax-0:06", "muted-trumpet-0:17", "unequal-syncopation"]
+    },
+    {
+      "canonicalKey": "dog-waltz-polka",
+      "title": "Собачий вальс — полька Побег из цирка",
+      "referenceFile": "05-Polka.mp3",
+      "approxDurationSeconds": 52,
+      "archive": "Astra-Sessions.zip",
+      "sourceProject": "Project/build/dog-a.json",
+      "cardAnchors": ["xylophone-0:12", "acceleration-pauses-0:38-0:49", "final-punctuation"]
+    }
+  ],
+  "requiredScenarioAnchors": [
+    "exact", "early", "late", "miss", "empty", "grouped-interval", "hold", "two-hand-double",
+    "hard-burst", "pause-motive", "pause-hold", "tempo-transition", "ending"
+  ],
+  "forbiddenPublicExtensions": [".zip", ".flac", ".mid", ".midi", ".sf2", ".sfz", ".nam"],
+  "forbiddenPublicFragments": ["music/sources/", "Project/heavy/", "Project/build/", "Guitars/", "TimGM6mb.sf2", "qa/", "render/", "output/"]
+}
