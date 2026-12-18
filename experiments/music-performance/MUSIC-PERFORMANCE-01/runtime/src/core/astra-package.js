@@ -282,6 +282,23 @@ function validateHandoff(value) {
     assert(value.windowSeconds[0] >= 0 && value.windowSeconds[1] > value.windowSeconds[0], "Astra handoff window is invalid");
     return Object.freeze({ ...value, windowSeconds: Object.freeze([...value.windowSeconds]) });
   }
+  if (value.kind === "public-derivative") {
+    exactKeys(value, [
+      "kind", "collectionId", "rightsScope", "allowlistSha256", "catalogSha256", "validationSha256",
+      "publicPackageManifestSha256", "durationSeconds", "sourceLeadSeconds", "phraseCount", "roleEventCount", "anchors",
+    ], "Astra package.handoff");
+    assert(value.collectionId === "r4d-music-astra-v009-audio-01", "public Astra collection id changed");
+    assert(value.rightsScope === "open-review-exact-six-astra-masters-and-runtime-derivatives-only", "public Astra rights scope changed");
+    for (const key of ["allowlistSha256", "catalogSha256", "validationSha256", "publicPackageManifestSha256"]) {
+      assert(SHA256.test(value[key]), `public Astra handoff ${key} is invalid`);
+    }
+    positive(value.durationSeconds, "public Astra handoff durationSeconds");
+    finite(value.sourceLeadSeconds, "public Astra handoff sourceLeadSeconds");
+    assert(value.sourceLeadSeconds >= 0, "public Astra source lead must be non-negative");
+    assert(Number.isInteger(value.phraseCount) && value.phraseCount > 0, "public Astra phraseCount is invalid");
+    assert(Number.isInteger(value.roleEventCount) && value.roleEventCount >= value.phraseCount, "public Astra roleEventCount is invalid");
+    return Object.freeze({ ...value, anchors: stringList(value.anchors, "public Astra handoff anchors") });
+  }
   assert(value.kind === "full-package", "Astra handoff kind is invalid");
   exactKeys(value, [
     "kind", "musicCommit", "collectionId", "aggregateManifestSha256", "validationSha256",

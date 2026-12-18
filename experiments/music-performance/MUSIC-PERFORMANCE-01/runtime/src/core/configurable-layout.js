@@ -1,5 +1,6 @@
 import { validatePerformancePlan } from "./performance-events.js";
 import { LAYOUT_ALGORITHM_VERSION, validatePackageSettings } from "./settings-store.js";
+import { isAstraRuntimeMode } from "./astra-catalog-delivery.js";
 
 const EPSILON = 1e-9;
 export const V002_SOURCE_COMMIT = "1dd0681a3ce406f97a57c838b6e34da85917ffc2";
@@ -22,8 +23,8 @@ export function createConfigurablePerformancePlan(
   packageSettings,
   { leadBeats, missWindowBeats = 1.05 } = {},
 ) {
-  if (manifest.runtimeMode === "astra-private-risk") {
-    throw new LayoutConflictError(["Private Shchedryk risk slice сохраняет exact authored motif groups; перестроение откроется только с полным Music package"]);
+  if (isAstraRuntimeMode(manifest.runtimeMode) && manifest.runtimeMode.endsWith("-risk")) {
+    throw new LayoutConflictError(["Shchedryk risk slice сохраняет exact authored motif groups; перестроение откроется только с полным Music package"]);
   }
   if (!Array.isArray(manifest.authoredActions) || !manifest.authoredActions.length) {
     throw new LayoutConflictError(["У пакета нет authored source attacks для перестроения"]);

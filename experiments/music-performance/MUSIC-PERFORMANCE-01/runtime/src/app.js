@@ -19,11 +19,21 @@ import { VISUAL_SPEED_OPTIONS } from "./core/settings.js";
 import { buildPerformanceSummary } from "./core/summary.js?rev=3-product-1";
 import { AudioClockTransport } from "./core/transport.js?rev=3-product-1";
 import { AuthoredTempoTransport } from "./core/authored-tempo-map.js?rev=5-astra-risk-1";
-import { PRIVATE_ASTRA_CATALOG_URL } from "./core/private-astra-overlay.js?rev=5-astra-risk-1";
+import {
+  isAstraCatalogEntry,
+  isAstraRuntimeMode,
+  isFullAstraRuntimeMode,
+  mergeAstraCatalogs,
+  PUBLIC_ASTRA_CATALOG_META,
+  resolveAstraCatalogDelivery,
+} from "./core/astra-catalog-delivery.js?rev=5-public-1";
 
 const MISS_WINDOW_BEATS = 1.05;
 const START_SAFETY_SECONDS = 0.08;
-const PRIVATE_ASTRA_MODE = new URLSearchParams(globalThis.location?.search ?? "").get("privateAstraOverlay") === "1";
+const ASTRA_CATALOG_DELIVERY = resolveAstraCatalogDelivery({
+  search: globalThis.location?.search ?? "",
+  publicCatalogUrl: document.querySelector(`meta[name="${PUBLIC_ASTRA_CATALOG_META}"]`)?.content ?? "",
+});
 const LAYOUT_VERSION = "music-performance-rev3-product-fix-1";
 const KEYBOARD_LANES = Object.freeze({
   Digit1: 0,
@@ -124,7 +134,7 @@ let latestLayoutDraft = null;
 let preparedUiImages = [];
 let preparedUiObjectUrls = [];
 let uiImagePreparation = null;
-let privateOverlayError = null;
+let astraCatalogError = null;
 let tempoPreparation = Promise.resolve();
 let tempoPreparationError = null;
 
@@ -140,18 +150,14 @@ async function loadCatalog() {
     if (!response.ok) throw new Error(`catalog HTTP ${response.status}`);
     const publicCatalog = validatePackageCatalog(await response.json());
     catalog = publicCatalog;
-    if (PRIVATE_ASTRA_MODE) {
+    if (ASTRA_CATALOG_DELIVERY.catalogUrl) {
       try {
-        const privateResponse = await fetch(PRIVATE_ASTRA_CATALOG_URL, { cache: "no-store" });
-        if (!privateResponse.ok) throw new Error(`private overlay HTTP ${privateResponse.status}`);
-        const privateCatalog = validatePackageCatalog(await privateResponse.json());
-        if (privateCatalog.packages.length !== 6) throw new Error("private overlay must expose exactly six full Astra packages");
-        catalog = Object.freeze({
-          catalogVersion: publicCatalog.catalogVersion,
-          packages: Object.freeze([...privateCatalog.packages, ...publicCatalog.packages]),
-        });
+        const astraResponse = await fetch(ASTRA_CATALOG_DELIVERY.catalogUrl, { cache: "no-store" });
+        if (!astraResponse.ok) throw new Error(`${ASTRA_CATALOG_DELIVERY.mode} Astra catalog HTTP ${astraResponse.status}`);
+        const astraCatalog = validatePackageCatalog(await astraResponse.json());
+        catalog = mergeAstraCatalogs(publicCatalog, astraCatalog);
       } catch (error) {
-        privateOverlayError = error;
+        astraCatalogError = error;
       }
     }
     renderCatalog();
@@ -289,11 +295,13 @@ function renderCatalog() {
   elements.startButton.disabled = catalog.packages.length === 0;
   renderPackageOptions(false);
   elements.setupStatus.textContent = catalog.packages.length
-    ? privateOverlayError
-      ? `Private Astra overlay недоступен: ${privateOverlayError.message}. Public build остаётся трёхпакетным.`
-      : PRIVATE_ASTRA_MODE
-        ? "PRIVATE LOCAL CANDIDATE · шесть полных уровней Astra с K: · права для public Review не подтверждены. Start проверит SHA и подготовит выбранный пакет."
-        : "Первая команда активирует звук, проверит файлы по SHA-256 и подготовит выбранное произведение."
+    ? astraCatalogError
+      ? `Astra catalog недоступен: ${astraCatalogError.message}. Доступны три контрольных произведения.`
+      : ASTRA_CATALOG_DELIVERY.mode === "private"
+        ? "PRIVATE LOCAL CANDIDATE · шесть полных уровней Astra с K:. Start проверит SHA и подготовит выбранный пакет."
+        : ASTRA_CATALOG_DELIVERY.mode === "public"
+          ? "PUBLIC v009 CANDIDATE · шесть уровней Astra и три контрольных произведения. Start проверит SHA и подготовит выбранный пакет."
+          : "Первая команда активирует звук, проверит файлы по SHA-256 и подготовит выбранное произведение."
     : "Ждём проверенный web-ready пакет. Runtime не подменяет его генератором тона.";
 }
 
@@ -322,7 +330,7 @@ function renderPackageOptions(userSwitch) {
   elements.timbreSelect.disabled = entry.timbreOptions.length === 1;
   elements.releaseSelect.disabled = entry.releaseOptions.length === 1;
   const referencePreview = document.querySelector('[data-preview="reference"]');
-  if (referencePreview) referencePreview.hidden = !isPrivateAstraEntry(entry);
+  if (referencePreview) referencePreview.hidden = !isAstraCatalogEntry(entry);
   renderManualTempoValue();
   if (userSwitch) elements.setupStatus.textContent = `Восстановлены настройки «${entry.title}».`;
 }
@@ -488,8 +496,8 @@ function beginPerformance() {
   buildNoteElements();
   applyGeometry();
   elements.performanceTitle.textContent = manifest.title;
-  elements.performanceMeta.textContent = manifest.runtimeMode?.startsWith("astra-private-")
-    ? `${selectedOptions.timbre.label} · authored tempo map · PRIVATE full level, public rights pending`
+  elements.performanceMeta.textContent = isAstraRuntimeMode(manifest.runtimeMode)
+    ? `${selectedOptions.timbre.label} · authored tempo map · rev5 authored package`
     : `${selectedOptions.timbre.label} · ${packageSettings.bpm} BPM · контроль v002, музыка не принята`;
   elements.setupView.hidden = true;
   elements.summaryView.hidden = true;
@@ -857,7 +865,7 @@ function previewBpmControl() {
   packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), { bpm });
   updateControlOutputs();
   markAutosaved();
-  if (manifest?.runtimeMode === "astra-private-full" && engine.preparedOptions?.tempo.tempoBpm !== bpm) {
+  if (isFullAstraRuntimeMode(manifest?.runtimeMode) && engine.preparedOptions?.tempo.tempoBpm !== bpm) {
     showControlFeedback(`BPM ${bpm}: stretch будет подготовлен до Continue`);
   }
 }
@@ -874,7 +882,7 @@ async function applyBpmControl() {
 async function ensureTempoPrepared() {
   if (!session || !currentEntry || !manifest) return;
   const bpm = packageSettings.bpm;
-  if (manifest.runtimeMode === "astra-private-full" && engine.preparedOptions?.tempo.tempoBpm !== bpm) {
+  if (isFullAstraRuntimeMode(manifest.runtimeMode) && engine.preparedOptions?.tempo.tempoBpm !== bpm) {
     elements.continueButton.disabled = true;
     elements.controlBpm.disabled = true;
     for (const chip of document.querySelectorAll("#bpm-chips [data-bpm]")) chip.disabled = true;
@@ -904,7 +912,7 @@ async function ensureTempoPrepared() {
     bpm,
     preserved_beat: session.snapshot(engine.now()).beat,
     pitch_shift: false,
-    pitch_preserving_stretch: manifest.runtimeMode === "astra-private-full",
+    pitch_preserving_stretch: isFullAstraRuntimeMode(manifest.runtimeMode),
   });
 }
 
@@ -1581,7 +1589,7 @@ function visualLeadBeats() {
 }
 
 function createTransport() {
-  if (manifest?.runtimeMode?.startsWith("astra-private-")) {
+  if (isAstraRuntimeMode(manifest?.runtimeMode)) {
     return new AuthoredTempoTransport({
       now: () => engine.now(),
       tempoMap: manifest.tempoMap,
@@ -1593,10 +1601,6 @@ function createTransport() {
 
 function selectedCatalogEntry() {
   return catalog?.packages.find((entry) => entry.id === elements.packageSelect.value) ?? null;
-}
-
-function isPrivateAstraEntry(entry) {
-  return Boolean(entry?.manifest?.includes("/__private-astra__/"));
 }
 
 function setPreparationDisabled(disabled) {

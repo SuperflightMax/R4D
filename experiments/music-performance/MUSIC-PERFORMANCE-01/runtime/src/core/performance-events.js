@@ -1,4 +1,5 @@
 import { projectRev2ProductChart, REV2_PRODUCT_CHART_VERSION } from "./rev2-product-chart.js";
+import { isAstraRuntimeMode } from "./astra-catalog-delivery.js";
 
 const EPSILON = 1e-9;
 
@@ -68,7 +69,7 @@ export function createAuthoredPerformancePlan(
     throw new PerformanceEventError("authored performance plan requires actions");
   }
 
-  const productChart = manifest.runtimeMode?.startsWith("astra-private-")
+  const productChart = isAstraRuntimeMode(manifest.runtimeMode)
     ? manifest.authoredActions.map((source, chartIndex) => Object.freeze({
       ...source,
       sourceExpectedBeat: source.expectedBeat,
@@ -106,7 +107,7 @@ export function createAuthoredPerformancePlan(
     const authoredType = authored.type;
     const kind = authoredType === "hold"
       ? "hold"
-      : manifest.runtimeMode?.startsWith("astra-private-") && authoredType === "motif"
+      : isAstraRuntimeMode(manifest.runtimeMode) && authoredType === "motif"
         ? "motif"
         : notes.length > 1
           ? "motif"

@@ -468,6 +468,110 @@ test("full Astra reuses decoded buffers for pitch-preserving BPM and keeps tap p
   }
 });
 
+test("public Astra resolves allowlisted MP3 from the static payload root and performs no tap-path fetch or decode", async () => {
+  const audioBytes = new Map();
+  const output = (id, relativePath) => {
+    const bytes = new TextEncoder().encode(`public-astra:${id}`);
+    audioBytes.set(id, bytes);
+    return { relativePath, bytes: bytes.byteLength, sha256: hash(bytes), durationSeconds: 5 };
+  };
+  const groups = [{
+    id: "phrase-001", startBeat: 0, endBeat: 2, assetLeadingSecondsBeforeFirstAttack: 0, eventCount: 1,
+    events: [{ track: "Player", relativeAttackSeconds: 0, durationSeconds: 0.4, midi: 72, velocity: 100 }],
+    audio: output("motif:phrase-001", "player-motifs/phrase-001.wav"),
+  }];
+  const privateManifest = buildPrivateAstraFullManifest({
+    packageManifestSha256: "b".repeat(64),
+    packageData: {
+      packageId: "astra-dog-polka-full-v001",
+      title: "Flohwalzer — Circus Escape Polka",
+      privatePackage: true,
+      runtimeIntegrated: false,
+      publicationRights: "BLOCKED_PENDING_WRITTEN_PERMISSION",
+      source: { durationSeconds: 5, scoreSha256: "6".repeat(64) },
+      browserDelivery: { outputs: {
+        fullReference: output("reference", "full-reference.wav"),
+        playerRole: output("player-role-reference", "player-role.wav"),
+        backing: output("backing", "backing.wav"),
+      } },
+      tempoMap: [{ beat: 0, bpm: 120, sourceSeconds: 0 }],
+      role: { eventCount: 1 },
+      tapRelativeGroups: { count: 1, groups },
+      anchors: [{ id: "public-anchor" }],
+    },
+  });
+  const manifestSource = {
+    ...privateManifest,
+    runtimeFiles: privateManifest.runtimeFiles.map((file) => ({ ...file, path: file.path.replace(/\.wav$/, ".mp3") })),
+    soundProvenance: { ...privateManifest.soundProvenance, privateLocalOverlay: false },
+    handoff: {
+      kind: "public-derivative",
+      collectionId: "r4d-music-astra-v009-audio-01",
+      rightsScope: "open-review-exact-six-astra-masters-and-runtime-derivatives-only",
+      allowlistSha256: "1".repeat(64),
+      catalogSha256: "2".repeat(64),
+      validationSha256: "3".repeat(64),
+      publicPackageManifestSha256: "4".repeat(64),
+      durationSeconds: privateManifest.handoff.durationSeconds,
+      sourceLeadSeconds: privateManifest.handoff.sourceLeadSeconds,
+      phraseCount: privateManifest.handoff.phraseCount,
+      roleEventCount: privateManifest.handoff.roleEventCount,
+      anchors: privateManifest.handoff.anchors,
+    },
+  };
+  const manifestBytes = new TextEncoder().encode(`${JSON.stringify(manifestSource, null, 2)}\n`);
+  const privateEntry = buildPrivateAstraFullCatalogEntry(hash(manifestBytes), manifestSource);
+  const entry = {
+    ...privateEntry,
+    title: manifestSource.title,
+    manifest: `./assets/audio/astra-rev5/manifests/${manifestSource.packageId}.json`,
+  };
+  const files = new Map([[`https://runtime.test/assets/audio/astra-rev5/manifests/${manifestSource.packageId}.json`, manifestBytes]]);
+  for (const file of manifestSource.runtimeFiles) files.set(`https://runtime.test/${file.path}`, audioBytes.get(file.id));
+
+  const context = new FakeAudioContext();
+  let fetchCount = 0;
+  const engine = new WebAudioMusicEngine({
+    contextFactory: () => context,
+    cryptoImpl: webcrypto,
+    fetchImpl: async (url) => {
+      fetchCount += 1;
+      const bytes = files.get(url);
+      return { ok: Boolean(bytes), status: bytes ? 200 : 404, arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) };
+    },
+  });
+  const previousLocation = globalThis.location;
+  Object.defineProperty(globalThis, "location", { configurable: true, value: new URL("https://runtime.test/index.html") });
+  try {
+    await engine.activate();
+    const manifest = await engine.preparePackage(entry, {
+      tempoId: entry.defaultTempoId,
+      manualBpm: entry.manualTempo.defaultBpm,
+      timbreId: entry.defaultTimbreId,
+      releaseId: entry.defaultReleaseId,
+    });
+    assert.equal(manifest.runtimeMode, "astra-public-full");
+    const fetchesAfterPrepare = fetchCount;
+    const decodesAfterPrepare = context.decodeCount;
+    engine.startAccompaniment(0.1);
+    const action = manifest.authoredActions[0];
+    const note = action.notes[0];
+    engine.noteOn({
+      id: note.id,
+      actionId: action.id,
+      kind: "short",
+      assetId: note.assetId,
+      clipLeadingSeconds: note.clipLeadingSeconds,
+      velocity: note.velocity,
+    }, 14, 0.2);
+    assert.equal(fetchCount, fetchesAfterPrepare);
+    assert.equal(context.decodeCount, decodesAfterPrepare);
+  } finally {
+    if (previousLocation === undefined) delete globalThis.location;
+    else Object.defineProperty(globalThis, "location", { configurable: true, value: previousLocation });
+  }
+});
+
 function hash(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
 }

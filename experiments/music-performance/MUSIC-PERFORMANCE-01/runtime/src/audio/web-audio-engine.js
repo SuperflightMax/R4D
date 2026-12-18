@@ -207,21 +207,24 @@ export class WebAudioMusicEngine {
       throw new Error(`catalog id ${catalogEntry.id} does not match Astra package id ${handoff.packageId}`);
     }
     if (selection.timbreId !== catalogEntry.defaultTimbreId || selection.releaseId !== catalogEntry.defaultReleaseId) {
-      throw new Error("private Astra packages only expose their authored sound");
+      throw new Error("Astra packages only expose their authored sound");
     }
     const bpm = snapManualBpm(selection.manualBpm ?? handoff.manualTempo.defaultBpm, catalogEntry.manualTempo);
     if (handoff.manualTempo.lockedToAuthoredMap && bpm !== handoff.manualTempo.defaultBpm) {
-      throw new Error("private Astra risk slice is locked to its authored tempo map");
+      throw new Error("Astra risk slice is locked to its authored tempo map");
     }
     let source = this.#astraSourceCache.get(handoff.packageId);
     if (!source) {
       const rawBuffers = new Map();
+      const delivery = handoff.soundProvenance.privateLocalOverlay ? "private" : "public";
+      const assetPrefix = delivery === "private" ? "./__private-astra__/" : "./";
       for (const file of handoff.runtimeFiles.filter((item) => item.kind === "audio")) {
-        const url = this.#sameOriginUrl(`./__private-astra__/${file.path}`, globalThis.location?.href ?? manifestUrl);
-        const bytes = await this.#fetchBytes(url, file.sha256, "astra-private-audio");
-        rawBuffers.set(file.id, await this.#decode(bytes, `astra-private:${handoff.packageId}:${file.id}`));
+        const url = this.#sameOriginUrl(`${assetPrefix}${file.path}`, globalThis.location?.href ?? manifestUrl);
+        const bytes = await this.#fetchBytes(url, file.sha256, `astra-${delivery}-audio`);
+        rawBuffers.set(file.id, await this.#decode(bytes, `astra-${delivery}:${handoff.packageId}:${file.id}`));
       }
-      const runtimeMode = handoff.handoff.kind === "full-package" ? "astra-private-full" : "astra-private-risk";
+      const completeness = handoff.handoff.kind === "risk-slice" ? "risk" : "full";
+      const runtimeMode = `astra-${delivery}-${completeness}`;
       const runtimeManifest = Object.freeze({
         ...handoff,
         id: handoff.packageId,
@@ -248,7 +251,9 @@ export class WebAudioMusicEngine {
   }
 
   async prepareTempo(manualBpm) {
-    if (!this.#prepared || this.#prepared.mode !== "astra-private-full") return this.#prepared?.options ?? null;
+    if (!this.#prepared || !this.#prepared.mode?.startsWith("astra-") || !this.#prepared.mode.endsWith("-full")) {
+      return this.#prepared?.options ?? null;
+    }
     const source = this.#prepared.source;
     const bpm = snapManualBpm(manualBpm, source.entry.manualTempo);
     const key = `${source.entry.id}:${source.tempoId}:${bpm}:${source.timbreId}:${source.releaseId}`;
@@ -406,12 +411,12 @@ export class WebAudioMusicEngine {
     effectsLevel = this.#effectsLevel,
   } = {}) {
     this.#assertPrepared();
-    if (this.#prepared.mode?.startsWith("astra-private-")) {
+    if (this.#prepared.mode?.startsWith("astra-")) {
       if (bpm !== this.#prepared.options.tempo.tempoBpm) {
-        throw new Error("private Astra BPM must be prepared before it is applied");
+        throw new Error("Astra BPM must be prepared before it is applied");
       }
       if (timbreId !== this.#prepared.entry.defaultTimbreId || releaseId !== this.#prepared.entry.defaultReleaseId) {
-        throw new Error("private Astra packages only expose their authored sound");
+        throw new Error("Astra packages only expose their authored sound");
       }
       this.#spatialFx = Boolean(spatialFx);
       this.#effectsLevel = clamp(effectsLevel, 0, 1);
@@ -427,7 +432,7 @@ export class WebAudioMusicEngine {
         release_id: releaseId,
         authored_tempo_map: true,
         pitch_shift: false,
-        pitch_preserving_stretch: this.#prepared.mode === "astra-private-full",
+        pitch_preserving_stretch: this.#prepared.mode.endsWith("-full"),
         tempo_scale: this.#prepared.tempoScale,
       });
       return this.#prepared.options;
@@ -502,7 +507,7 @@ export class WebAudioMusicEngine {
       this.#diagnostics?.record("logical_accompaniment_start", { from_beat: fromBeat });
       return;
     }
-    if (this.#prepared.mode?.startsWith("astra-private-")) {
+    if (this.#prepared.mode?.startsWith("astra-")) {
       const source = this.#context.createBufferSource();
       const gain = this.#context.createGain();
       source.buffer = this.#prepared.audioBuffers.get("backing");
@@ -517,7 +522,7 @@ export class WebAudioMusicEngine {
         if (this.#accompaniment?.source === source) this.#accompaniment = null;
       };
       this.#diagnostics?.record("resource_ready", {
-        resource_id: "astra-private:backing",
+        resource_id: "astra:backing",
         kind: "authored-backing",
         decoded: true,
         from_beat: fromBeat,
@@ -567,7 +572,7 @@ export class WebAudioMusicEngine {
       });
       return voiceId;
     }
-    if (this.#prepared.mode?.startsWith("astra-private-")) return this.#astraNoteOn(event, pointerId, when);
+    if (this.#prepared.mode?.startsWith("astra-")) return this.#astraNoteOn(event, pointerId, when);
     if (this.#prepared.mode === "event-timeline") return this.#timelineNoteOn(event, pointerId, when);
     const sample = selectSample(this.#prepared.options.timbre.samples, event.midi, event.kind);
     if (!sample) throw new Error(`no prepared sample for MIDI ${event.midi}`);
@@ -643,7 +648,7 @@ export class WebAudioMusicEngine {
   stopAll(when = this.#context?.currentTime ?? 0, reason = "stop") {
     if (!this.#context) return;
     const stopAt = Math.max(when, this.#context.currentTime);
-    if (!this.#prepared?.mode?.startsWith("astra-private-") || reason !== "intentional-control") {
+    if (!this.#prepared?.mode?.startsWith("astra-") || reason !== "intentional-control") {
       this.#interruptedPhrases = [];
     } else {
       this.#interruptedPhrases = [...this.#voices.values()]
@@ -680,7 +685,7 @@ export class WebAudioMusicEngine {
   }
 
   resumeInterruptedPhrases(when = this.#context?.currentTime ?? 0) {
-    if (!this.#context || !this.#prepared?.mode?.startsWith("astra-private-") || this.#interruptedPhrases.length === 0) return 0;
+    if (!this.#context || !this.#prepared?.mode?.startsWith("astra-") || this.#interruptedPhrases.length === 0) return 0;
     const interrupted = this.#interruptedPhrases;
     this.#interruptedPhrases = [];
     for (const pending of interrupted) this.#startAstraPhraseSource(pending, when);
@@ -768,7 +773,7 @@ export class WebAudioMusicEngine {
   #astraNoteOn(event, pointerId, when) {
     const buffer = this.#prepared.audioBuffers.get(event.assetId);
     const rawBuffer = this.#prepared.source.rawBuffers.get(event.assetId);
-    if (!buffer || !rawBuffer) throw new Error(`private Astra phrase asset ${event.assetId} was not prepared`);
+    if (!buffer || !rawBuffer) throw new Error(`Astra phrase asset ${event.assetId} was not prepared`);
     const sourceOffsetOriginal = Math.min(event.clipLeadingSeconds ?? 0, Math.max(0, rawBuffer.duration - 0.001));
     return this.#startAstraPhraseSource({
       assetId: event.assetId,
@@ -829,7 +834,7 @@ export class WebAudioMusicEngine {
 
   preview(kind, { when = this.#context.currentTime + 0.04, durationBeats = 6 } = {}) {
     this.#assertPrepared();
-    if (this.#prepared.mode?.startsWith("astra-private-")) return this.#previewAstra(kind, when);
+    if (this.#prepared.mode?.startsWith("astra-")) return this.#previewAstra(kind, when);
     if (this.#prepared.mode !== "event-timeline") throw new Error("preview requires an event-timeline package");
     if (!['solo', 'accompaniment', 'together'].includes(kind)) throw new Error(`unknown preview kind ${kind}`);
     this.stopPreview(this.#context.currentTime);
@@ -993,7 +998,7 @@ export class WebAudioMusicEngine {
 
   #startReleaseTail(midi, when) {
     const profile = this.#prepared.options.release;
-    if (this.#prepared.mode?.startsWith("astra-private-")) return;
+    if (this.#prepared.mode?.startsWith("astra-")) return;
     if (this.#prepared.mode === "event-timeline") {
       if (!profile.sampleRole) return;
       const sample = selectNearestSample(this.#prepared.instruments.roles[profile.sampleRole], midi);
