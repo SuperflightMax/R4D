@@ -68,7 +68,7 @@ export function createAuthoredPerformancePlan(
     throw new PerformanceEventError("authored performance plan requires actions");
   }
 
-  const productChart = manifest.runtimeMode === "astra-private-risk"
+  const productChart = manifest.runtimeMode?.startsWith("astra-private-")
     ? manifest.authoredActions.map((source, chartIndex) => Object.freeze({
       ...source,
       sourceExpectedBeat: source.expectedBeat,
@@ -106,7 +106,7 @@ export function createAuthoredPerformancePlan(
     const authoredType = authored.type;
     const kind = authoredType === "hold"
       ? "hold"
-      : manifest.runtimeMode === "astra-private-risk" && authoredType === "motif"
+      : manifest.runtimeMode?.startsWith("astra-private-") && authoredType === "motif"
         ? "motif"
         : notes.length > 1
           ? "motif"

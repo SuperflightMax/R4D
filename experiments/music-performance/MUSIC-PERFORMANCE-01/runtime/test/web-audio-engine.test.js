@@ -8,6 +8,8 @@ import { fileURLToPath } from "node:url";
 import { WebAudioMusicEngine } from "../src/audio/web-audio-engine.js";
 import { makePackage } from "./fixtures.js";
 import {
+  buildPrivateAstraFullCatalogEntry,
+  buildPrivateAstraFullManifest,
   buildPrivateShchedrykCatalogEntry,
   buildPrivateShchedrykManifest,
   PRIVATE_SHCHEDRYK_SCORE_SHA256,
@@ -352,6 +354,120 @@ test("private Shchedryk prepares every exact WAV before input and resumes a phra
   }
 });
 
+test("full Astra reuses decoded buffers for pitch-preserving BPM and keeps tap playback at rate one", async () => {
+  const audioBytes = new Map();
+  const output = (id, relativePath) => {
+    const bytes = new TextEncoder().encode(`full-astra:${id}`);
+    audioBytes.set(id, bytes);
+    return { relativePath, bytes: bytes.byteLength, sha256: hash(bytes), durationSeconds: 5 };
+  };
+  const groups = [
+    {
+      id: "phrase-001", startBeat: 0, endBeat: 2, assetLeadingSecondsBeforeFirstAttack: 0.005, eventCount: 2,
+      events: [
+        { track: "Xylophone", relativeAttackSeconds: 0, durationSeconds: 0.4, midi: 72, velocity: 100 },
+        { track: "Xylophone", relativeAttackSeconds: 0.5, durationSeconds: 0.3, midi: 74, velocity: 95 },
+      ],
+      audio: output("motif:phrase-001", "player-motifs/phrase-001.wav"),
+    },
+    {
+      id: "phrase-002", startBeat: 2, endBeat: 4, assetLeadingSecondsBeforeFirstAttack: 0.005, eventCount: 1,
+      events: [{ track: "Xylophone", relativeAttackSeconds: 0, durationSeconds: 0.9, midi: 76, velocity: 105 }],
+      audio: output("motif:phrase-002", "player-motifs/phrase-002.wav"),
+    },
+  ];
+  const manifestSource = buildPrivateAstraFullManifest({
+    packageManifestSha256: "a".repeat(64),
+    packageData: {
+      packageId: "astra-dog-polka-full-v001",
+      title: "Flohwalzer — Circus Escape Polka",
+      privatePackage: true,
+      runtimeIntegrated: false,
+      publicationRights: "BLOCKED_PENDING_WRITTEN_PERMISSION",
+      source: { durationSeconds: 5, scoreSha256: "6".repeat(64) },
+      browserDelivery: { outputs: {
+        fullReference: output("reference", "full-reference.wav"),
+        playerRole: output("player-role-reference", "player-role.wav"),
+        backing: output("backing", "backing.wav"),
+      } },
+      tempoMap: [{ beat: 0, bpm: 120, sourceSeconds: 0.12 }, { beat: 4, bpm: 132, sourceSeconds: 2.12 }],
+      role: { eventCount: 3 },
+      tapRelativeGroups: { count: 2, groups },
+      anchors: [{ id: "xylophone-12s" }],
+    },
+  });
+  const manifestBytes = new TextEncoder().encode(`${JSON.stringify(manifestSource, null, 2)}\n`);
+  const entry = buildPrivateAstraFullCatalogEntry(hash(manifestBytes), manifestSource);
+  const files = new Map([[`https://runtime.test/__private-astra__/manifests/${manifestSource.packageId}.json`, manifestBytes]]);
+  for (const file of manifestSource.runtimeFiles) files.set(`https://runtime.test/__private-astra__/${file.path}`, audioBytes.get(file.id));
+
+  const context = new FakeAudioContext();
+  let fetchCount = 0;
+  const engine = new WebAudioMusicEngine({
+    contextFactory: () => context,
+    cryptoImpl: webcrypto,
+    fetchImpl: async (url) => {
+      fetchCount += 1;
+      const bytes = files.get(url);
+      return { ok: Boolean(bytes), status: bytes ? 200 : 404, arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) };
+    },
+  });
+  const previousLocation = globalThis.location;
+  Object.defineProperty(globalThis, "location", { configurable: true, value: new URL("https://runtime.test/index.html?privateAstraOverlay=1") });
+  try {
+    await engine.activate();
+    const manifest = await engine.preparePackage(entry, {
+      tempoId: entry.defaultTempoId,
+      manualBpm: entry.manualTempo.defaultBpm,
+      timbreId: entry.defaultTimbreId,
+      releaseId: entry.defaultReleaseId,
+    });
+    const fetchesAfterPrepare = fetchCount;
+    const decodesAfterPrepare = context.decodeCount;
+    assert.equal(manifest.runtimeMode, "astra-private-full");
+    await engine.prepareTempo(entry.manualTempo.minBpm);
+    assert.equal(fetchCount, fetchesAfterPrepare);
+    assert.equal(context.decodeCount, decodesAfterPrepare);
+    assert.equal(engine.preparedOptions.tempo.tempoBpm, entry.manualTempo.minBpm);
+
+    engine.updatePerformanceOptions({
+      bpm: entry.manualTempo.minBpm,
+      timbreId: entry.defaultTimbreId,
+      releaseId: entry.defaultReleaseId,
+    });
+    engine.startAccompaniment(0.1);
+    const phrase = manifest.authoredActions[0];
+    const note = phrase.notes[0];
+    engine.noteOn({
+      id: note.id,
+      actionId: phrase.id,
+      kind: "short",
+      assetId: note.assetId,
+      clipLeadingSeconds: note.clipLeadingSeconds,
+      velocity: note.velocity,
+    }, 9, 0.2);
+    const starts = context.startedSources.filter((item) => item.type === "start").slice(-2);
+    assert.ok(starts.every((item) => item.source.playbackRate.value === 1));
+    assert.ok(starts.every((item) => item.source.buffer.duration > 1));
+
+    const previewStartCount = context.startedSources.filter((item) => item.type === "start").length;
+    assert.equal(engine.preview("reference", { when: 1.1 }).scheduledSources, 1);
+    assert.equal(engine.preview("solo", { when: 1.2 }).scheduledSources, 1);
+    assert.equal(engine.preview("accompaniment", { when: 1.3 }).scheduledSources, 1);
+    assert.equal(engine.preview("together", { when: 1.4 }).scheduledSources, 2);
+    const previewStarts = context.startedSources.filter((item) => item.type === "start").slice(previewStartCount);
+    assert.equal(previewStarts.length, 5);
+    assert.ok(previewStarts.every((item) => item.source.playbackRate.value === 1));
+    assert.equal(previewStarts.at(-2).offset, previewStarts.at(-1).offset);
+    assert.equal(previewStarts.at(-2).duration, previewStarts.at(-1).duration);
+    assert.equal(fetchCount, fetchesAfterPrepare);
+    assert.equal(context.decodeCount, decodesAfterPrepare);
+  } finally {
+    if (previousLocation === undefined) delete globalThis.location;
+    else Object.defineProperty(globalThis, "location", { configurable: true, value: previousLocation });
+  }
+});
+
 function hash(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
 }
@@ -382,7 +498,24 @@ class FakeAudioContext {
 
   async decodeAudioData() {
     this.decodeCount += 1;
-    return { duration: 1 };
+    const buffer = this.createBuffer(2, 8_000, 8_000);
+    for (let channel = 0; channel < buffer.numberOfChannels; channel += 1) {
+      const data = buffer.getChannelData(channel);
+      for (let index = 0; index < data.length; index += 1) data[index] = Math.sin((2 * Math.PI * 440 * index) / buffer.sampleRate) * 0.2;
+    }
+    return buffer;
+  }
+
+  createBuffer(numberOfChannels, length, sampleRate) {
+    const channels = Array.from({ length: numberOfChannels }, () => new Float32Array(length));
+    return {
+      numberOfChannels,
+      length,
+      sampleRate,
+      duration: length / sampleRate,
+      getChannelData(index) { return channels[index]; },
+      copyToChannel(source, index) { channels[index].set(source); },
+    };
   }
 
   createBufferSource() {

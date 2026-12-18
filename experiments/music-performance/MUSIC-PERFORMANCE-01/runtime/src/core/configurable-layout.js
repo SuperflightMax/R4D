@@ -143,14 +143,18 @@ function flattenSourceNotes(authoredActions) {
   for (const action of authoredActions) {
     for (const [index, note] of action.notes.entries()) {
       notes.push(Object.freeze({
-        sourceId: `${action.id}-note-${String(index + 1).padStart(2, "0")}`,
+        sourceId: note.id ?? `${action.id}-note-${String(index + 1).padStart(2, "0")}`,
         sourceActionId: action.id,
         beat: action.expectedBeat + note.offsetBeats,
-        midi: note.midi,
+        midi: note.midi ?? note.internalEvents?.[0]?.midi,
         noteName: note.note,
         durationBeats: note.durationBeats,
         velocity: note.velocity,
-        articulation: note.articulation,
+        articulation: action.type === "hold" ? "hold" : note.articulation,
+        assetId: note.assetId,
+        phraseClip: Boolean(note.phraseClip),
+        clipLeadingSeconds: note.clipLeadingSeconds,
+        internalEvents: note.internalEvents,
       }));
     }
   }
@@ -221,8 +225,13 @@ function makeRawAction(notes, hold) {
       articulation: note.articulation,
       velocity: note.velocity,
       gain: 1,
+      assetId: note.assetId,
+      phraseClip: note.phraseClip,
+      clipLeadingSeconds: note.clipLeadingSeconds,
+      internalEvents: note.internalEvents,
     })),
     durationBeats: hold ? notes[0].durationBeats : null,
+    phraseClip: notes.length === 1 && notes[0].phraseClip,
   };
 }
 

@@ -125,6 +125,8 @@ let preparedUiImages = [];
 let preparedUiObjectUrls = [];
 let uiImagePreparation = null;
 let privateOverlayError = null;
+let tempoPreparation = Promise.resolve();
+let tempoPreparationError = null;
 
 diagnostics.registerProvider("rev3-runtime", () => buildQaRuntimeSnapshot());
 
@@ -143,7 +145,7 @@ async function loadCatalog() {
         const privateResponse = await fetch(PRIVATE_ASTRA_CATALOG_URL, { cache: "no-store" });
         if (!privateResponse.ok) throw new Error(`private overlay HTTP ${privateResponse.status}`);
         const privateCatalog = validatePackageCatalog(await privateResponse.json());
-        if (privateCatalog.packages.length !== 1) throw new Error("private overlay must expose exactly one risk package");
+        if (privateCatalog.packages.length !== 6) throw new Error("private overlay must expose exactly six full Astra packages");
         catalog = Object.freeze({
           catalogVersion: publicCatalog.catalogVersion,
           packages: Object.freeze([...privateCatalog.packages, ...publicCatalog.packages]),
@@ -198,7 +200,8 @@ function bindEvents() {
     tab.addEventListener("click", () => selectControlTab(tab.dataset.controlTab));
   }
 
-  elements.controlBpm.addEventListener("input", applyBpmControl);
+  elements.controlBpm.addEventListener("input", previewBpmControl);
+  elements.controlBpm.addEventListener("change", applyBpmControl);
   document.querySelector("#bpm-chips").addEventListener("click", (event) => {
     const button = event.target.closest("[data-bpm]");
     if (!button || button.disabled) return;
@@ -284,7 +287,7 @@ function renderCatalog() {
     ? privateOverlayError
       ? `Private Astra overlay недоступен: ${privateOverlayError.message}. Public build остаётся трёхпакетным.`
       : PRIVATE_ASTRA_MODE
-        ? "PRIVATE LOCAL CANDIDATE · Щедрик с K: · права для public Review не подтверждены. Start проверит SHA и декодирует весь risk package."
+        ? "PRIVATE LOCAL CANDIDATE · шесть полных уровней Astra с K: · права для public Review не подтверждены. Start проверит SHA и подготовит выбранный пакет."
         : "Первая команда активирует звук, проверит файлы по SHA-256 и подготовит выбранное произведение."
     : "Ждём проверенный web-ready пакет. Runtime не подменяет его генератором тона.";
 }
@@ -314,7 +317,7 @@ function renderPackageOptions(userSwitch) {
   elements.timbreSelect.disabled = entry.timbreOptions.length === 1;
   elements.releaseSelect.disabled = entry.releaseOptions.length === 1;
   const referencePreview = document.querySelector('[data-preview="reference"]');
-  if (referencePreview) referencePreview.hidden = !entry.manualTempo.lockedToAuthoredMap;
+  if (referencePreview) referencePreview.hidden = !isPrivateAstraEntry(entry);
   renderManualTempoValue();
   if (userSwitch) elements.setupStatus.textContent = `Восстановлены настройки «${entry.title}».`;
 }
@@ -325,7 +328,10 @@ function renderTempoContractPreview() {
 
 function renderManualTempoValue() {
   const entry = selectedCatalogEntry();
-  if (entry?.manualTempo.lockedToAuthoredMap) {
+  if (entry?.manualTempo.audioStrategy === "pitch-preserving-stretch") {
+    elements.manualTempoValue.value = `${elements.manualTempoInput.value} BPM anchor · authored map`;
+    elements.manualTempoStatus.textContent = "Granular stretch готовится до игры/Continue; высота не меняется, внутренние смены темпа сохраняются.";
+  } else if (entry?.manualTempo.lockedToAuthoredMap) {
     elements.manualTempoValue.value = `${elements.manualTempoInput.value} BPM anchor · авторская карта 100%`;
     elements.manualTempoStatus.textContent = "Private risk slice сохраняет exact authored tempo map; ручное масштабирование откроется только с pitch-preserving Music handoff.";
   } else {
@@ -390,6 +396,8 @@ async function prepareAndStart() {
   const entry = selectedCatalogEntry();
   if (!entry) return;
   currentEntry = entry;
+  tempoPreparation = Promise.resolve();
+  tempoPreparationError = null;
   settingsStore.setLastPackageId(entry.id);
   globalSettings = settingsStore.updateGlobal({
     warningSeconds: elements.visualSpeedSelect.value === "compact" ? 2.2 : 3.1,
@@ -475,8 +483,8 @@ function beginPerformance() {
   buildNoteElements();
   applyGeometry();
   elements.performanceTitle.textContent = manifest.title;
-  elements.performanceMeta.textContent = manifest.runtimeMode === "astra-private-risk"
-    ? `${selectedOptions.timbre.label} · authored tempo map · PRIVATE risk slice, public rights pending`
+  elements.performanceMeta.textContent = manifest.runtimeMode?.startsWith("astra-private-")
+    ? `${selectedOptions.timbre.label} · authored tempo map · PRIVATE full level, public rights pending`
     : `${selectedOptions.timbre.label} · ${packageSettings.bpm} BPM · контроль v002, музыка не принята`;
   elements.setupView.hidden = true;
   elements.summaryView.hidden = true;
@@ -769,6 +777,12 @@ async function continuePerformance() {
   engine.stopPreview(engine.now());
   activePreview = null;
   await engine.activate();
+  try {
+    await ensureTempoPrepared();
+  } catch (error) {
+    showControlFeedback(`Темп не подготовлен: ${error.message}`);
+    return;
+  }
   applyPreparedAudioOptions();
   session.setBpm(packageSettings.bpm, engine.now());
   session.updateVisualLead(visualLeadBeats());
@@ -789,7 +803,25 @@ function populateControlPanel(snapshot) {
   elements.controlBpm.step = currentEntry.manualTempo.stepBpm;
   elements.controlBpm.value = packageSettings.bpm;
   elements.controlBpm.disabled = Boolean(currentEntry.manualTempo.lockedToAuthoredMap);
-  for (const chip of document.querySelectorAll("#bpm-chips [data-bpm]")) chip.disabled = Boolean(currentEntry.manualTempo.lockedToAuthoredMap);
+  const bpmChips = [...document.querySelectorAll("#bpm-chips [data-bpm]")];
+  if (currentEntry.manualTempo.audioStrategy === "pitch-preserving-stretch") {
+    const { minBpm, defaultBpm, maxBpm } = currentEntry.manualTempo;
+    const values = [minBpm, Math.round((minBpm + defaultBpm) / 2), defaultBpm, maxBpm];
+    bpmChips.forEach((chip, index) => {
+      chip.hidden = false;
+      chip.disabled = false;
+      chip.dataset.bpm = String(values[index]);
+      chip.textContent = String(values[index]);
+    });
+  } else {
+    const publicBpmChips = [72, 96, 120, 132];
+    bpmChips.forEach((chip, index) => {
+      chip.hidden = false;
+      chip.disabled = Boolean(currentEntry.manualTempo.lockedToAuthoredMap);
+      chip.dataset.bpm = String(publicBpmChips[index]);
+      chip.textContent = String(publicBpmChips[index]);
+    });
+  }
   elements.warningSeconds.value = globalSettings.warningSeconds;
   elements.hitLinePercent.value = globalSettings.hitLinePercent;
   elements.masterGain.value = globalSettings.masterGain;
@@ -814,18 +846,61 @@ function selectControlTab(name) {
   for (const panel of document.querySelectorAll("[data-control-panel]")) panel.hidden = panel.dataset.controlPanel !== name;
 }
 
-function applyBpmControl() {
+function previewBpmControl() {
   if (currentEntry.manualTempo.lockedToAuthoredMap) return;
   const bpm = Number(elements.controlBpm.value);
   packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), { bpm });
+  updateControlOutputs();
+  markAutosaved();
+  if (manifest?.runtimeMode === "astra-private-full" && engine.preparedOptions?.tempo.tempoBpm !== bpm) {
+    showControlFeedback(`BPM ${bpm}: stretch будет подготовлен до Continue`);
+  }
+}
+
+async function applyBpmControl() {
+  previewBpmControl();
+  try {
+    await ensureTempoPrepared();
+  } catch (error) {
+    showControlFeedback(`Темп не подготовлен: ${error.message}`);
+  }
+}
+
+async function ensureTempoPrepared() {
+  if (!session || !currentEntry || !manifest) return;
+  const bpm = packageSettings.bpm;
+  if (manifest.runtimeMode === "astra-private-full" && engine.preparedOptions?.tempo.tempoBpm !== bpm) {
+    elements.continueButton.disabled = true;
+    elements.controlBpm.disabled = true;
+    for (const chip of document.querySelectorAll("#bpm-chips [data-bpm]")) chip.disabled = true;
+    showControlFeedback(`Готовим pitch-preserving ${bpm} BPM из уже декодированных ресурсов…`);
+    tempoPreparationError = null;
+    tempoPreparation = engine.prepareTempo(bpm).catch((error) => {
+      tempoPreparationError = error;
+      throw error;
+    }).finally(() => {
+      elements.continueButton.disabled = false;
+      elements.controlBpm.disabled = false;
+      for (const chip of document.querySelectorAll("#bpm-chips [data-bpm]")) chip.disabled = false;
+    });
+    await tempoPreparation;
+    showControlFeedback(`Готово: ${bpm} BPM · pitch сохранён · сеть/decode не повторялись`);
+  } else {
+    await tempoPreparation;
+    if (tempoPreparationError) throw tempoPreparationError;
+  }
   session.setBpm(bpm, engine.now());
   session.updateVisualLead(visualLeadBeats());
   applyPreparedAudioOptions();
   currentLayoutFacts = analyzeLayoutFacts(performancePlan, bpm, manifest.durationBeats);
   renderAppliedFacts();
   updateControlOutputs();
-  markAutosaved();
-  diagnostics.record("bpm_replanned", { bpm, preserved_beat: session.snapshot(engine.now()).beat, pitch_shift: false });
+  diagnostics.record("bpm_replanned", {
+    bpm,
+    preserved_beat: session.snapshot(engine.now()).beat,
+    pitch_shift: false,
+    pitch_preserving_stretch: manifest.runtimeMode === "astra-private-full",
+  });
 }
 
 function applyGlobalControls() {
@@ -1501,7 +1576,7 @@ function visualLeadBeats() {
 }
 
 function createTransport() {
-  if (manifest?.runtimeMode === "astra-private-risk") {
+  if (manifest?.runtimeMode?.startsWith("astra-private-")) {
     return new AuthoredTempoTransport({
       now: () => engine.now(),
       tempoMap: manifest.tempoMap,
@@ -1513,6 +1588,10 @@ function createTransport() {
 
 function selectedCatalogEntry() {
   return catalog?.packages.find((entry) => entry.id === elements.packageSelect.value) ?? null;
+}
+
+function isPrivateAstraEntry(entry) {
+  return Boolean(entry?.manifest?.includes("/__private-astra__/"));
 }
 
 function setPreparationDisabled(disabled) {

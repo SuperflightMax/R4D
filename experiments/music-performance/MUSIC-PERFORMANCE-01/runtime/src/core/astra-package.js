@@ -270,16 +270,37 @@ function validateSoundProvenance(value) {
 
 function validateHandoff(value) {
   record(value, "Astra package.handoff");
-  exactKeys(value, ["musicCommit", "sourcePackageId", "riskGateSha256", "scoreSha256", "windowSeconds"], "Astra package.handoff");
-  assert(value.musicCommit === "12241c2e49416b0e9bd5591345baf8dafce73bd7", "Astra package must pin the exact Music handoff commit");
-  assert(value.sourcePackageId === "music-rev5-astra-shchedryk-industrial-risk-v001", "unexpected private Shchedryk source package");
-  assert(SHA256.test(value.riskGateSha256), "Astra handoff risk gate SHA-256 is invalid");
-  assert(SHA256.test(value.scoreSha256), "Astra handoff score SHA-256 is invalid");
-  assert(Array.isArray(value.windowSeconds) && value.windowSeconds.length === 2, "Astra handoff window must contain start/end seconds");
-  finite(value.windowSeconds[0], "Astra handoff window start");
-  finite(value.windowSeconds[1], "Astra handoff window end");
-  assert(value.windowSeconds[0] >= 0 && value.windowSeconds[1] > value.windowSeconds[0], "Astra handoff window is invalid");
-  return Object.freeze({ ...value, windowSeconds: Object.freeze([...value.windowSeconds]) });
+  if (value.kind === "risk-slice") {
+    exactKeys(value, ["kind", "musicCommit", "sourcePackageId", "riskGateSha256", "scoreSha256", "windowSeconds"], "Astra package.handoff");
+    assert(value.musicCommit === "12241c2e49416b0e9bd5591345baf8dafce73bd7", "Astra risk package must pin the exact Music handoff commit");
+    assert(value.sourcePackageId === "music-rev5-astra-shchedryk-industrial-risk-v001", "unexpected private Shchedryk source package");
+    assert(SHA256.test(value.riskGateSha256), "Astra handoff risk gate SHA-256 is invalid");
+    assert(SHA256.test(value.scoreSha256), "Astra handoff score SHA-256 is invalid");
+    assert(Array.isArray(value.windowSeconds) && value.windowSeconds.length === 2, "Astra handoff window must contain start/end seconds");
+    finite(value.windowSeconds[0], "Astra handoff window start");
+    finite(value.windowSeconds[1], "Astra handoff window end");
+    assert(value.windowSeconds[0] >= 0 && value.windowSeconds[1] > value.windowSeconds[0], "Astra handoff window is invalid");
+    return Object.freeze({ ...value, windowSeconds: Object.freeze([...value.windowSeconds]) });
+  }
+  assert(value.kind === "full-package", "Astra handoff kind is invalid");
+  exactKeys(value, [
+    "kind", "musicCommit", "collectionId", "aggregateManifestSha256", "validationSha256",
+    "sourcePackageId", "packageManifestSha256", "scoreSha256", "durationSeconds",
+    "sourceLeadSeconds", "phraseCount", "roleEventCount", "anchors",
+  ], "Astra package.handoff");
+  assert(value.musicCommit === "2378350b5c41ebfcea158015f5b34dec1805379a", "full Astra package must pin the exact Music handoff commit");
+  assert(value.collectionId === "music-rev5-astra-full-six-v001", "full Astra collection id changed");
+  for (const key of ["aggregateManifestSha256", "validationSha256", "packageManifestSha256", "scoreSha256"]) {
+    assert(SHA256.test(value[key]), `Astra handoff ${key} is invalid`);
+  }
+  text(value.sourcePackageId, "Astra handoff sourcePackageId");
+  positive(value.durationSeconds, "Astra handoff durationSeconds");
+  finite(value.sourceLeadSeconds, "Astra handoff sourceLeadSeconds");
+  assert(value.sourceLeadSeconds >= 0, "Astra handoff sourceLeadSeconds must be non-negative");
+  assert(Number.isInteger(value.phraseCount) && value.phraseCount > 0, "Astra handoff phraseCount is invalid");
+  assert(Number.isInteger(value.roleEventCount) && value.roleEventCount >= value.phraseCount, "Astra handoff roleEventCount is invalid");
+  const anchors = stringList(value.anchors, "Astra handoff anchors");
+  return Object.freeze({ ...value, anchors });
 }
 
 function validateInternalEvent(value, path) {

@@ -145,7 +145,7 @@ export class AuthoredTempoTransport {
 
   startAt(audioTime, beat = 0) {
     finite(audioTime, "transport start time");
-    this.#anchorSourceSeconds = this.#map.sourceSecondsAtBeat(beat);
+    this.#anchorSourceSeconds = this.#sourceAnchorAtBeat(beat);
     this.#anchorAudioTime = audioTime;
     return beat;
   }
@@ -200,7 +200,7 @@ export class AuthoredTempoTransport {
 
   setBeat(beat, audioTime = this.#now()) {
     const wasRunning = this.isRunning;
-    this.#anchorSourceSeconds = this.#map.sourceSecondsAtBeat(beat);
+    this.#anchorSourceSeconds = this.#sourceAnchorAtBeat(beat);
     this.#anchorAudioTime = wasRunning ? audioTime : null;
     return beat;
   }
@@ -226,6 +226,12 @@ export class AuthoredTempoTransport {
     if (sourceSeconds <= endSourceSeconds) return this.#map.beatAtSourceSeconds(sourceSeconds);
     const finalBpm = this.#map.definition.segments.at(-1).bpm;
     return this.#map.durationBeats + ((sourceSeconds - endSourceSeconds) * finalBpm) / 60;
+  }
+
+  #sourceAnchorAtBeat(beat) {
+    const leadPause = this.#map.definition.pauses[0];
+    if (beat === 0 && leadPause?.beat === 0) return 0;
+    return this.#map.sourceSecondsAtBeat(beat);
   }
 }
 

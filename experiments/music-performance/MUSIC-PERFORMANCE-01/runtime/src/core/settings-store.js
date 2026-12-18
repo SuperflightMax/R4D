@@ -1,4 +1,4 @@
-import { REV5_DEFAULT_PACKAGE_ID } from "./rev5-levels.js";
+import { REV5_ASTRA_PACKAGE_IDS, REV5_DEFAULT_PACKAGE_ID } from "./rev5-levels.js";
 
 export const SETTINGS_SCHEMA = "r4d.music-performance.runtime-settings.v3";
 export const SETTINGS_VERSION = 1;
@@ -33,7 +33,7 @@ export const DEFAULT_LAYOUT_RULES = Object.freeze({
 export function defaultPackageSettings(entry) {
   return Object.freeze({
     bpm: entry.manualTempo?.defaultBpm ?? entry.tempoOptions?.[0]?.tempoBpm ?? 100,
-    layoutPreset: "v002-control",
+    layoutPreset: REV5_ASTRA_PACKAGE_IDS.includes(entry.id) ? "custom" : "v002-control",
     layoutRules: clone(DEFAULT_LAYOUT_RULES),
     appliedLayoutIdentity: null,
     draftLayoutPreset: null,

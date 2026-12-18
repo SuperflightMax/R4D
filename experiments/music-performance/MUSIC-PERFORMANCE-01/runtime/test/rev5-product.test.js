@@ -23,12 +23,15 @@ import {
 } from "../src/core/rev5-levels.js";
 import { defaultPackageSettings, RuntimeSettingsStore } from "../src/core/settings-store.js";
 import {
+  buildPrivateAstraFullCatalogEntry,
+  buildPrivateAstraFullManifest,
   buildPrivateShchedrykCatalogEntry,
   buildPrivateShchedrykManifest,
   PRIVATE_SHCHEDRYK_RISK_GATE_SHA256,
   PRIVATE_SHCHEDRYK_SCORE_SHA256,
 } from "../src/core/private-astra-overlay.js";
 import { createAuthoredPerformancePlan } from "../src/core/performance-events.js";
+import { createConfigurablePerformancePlan } from "../src/core/configurable-layout.js";
 
 test("rev5 registry keeps the three controls unchanged and gives all six Astra arrangements stable identities", () => {
   const registry = validateRev5LevelRegistry();
@@ -202,6 +205,34 @@ test("private Shchedryk overlay preserves exact Music motifs and exposes one loc
   assert.equal(catalogEntry.manualTempo.lockedToAuthoredMap, true);
 });
 
+test("full Astra adapter preserves phrases, full tail, authored tempo changes and configurable asset identity", () => {
+  const packageData = privateFullFixture();
+  const manifest = buildPrivateAstraFullManifest({ packageData, packageManifestSha256: "a".repeat(64) });
+  assert.equal(manifest.packageId, "r4d-music-dog-waltz-polka-rev5-01");
+  assert.equal(manifest.actions.length, 2);
+  assert.equal(manifest.actions.flatMap((action) => action.notes[0].internalEvents).length, 3);
+  assert.ok(manifest.durationBeats > manifest.actions.at(-1).expectedBeat + manifest.actions.at(-1).notes[0].durationBeats);
+  assert.equal(manifest.tempoMap.segments.length, 2);
+  assert.deepEqual(manifest.tempoMap.pauses, [{ beat: 0, durationSeconds: 0.12 }]);
+  assert.ok(Math.abs(new AuthoredTempoMap(manifest.tempoMap).sourceSecondsAtBeat(manifest.durationBeats) - packageData.source.durationSeconds) < 1e-9);
+  assert.equal(manifest.manualTempo.lockedToAuthoredMap, false);
+  assert.equal(manifest.handoff.kind, "full-package");
+  assert.equal(manifest.roles.automaticPlayerRole, false);
+  assert.equal(manifest.runtimeFiles.length, 5);
+
+  const entry = buildPrivateAstraFullCatalogEntry("b".repeat(64), manifest);
+  assert.equal(entry.manualTempo.audioStrategy, "pitch-preserving-stretch");
+  const settings = defaultPackageSettings(entry);
+  assert.equal(settings.layoutPreset, "custom");
+  const runtimeManifest = { ...manifest, id: manifest.packageId, authoredActions: manifest.actions, runtimeMode: "astra-private-full" };
+  const built = createConfigurablePerformancePlan(runtimeManifest, settings, { leadBeats: 4 });
+  assert.equal(built.plan.sourceNoteCount, 2);
+  assert.deepEqual(
+    built.plan.actions.flatMap((action) => action.notes.map((note) => note.assetId)).sort(),
+    ["motif:phrase-001", "motif:phrase-002"],
+  );
+});
+
 function packageDefaults() {
   return defaultPackageSettings({
     manualTempo: { defaultBpm: 100 },
@@ -304,6 +335,7 @@ function astraFixture() {
       privateLocalOverlay: false,
     },
     handoff: {
+      kind: "risk-slice",
       musicCommit: "12241c2e49416b0e9bd5591345baf8dafce73bd7",
       sourcePackageId: "music-rev5-astra-shchedryk-industrial-risk-v001",
       riskGateSha256: "f".repeat(64),
@@ -359,5 +391,51 @@ function privateRiskFixture() {
       audio: output(`motif-${index + 1}`, (index + 4).toString(16)),
     })),
     riskGateSha256: PRIVATE_SHCHEDRYK_RISK_GATE_SHA256,
+  };
+}
+
+function privateFullFixture() {
+  const audio = (relativePath, hashCharacter) => ({
+    relativePath,
+    bytes: 100,
+    sha256: hashCharacter.repeat(64),
+    durationSeconds: 5,
+  });
+  const groups = [
+    {
+      id: "phrase-001", startBeat: 0, endBeat: 2, assetLeadingSecondsBeforeFirstAttack: 0.005,
+      eventCount: 2,
+      events: [
+        { track: "Xylophone", relativeAttackSeconds: 0, durationSeconds: 0.4, midi: 72, velocity: 100 },
+        { track: "Xylophone", relativeAttackSeconds: 0.5, durationSeconds: 0.3, midi: 74, velocity: 95 },
+      ],
+      audio: audio("player-motifs/phrase-001.wav", "4"),
+    },
+    {
+      id: "phrase-002", startBeat: 2, endBeat: 4, assetLeadingSecondsBeforeFirstAttack: 0.005,
+      eventCount: 1,
+      events: [{ track: "Xylophone", relativeAttackSeconds: 0, durationSeconds: 0.9, midi: 76, velocity: 105 }],
+      audio: audio("player-motifs/phrase-002.wav", "5"),
+    },
+  ];
+  return {
+    packageId: "astra-dog-polka-full-v001",
+    title: "Flohwalzer — Circus Escape Polka",
+    privatePackage: true,
+    runtimeIntegrated: false,
+    publicationRights: "BLOCKED_PENDING_WRITTEN_PERMISSION",
+    source: { durationSeconds: 5, scoreSha256: "6".repeat(64) },
+    browserDelivery: { outputs: {
+      fullReference: audio("full-reference.wav", "1"),
+      playerRole: audio("player-role.wav", "2"),
+      backing: audio("backing.wav", "3"),
+    } },
+    tempoMap: [
+      { beat: 0, bpm: 120, sourceSeconds: 0.12 },
+      { beat: 4, bpm: 132, sourceSeconds: 2.12 },
+    ],
+    role: { eventCount: 3 },
+    tapRelativeGroups: { count: 2, groups },
+    anchors: [{ id: "xylophone-12s" }],
   };
 }
