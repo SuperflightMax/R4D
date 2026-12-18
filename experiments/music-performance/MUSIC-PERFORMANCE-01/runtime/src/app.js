@@ -91,7 +91,7 @@ const elements = Object.fromEntries(
     "layout-double-share", "layout-holds", "layout-hold-share", "layout-seed", "layout-conflict",
     "layout-facts", "layout-revert-button", "layout-rebuild-button", "custom-set-name",
     "snapshot-identity", "snapshot-copy-button", "snapshot-copy-draft-button", "snapshot-import",
-    "snapshot-validate-button", "snapshot-apply-button", "snapshot-feedback", "control-timbre",
+    "snapshot-validate-button", "snapshot-apply-button", "snapshot-feedback", "control-sound-state", "control-timbre",
     "control-release", "control-spatial", "solo-gain", "solo-gain-output", "accompaniment-gain",
     "accompaniment-gain-output", "preview-status", "qa-mode-state", "qa-enter-button",
     "qa-step-workspace", "qa-mini-field", "qa-mini-guide", "qa-mini-notes", "qa-mini-contacts",
@@ -811,6 +811,11 @@ async function continuePerformance() {
 
 function populateControlPanel(snapshot) {
   elements.controlSongName.textContent = currentEntry.title;
+  elements.controlSoundState.textContent = isAstraCatalogEntry(currentEntry)
+    ? ASTRA_CATALOG_DELIVERY.mode === "public"
+      ? "Astra authored package · public Review derivative · слуховая приёмка не заявлена"
+      : "Astra authored package · private local candidate"
+    : "контрольный звук v002 · выбор Max сохранён";
   elements.controlBpm.min = currentEntry.manualTempo.minBpm;
   elements.controlBpm.max = currentEntry.manualTempo.maxBpm;
   elements.controlBpm.step = currentEntry.manualTempo.stepBpm;

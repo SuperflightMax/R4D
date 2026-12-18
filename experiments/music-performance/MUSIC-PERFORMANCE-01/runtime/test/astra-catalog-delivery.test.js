@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import test from "node:test";
 import {
   isAstraCatalogEntry,
@@ -116,4 +117,12 @@ test("public audio derivative adapts to the authored runtime contract without pr
   const entry = buildPublicAstraCatalogEntry("5".repeat(64), runtime);
   const catalog = validatePackageCatalog({ catalogVersion: 2, packages: [entry] });
   assert.equal(catalog.packages[0].manifest, `./assets/audio/astra-rev5/manifests/${packageId}.json`);
+});
+
+test("sound panel labels Astra delivery dynamically instead of calling it v002 control audio", () => {
+  const index = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const app = fs.readFileSync(new URL("../src/app.js", import.meta.url), "utf8");
+  assert.match(index, /id="control-sound-state">—<\/span>/);
+  assert.match(app, /public Review derivative · слуховая приёмка не заявлена/);
+  assert.match(app, /контрольный звук v002 · выбор Max сохранён/);
 });
