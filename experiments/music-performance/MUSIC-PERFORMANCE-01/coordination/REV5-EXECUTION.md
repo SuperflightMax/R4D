@@ -9,6 +9,8 @@
 - `Guitar-Sessions.zip`: `36,102,150` bytes, SHA-256 `4bb117426cab3c827dee428f038085b1d95ec9ab1eb163088bd72d3e5d49477c` — фактически проверен на K:.
 - Внутри архивов фактически найдены выбранные FLAC/MIDI/JSON-пары для Shchedryk Industrial, Jingle Western/surf, Mozart Power, Mozart Orchestra 01, Jingle Swing 03 и Polka 05. В Git не переносятся ZIP, закрытые банки/модели, приватные ссылки или невыбранные записи.
 - Старые три уровня сохраняются как контроль; сдаваемый каталог содержит девять уровней, первый вход — Shchedryk Industrial.
+- Принятые rev5 входы на текущем integration baseline: Product contracts `70d32854744188d687ab740b3497f9af4c3428d6`, UI handoff `d8fdc3ad2e5c191a7ceacd222651a7e8c6f7295e`, QA preflight harness `b7978c8be51534c2d6d299764726765f4b841041`, Music inventory/Shchedryk risk gate `12241c2e49416b0e9bd5591345baf8dafce73bd7`.
+- Music `RIGHTS.md` фактически установил: ни один exact ZIP не содержит отдельного `LICENSE`/`COPYING` или иного письменного разрешения публично разместить шесть masters/производные audio. Поэтому private/local работа разрешена, а arrangement/master publication имеет отдельный статус `BLOCKED_PENDING_WRITTEN_PERMISSION`.
 
 ## 2. Владельцы и write scopes
 
@@ -27,10 +29,11 @@
 1. Music и UI работают параллельно. Music выдаёт exact allowlisted package identities, authored tempo map, разделённые player/accompaniment roles, playable gesture groups и происхождение/условия браузерных ресурсов; UI выдаёт только implementation handoff.
 2. Product независимо готовит общий девятипакетный runtime-контракт, pult/autosave/manual-step инфраструктуру и сохраняет v008-механику. Интегрирует только exact Music handoff; он один пишет runtime и встроенные публичные audio resources.
 3. Первый Shchedryk observable — внутренняя последовательность риска, не отдельный уровень сдачи: Music доказывает на обязательных местах около `0:09`, `0:34–0:53` и возврате тяжёлой части управляемую роль без скрытого дубля; Product подключает тот же authored tempo/gesture/audio contract end-to-end; UI проверяет фактическую реализацию; QA воспроизводит tap/miss/return/pause/tempo/step и отсутствие network/decode после Start. Только после этого тот же контракт тиражируется на остальные пять полных аранжировок.
-4. Product фиксирует один полный exact runtime candidate: шесть новых уровней от вступления до финала плюс три неизменных контроля. UI делает read-only implementation review этого SHA.
-5. Technical QA получает ровно этот SHA и независимо проверяет каждый новый уровень, регрессию старых трёх, real audio output, native/manual tempo, pult/pause/autosave/manual step, two-thumb constraints и public-payload allowlist. Эмуляция desktop не называется физическим phone/headphones PASS; вкус остаётся Max.
-6. Подтверждённые дефекты исправляет только Product в `runtime/`; после нового SHA прежний verdict не переносится, выполняется свежий независимый gate.
-7. Только после достаточного independent PASS Lead фиксирует exact release candidate, public allowlist/manifest/tree hashes и rollback, затем один раз публикует новую immutable Review-версию и передаёт exact URL тому же QA для public cache-busted postcheck.
+4. Следующий исполнимый handoff: Music завершает на K: full-six private packages и exact manifests/hashes без audio bytes в Git; Product получает их как private dependency и фиксирует настоящий локальный Shchedryk runtime slice. Этот slice остаётся private/local и не меняет публичный v008 или Review.
+5. Technical QA получает exact local candidate SHA вместе с pinned Music package identities и независимо проверяет Shchedryk tap/miss/return/pause/tempo/step/audio. После пригодного risk result Product тем же контрактом собирает один полный private/local candidate: шесть новых уровней от вступления до финала плюс три неизменных контроля; UI делает read-only implementation review его SHA.
+6. Technical QA получает ровно полный SHA и независимо проверяет каждый новый уровень, регрессию старых трёх, real audio output, native/manual tempo, pult/pause/autosave/manual step, two-thumb constraints и будущий public-payload allowlist. Эмуляция desktop не называется физическим phone/headphones PASS; вкус остаётся Max.
+7. Подтверждённые дефекты исправляет только Product в `runtime/`; после нового SHA прежний verdict не переносится, выполняется свежий независимый gate.
+8. Даже достаточный local QA PASS не открывает Review при `BLOCKED_PENDING_WRITTEN_PERMISSION`. Только после письменного rights-unblock Lead фиксирует exact release candidate, public allowlist/manifest/tree hashes и rollback, затем один раз публикует новую immutable Review-версию и передаёт exact URL тому же QA для public cache-busted postcheck.
 
 ## 4. Integration gate
 
@@ -44,10 +47,17 @@
 - все runtime/audio/UI bytes подготовлены до transport: в tap→sound нет network, decode или frame wait; публичный allowlist не содержит private ZIP/banks/links, K:-пути, исходные FLAC/MIDI/JSON, tests/qa/dev payload или невыбранный архивный материал;
 - зафиксированы exact runtime candidate/subtree, Music package identities/hashes, selected browser-resource rights/credits и воспроизводимый build.
 
+Два gate независимы:
+
+- `INTERNAL_PRIVATE_INTEGRATION`: открыт. Разрешены K:-пакеты, private/local runtime integration, браузерный локальный Shchedryk slice и independent local QA; это не публичное распространение.
+- `ARRANGEMENT_MASTER_PUBLICATION`: `BLOCKED_PENDING_WRITTEN_PERMISSION`. В public Git/webroot запрещены шесть master/derived player/backing/motif audio, private ZIP/source-locks/banks/links и любые эквивалентные извлечённые bytes.
+
+Минимальный unblock для второго gate: письменное подтверждение права разместить в Superflight Review шесть названных Astra masters — Shchedryk Industrial, Jingle Western, Mozart Power, Mozart Orchestra 01, Jingle Swing 03 и Polka 05 — и производные player/backing/motif audio, с указанной допустимой формой attribution и режима доступа. Это подтверждение сейчас не запрашивается как условие внутренней работы; команда продолжает все независимые private/local части.
+
 ## 5. Будущий Review route — HOLD
 
 - Следующая версия резервируется как новая immutable `https://superflight.space/review/r4d/music-performance-01/v009/`.
 - Предполагаемый leaf/root: `review/r4d/music-performance-01/v009/` / `/srv/superflight-review/releases/music-performance-01-v009`.
 - Backup/rollback marker: `/opt/superflight-studio/backups/review-music-performance-01-v009`; перед switch обязательны отсутствие уже существующего v009, exact active-root/catalog/protected-byte hashes, свободное место, allowlist completeness и recoverable rollback.
 - V001–v008, active catalog content других работ, production containers, DNS, access/known_hosts и shared cache policy не изменяются.
-- Сейчас gate `HOLD`: exact полный Product candidate и независимый QA ещё отсутствуют; server mutation и публикация запрещены.
+- Сейчас v009 gate `HOLD`: exact полный Product candidate и независимый QA ещё отсутствуют, а `ARRANGEMENT_MASTER_PUBLICATION` отдельно имеет статус `BLOCKED_PENDING_WRITTEN_PERMISSION`. Server mutation, публикация v009 и копирование audio/private sources в public Git/webroot запрещены.
