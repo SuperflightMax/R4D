@@ -6,6 +6,8 @@ The exact card/handoff at `d482da3d2231d2e5290461fda63c54274d04535f` authorizes 
 
 Neither ZIP contains a standalone `LICENSE`/`COPYING` file, and neither ZIP states a separate distribution license for the exact six arrangements/masters. Therefore this package records internal production provenance but does not assert that the private masters or derivatives are cleared for public browser/Review distribution. That requires an explicit archive-level rights record from the owner before delivery.
 
+The exact status on every full package and on the collection manifest is `BLOCKED_PENDING_WRITTEN_PERMISSION`. The six PCM24 full/player/backing sets and phrase assets stay private under `K:\Agents\R4D\Music-Performance-01\music\rev5\astra\full-six-v001\`. No audio byte from that tree is committed to public Git.
+
 ## External components named by the sessions
 
 These are primary, pinned license records for dependencies named by the project. Their actual samples/banks are not bundled in the two source archives and are not used by the Shchedryk risk render.
@@ -31,3 +33,5 @@ Before any dependency-backed browser package is distributed, its exact delivered
 - local deterministic NumPy/SoundFile processing described in `build_shchedryk_risk_gate.py`.
 
 It does not fetch or render tonejs-instruments, GMRockKit, GuitarML models, TimGM, vocals, or third-party recordings. It remains an internal technical artifact until the private arrangement/master distribution right is explicitly recorded.
+
+The same provenance boundary applies to `music-rev5-astra-full-six-v001`: all six derivatives are computed only from the locked private masters, authored score JSON, and—in Shchedryk only—the locked aligned rhythm-guitar stem. The external component inventory is retained for a future exact rebuild/notices review, but those resources are not inputs to these complementary derivatives.
