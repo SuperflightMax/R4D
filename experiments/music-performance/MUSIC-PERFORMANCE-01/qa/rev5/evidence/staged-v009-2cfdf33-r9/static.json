@@ -1,0 +1,166 @@
+{
+  "allowlist_mismatches": [],
+  "build_identity": {
+    "audio": {
+      "allowlist_sha256": "19859654bee6fdc29034d8d3869a3577b0105c73a1911bc2842d7ba1d3857504",
+      "bytes_reencoded": false,
+      "catalog_sha256": "62e33c8ae517e0f36e3d205cdde83959bd208630e2cae04e68c300b6c99384d4",
+      "collection_id": "r4d-music-astra-v009-audio-01",
+      "file_count": 534,
+      "handoff_commit": "73d7a322b0453e677caae08586ccd33995e912b0",
+      "notices_sha256": "914a6f6c882ad0373c02a45bcab21d682254d08ada18ceb6dd780b67f7314c3e",
+      "runtime_manifest_count": 6,
+      "validation_sha256": "08bcd4d16a5a99e0a705bb47da999973ecba213b6d1e237972ac80e1c5e3ebe5"
+    },
+    "content_without_build_identity": {
+      "deterministic_tar_sha256": "7285c155de4175d4f563107b1effee9f62a8b0655060a715a6f6c5f1fdd7a666",
+      "file_count": 860,
+      "self_referential": false,
+      "total_bytes": 89696888,
+      "tree_sha256": "4494febfa2b2c5ddcaa151ac6dc331bb477a25d9d7f1d8606d5246ef38d8f373"
+    },
+    "product": {
+      "commit": "2cfdf335889b07c7814dffc3e98f1f91025d9929",
+      "git_tree": "014619ce3353929250df914a137492b34c146a5f",
+      "runtime_checkout_matches_archive": false,
+      "runtime_checkout_tree_sha256": "cdeb44a3746c5f436476be56013589f3b2a6a282ff7ee0f3ad4b8f5e16a604c0",
+      "runtime_git_archive_tree_sha256": "33117a1c057ad2b0a3695cb15fc204613970a26b0496b064662648f0abdb5230",
+      "runtime_git_subtree": "51db4716924e9acd316dc2eea348d7037d729a85"
+    },
+    "release_boundary": {
+      "delivery": "public candidate",
+      "independent_qa": "pending for this exact candidate",
+      "listening_acceptance": "not claimed",
+      "physical_phone_and_headphones": "not tested",
+      "public_go": "Sentinel_ae4c1dfbe8e0819195b0c6fc030e28e0",
+      "public_rights_confirmation": "Sentinel_1eca83e9bd7c8191a633985dab7412d1",
+      "publication": "not performed"
+    }
+  },
+  "build_identity_sha256": "79e13c7d1deabc818f475da1fd7ecc02b696c9bb2b1fc0bf844ed8fcd971ce5a",
+  "candidate_commit": "2cfdf335889b07c7814dffc3e98f1f91025d9929",
+  "candidate_tree": "014619ce3353929250df914a137492b34c146a5f",
+  "checks": {
+    "allowlist_inventory": true,
+    "astra_mp3_count": true,
+    "audio_allowlist_sha256": true,
+    "audio_catalog_sha256": true,
+    "audio_decode_validation": true,
+    "audio_validation_sha256": true,
+    "build_identity_audio": true,
+    "build_identity_boundary": true,
+    "build_identity_non_self_referential": true,
+    "build_identity_product": true,
+    "build_identity_sha256": true,
+    "byte_count": true,
+    "candidate_tree": true,
+    "catalog_meta_transform_exact": true,
+    "declared_transform_list": true,
+    "declared_transforms_exact": true,
+    "delivery_manifests_exist": true,
+    "file_count": true,
+    "file_inventory_exact": true,
+    "listening_not_claimed": true,
+    "manifest_sha256": true,
+    "mime_contract": true,
+    "nine_packages_default_shchedryk": true,
+    "no_forbidden_paths": true,
+    "no_forbidden_public_text": true,
+    "no_secret_patterns": true,
+    "no_symlinks": true,
+    "notices_sha256": true,
+    "public_tree_sha256": true,
+    "rights_sentinel": true,
+    "runtime_tree": true,
+    "six_audio_manifests": true,
+    "tar_sha256": true
+  },
+  "declared_transforms": [
+    {
+      "kind": "catalog_meta",
+      "path": "index.html",
+      "replacements": 1
+    },
+    {
+      "path": "src/app.js",
+      "replacements": 3
+    },
+    {
+      "path": "src/audio/web-audio-engine.js",
+      "replacements": 1
+    },
+    {
+      "path": "src/core/astra-catalog-delivery.js",
+      "replacements": 1
+    },
+    {
+      "path": "src/core/astra-package.js",
+      "replacements": 1
+    }
+  ],
+  "delivery_manifests": [
+    {
+      "exists": true,
+      "id": "r4d-music-shchedryk-industrial-rev5-01",
+      "path": "./assets/audio/astra-rev5/manifests/r4d-music-shchedryk-industrial-rev5-01.json"
+    },
+    {
+      "exists": true,
+      "id": "r4d-music-jingle-western-rev5-01",
+      "path": "./assets/audio/astra-rev5/manifests/r4d-music-jingle-western-rev5-01.json"
+    },
+    {
+      "exists": true,
+      "id": "r4d-music-mozart-power-rev5-01",
+      "path": "./assets/audio/astra-rev5/manifests/r4d-music-mozart-power-rev5-01.json"
+    },
+    {
+      "exists": true,
+      "id": "r4d-music-mozart-orchestra-rev5-01",
+      "path": "./assets/audio/astra-rev5/manifests/r4d-music-mozart-orchestra-rev5-01.json"
+    },
+    {
+      "exists": true,
+      "id": "r4d-music-jingle-swing-rev5-01",
+      "path": "./assets/audio/astra-rev5/manifests/r4d-music-jingle-swing-rev5-01.json"
+    },
+    {
+      "exists": true,
+      "id": "r4d-music-dog-waltz-polka-rev5-01",
+      "path": "./assets/audio/astra-rev5/manifests/r4d-music-dog-waltz-polka-rev5-01.json"
+    }
+  ],
+  "failures": [],
+  "forbidden_paths": [],
+  "forbidden_text_hits": [],
+  "inventory": {
+    "allowlist_entries": 543,
+    "astra_mp3": 534,
+    "bytes": 89982311,
+    "files": 861,
+    "mime_counts": {
+      "application/javascript": 23,
+      "application/json": 40,
+      "audio/mpeg": 780,
+      "image/png": 13,
+      "text/css": 2,
+      "text/html": 3
+    },
+    "runtime_crlf_only_matches": 18,
+    "runtime_exact_byte_matches": 229
+  },
+  "limitations": [
+    "Static byte verification does not prove browser playback, physical audio output or musical acceptance.",
+    "Runtime checkout/archive mismatch is reported by the candidate because non-reachable checkout files are excluded; reachable public runtime transforms are verified byte-for-byte here."
+  ],
+  "manifest_sha256": "738720e573d03712c8acf08be3d0800660eb67a1cc371baba56b45ca99dd2684",
+  "mime_mismatches": [],
+  "public_tree_sha256": "64a3ef01aca22c2eefb10d939de74ad26de5221c557fe3e99afd50665f68149a",
+  "runtime_tree": "51db4716924e9acd316dc2eea348d7037d729a85",
+  "schema": "r4d.music-performance.rev5.staged-v009-r9-static-qa.v1",
+  "secret_hits": [],
+  "stage_leaf": "composite-v009-2cfdf33-r9",
+  "status": "PASS",
+  "tar_sha256": "c5a2ec264bd22d9b26b1a4d9142545fc4bcb2462ff34af24ae71276974df5a63",
+  "transform_failures": []
+}

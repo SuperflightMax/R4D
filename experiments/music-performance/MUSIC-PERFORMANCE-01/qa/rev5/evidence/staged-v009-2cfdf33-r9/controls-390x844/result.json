@@ -1,0 +1,201 @@
+{
+  "schema": "r4d.music-performance.rev5.staged-v009-controls-browser.v1",
+  "candidate_commit": "2cfdf335889b07c7814dffc3e98f1f91025d9929",
+  "runtime_tree": "51db4716924e9acd316dc2eea348d7037d729a85",
+  "package_ids": [
+    "r4d-music-shchedryk-industrial-rev5-01",
+    "r4d-music-jingle-western-rev5-01",
+    "r4d-music-mozart-power-rev5-01",
+    "r4d-music-mozart-orchestra-rev5-01",
+    "r4d-music-jingle-swing-rev5-01",
+    "r4d-music-dog-waltz-polka-rev5-01",
+    "r4d-music-mountain-king-rev2-slice-01",
+    "r4d-music-rondo-alla-turca-rev2-01",
+    "r4d-music-wellerman-rev2-01"
+  ],
+  "initial_status": "PUBLIC v009 CANDIDATE · шесть уровней Astra и три контрольных произведения. Start проверит SHA и подготовит выбранный пакет.",
+  "persistence": {
+    "restored_a_bpm": 130,
+    "restored_b_bpm": 146,
+    "reload_package": "r4d-music-jingle-western-rev5-01",
+    "reload_bpm": 146
+  },
+  "prepared_requests": 103,
+  "pause": {
+    "before": {
+      "beat": 0,
+      "logical_s": 0
+    },
+    "after": {
+      "beat": 0,
+      "logical_s": 0
+    },
+    "sound_state": "Astra authored package · public Review derivative · слуховая приёмка не заявлена"
+  },
+  "previews": [
+    {
+      "kind": "reference",
+      "peaks": {
+        "mix": 0.2090170979499817,
+        "accompaniment": 0,
+        "soloDry": 0.25489890575408936,
+        "wet": 0
+      },
+      "requests": 0,
+      "start": {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 371,
+        "event": "preview_start",
+        "perf_ms": 7375.699999928474,
+        "audio_s": 7.0906666666666665,
+        "context_id": "ctx-1",
+        "data": {
+          "kind": "reference",
+          "scheduled_sources": 1,
+          "separate_transport": true,
+          "aligned_source_offset_s": 0.10027397260273972,
+          "authored_source_offset_s": 0.12,
+          "tempo_scale": 1.1967213114754098,
+          "playback_rate": 1
+        }
+      },
+      "fetch_decode": []
+    },
+    {
+      "kind": "solo",
+      "peaks": {
+        "mix": 0.16338112950325012,
+        "accompaniment": 0,
+        "soloDry": 0.19924528896808624,
+        "wet": 0
+      },
+      "requests": 0,
+      "start": {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 373,
+        "event": "preview_start",
+        "perf_ms": 8657.299999952316,
+        "audio_s": 8.370666666666667,
+        "context_id": "ctx-1",
+        "data": {
+          "kind": "solo",
+          "scheduled_sources": 1,
+          "separate_transport": true,
+          "aligned_source_offset_s": 0.10027397260273972,
+          "authored_source_offset_s": 0.12,
+          "tempo_scale": 1.1967213114754098,
+          "playback_rate": 1
+        }
+      },
+      "fetch_decode": []
+    },
+    {
+      "kind": "accompaniment",
+      "peaks": {
+        "mix": 0.12468376755714417,
+        "accompaniment": 0.15205338597297668,
+        "soloDry": 0,
+        "wet": 0
+      },
+      "requests": 0,
+      "start": {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 375,
+        "event": "preview_start",
+        "perf_ms": 9999.199999928474,
+        "audio_s": 9.712,
+        "context_id": "ctx-1",
+        "data": {
+          "kind": "accompaniment",
+          "scheduled_sources": 1,
+          "separate_transport": true,
+          "aligned_source_offset_s": 0.10027397260273972,
+          "authored_source_offset_s": 0.12,
+          "tempo_scale": 1.1967213114754098,
+          "playback_rate": 1
+        }
+      },
+      "fetch_decode": []
+    },
+    {
+      "kind": "together",
+      "peaks": {
+        "mix": 0.17949846386909485,
+        "accompaniment": 0.15205338597297668,
+        "soloDry": 0.16163165867328644,
+        "wet": 0
+      },
+      "requests": 0,
+      "start": {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 377,
+        "event": "preview_start",
+        "perf_ms": 11325.299999952316,
+        "audio_s": 11.037333333333333,
+        "context_id": "ctx-1",
+        "data": {
+          "kind": "together",
+          "scheduled_sources": 2,
+          "separate_transport": true,
+          "aligned_source_offset_s": 0.10027397260273972,
+          "authored_source_offset_s": 0.12,
+          "tempo_scale": 1.1967213114754098,
+          "playback_rate": 1
+        }
+      },
+      "fetch_decode": []
+    }
+  ],
+  "bpm": {
+    "pitch_preserving": [
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 380,
+        "event": "tempo_stretch_end",
+        "perf_ms": 16848.199999928474,
+        "audio_s": 16.56,
+        "context_id": "ctx-1",
+        "data": {
+          "package_id": "r4d-music-jingle-western-rev5-01",
+          "bpm": 98,
+          "tempo_scale": 0.8032786885245902,
+          "scale_key": "0.803279",
+          "stretched_resources": 88,
+          "pitch_preserved": true
+        }
+      }
+    ],
+    "fetch_decode": [],
+    "after_continue_bpm": 146
+  },
+  "post_gameplay_requests": 0,
+  "post_gameplay_fetch_decode": [],
+  "errors": {
+    "console": [],
+    "page": [],
+    "request": [],
+    "http": []
+  },
+  "assertions": {
+    "nine_packages_default_shchedryk": true,
+    "persistence_a_b_a_reload": true,
+    "pause_frozen": true,
+    "public_label_honest": true,
+    "four_previews_pcm": true,
+    "backing_preview_no_solo": true,
+    "preview_no_request_fetch_decode": true,
+    "bpm_pitch_preserved": true,
+    "bpm_no_fetch_decode": true,
+    "post_gameplay_network_zero": true,
+    "clean_errors": true
+  },
+  "limitations": [
+    "Headed desktop Chromium touch emulation is not a physical Android phone.",
+    "Browser PCM and transport diagnostics stop before the OS mixer, headphones and acoustic path."
+  ]
+}
