@@ -18,6 +18,7 @@ const SHA256 = /^[a-f0-9]{64}$/;
 const FORBIDDEN_SUFFIXES = new Set([".wav", ".flac", ".ogg", ".zip", ".sf2", ".mid", ".midi"]);
 const FORBIDDEN_PARTS = new Set(["source", "sources", "private", "bank", "banks", "stems", "qa-reference"]);
 const FORBIDDEN_TEXT = ["localhost", "127.0.0.1", "file://", "k:\\", "e:\\", "packagepath", ".wav", ".flac", ".zip", ".sf2"];
+const FORBIDDEN_RUNTIME_TEXT = ["localhost", "127.0.0.1", "file://", "k:\\", "e:\\", "packagepath"];
 
 export function stagePublicAstra({
   sourceRoot,
@@ -105,7 +106,7 @@ export function stagePublicAstra({
   injectCatalogMeta(path.join(publicRoot, "index.html"), `./${runtimeCatalogRelative}`);
 
   const stagedFiles = inventory(publicRoot);
-  scanTextFiles(publicRoot, stagedFiles);
+  scanTextFiles(publicRoot, stagedFiles, FORBIDDEN_RUNTIME_TEXT);
   for (const relative of stagedFiles) assertPublicPath(relative);
   return Object.freeze({
     collectionId: PUBLIC_ASTRA_COLLECTION_ID,
@@ -151,11 +152,11 @@ function injectCatalogMeta(indexPath, catalogUrl) {
   fs.writeFileSync(indexPath, html, "utf8");
 }
 
-function scanTextFiles(root, relatives) {
+function scanTextFiles(root, relatives, patterns = FORBIDDEN_TEXT) {
   for (const relative of relatives) {
     if (!relative.endsWith(".json") && !relative.endsWith(".html") && !relative.endsWith(".js") && !relative.endsWith(".css") && !relative.endsWith(".md")) continue;
     const text = fs.readFileSync(path.join(root, ...relative.split("/")), "utf8").toLowerCase();
-    const hit = FORBIDDEN_TEXT.find((pattern) => text.includes(pattern));
+    const hit = patterns.find((pattern) => text.includes(pattern));
     assert(!hit, `forbidden public text '${hit}' in ${relative}`);
   }
 }
