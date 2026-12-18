@@ -1,0 +1,68 @@
+{
+  "schema": "r4d.music-performance.publication.v9",
+  "status": "PUBLISHED_REVIEW_PUBLIC_QA_PENDING",
+  "go": "MUSIC-REV5-V009-R9-RELEASE-NOW-ONCE",
+  "rights_confirmation": "Sentinel_1eca83e9bd7c8191a633985dab7412d1",
+  "public_go": "Sentinel_ae4c1dfbe8e0819195b0c6fc030e28e0",
+  "product_commit": "2cfdf335889b07c7814dffc3e98f1f91025d9929",
+  "product_tree": "014619ce3353929250df914a137492b34c146a5f",
+  "runtime_subtree": "51db4716924e9acd316dc2eea348d7037d729a85",
+  "audio_commit": "73d7a322b0453e677caae08586ccd33995e912b0",
+  "audio_allowlist_sha256": "19859654bee6fdc29034d8d3869a3577b0105c73a1911bc2842d7ba1d3857504",
+  "candidate_qa_commit": "9d3a3cff0f5503f292a5e1fcc7244cbd294d0de4",
+  "candidate_qa_verdict": "STAGED_V009_R9_PASS_WITH_LIMITATIONS",
+  "url": "https://superflight.space/review/r4d/music-performance-01/v009/",
+  "release_root": "/srv/superflight-review/releases/music-performance-01-v009",
+  "backup": "/opt/superflight-studio/backups/review-music-performance-01-v009",
+  "rollback": "sudo python3 /opt/superflight-studio/backups/review-music-performance-01-v009/rollback.py",
+  "previous_root": "/srv/superflight-review/releases/millionko-aztec-living-astronomical-temple-v02-exact-d43f0376-20261211",
+  "previous_release": "millionko-aztec-living-astronomical-temple-v02-exact-d43f0376-20261211",
+  "previous_manifest_sha256": "1caeba919a14a232138565c006ecc71c047b9d77346d70235e9e799a64b87518",
+  "baseline_tree_sha256": "4c50207127a78902d9aed9ba433f730b5a9926ff05bf53ad58de6dfb0c7090a7",
+  "previous_snippet_sha256": "d609742a66e65f5dd04ead22e997880bf553d3ff2b0712a0d52f844cae19c449",
+  "published_snippet_sha256": "c97d0ea63294510b750581200fcb393dd5da9393f32417c5b7bc6017b65ba3d6",
+  "payload_manifest_sha256": "738720e573d03712c8acf08be3d0800660eb67a1cc371baba56b45ca99dd2684",
+  "payload_tar_sha256": "c5a2ec264bd22d9b26b1a4d9142545fc4bcb2462ff34af24ae71276974df5a63",
+  "public_payload_tree_sha256": "64a3ef01aca22c2eefb10d939de74ad26de5221c557fe3e99afd50665f68149a",
+  "build_identity_sha256": "79e13c7d1deabc818f475da1fd7ecc02b696c9bb2b1fc0bf844ed8fcd971ce5a",
+  "public_file_count": 861,
+  "public_total_bytes": 89982311,
+  "release_manifest_sha256": "e5d215ac00357c3c0444e1108c4e8bc78c7530f2ef88be932bec49056509fd87",
+  "release_tree_sha256": "acaf5f8e8ab6304feb5e62091c85fa1ea1cafeead2f865074ab98ab9605e1ccd",
+  "whole_review_tree": {
+    "files": 4079,
+    "bytes": 714775667,
+    "added_files": 861,
+    "preserved_files": 3216,
+    "changed_existing_files": 2
+  },
+  "catalogs": {
+    "review/index.html": "8d72ce96e16a9e222d7ed33d6bc3b2896ca942bac71e8c5a9cc16d5b81b12a3f",
+    "review/r4d/index.html": "26ed4abe1d9d360b376ed9bd9db735c72ab1a5e2c5c4c80a5a5f5d635f3d98db"
+  },
+  "v008_identity_sha256": "ac82dcf8b0d685ec577e5c0d7dd04b1aad71ae74f8af14696911d3e6418503e4",
+  "published_at_utc": "2026-12-18T20:14:40.792900+00:00",
+  "backup_hashes": {
+    "STATE.json": "ad7f1e38e554772e3f7aef56d0afef6f1d04c6a9b99ed01d86f57fcf17127ed9",
+    "PUBLISHED.json": "effc67cf82f34cfb2dffb8a908135b2917ce60d948a93f3fc123585be7c84b46",
+    "rollback.py": "add694085c469234c136a492208843920936a0461ef4063df0c83352a9ec0286",
+    "review.locations.conf.before": "d609742a66e65f5dd04ead22e997880bf553d3ff2b0712a0d52f844cae19c449",
+    "candidate.locations.conf": "c97d0ea63294510b750581200fcb393dd5da9393f32417c5b7bc6017b65ba3d6"
+  },
+  "postcheck": {
+    "all_resources": "861/861 SHA-256, size and MIME exact over HTTPS",
+    "public_packages": 9,
+    "default_package": "r4d-music-shchedryk-industrial-rev5-01",
+    "astra_manifests": 6,
+    "private_reference_hits": 0,
+    "representative_audio": "audio/mpeg; SHA-256 2b5dafaf84b76959b8856029b935bb5f9cd1ca96ef559bb561ddebc902520b46",
+    "nginx": "config PASS; service active",
+    "public_qa": "PENDING"
+  },
+  "limitations": [
+    "Independent external HTTPS QA has not yet completed.",
+    "No physical phone, wired headphones, OS mixer, DAC latency or acoustic output was verified.",
+    "Musical taste and listening acceptance remain Max's decision.",
+    "v008 and all earlier public leaves remain immutable."
+  ]
+}
