@@ -1,0 +1,92 @@
+{
+  "schema": "r4d.music-performance.rev5.public-v009-browser.v1",
+  "candidate_commit": "2cfdf335889b07c7814dffc3e98f1f91025d9929",
+  "runtime_tree": "51db4716924e9acd316dc2eea348d7037d729a85",
+  "mode": "spot",
+  "profile": "390x844",
+  "package_id": "r4d-music-jingle-western-rev5-01",
+  "url": "https://superflight.space/review/r4d/music-performance-01/v009/?qa=1&qa_candidate=2cfdf335889b07c7814dffc3e98f1f91025d9929&qa_tree_sha256=51db4716924e9acd316dc2eea348d7037d729a85&qa_public_v009=1797625853787-spot-r4d-music-jingle-western-rev5-01",
+  "setup": {
+    "option_count": 9,
+    "option_ids": [
+      "r4d-music-shchedryk-industrial-rev5-01",
+      "r4d-music-jingle-western-rev5-01",
+      "r4d-music-mozart-power-rev5-01",
+      "r4d-music-mozart-orchestra-rev5-01",
+      "r4d-music-jingle-swing-rev5-01",
+      "r4d-music-dog-waltz-polka-rev5-01",
+      "r4d-music-mountain-king-rev2-slice-01",
+      "r4d-music-rondo-alla-turca-rev2-01",
+      "r4d-music-wellerman-rev2-01"
+    ],
+    "default_package": "r4d-music-shchedryk-industrial-rev5-01",
+    "start_reachability": {
+      "visible": true,
+      "box": {
+        "x": 20,
+        "y": 776.96875,
+        "width": 350,
+        "height": 58
+      },
+      "swipes": []
+    }
+  },
+  "prepared": {
+    "selected_package": "r4d-music-jingle-western-rev5-01",
+    "runtime_song_id": "r4d-music-jingle-western-rev5-01",
+    "start_pointer": [
+      {
+        "event": "pointerdown",
+        "perf_ms": 1340.5,
+        "audio_s": null,
+        "pointer_id": 2,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "start-button"
+      },
+      {
+        "event": "pointerup",
+        "perf_ms": 1404.8000000715256,
+        "audio_s": null,
+        "pointer_id": 2,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "start-button"
+      }
+    ],
+    "requests": 103,
+    "resource_ready": 89,
+    "decode_start": 88,
+    "session_status": "running"
+  },
+  "interactive": null,
+  "requests": {
+    "total": 131,
+    "external": 130,
+    "schemes": [
+      "blob:",
+      "https:"
+    ],
+    "unexpected": [],
+    "forbidden": []
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "request": [],
+    "http": []
+  },
+  "assertions": {
+    "nine_options_default_shchedryk": true,
+    "package_selected_and_loaded": true,
+    "natural_start_trusted_touch": true,
+    "requests_expected_https_origin": true,
+    "clean_errors": true
+  },
+  "limitations": [
+    "Headed desktop Chromium touch emulation is not a physical Android phone.",
+    "Browser graph PCM is upstream of the OS mixer, wired headphones, DAC and acoustic path."
+  ]
+}
