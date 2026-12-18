@@ -1,0 +1,171 @@
+{
+  "schema": "r4d.music-performance.rev6-difficulty-handoff.v1",
+  "collectionId": "music-rev6-nine-level-difficulty-v003",
+  "card": {
+    "commit": "c6f9bc0f006efb2260196a164cd6c7cb75fee6c2",
+    "blob": "0b2c74d5e1245ebe3d1dcb03cad4d53421693b94"
+  },
+  "productBrief": {
+    "commit": "2ee3dccc61075a0c1639ccd25ced227d60094974",
+    "blob": "5d2016283720f20639bc106070a2948065e8bcf0"
+  },
+  "inputLocks": {
+    "Astra-Sessions.zip": {
+      "bytes": 64018937,
+      "sha256": "7728011bc57aaf74dbf16b51f8c560017257c2abf0234e7388622879f265822b"
+    },
+    "Guitar-Sessions.zip": {
+      "bytes": 36102150,
+      "sha256": "4bb117426cab3c827dee428f038085b1d95ec9ab1eb163088bd72d3e5d49477c"
+    },
+    "privateFullSixAggregateSha256": "dadc3c72eec8245106b66b4e718233b261453ed573458f6a2d806e653fa49311",
+    "publicV009AllowlistSha256": "19859654bee6fdc29034d8d3869a3577b0105c73a1911bc2842d7ba1d3857504"
+  },
+  "identities": {
+    "collectionManifestSha256": "17bf2fdcd01b6e039629fec66a9ece60143cbf7ff1b572808de1b6d45f14f60c",
+    "riskSliceManifestSha256": "f73634e4ca270da25145111a82eea31ce03f69e1b5da448c994022a552e8c8b2",
+    "validationSha256": "76d9b0b552911c63705431153cc1d108f819efa397449ba8acf22762f8769773"
+  },
+  "coverage": {
+    "levelCount": 9,
+    "coarseGroupCount": 616,
+    "playableMomentCount": 1573,
+    "pairCandidateCount": 44,
+    "holdCandidateCount": 39,
+    "newAudioFileCount": 1349,
+    "newAudioBytes": 243665572,
+    "newAudioPolicy": "Only Astra multi-attack subdivisions and independent pair sides; exact v009 coarse phrases and rev2 sampled-event instruments are reused by identity."
+  },
+  "validation": {
+    "status": "PASS",
+    "decodedAudioFileCount": 1349,
+    "decodedSeconds": 920.658413,
+    "maxDecodedPeak": 0.5727471113204956,
+    "minPairSideRms": 0.01651363820647945,
+    "maxPairSumResidualPeak": 5.3463736549019814e-8,
+    "minPhrasePartitionSnrDb": 141.78,
+    "maxPhrasePartitionResidualPeak": 8.940696716308594e-8,
+    "listeningPass": "NOT_CLAIMED",
+    "phonePass": "NOT_CLAIMED"
+  },
+  "riskSlice": {
+    "shchedrykTheme": {
+      "attackSeconds": [
+        9.008889,
+        9.564444,
+        9.842222,
+        10.12
+      ],
+      "momentIds": [
+        "moment-982f8afc0a188309",
+        "moment-f20b70a732520645",
+        "moment-20672674730d2fac",
+        "moment-7d1134be6092a764"
+      ],
+      "audioSha256": [
+        "16337b83ec1018fbc01577372e98bb330faa4b9e0c7417da9f04007e808eb0d2",
+        "142dc9f384040978e7455eeb81ad5b5cde50d266cf8e9158410200a8627d171d",
+        "696d3a366d93017a9ea90dc043c95a4abd248bedc826320f67a36f0b9bc77a62",
+        "f63171605bf0ce7ec33e166f83870eb3fa38f291482c3a0dd3d3ae9b6bf35cb2"
+      ],
+      "doublingDecision": "Steel/Keys/Bells octave/unison doubling is one action, never a pair."
+    },
+    "jingleSwing": {
+      "shiftedGroupCountAtLeast100ms": 24,
+      "minimumOffsetMilliseconds": 362.5,
+      "maximumOffsetMilliseconds": 587.5,
+      "correctExpectedTime": "first authored attack, not two-beat window start"
+    },
+    "polkaPickup": {
+      "windowStartBeat": 6.0,
+      "firstAttackBeat": 7.5,
+      "windowStartSeconds": 3.363243,
+      "firstAttackSeconds": 4.174054,
+      "offsetMilliseconds": 810.811
+    },
+    "instrumentRoleTransition": {
+      "piece": "Rondo alla turca — Janissary Orchestra",
+      "oboeLastRiskAttackSeconds": 7.744949,
+      "clarinetFirstRiskAttackSeconds": 8.236753,
+      "preservedAsSeparatePlayableMoments": true
+    }
+  },
+  "levels": [
+    {
+      "calibrationId": "rev6-shchedryk-industrial-difficulty-v003",
+      "manifestSha256": "34548811c10cc37a65dde1a00dcde4f35f43afe2c112204d8a59077b1a179911",
+      "frequencyCounts1To10": [67, 75, 83, 91, 99, 109, 117, 125, 132, 136],
+      "moments": 136,
+      "pairs": 40,
+      "holds": 21
+    },
+    {
+      "calibrationId": "rev6-jingle-western-difficulty-v003",
+      "manifestSha256": "905630ed3e41c85e0c922ec49ce0cafb135e8cfdf615d0b70b51f6245fcf5e8e",
+      "frequencyCounts1To10": [85, 106, 121, 130, 139, 147, 156, 165, 173, 182],
+      "moments": 182,
+      "pairs": 4,
+      "holds": 3
+    },
+    {
+      "calibrationId": "rev6-mozart-power-difficulty-v003",
+      "manifestSha256": "84dc732a2644e6a5069008ad4fa14b5ae7dae79a998ffd8b6245b67abccadbeb",
+      "frequencyCounts1To10": [128, 164, 203, 227, 253, 271, 284, 296, 309, 321],
+      "moments": 321,
+      "pairs": 0,
+      "holds": 0
+    },
+    {
+      "calibrationId": "rev6-mozart-orchestra-difficulty-v003",
+      "manifestSha256": "90d1b9ff8e6cadd6245f90f3cd36e6f1f868ed69a48b7bea47da1d4b5fba0172",
+      "frequencyCounts1To10": [128, 170, 212, 254, 288, 318, 346, 374, 402, 423],
+      "moments": 423,
+      "pairs": 0,
+      "holds": 0
+    },
+    {
+      "calibrationId": "rev6-jingle-swing-difficulty-v003",
+      "manifestSha256": "4a7059e5ef30a9fc855e840fc559a68ae6d1fa1665ac501c104344bcaf1283c3",
+      "frequencyCounts1To10": [64, 71, 79, 85, 91, 99, 105, 111, 119, 122],
+      "moments": 122,
+      "pairs": 0,
+      "holds": 7
+    },
+    {
+      "calibrationId": "rev6-dog-polka-difficulty-v003",
+      "manifestSha256": "3cd72aba59bf3e42f8d6cdbb47c8410fc5f3f8b6a3b8249f181d5754d4a5d395",
+      "frequencyCounts1To10": [44, 62, 74, 89, 101, 116, 128, 143, 155, 168],
+      "moments": 168,
+      "pairs": 0,
+      "holds": 0
+    },
+    {
+      "calibrationId": "rev6-mountain-king-difficulty-v003",
+      "manifestSha256": "e3db638a41ced3c602e8c53715974b78bce6ee474629429be31f0eb5bf1d22e8",
+      "frequencyCounts1To10": [24, 30, 39, 45, 51, 58, 62, 66, 72, 76],
+      "moments": 76,
+      "pairs": 0,
+      "holds": 3
+    },
+    {
+      "calibrationId": "rev6-rondo-alla-turca-difficulty-v003",
+      "manifestSha256": "1a34e37778bba09825906cc843ec51693b599ffde9f1c0f10c8f58ceb323bb69",
+      "frequencyCounts1To10": [53, 58, 62, 67, 71, 76, 80, 85, 89, 94],
+      "moments": 94,
+      "pairs": 0,
+      "holds": 3
+    },
+    {
+      "calibrationId": "rev6-wellerman-difficulty-v003",
+      "manifestSha256": "23df82126fbfece32b6d0fde6ba19cbd3d111d21ae39ba7e77bad70f05d32c2d",
+      "frequencyCounts1To10": [23, 28, 34, 37, 39, 42, 44, 46, 49, 51],
+      "moments": 51,
+      "pairs": 0,
+      "holds": 2
+    }
+  ],
+  "supersededLocalPreflights": [
+    "calibration-v001",
+    "calibration-v002"
+  ]
+}
