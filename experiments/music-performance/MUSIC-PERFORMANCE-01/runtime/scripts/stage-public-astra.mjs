@@ -143,8 +143,11 @@ function injectCatalogMeta(indexPath, catalogUrl) {
   const marker = `<meta name="${PUBLIC_ASTRA_CATALOG_META}" content="${catalogUrl}">`;
   let html = fs.readFileSync(indexPath, "utf8");
   assert(!html.includes(`name="${PUBLIC_ASTRA_CATALOG_META}"`), "public Astra catalog meta already exists");
-  assert(html.includes('<meta charset="UTF-8">'), "runtime index has no deterministic meta insertion point");
-  html = html.replace('<meta charset="UTF-8">', `<meta charset="UTF-8">\n    ${marker}`);
+  const insertionPoint = html.includes('<meta charset="UTF-8" />')
+    ? '<meta charset="UTF-8" />'
+    : '<meta charset="UTF-8">';
+  assert(html.includes(insertionPoint), "runtime index has no deterministic meta insertion point");
+  html = html.replace(insertionPoint, `${insertionPoint}\n    ${marker}`);
   fs.writeFileSync(indexPath, html, "utf8");
 }
 

@@ -159,7 +159,9 @@ def main() -> int:
         "--catalog-sha256", args.audio_catalog_sha256,
         "--validation-sha256", args.audio_validation_sha256,
     ]
-    stage_result = subprocess.run(stage_command, cwd=repo, text=True, capture_output=True, check=True)
+    stage_result = subprocess.run(stage_command, cwd=repo, text=True, capture_output=True)
+    if stage_result.returncode != 0:
+        raise RuntimeError(f"Public Astra staging failed:\n{stage_result.stderr}")
     stage_summary = json.loads(stage_result.stdout)
     if stage_summary.get("collectionId") != COLLECTION_ID or stage_summary.get("runtimeManifestCount") != 6:
         raise ValueError("Public Astra staging summary is incomplete")
