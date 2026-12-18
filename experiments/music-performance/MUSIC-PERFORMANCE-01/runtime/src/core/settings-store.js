@@ -1,3 +1,5 @@
+import { REV5_DEFAULT_PACKAGE_ID } from "./rev5-levels.js";
+
 export const SETTINGS_SCHEMA = "r4d.music-performance.runtime-settings.v3";
 export const SETTINGS_VERSION = 1;
 export const SNAPSHOT_SCHEMA = "r4d.music-performance.rev3.settings-snapshot.v1";
@@ -181,7 +183,7 @@ export class RuntimeSettingsStore {
         schema: SETTINGS_SCHEMA,
         version: SETTINGS_VERSION,
         global: validateGlobalSettings(parsed.global),
-        lastPackageId: typeof parsed.lastPackageId === "string" ? parsed.lastPackageId : null,
+        lastPackageId: typeof parsed.lastPackageId === "string" ? parsed.lastPackageId : REV5_DEFAULT_PACKAGE_ID,
         packages: recordOrEmpty(parsed.packages),
       };
     } catch {
@@ -189,7 +191,7 @@ export class RuntimeSettingsStore {
         schema: SETTINGS_SCHEMA,
         version: SETTINGS_VERSION,
         global: clone(DEFAULT_GLOBAL_SETTINGS),
-        lastPackageId: null,
+        lastPackageId: REV5_DEFAULT_PACKAGE_ID,
         packages: {},
       };
     }

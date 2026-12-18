@@ -1,0 +1,280 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+
+import {
+  adaptShchedrykRuntimeHandoff,
+  ASTRA_PHRASE_CONTRACT,
+  ASTRA_RUNTIME_PACKAGE_SCHEMA,
+  buildTriggeredPhraseSchedule,
+  validateAstraRuntimePackage,
+} from "../src/core/astra-package.js";
+import {
+  AUTHORED_TEMPO_MAP_SCHEMA,
+  AuthoredTempoMap,
+  AuthoredTempoTransport,
+} from "../src/core/authored-tempo-map.js";
+import {
+  REV5_ASTRA_PACKAGE_IDS,
+  REV5_CONTROL_PACKAGE_IDS,
+  REV5_DEFAULT_PACKAGE_ID,
+  REV5_LEVELS,
+  resolveRev5InitialPackageId,
+  validateRev5LevelRegistry,
+} from "../src/core/rev5-levels.js";
+import { defaultPackageSettings, RuntimeSettingsStore } from "../src/core/settings-store.js";
+
+test("rev5 registry keeps the three controls unchanged and gives all six Astra arrangements stable identities", () => {
+  const registry = validateRev5LevelRegistry();
+  assert.equal(registry.length, 9);
+  assert.deepEqual(registry.slice(0, 3).map((entry) => entry.id), REV5_CONTROL_PACKAGE_IDS);
+  assert.deepEqual(registry.slice(3).map((entry) => entry.id), REV5_ASTRA_PACKAGE_IDS);
+  assert.equal(resolveRev5InitialPackageId(null), REV5_DEFAULT_PACKAGE_ID);
+  assert.equal(resolveRev5InitialPackageId(REV5_CONTROL_PACKAGE_IDS[2]), REV5_CONTROL_PACKAGE_IDS[2]);
+  assert.equal(REV5_LEVELS.filter((entry) => entry.compositionFamily === "mozart-turkish-march").length, 2);
+  assert.equal(REV5_LEVELS.filter((entry) => entry.compositionFamily === "jingle-bells").length, 2);
+});
+
+test("rev5 defaults to Shchedryk and package-scoped saves survive Mozart/Jingle A to B to A and reload", () => {
+  const storage = new MemoryStorage();
+  const initial = new RuntimeSettingsStore(storage);
+  assert.equal(initial.lastPackageId, REV5_DEFAULT_PACKAGE_ID);
+
+  const mozartPower = REV5_ASTRA_PACKAGE_IDS[2];
+  const mozartOrchestra = REV5_ASTRA_PACKAGE_IDS[3];
+  const jingleWestern = REV5_ASTRA_PACKAGE_IDS[1];
+  const jingleSwing = REV5_ASTRA_PACKAGE_IDS[4];
+  const defaults = packageDefaults();
+  initial.updateGlobal({ hitLinePercent: 69 });
+  initial.updatePackage(mozartPower, defaults, { bpm: 111, soloGain: 0.71 });
+  initial.updatePackage(mozartOrchestra, defaults, { bpm: 93, soloGain: 0.82 });
+  initial.updatePackage(jingleWestern, defaults, { bpm: 105, accompanimentGain: 0.61 });
+  initial.updatePackage(jingleSwing, defaults, { bpm: 117, accompanimentGain: 0.74 });
+  initial.setLastPackageId(mozartPower);
+
+  const reopened = new RuntimeSettingsStore(storage);
+  assert.equal(reopened.lastPackageId, mozartPower);
+  assert.equal(reopened.global.hitLinePercent, 69);
+  assert.equal(reopened.package(mozartPower, defaults).bpm, 111);
+  assert.equal(reopened.package(mozartOrchestra, defaults).bpm, 93);
+  assert.equal(reopened.package(jingleWestern, defaults).accompanimentGain, 0.61);
+  assert.equal(reopened.package(jingleSwing, defaults).accompanimentGain, 0.74);
+  reopened.setLastPackageId(mozartOrchestra);
+  reopened.setLastPackageId(mozartPower);
+  assert.equal(new RuntimeSettingsStore(storage).package(mozartPower, defaults).soloGain, 0.71);
+});
+
+test("authored tempo map preserves internal changes and pauses while manual BPM scales the whole performance", () => {
+  const map = new AuthoredTempoMap(tempoMapFixture());
+  assert.equal(map.sourceSecondsAtBeat(4), 2);
+  assert.equal(map.sourceSecondsAtBeat(6), 5);
+  assert.equal(map.sourceSecondsAtBeat(8), 7);
+  assert.equal(map.beatAtSourceSeconds(4.5), 6);
+  assert.equal(map.beatAtSourceSeconds(5), 6);
+  assert.ok(Math.abs(map.sourceSecondsAtBeat(10) - 7.6666666667) < 1e-9);
+
+  let audioTime = 10;
+  const transport = new AuthoredTempoTransport({ now: () => audioTime, tempoMap: map });
+  transport.startAt(10, 0);
+  audioTime = 12;
+  assert.equal(transport.beatAt(), 4);
+  audioTime = 13;
+  assert.equal(transport.beatAt(), 5);
+  assert.equal(transport.setBpmAt(60, audioTime), 5);
+  assert.equal(transport.tempoScale, 0.5);
+  assert.equal(transport.audioTimeForFutureBeat(6, audioTime), 17);
+  assert.equal(transport.audioTimeForFutureBeat(4, audioTime), null);
+  const frozen = transport.pauseAt(14);
+  audioTime = 40;
+  assert.equal(transport.beatAt(), frozen);
+  transport.resumeAt(40);
+  audioTime = 41;
+  assert.ok(transport.beatAt() > frozen);
+  assert.equal(transport.preservesPitch, true);
+});
+
+test("manual step uses the same authored clock and does not advance through a pause twice", () => {
+  const transport = new AuthoredTempoTransport({ now: () => 0, tempoMap: tempoMapFixture() });
+  transport.startAt(0);
+  transport.pauseAt(0);
+  assert.equal(transport.advanceSeconds(4), 6);
+  assert.equal(transport.advanceSeconds(0.5), 6);
+  assert.equal(transport.advanceSeconds(0.5), 6);
+  assert.ok(transport.advanceSeconds(0.25) > 6);
+});
+
+test("Shchedryk adapter accepts authored phrases/backing and schedules a multi-note phrase from the actual tap", () => {
+  const handoff = astraFixture();
+  const adapted = adaptShchedrykRuntimeHandoff(handoff);
+  assert.equal(adapted.id, REV5_DEFAULT_PACKAGE_ID);
+  assert.equal(adapted.roles.automaticPlayerRole, false);
+  assert.equal(adapted.preview.separateTransport, true);
+  assert.equal(adapted.actions[0].notes.length, 3);
+
+  const schedule = buildTriggeredPhraseSchedule(adapted.actions[0], {
+    tempoMap: adapted.tempoMap,
+    tapAudioTime: 10,
+    manualBpm: 50,
+  });
+  assert.deepEqual(schedule.map((note) => Number(note.attackAudioTime.toFixed(3))), [10, 10.3, 10.6]);
+  assert.equal(schedule[0].releaseControlled, false);
+  assert.equal(Number(schedule[0].durationSeconds.toFixed(3)), 0.3);
+
+  const rescheduled = buildTriggeredPhraseSchedule(adapted.actions[0], {
+    tempoMap: adapted.tempoMap,
+    tapAudioTime: 20,
+    manualBpm: 50,
+    phraseSourceOffsetSeconds: 0.2,
+    playedNoteIds: ["phrase-note-01"],
+  });
+  assert.deepEqual(rescheduled.map((note) => note.noteId), ["phrase-note-03"]);
+  assert.equal(Number(rescheduled[0].attackAudioTime.toFixed(3)), 20.2);
+
+  const hold = buildTriggeredPhraseSchedule(adapted.actions[1], {
+    tempoMap: adapted.tempoMap,
+    tapAudioTime: 30,
+    manualBpm: 100,
+  });
+  assert.equal(hold[0].attackAudioTime, 30);
+  assert.equal(hold[0].durationSeconds, null);
+  assert.equal(hold[0].releaseControlled, true);
+});
+
+test("Astra seam rejects hidden solo, technical tones and private source material", () => {
+  const hiddenSolo = astraFixture();
+  hiddenSolo.roles = { ...hiddenSolo.roles, automaticPlayerRole: true };
+  assert.throws(() => validateAstraRuntimePackage(hiddenSolo), /must not autoplay/);
+
+  const tones = astraFixture();
+  tones.soundProvenance = { ...tones.soundProvenance, oscillatorsOrGeneratedTones: true };
+  assert.throws(() => validateAstraRuntimePackage(tones), /technical tones/);
+
+  const sourceArchive = astraFixture();
+  sourceArchive.runtimeFiles = sourceArchive.runtimeFiles.map((file, index) => index === 0
+    ? { ...file, path: `assets/audio/${sourceArchive.packageId}/sources/private.zip` }
+    : file);
+  assert.throws(() => validateAstraRuntimePackage(sourceArchive), /private or source asset/);
+
+  const wrongArrangement = astraFixture();
+  wrongArrangement.packageId = REV5_ASTRA_PACKAGE_IDS[1];
+  wrongArrangement.runtimeFiles = wrongArrangement.runtimeFiles.map((file) => ({
+    ...file,
+    path: file.path.replace(REV5_DEFAULT_PACKAGE_ID, wrongArrangement.packageId),
+  }));
+  assert.throws(() => adaptShchedrykRuntimeHandoff(wrongArrangement), /only accepts/);
+});
+
+function packageDefaults() {
+  return defaultPackageSettings({
+    manualTempo: { defaultBpm: 100 },
+    defaultTimbreId: "authored-arrangement",
+    defaultReleaseId: "authored-release",
+  });
+}
+
+function tempoMapFixture() {
+  return {
+    schema: AUTHORED_TEMPO_MAP_SCHEMA,
+    referenceBpm: 120,
+    durationBeats: 12,
+    segments: [
+      { startBeat: 0, bpm: 120 },
+      { startBeat: 4, bpm: 60 },
+      { startBeat: 8, bpm: 180 },
+    ],
+    pauses: [{ beat: 6, durationSeconds: 1 }],
+  };
+}
+
+function astraFixture() {
+  const packageId = REV5_DEFAULT_PACKAGE_ID;
+  const files = [
+    runtimeFile("solo-steel", `assets/audio/${packageId}/solo/steel.mp3`, "a"),
+    runtimeFile("solo-bells", `assets/audio/${packageId}/solo/bells.mp3`, "b"),
+    runtimeFile("backing-mix", `assets/audio/${packageId}/backing/backing.mp3`, "c"),
+    runtimeFile("reference", `assets/audio/${packageId}/preview/reference.mp3`, "d"),
+    runtimeFile("event-data", `assets/audio/${packageId}/data/events.json`, "e", "data"),
+  ];
+  return {
+    schema: ASTRA_RUNTIME_PACKAGE_SCHEMA,
+    packageId,
+    title: "Щедрик · индастриал-метал",
+    durationBeats: 16,
+    manualTempo: {
+      minBpm: 70,
+      maxBpm: 130,
+      stepBpm: 1,
+      defaultBpm: 100,
+      preservesPitch: true,
+      scalesAuthoredTempoMap: true,
+    },
+    tempoMap: {
+      schema: AUTHORED_TEMPO_MAP_SCHEMA,
+      referenceBpm: 100,
+      durationBeats: 16,
+      segments: [{ startBeat: 0, bpm: 100 }, { startBeat: 8, bpm: 120 }],
+      pauses: [{ beat: 12, durationSeconds: 0.5 }],
+    },
+    roles: {
+      player: ["steel-theme", "bells-theme"],
+      backing: ["rhythm-section"],
+      backingContainsPlayerRole: false,
+      automaticPlayerRole: false,
+    },
+    phraseContract: { ...ASTRA_PHRASE_CONTRACT },
+    actions: [
+      {
+        id: "shchedryk-action-001",
+        expectedBeat: 2,
+        lane: 1,
+        hand: "left",
+        type: "motif",
+        missBehavior: "silent-no-queue",
+        notes: [
+          phraseNote("phrase-note-01", "steel-theme", "solo-steel", 0),
+          phraseNote("phrase-note-02", "steel-theme", "solo-steel", 0.25),
+          phraseNote("phrase-note-03", "bells-theme", "solo-bells", 0.5),
+        ],
+      },
+      {
+        id: "shchedryk-action-002",
+        expectedBeat: 6,
+        lane: 3,
+        hand: "right",
+        type: "hold",
+        missBehavior: "silent-no-queue",
+        notes: [phraseNote("hold-note-01", "steel-theme", "solo-steel", 0, 2)],
+      },
+    ],
+    backingEvents: [
+      { id: "backing-001", roleId: "rhythm-section", assetId: "backing-mix", attackBeat: 0, durationBeats: 16, gain: 0.8 },
+    ],
+    preview: {
+      startBeat: 2,
+      durationBeats: 4,
+      referenceAssetId: "reference",
+      modes: ["reference", "solo", "backing", "together"],
+      alignedFromSamePosition: true,
+      separateTransport: true,
+    },
+    runtimeFiles: files,
+    soundProvenance: {
+      origin: "authored-astra-arrangement",
+      oscillatorsOrGeneratedTones: false,
+      sourceArchivesPublished: false,
+    },
+  };
+}
+
+function runtimeFile(id, path, hex, kind = "audio") {
+  return { id, path, sha256: hex.repeat(64), bytes: 100, kind };
+}
+
+function phraseNote(id, roleId, assetId, offsetBeats, durationBeats = 0.25) {
+  return { id, roleId, assetId, offsetBeats, durationBeats, velocity: 0.8 };
+}
+
+class MemoryStorage {
+  #values = new Map();
+  getItem(key) { return this.#values.get(key) ?? null; }
+  setItem(key, value) { this.#values.set(key, String(value)); }
+}
