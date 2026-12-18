@@ -1,0 +1,37 @@
+{
+  "schema": "r4d.music-performance.ui.astra-levels.rev5",
+  "canonCommit": "d482da3d2231d2e5290461fda63c54274d04535f",
+  "orientation": "portrait",
+  "targets": [{"width":390,"height":844},{"width":320,"height":700}],
+  "defaultWithoutSavedSelection": "astra-shchedryk-industrial-v1",
+  "levels": [
+    {"id":"astra-shchedryk-industrial-v1","title":"Щедрик","style":"Индастриал-метал · Astra","kind":"new"},
+    {"id":"astra-jingle-western-surf-v1","title":"Jingle Bells","style":"Вестерн → сёрф-рок · Astra","kind":"new"},
+    {"id":"astra-mozart-power-v1","title":"Моцарт · Турецкий марш","style":"Пауэр-метал · Astra","kind":"new"},
+    {"id":"astra-mozart-orchestra-march-v1","title":"Моцарт · Турецкий марш","style":"Янычарский оркестр · Шествие · Astra","kind":"new"},
+    {"id":"astra-jingle-swing-last-train-v1","title":"Jingle Bells","style":"Свинг · Последний поезд · Astra","kind":"new"},
+    {"id":"astra-dog-polka-escape-v1","title":"Собачий вальс","style":"Полька · Побег из цирка · Astra","kind":"new"},
+    {"id":"r4d-music-wellerman-rev2-01","title":"Wellerman","style":"v002 · контроль","kind":"legacy"},
+    {"id":"r4d-music-rondo-alla-turca-rev2-01","title":"Rondo alla turca","style":"Классика · v002 контроль","kind":"legacy"},
+    {"id":"r4d-music-mountain-king-rev2-slice-01","title":"В пещере горного короля","style":"Оркестровый v002 контроль","kind":"legacy"}
+  ],
+  "components": {
+    "LevelPicker": {"states":["closed","open","selected","cached","unavailable"],"rowMinHeight":{"default":58,"narrow":54}},
+    "PackagePreparation": {"states":["idle","preparing","ready","failed"],"phases":["player-role","backing","tempo-map","v002-art"],"gameplayFence":true},
+    "ControlLauncher": {"copy":"ПУЛЬТ","states":["idle","pressed","pause-requested"],"activeGameOnly":true},
+    "PauseControlShell": {"tabs":["Игра","Плашки","Звук","QA"],"primaryAction":"Продолжить","inputFence":true},
+    "LayoutDraft": {"states":["applied","pending-valid","pending-conflict","building","failed","unavailable"],"atomicApply":true,"preserveLastValid":true},
+    "LayoutRules": {"items":["action-density","group-size","hand-alternation-and-series","same-lane-repeat-ms","within-hand-transfer-ms","enabled-lanes","stay-switch-preference","double-events","special-holds"]},
+    "PreviewTransport": {"modes":["Оригинал","Соло","Сопровождение","Вместе"],"alignedRange":true,"gameplayClockFrozen":true},
+    "Persistence": {"global":["hit-line","visual-warning","master","visual-effects"],"perLevel":["tempo","layout-applied","layout-draft","mix","package-parameters"],"autosave":true},
+    "SummaryActions": {"primary":"Ещё раз","secondary":"Другой уровень","reuseReadyPackage":true}
+  },
+  "copy": {
+    "restored":"✓ Восстановлены настройки «{title}»",
+    "autosave":"✓ Сохранено автоматически · сейчас",
+    "preparing":"Готовим «{title}» · {style}",
+    "conflict":"Конфликт: строгое чередование невозможно.",
+    "unavailable":"Недоступно: v002 контроль хранит точную сохранённую раскладку и не перестраивается новым алгоритмом.",
+    "previewSupport":"эталонная фраза · игра остаётся на паузе"
+  }
+}

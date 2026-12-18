@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>MUSIC-PERFORMANCE-01 rev5 — Astra levels state sheet</title>
+  <link rel="stylesheet" href="./state-sheet.css" />
+</head>
+<body>
+  <header class="sheet-head">
+    <p class="kicker">MUSIC-PERFORMANCE-01 · REV5 · UI HANDOFF</p>
+    <h1>Девять уровней внутри принятого v002-мира</h1>
+    <p>Один portrait-flow: точный выбор аранжировки → подготовка конкретного пакета → четыре дорожки → intentional pause, реальные правила раскладки и синхронная проба.</p>
+    <div class="non-go">UI direction · не художественная приёмка Max · runtime не изменён</div>
+  </header>
+
+  <main class="sheet-grid">
+    <section class="specimen">
+      <div class="specimen-title"><span>A</span><div><strong>LEVEL PICKER · 390×844</strong><small>Девять отдельных identities; первый вход — «Щедрик».</small></div></div>
+      <div class="phone phone-390 setup-surface">
+        <div class="setup-ghost"><b>Сыграй мелодию сам</b><span>Выбранный уровень и настройки</span></div>
+        <div class="picker-veil"></div>
+        <section class="picker-shell" aria-label="Выбор уровня">
+          <header class="picker-head"><div><small>9 УРОВНЕЙ</small><strong>Выберите уровень</strong></div><button aria-label="Закрыть">×</button></header>
+          <div class="picker-scroll">
+            <button class="level-row selected"><span class="radio">✓</span><span><b>Щедрик</b><small>Индастриал-метал · Astra</small></span><em>НОВЫЙ</em></button>
+            <button class="level-row"><span class="radio"></span><span><b>Jingle Bells</b><small>Вестерн → сёрф-рок · Astra</small></span><em>НОВЫЙ</em></button>
+            <button class="level-row"><span class="radio"></span><span><b>Моцарт · Турецкий марш</b><small>Пауэр-метал · Astra</small></span><em>НОВЫЙ</em></button>
+            <button class="level-row"><span class="radio"></span><span><b>Моцарт · Турецкий марш</b><small>Янычарский оркестр · Шествие · Astra</small></span><em>НОВЫЙ</em></button>
+            <button class="level-row"><span class="radio"></span><span><b>Jingle Bells</b><small>Свинг · Последний поезд · Astra</small></span><em>НОВЫЙ</em></button>
+            <button class="level-row"><span class="radio"></span><span><b>Собачий вальс</b><small>Полька · Побег из цирка · Astra</small></span><em>НОВЫЙ</em></button>
+            <button class="level-row legacy"><span class="radio"></span><span><b>Wellerman</b><small>v002 · контроль</small></span><em>КОНТРОЛЬ</em></button>
+            <button class="level-row legacy"><span class="radio"></span><span><b>Rondo alla turca</b><small>Классика · v002 контроль</small></span><em>КОНТРОЛЬ</em></button>
+            <button class="level-row legacy"><span class="radio"></span><span><b>В пещере горного короля</b><small>Оркестровый v002 контроль</small></span><em>КОНТРОЛЬ</em></button>
+          </div>
+          <footer class="picker-foot"><span><small>ВЫБРАНО</small><b>Щедрик · Индастриал-метал</b></span><button>Готово</button></footer>
+        </section>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <div class="specimen-title"><span>B</span><div><strong>PACKAGE PREPARATION · 320×700</strong><small>Игра закрыта; status называет уровень и фазу.</small></div></div>
+      <div class="phone phone-320 setup-surface narrow-pad">
+        <div class="setup-title"><p>R4D · MUSIC PERFORMANCE 01</p><h2>Сыграй мелодию сам</h2></div>
+        <article class="selected-level">
+          <div><small>ВЫБРАННЫЙ УРОВЕНЬ</small><strong>Щедрик</strong><span>Индастриал-метал · Astra</span></div><button>Сменить</button>
+        </article>
+        <div class="setup-control"><span>Темп</span><b>100% исходного</b></div>
+        <div class="setup-control"><span>Визуальная скорость</span><b>3.1 s</b></div>
+        <button class="start-button busy" disabled>Готовим «Щедрик»…</button>
+        <section class="prepare-card" aria-live="polite">
+          <header><span class="spinner"></span><div><strong>Готовим «Щедрик»</strong><small>Индастриал-метал · Astra</small></div></header>
+          <div class="phase done"><span>Партия игрока</span><b>58 / 58</b></div>
+          <div class="phase active"><span>Сопровождение</span><b>31 / 44</b></div>
+          <div class="phase"><span>Карта темпа</span><b>готово</b></div>
+          <div class="phase"><span>Арт v002</span><b>13 / 13 · кэш</b></div>
+          <div class="progress"><i style="width:78%"></i></div>
+          <p>Игра откроется, когда пакет будет готов.</p>
+        </section>
+        <p class="setup-note">Настройки и уже готовые пакеты сохраняются.</p>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <div class="specimen-title"><span>C</span><div><strong>ACTIVE GAME · 390×844</strong><small>Новый title/style; механика и четыре дорожки v002 без изменений.</small></div></div>
+      <div class="phone phone-390 game-world">
+        <div class="game-hud">
+          <div class="track-copy"><strong>Щедрик</strong><small>Индастриал-метал · 100% исходного темпа</small></div>
+          <button class="control-launcher" aria-label="Открыть пульт и поставить игру на паузу"><span class="sliders-icon"><i></i><i></i><i></i></span><b>ПУЛЬТ</b></button>
+        </div>
+        <div class="lanes"><i></i><i></i><i></i><i></i></div>
+        <div class="rhythm-band"><span>РИТМ</span></div>
+        <img class="note n-a" src="../../runtime/assets/ui/rev2/sprites/short-normal.png" alt="" />
+        <img class="note n-b" src="../../runtime/assets/ui/rev2/sprites/hold-normal.png" alt="" />
+        <img class="note n-c" src="../../runtime/assets/ui/rev2/sprites/short-normal.png" alt="" />
+        <img class="note n-d" src="../../runtime/assets/ui/rev2/sprites/short-normal.png" alt="" />
+        <div class="lane-numbers"><span>I</span><span>II</span><span>III</span><span>IV</span></div>
+        <div class="world-caption">портрет · плашки нажимаются сами · Пульт только сверху</div>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <div class="specimen-title"><span>D</span><div><strong>A→B→A RESTORED · 320×700</strong><small>Общие настройки не смешаны с per-level.</small></div></div>
+      <div class="phone phone-320 game-world">
+        <div class="world-veil"></div>
+        <section class="control-shell compact-shell">
+          <header class="panel-head"><div><small>ПАУЗА · 42.600 s</small><strong>Пульт исполнения</strong></div><button class="continue-button">Продолжить</button></header>
+          <nav class="panel-tabs"><button class="active">Игра</button><button>Плашки</button><button>Звук</button><button>QA</button></nav>
+          <div class="panel-scroll">
+            <div class="restored">✓ Восстановлены настройки «Щедрик»</div>
+            <article class="level-switch-card"><div><small>ЭТОТ УРОВЕНЬ</small><strong>Щедрик</strong><span>Индастриал-метал · Astra</span></div><button>Сменить</button></article>
+            <div class="scope-row"><span class="scope device">УСТРОЙСТВО</span><span>не изменилось при A→B→A</span></div>
+            <div class="fact-pills"><span>Линия <b>71%</b></span><span>Visual <b>3.1 s</b></span><span>Master <b>85</b></span><span>FX <b>70%</b></span></div>
+            <div class="scope-row"><span class="scope song">ЭТОТ УРОВЕНЬ</span><span class="state applied">✓ ПРИМЕНЕНО</span></div>
+            <div class="control-card"><div class="field-head"><label>Темп</label><output>108% · ≈127 BPM сейчас</output></div><div class="range"><i style="width:58%"></i><b style="left:58%"></b></div><small>Масштаб исходной карты · высота не меняется</small></div>
+            <div class="control-card"><div class="field-head"><label>Раскладка</label><output>Мой: попеременно</output></div><div class="mini-summary"><span>164 действия</span><span>пик 2.8 / s</span><span>Л/П 83 / 81</span></div></div>
+            <div class="control-card mix"><span>СОЛО <b>58</b></span><i><b style="width:58%"></b></i><span>СОПРОВОЖДЕНИЕ <b>72</b></span><i><b style="width:72%"></b></i></div>
+            <p class="autosave">✓ Сохранено автоматически · сейчас</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <div class="specimen-title"><span>E</span><div><strong>LAYOUT DRAFT + FACTS · 390×844</strong><small>Реальные rules; прогноз не выдаётся за достигнутый факт.</small></div></div>
+      <div class="phone phone-390 game-world">
+        <div class="world-veil"></div>
+        <section class="control-shell">
+          <header class="panel-head"><div><small>ПАУЗА · ПОЗИЦИЯ СОХРАНЕНА</small><strong>Пульт исполнения</strong></div><button class="continue-button">Продолжить</button></header>
+          <nav class="panel-tabs"><button>Игра</button><button class="active">Плашки</button><button>Звук</button><button>QA</button></nav>
+          <div class="panel-scroll">
+            <div class="preset-bar"><button>Доступный старт</button><button class="selected">Мой: попеременно</button><button>Новый набор</button></div>
+            <div class="scope-row"><span class="scope song">ЩЕДРИК · ЭТОТ УРОВЕНЬ</span><span class="state pending">● ЧЕРНОВИК</span></div>
+            <div class="rules-grid">
+              <article><small>ЧАСТОТА ДЕЙСТВИЙ</small><strong>0.48 / долю</strong><span>ПРЕДПОЧТЕНИЕ · прогноз 158–166</span></article>
+              <article><small>РАЗМЕР ГРУППЫ</small><strong>≤3 ноты · ≤0.75 доли</strong><span>ОГРАНИЧЕНИЕ</span></article>
+              <article><small>ЧЕРЕДОВАНИЕ РУК</small><strong>предпочитать · серия ≤2</strong><span>предел серии — ограничение</span></article>
+              <article><small>ПОВТОР / ПЕРЕНОС</small><strong>≥300 / ≥420 ms</strong><span>0.59 / 0.83 доли сейчас</span></article>
+              <article><small>КОЛОНКИ / ВНУТРИ РУКИ</small><strong>1 2 3 4 · переходить</strong><span>L 1–2 · R 3–4</span></article>
+              <article><small>ПАРЫ / SPECIAL HOLD</small><strong>≤8% / ≤6%</strong><span>оба включены</span></article>
+            </div>
+            <section class="projection"><header><strong>ПРОГНОЗ ПО ЧЕРНОВИКУ</strong><span>не факт</span></header><div><b>158–166</b><small>действий</small></div><div><b>2.6–3.0 / s</b><small>короткий пик</small></div><div><b>≤2</b><small>серия рукой</small></div></section>
+            <section class="facts"><header><strong>ФАКТ ПОСТРОЕННОЙ РАСКЛАДКИ</strong><span>last-valid</span></header><dl><div><dt>Действий</dt><dd>152</dd></div><div><dt>Среднее</dt><dd>1.78 / s</dd></div><div><dt>Пик</dt><dd>2.74 / s · такт 31</dd></div><div><dt>Л / П</dt><dd>77 / 75</dd></div><div><dt>Макс. серия</dt><dd>2</dd></div><div><dt>Повт. / перен.</dt><dd>18 / 29</dd></div><div><dt>Пары / hold</dt><dd>8 / 6</dd></div><div><dt>ID</dt><dd>shch-7C2A · alg 1.2</dd></div></dl></section>
+            <button class="rebuild">Перестроить и начать заново</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <div class="specimen-title"><span>F</span><div><strong>CONFLICT + UNAVAILABLE · 320×700</strong><small>Last-valid остаётся; control v002 не регенерируется.</small></div></div>
+      <div class="phone phone-320 game-world">
+        <div class="world-veil"></div>
+        <section class="control-shell compact-shell">
+          <header class="panel-head"><div><small>ПАУЗА · DRAFT СОХРАНЁН</small><strong>Пульт исполнения</strong></div><button class="continue-button">Продолжить</button></header>
+          <nav class="panel-tabs"><button>Игра</button><button class="active">Плашки</button><button>Звук</button><button>QA</button></nav>
+          <div class="panel-scroll">
+            <div class="scope-row"><span class="scope song">ЩЕДРИК</span><span class="state conflict">КОНФЛИКТ · НЕ ПРИМЕНЁН</span></div>
+            <div class="draft-two"><span><small>Чередование</small><b>строго · серия 1</b></span><span><small>Колонки</small><b>только 1–2</b></span></div>
+            <div class="conflict-box"><strong>Строгое чередование невозможно</strong><p>Дорожки 1–2 принадлежат левой руке. Ничего не изменено автоматически.</p><button>Предложение: включить 3–4</button></div>
+            <div class="last-valid"><header><strong>Продолжает действовать</strong><span class="state applied">✓ РАБОЧАЯ</span></header><b>Щедрик · Доступный старт v1</b><div><span>152 действия</span><span>Л/П 77/75</span><span>серия 2</span></div></div>
+            <button class="rebuild disabled" disabled>Перестроить и начать заново</button>
+            <p class="reason">Недоступно: сначала устраните конфликт. Continue использует рабочую раскладку.</p>
+            <div class="unavailable-box"><span class="state unavailable">НЕДОСТУПНО</span><strong>v002 контроль</strong><p>Точная сохранённая раскладка не перестраивается новым алгоритмом.</p><button>Создать изменяемый набор</button></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <div class="specimen-title"><span>G</span><div><strong>ALIGNED PREVIEW · 390×844</strong><small>Оригинал / соло / сопровождение / вместе делят один range.</small></div></div>
+      <div class="phone phone-390 game-world">
+        <div class="world-veil"></div>
+        <section class="control-shell">
+          <header class="panel-head"><div><small>ПАУЗА · 42.600 s · ИГРА ЗАМОРОЖЕНА</small><strong>Пульт исполнения</strong></div><button class="continue-button">Продолжить</button></header>
+          <nav class="panel-tabs"><button>Игра</button><button>Плашки</button><button class="active">Звук</button><button>QA</button></nav>
+          <div class="panel-scroll">
+            <div class="scope-row"><span class="scope song">ЩЕДРИК · ЭТОТ УРОВЕНЬ</span><span class="state applied">✓ ПРИМЕНЕНО</span></div>
+            <div class="preview-title"><strong>Быстрая проба</strong><small>эталонная фраза · игра остаётся на паузе</small></div>
+            <div class="phrase-card"><small>ФРАЗА</small><strong>Тема и тяжёлое возвращение</strong><span>0:18.200 — 0:30.200 · ровно 12.0 s</span></div>
+            <div class="preview-actions"><button>Оригинал<small>Astra reference</small></button><button>Соло<small>эталонное автоисполнение</small></button><button>Сопровождение</button><button class="playing">■ Вместе</button></div>
+            <div class="align-card">
+              <header><span>0:18.200</span><b>ОДИН RANGE</b><span>0:30.200</span></header>
+              <div><label>ОРИГИНАЛ</label><i class="wave w1"></i></div>
+              <div><label>СОЛО</label><i class="wave w2"></i></div>
+              <div><label>СОПРОВ.</label><i class="wave w3"></i></div>
+              <div><label>ВМЕСТЕ</label><i class="wave w4"></i></div>
+              <footer><span style="left:53%"></span><b>0:06.4 / 0:12.0</b></footer>
+            </div>
+            <p class="preview-status"><span></span> Preview: вместе · 0:06.4 / 0:12.0</p>
+            <div class="control-card mix"><span>MASTER <b>85</b></span><i><b style="width:85%"></b></i><span>СОЛО <b>58</b></span><i><b style="width:58%"></b></i><span>СОПРОВОЖДЕНИЕ <b>72</b></span><i><b style="width:72%"></b></i></div>
+            <p class="reason">Continue сначала остановит preview, затем вернёт игровой transport без повторной атаки.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <div class="specimen-title"><span>H</span><div><strong>SUMMARY · FAST REPLAY · 320×700</strong><small>Повтор готового пакета или быстрый выбор другого уровня.</small></div></div>
+      <div class="phone phone-320 summary-surface">
+        <div class="summary-stars">✦ <span>✦</span> ✦</div>
+        <p class="eyebrow">ИСПОЛНЕНИЕ ЗАВЕРШЕНО</p>
+        <h2>Щедрик</h2><p class="summary-style">Индастриал-метал · Astra</p>
+        <div class="summary-facts"><div><small>СЫГРАНО</small><b>126 / 152</b></div><div><small>ПРОПУЩЕНО</small><b>26</b></div><div><small>HOLD</small><b>5 / 6</b></div><div><small>РАСКЛАДКА</small><b>Мой: попеременно</b></div></div>
+        <p class="cache-ready">✓ Пакет готов · повтор без загрузки</p>
+        <button class="replay">Ещё раз</button>
+        <button class="choose-another">Другой уровень</button>
+        <p class="summary-note">Повтор сохраняет applied layout, tempo и mix.<br />Другой уровень начинает отдельный прогон.</p>
+      </div>
+    </section>
+  </main>
+
+  <section class="component-board">
+    <header><p class="kicker">EXACT STATES · BUILDER COPY</p><h2>Preparation, switch, persistence и package-local failure</h2></header>
+    <div class="component-grid">
+      <article><div class="scope-row"><strong>Новый уровень из пульта</strong><span class="state pending">НОВЫЙ ПРОГОН</span></div><h3>Jingle Bells</h3><p>Вестерн → сёрф-рок · Astra</p><div class="button-row"><button class="primary">Подготовить новый уровень</button><button>Остаться здесь</button></div><small>Текущая попытка остаётся paused до явного выбора.</small></article>
+      <article><div class="scope-row"><strong>Preparation failed</strong><span class="state error">НЕ ГОТОВО</span></div><h3>Не удалось подготовить «Jingle Bells»</h3><p>Партия игрока: недоступен обязательный ресурс.</p><div class="button-row"><button class="primary">Повторить</button><button>Другой уровень</button></div><small>Кэш других уровней и настройки сохранены.</small></article>
+      <article><div class="scope-row"><strong>A→B→A</strong><span class="state applied">ВОССТАНОВЛЕНО</span></div><h3>Щедрик</h3><p>Темп 108% · Мой: попеременно · соло/сопровождение 58/72</p><p class="success-note">✓ Линия 71% и visual 3.1 s остались общими</p></article>
+      <article><div class="scope-row"><strong>Tempo/layout conflict</strong><span class="state conflict">НЕ ПРИМЕНЁН</span></div><h3>125% · такт 24</h3><p>Перенос ≥420 ms не помещается в локальный интервал 384 ms.</p><div class="button-row"><button>Изменить перенос</button><button>Вернуть 110%</button></div><small>Ни tempo, ни layout не меняются автоматически.</small></article>
+      <article><div class="scope-row"><strong>Preview loading</strong><span class="state loading">12 / 18</span></div><h3>Щедрик · соло</h3><div class="loading-line"><i style="width:67%"></i></div><p>Подготовка ресурса. Оригинал и сопровождение уже доступны.</p><small>Continue остаётся доступен; gameplay frozen.</small></article>
+      <article><div class="scope-row"><strong>Snapshot identity</strong><span class="state applied">СОВМЕСТИМ</span></div><code>astra-shchedryk-industrial-v1<br />layout shch-7C2A · alg 1.2 · seed 04F2</code><div class="button-row"><button class="primary">Копировать снимок</button><button>Импортировать</button></div><small>Applied по умолчанию; draft помечается отдельно.</small></article>
+    </div>
+  </section>
+</body>
+</html>
