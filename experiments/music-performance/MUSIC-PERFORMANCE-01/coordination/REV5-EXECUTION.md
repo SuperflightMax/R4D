@@ -14,7 +14,7 @@
 - Первый full-six Product candidate `a2fdf4796d14dd51753e3c300293acb36863bbf4` независимо воспроизвёл дефект: быстрый Restart сбрасывал package BPM (Shchedryk `130→108`, Jingle Western `146→122`). Он зафиксирован как known-failing pre-fix и не является релизным кандидатом.
 - Superseding Product candidate: commit `2095f8fbbab9189228c7ec774fa4946abf0a027f`, tree `15d332feb81680f180f37d8b5e4610995f57b99e`, runtime subtree `0c6ca8c878e688112b8fdc5ff77a89fcb283ee6c`; изменены только `runtime/src/app.js` и regression test. Product checks `58/58`, `check`, `integration-check`, `private-astra-check` — PASS.
 - Независимый exact gate завершён verdict `PRIVATE_FULL_SIX_LOCAL_PASS_WITH_LIMITATIONS`, QA commit `730247df0c6e4d60619fcad1757331c17aaaa2c7`. Restart-дефект закрыт на `2095f8…`; все шесть полных пакетов прошли `23/23` browser assertions каждый, trusted PCM, slow/default/fast, complete tails, miss/hands-off, hold/release, A→B→A/reload, manual step и регрессию старых `24/53/23` уровней.
-- Music `RIGHTS.md` фактически установил: ни один exact ZIP не содержит отдельного `LICENSE`/`COPYING` или иного письменного разрешения публично разместить шесть masters/производные audio. Поэтому private/local работа разрешена, а arrangement/master publication имеет отдельный статус `BLOCKED_PENDING_WRITTEN_PERMISSION`.
+- Исходная проверка Music `RIGHTS.md` верно установила отсутствие лицензии внутри exact ZIP. Позднее Max дал отдельное письменное подтверждение открытой Review-публикации: `Sentinel_1eca83e9bd7c8191a633985dab7412d1` в ответ на `Sentinel_a7c2f20173508191b7a8b3308a7b1836`, публичный GO `Sentinel_ae4c1dfbe8e0819195b0c6fc030e28e0`. Разрешение ограничено exact шестью Astra masters и их runtime-производными; source ZIP/FLAC/stems/source locks/banks, приватные ссылки и иные материалы не разрешены. Дополнительных credit-условий не сообщено: сохраняются только уже известные обязательные notices, новые не изобретаются.
 
 ## 2. Владельцы и write scopes
 
@@ -37,7 +37,7 @@
 5. Первый полный candidate `a2fdf479…` не прошёл Restart gate. Подтверждённый дефект исправил только Product; PASS старого SHA не переносился.
 6. Technical QA получил ровно superseding full SHA `2095f8…` с pinned Music identity и завершил новый независимый gate commit `730247df…`. Доказан локальный browser/runtime contract для всех шести новых уровней и регрессии старых трёх. Desktop touch/browser PCM не называются физическим phone/headphones PASS; настоящий mobile background, аппаратный тракт и вкус остаются вне доказанного.
 7. Следующий исполнимый шаг не требует нового Product/QA цикла при неизменных bytes: сохранять exact private candidate и QA evidence. Любое изменение runtime/Music создаёт новый SHA и требует свежего независимого gate.
-8. Даже достаточный local QA PASS не открывает Review при `BLOCKED_PENDING_WRITTEN_PERMISSION`. Только после письменного rights-unblock Lead фиксирует exact release candidate, public allowlist/manifest/tree hashes и rollback, затем один раз публикует новую immutable Review-версию и передаёт exact URL тому же QA для public cache-busted postcheck.
+8. Rights gate открыт точными Sentinel-подтверждениями выше, но local private PASS не переносится на новый public payload. Music сначала выдаёт exact public-derivative allowlist/package, Product собирает на K: один staged public candidate, затем Technical QA независимо проверяет exact candidate. Только после PASS Lead фиксирует manifest/tree hashes и rollback, один раз публикует новую immutable Review-версию и передаёт exact URL тому же QA для public cache-busted postcheck.
 
 ## 4. Integration gate
 
@@ -54,14 +54,18 @@
 Два gate независимы:
 
 - `INTERNAL_PRIVATE_INTEGRATION`: **PASS_WITH_LIMITATIONS** на exact `2095f8fbbab9189228c7ec774fa4946abf0a027f` / QA `730247df0c6e4d60619fcad1757331c17aaaa2c7`. Настоящий Android background/foreground, проводные наушники/DAC, физическая two-thumb playability и человеческое прослушивание не проверены; это не публичное распространение и не музыкальная приёмка Max.
-- `ARRANGEMENT_MASTER_PUBLICATION`: `BLOCKED_PENDING_WRITTEN_PERMISSION`. В public Git/webroot запрещены шесть master/derived player/backing/motif audio, private ZIP/source-locks/banks/links и любые эквивалентные извлечённые bytes.
+- `ARRANGEMENT_MASTER_PUBLICATION_RIGHTS`: **CLEARED_FOR_EXACT_REVIEW_SCOPE** по `Sentinel_1eca83e9bd7c8191a633985dab7412d1` и `Sentinel_ae4c1dfbe8e0819195b0c6fc030e28e0`. В public payload разрешены только шесть названных masters и необходимые runtime player/backing/motif derivatives; private ZIP/FLAC/stems/source locks/banks/links и unrelated bytes запрещены.
+- `V009_RELEASE`: **HOLD_PENDING_EXACT_STAGED_PUBLIC_CANDIDATE_AND_INDEPENDENT_QA**. Положительный private/local verdict `730247df…` не является QA нового lossy/public allowlist.
 
-Минимальный unblock для второго gate: письменное подтверждение права разместить в Superflight Review шесть названных Astra masters — Shchedryk Industrial, Jingle Western, Mozart Power, Mozart Orchestra 01, Jingle Swing 03 и Polka 05 — и производные player/backing/motif audio, с указанной допустимой формой attribution и режима доступа. Это подтверждение сейчас не запрашивается как условие внутренней работы; команда продолжает все независимые private/local части.
+Rights-unblock получен ровно для Superflight Review и шести названных Astra masters — Shchedryk Industrial, Jingle Western, Mozart Power, Mozart Orchestra 01, Jingle Swing 03 и Polka 05 — вместе с runtime player/backing/motif derivatives. Он не расширяет права на исходники или иные материалы и не заменяет technical packaging/QA gate.
 
-## 5. Будущий Review route — HOLD
+## 5. Review v009 route — reserved, publication HOLD
 
 - Следующая версия резервируется как новая immutable `https://superflight.space/review/r4d/music-performance-01/v009/`.
-- Предполагаемый leaf/root: `review/r4d/music-performance-01/v009/` / `/srv/superflight-review/releases/music-performance-01-v009`.
+- Leaf/root: `review/r4d/music-performance-01/v009/` / `/srv/superflight-review/releases/music-performance-01-v009`; canonical Review catalog update входит в тот же один serialized release.
 - Backup/rollback marker: `/opt/superflight-studio/backups/review-music-performance-01-v009`; перед switch обязательны отсутствие уже существующего v009, exact active-root/catalog/protected-byte hashes, свободное место, allowlist completeness и recoverable rollback.
+- Public staging выполняется только на `K:\Agents\R4D\Music-Performance-01\release\v009\`; на E: payload не собирается. На момент reservation свободно K: `58,658,799,616` bytes (`54.63 GiB`), E: `12,372,865,024` bytes (`11.52 GiB`).
+- Read-only server preflight 2026-12-18 подтвердил: live root `/srv/superflight-review/releases/millionko-aztec-living-astronomical-temple-v02-exact-d43f0376-20261211`, snippet SHA-256 `d609742a66e65f5dd04ead22e997880bf553d3ff2b0712a0d52f844cae19c449`, manifest SHA-256 `1caeba919a14a232138565c006ecc71c047b9d77346d70235e9e799a64b87518`, `3,218` files / `624,792,699` bytes, Review free `45,161,779,200` bytes. V009 leaf/root/backup отсутствуют; shared lock `/run/lock/superflight-domain-split.lock` не имеет holders; nginx active и config test PASS.
+- Будущий publisher под общей lock клонирует именно заново прочитанный актуальный active root, сохраняет все чужие bytes/metadata и v008 identity `ac82dcf8b0d685ec577e5c0d7dd04b1aad71ae74f8af14696911d3e6418503e4`, добавляет только exact v009 leaf и guarded catalog delta. Приведённый preflight — snapshot, не разрешение pin-ить старый root при более позднем switch.
 - V001–v008, active catalog content других работ, production containers, DNS, access/known_hosts и shared cache policy не изменяются.
-- Сейчас v009 gate `HOLD`: exact полный Product candidate `2095f8…` и independent local QA `730247df…` существуют, но `ARRANGEMENT_MASTER_PUBLICATION` остаётся `BLOCKED_PENDING_WRITTEN_PERMISSION`. До письменного rights-unblock запрещены server mutation, публикация v009 и копирование audio/private sources в public Git/webroot; v008, release/server и прежние immutable leaves неизменны.
+- Сейчас v009 gate `HOLD`: private Product candidate `2095f8…` и local QA `730247df…` существуют, rights scope открыт, но exact staged public candidate и его independent QA ещё отсутствуют. Server mutation и публикация v009 запрещены; v008, release/server и прежние immutable leaves неизменны.
