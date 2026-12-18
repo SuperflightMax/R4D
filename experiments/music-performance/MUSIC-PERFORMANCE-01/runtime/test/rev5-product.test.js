@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import test from "node:test";
 
 import {
@@ -71,6 +72,24 @@ test("rev5 defaults to Shchedryk and package-scoped saves survive Mozart/Jingle 
   reopened.setLastPackageId(mozartOrchestra);
   reopened.setLastPackageId(mozartPower);
   assert.equal(new RuntimeSettingsStore(storage).package(mozartPower, defaults).soloGain, 0.71);
+});
+
+test("quick restart rehydrates the saved package BPM before preparing the next attempt", () => {
+  const storage = new MemoryStorage();
+  const store = new RuntimeSettingsStore(storage);
+  const defaults = packageDefaults();
+  const shchedryk = REV5_DEFAULT_PACKAGE_ID;
+  const jingleSwing = REV5_ASTRA_PACKAGE_IDS[4];
+  store.updatePackage(shchedryk, defaults, { bpm: 130 });
+  store.updatePackage(jingleSwing, defaults, { bpm: 135 });
+
+  assert.equal(store.package(shchedryk, defaults).bpm, 130);
+  assert.equal(store.package(jingleSwing, defaults).bpm, 135);
+  assert.equal(new RuntimeSettingsStore(storage).package(shchedryk, defaults).bpm, 130);
+
+  const app = fs.readFileSync(new URL("../src/app.js", import.meta.url), "utf8");
+  assert.match(app, /restartButton\.addEventListener\("click", restartWithSavedPackageSettings\)/);
+  assert.match(app, /async function restartWithSavedPackageSettings\(\)\s*\{\s*renderPackageOptions\(false\);\s*await prepareAndStart\(\);\s*\}/);
 });
 
 test("authored tempo map preserves internal changes and pauses while manual BPM scales the whole performance", () => {

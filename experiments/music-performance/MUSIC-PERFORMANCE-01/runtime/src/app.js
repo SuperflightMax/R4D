@@ -164,7 +164,7 @@ async function loadCatalog() {
 
 function bindEvents() {
   elements.startButton.addEventListener("click", prepareAndStart);
-  elements.restartButton.addEventListener("click", prepareAndStart);
+  elements.restartButton.addEventListener("click", restartWithSavedPackageSettings);
   elements.backButton.addEventListener("click", () => showSetup("Выбери произведение и начни новое исполнение."));
   elements.packageSelect.addEventListener("change", () => {
     settingsStore.setLastPackageId(elements.packageSelect.value);
@@ -271,6 +271,11 @@ function renderStaticOptions() {
   elements.visualSpeedSelect.replaceChildren(...VISUAL_SPEED_OPTIONS.map((option) => new Option(option.label, option.id)));
   elements.visualSpeedSelect.value = globalSettings.warningSeconds <= 2.5 ? "compact" : "readable";
   elements.spatialFxInput.checked = false;
+}
+
+async function restartWithSavedPackageSettings() {
+  renderPackageOptions(false);
+  await prepareAndStart();
 }
 
 function renderCatalog() {
