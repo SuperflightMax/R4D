@@ -1,0 +1,139 @@
+{
+  "schema": "r4d.music-performance.qa.rev6-verification.v1",
+  "verdict": "NOT_REV6",
+  "candidateKind": "baseline-v009",
+  "identity": {
+    "productCommit": "2cfdf335889b07c7814dffc3e98f1f91025d9929",
+    "runtimeSubtree": "51db4716924e9acd316dc2eea348d7037d729a85",
+    "publicQaCommit": "def47451620dccc988abc29507e73682860df703",
+    "buildIdentity": "79e13c7d1deabc818f475da1fd7ecc02b696c9bb2b1fc0bf844ed8fcd971ce5a",
+    "calibrationVersion": null,
+    "observedBuildIdentityFile": {
+      "path": "K:\\Agents\\R4D\\Music-Performance-01\\Review\\v009\\composite-v009-2cfdf33-r9\\public\\build-identity.json",
+      "sha256": "79e13c7d1deabc818f475da1fd7ecc02b696c9bb2b1fc0bf844ed8fcd971ce5a",
+      "productCommit": "2cfdf335889b07c7814dffc3e98f1f91025d9929",
+      "runtimeSubtree": "51db4716924e9acd316dc2eea348d7037d729a85",
+      "buildIdentity": null,
+      "expectedBuildIdentity": "79e13c7d1deabc818f475da1fd7ecc02b696c9bb2b1fc0bf844ed8fcd971ce5a"
+    }
+  },
+  "counts": {
+    "songs": 9,
+    "linkedConfigs": 0,
+    "independentAxisConfigs": 0,
+    "issues": 21
+  },
+  "issues": [
+    {
+      "code": "REV6_CONTROLS_ABSENT",
+      "path": "",
+      "message": "v009 has no three linked/independent 1-10 controls"
+    },
+    {
+      "code": "LINKED_MATRIX_MISSING",
+      "path": "",
+      "message": "observed 0/90 linked configurations"
+    },
+    {
+      "code": "INDEPENDENT_MATRIX_MISSING",
+      "path": "",
+      "message": "observed 0/270 independent-axis configurations"
+    },
+    {
+      "code": "PHRASE_WINDOW_CEILING",
+      "path": "songs[r4d-music-shchedryk-industrial-rev5-01]",
+      "message": "67 actions cap 233 source events"
+    },
+    {
+      "code": "PAIRS_NOT_BUILT",
+      "path": "songs[r4d-music-shchedryk-industrial-rev5-01]",
+      "message": "0 actual pairs; 85 raw simultaneous source moments require musical classification"
+    },
+    {
+      "code": "ATTACK_ALIGNMENT_MISMATCH",
+      "path": "songs[r4d-music-shchedryk-industrial-rev5-01]",
+      "message": "1 phrase windows differ from first source attack by >1 ms"
+    },
+    {
+      "code": "PHRASE_WINDOW_CEILING",
+      "path": "songs[r4d-music-jingle-western-rev5-01]",
+      "message": "85 actions cap 337 source events"
+    },
+    {
+      "code": "PAIRS_NOT_BUILT",
+      "path": "songs[r4d-music-jingle-western-rev5-01]",
+      "message": "0 actual pairs; 19 raw simultaneous source moments require musical classification"
+    },
+    {
+      "code": "ATTACK_ALIGNMENT_MISMATCH",
+      "path": "songs[r4d-music-jingle-western-rev5-01]",
+      "message": "8 phrase windows differ from first source attack by >1 ms"
+    },
+    {
+      "code": "PHRASE_WINDOW_CEILING",
+      "path": "songs[r4d-music-mozart-power-rev5-01]",
+      "message": "128 actions cap 719 source events"
+    },
+    {
+      "code": "PAIRS_NOT_BUILT",
+      "path": "songs[r4d-music-mozart-power-rev5-01]",
+      "message": "0 actual pairs; current phrase-window granularity exposes no separate same-time actions"
+    },
+    {
+      "code": "ATTACK_ALIGNMENT_MISMATCH",
+      "path": "songs[r4d-music-mozart-power-rev5-01]",
+      "message": "128 phrase windows differ from first source attack by >1 ms"
+    },
+    {
+      "code": "PHRASE_WINDOW_CEILING",
+      "path": "songs[r4d-music-mozart-orchestra-rev5-01]",
+      "message": "128 actions cap 791 source events"
+    },
+    {
+      "code": "PAIRS_NOT_BUILT",
+      "path": "songs[r4d-music-mozart-orchestra-rev5-01]",
+      "message": "0 actual pairs; current phrase-window granularity exposes no separate same-time actions"
+    },
+    {
+      "code": "ATTACK_ALIGNMENT_MISMATCH",
+      "path": "songs[r4d-music-mozart-orchestra-rev5-01]",
+      "message": "96 phrase windows differ from first source attack by >1 ms"
+    },
+    {
+      "code": "PHRASE_WINDOW_CEILING",
+      "path": "songs[r4d-music-jingle-swing-rev5-01]",
+      "message": "64 actions cap 135 source events"
+    },
+    {
+      "code": "PAIRS_NOT_BUILT",
+      "path": "songs[r4d-music-jingle-swing-rev5-01]",
+      "message": "0 actual pairs; current phrase-window granularity exposes no separate same-time actions"
+    },
+    {
+      "code": "ATTACK_ALIGNMENT_MISMATCH",
+      "path": "songs[r4d-music-jingle-swing-rev5-01]",
+      "message": "57 phrase windows differ from first source attack by >1 ms"
+    },
+    {
+      "code": "PHRASE_WINDOW_CEILING",
+      "path": "songs[r4d-music-dog-waltz-polka-rev5-01]",
+      "message": "44 actions cap 326 source events"
+    },
+    {
+      "code": "PAIRS_NOT_BUILT",
+      "path": "songs[r4d-music-dog-waltz-polka-rev5-01]",
+      "message": "0 actual pairs; 31 raw simultaneous source moments require musical classification"
+    },
+    {
+      "code": "ATTACK_ALIGNMENT_MISMATCH",
+      "path": "songs[r4d-music-dog-waltz-polka-rev5-01]",
+      "message": "2 phrase windows differ from first source attack by >1 ms"
+    }
+  ],
+  "limitations": [
+    "Structural export is not headed browser/audio evidence.",
+    "Physical phone, wired headphones, DAC latency and acoustic audibility are not proven.",
+    "Human two-thumb feasibility at 10/10/10 remains OPEN until live physical-phone play.",
+    "Musical taste remains Max's decision."
+  ]
+}

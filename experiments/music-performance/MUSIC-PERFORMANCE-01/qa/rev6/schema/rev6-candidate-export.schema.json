@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "r4d.music-performance.qa.rev6-candidate-export.schema.v1",
+  "title": "MUSIC-PERFORMANCE-01 rev6 candidate evidence export",
+  "type": "object",
+  "required": ["schema", "candidateKind", "identity", "songs"],
+  "properties": {
+    "schema": { "const": "r4d.music-performance.qa.rev6-candidate-export.v1" },
+    "candidateKind": { "enum": ["rev6-candidate", "baseline-v009"] },
+    "identity": {
+      "type": "object",
+      "required": ["productCommit", "runtimeSubtree"],
+      "properties": {
+        "productCommit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+        "runtimeSubtree": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+        "calibrationVersion": { "type": ["string", "null"] }
+      }
+    },
+    "songs": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": {
+        "type": "object",
+        "required": ["id", "linkedConfigs", "independentAxes"],
+        "properties": {
+          "id": { "type": "string" },
+          "linkedConfigs": { "type": "array" },
+          "independentAxes": {
+            "type": "object",
+            "properties": {
+              "frequency": { "type": "array" },
+              "fingerWork": { "type": "array" },
+              "tempo": { "type": "array" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

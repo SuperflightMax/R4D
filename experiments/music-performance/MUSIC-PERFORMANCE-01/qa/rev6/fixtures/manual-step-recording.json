@@ -1,0 +1,31 @@
+{
+  "schema": "r4d.music-performance.qa.rev6-input-recording.v1",
+  "recordingId": "rev6-two-held-contacts-pause-reset-01",
+  "purpose": "Run the same logical input in realtime and manual-step modes; steps never synthesize taps or releases.",
+  "selection": {
+    "songId": "r4d-music-shchedryk-industrial-rev5-01",
+    "difficulty": { "frequency": 6, "fingerWork": 7, "tempo": 4, "linked": false },
+    "anchor": "first dense section containing an explicit hold and a later opposite-hand action"
+  },
+  "operations": [
+    { "atLogicalSeconds": 0.0, "type": "start-at-anchor" },
+    { "atLogicalSeconds": 0.25, "type": "trusted-pointerdown", "pointerId": 101, "select": "next-visible-left-hold" },
+    { "atLogicalSeconds": 0.30, "type": "advance-delta", "deltaSeconds": 0.20 },
+    { "atLogicalSeconds": 0.50, "type": "trusted-pointerdown", "pointerId": 202, "select": "next-visible-right-action" },
+    { "atLogicalSeconds": 0.55, "type": "advance-next-event" },
+    { "atLogicalSeconds": 0.75, "type": "trusted-pointerup", "pointerId": 202 },
+    { "atLogicalSeconds": 0.80, "type": "advance-frame" },
+    { "atLogicalSeconds": 0.82, "type": "intentional-pause" },
+    { "atLogicalSeconds": 0.82, "type": "assert", "checks": ["pointer-101-cancelled", "voices-suspended-or-released-by-contract", "future-queue-empty"] },
+    { "atLogicalSeconds": 0.82, "type": "continue" },
+    { "atLogicalSeconds": 1.02, "type": "reset-replay-same-anchor" },
+    { "atLogicalSeconds": 1.02, "type": "assert", "checks": ["contacts-empty", "old-voices-empty", "old-deadlines-empty", "no-repeated-attack"] }
+  ],
+  "requiredComparison": {
+    "sameLogicalEvents": true,
+    "sameHitMissReleaseResult": true,
+    "sameSummary": true,
+    "sameLogicalResultHash": true,
+    "acousticRealtimeComparison": "SEPARATE_REALTIME_RUN_REQUIRED"
+  }
+}
