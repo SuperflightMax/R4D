@@ -189,6 +189,8 @@ def main() -> int:
     for relative in old_selected:
         (public / Path(*relative.parts)).unlink()
     copy_selected(new_runtime, public, new_selected)
+    identity_path = public / "build-identity.json"
+    identity_path.unlink()
 
     stage_command = [
         "node",
@@ -209,8 +211,6 @@ def main() -> int:
     if stage_summary.get("noticesSha256") != args.audio_notices_sha256:
         raise ValueError("Public Astra staging summary omitted the exact NOTICES identity")
 
-    identity_path = public / "build-identity.json"
-    identity_path.unlink()
     checkout_tree = H.tree_sha256(H.file_rows(repo / RUNTIME_PREFIX))
     archive_tree = H.tree_sha256(H.file_rows(new_runtime))
     checkout_matches_archive = checkout_tree == archive_tree
