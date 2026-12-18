@@ -1,0 +1,174 @@
+{
+  "allowlist_mismatches": [],
+  "build_identity_sha256": "c618ab4f5fc71644c109d668718d6579b911f3dd35efeadc26f19e8d40ec02ca",
+  "candidate_commit": "bc0b3df37a294bfde933ec4d5909b55985b3c09a",
+  "candidate_tree": "52d74483816c44ddeb94545229d9177ef0c29884",
+  "checks": {
+    "allowlist_inventory": true,
+    "astra_mp3_count": true,
+    "audio_allowlist_sha256": true,
+    "audio_catalog_sha256": true,
+    "audio_decode_validation": true,
+    "audio_validation_sha256": true,
+    "build_identity_sha256": true,
+    "byte_count": true,
+    "candidate_tree": true,
+    "delivery_manifests_exist": true,
+    "file_count": true,
+    "file_inventory_exact": true,
+    "listening_not_claimed": true,
+    "manifest_sha256": true,
+    "mime_contract": true,
+    "nine_packages_default_shchedryk": true,
+    "no_forbidden_files": true,
+    "no_private_references": false,
+    "no_secret_patterns": true,
+    "no_symlinks": true,
+    "notices_sha256": true,
+    "public_tree_sha256": true,
+    "rights_sentinel": true,
+    "runtime_public_transform_exact": true,
+    "runtime_tree": true,
+    "six_audio_manifests": true,
+    "tar_sha256": true
+  },
+  "delivery_manifests": [
+    {
+      "exists": true,
+      "id": "r4d-music-shchedryk-industrial-rev5-01",
+      "path": "./assets/audio/astra-rev5/manifests/r4d-music-shchedryk-industrial-rev5-01.json"
+    },
+    {
+      "exists": true,
+      "id": "r4d-music-jingle-western-rev5-01",
+      "path": "./assets/audio/astra-rev5/manifests/r4d-music-jingle-western-rev5-01.json"
+    },
+    {
+      "exists": true,
+      "id": "r4d-music-mozart-power-rev5-01",
+      "path": "./assets/audio/astra-rev5/manifests/r4d-music-mozart-power-rev5-01.json"
+    },
+    {
+      "exists": true,
+      "id": "r4d-music-mozart-orchestra-rev5-01",
+      "path": "./assets/audio/astra-rev5/manifests/r4d-music-mozart-orchestra-rev5-01.json"
+    },
+    {
+      "exists": true,
+      "id": "r4d-music-jingle-swing-rev5-01",
+      "path": "./assets/audio/astra-rev5/manifests/r4d-music-jingle-swing-rev5-01.json"
+    },
+    {
+      "exists": true,
+      "id": "r4d-music-dog-waltz-polka-rev5-01",
+      "path": "./assets/audio/astra-rev5/manifests/r4d-music-dog-waltz-polka-rev5-01.json"
+    }
+  ],
+  "failures": [
+    "no_private_references"
+  ],
+  "forbidden_files": [],
+  "forbidden_path_tokens": [],
+  "identity_observations": {
+    "audio_commit": "a77090630eabaac52ff322906911543e8b0ed8f1",
+    "default_package_id": "r4d-music-shchedryk-industrial-rev5-01",
+    "game_sound": "current selected by Max; unchanged v002 control",
+    "independent_qa_commit": "ba514c7029f0a9af9a552d7d23de0be7e4934916",
+    "independent_qa_verdict": "ANDROID_NOSTORE_CANDIDATE_PASS_WITH_LIMITATIONS",
+    "runtime_checkout_matches_archive": false
+  },
+  "inventory": {
+    "allowlist_entries": 543,
+    "astra_mp3": 534,
+    "bytes": 89990369,
+    "files": 861,
+    "mime_counts": {
+      "application/javascript": 23,
+      "application/json": 40,
+      "audio/mpeg": 780,
+      "image/png": 13,
+      "text/css": 2,
+      "text/html": 3
+    },
+    "runtime_git_byte_matches": 229
+  },
+  "limitations": [
+    "Static byte verification does not prove browser playback, physical audio output or musical acceptance.",
+    "The runtime checkout/archive boolean includes non-reachable checkout files; runtime_public_git_bytes compares public runtime bytes directly to the exact Git candidate."
+  ],
+  "manifest_sha256": "ed682db728a5852a3b8eb12521acba4b0995430d1713088517c98082cc8e622b",
+  "mime_mismatches": [],
+  "private_reference_hits": [
+    {
+      "kind": "server_path",
+      "line": 6136,
+      "path": "build-identity.json",
+      "text": "\"rolled_back_v003_root\": \"/srv/superflight-review/releases/music-performance-01-v003\","
+    },
+    {
+      "kind": "private_route",
+      "line": 301,
+      "path": "src/app.js",
+      "text": "? \"PRIVATE LOCAL CANDIDATE · шесть полных уровней Astra с K:. Start проверит SHA и подготовит выбранный пакет.\""
+    },
+    {
+      "kind": "private_route",
+      "line": 817,
+      "path": "src/app.js",
+      "text": ": \"Astra authored package · private local candidate\""
+    },
+    {
+      "kind": "private_route",
+      "line": 220,
+      "path": "src/audio/web-audio-engine.js",
+      "text": "const assetPrefix = delivery === \"private\" ? \"./__private-astra__/\" : \"./\";"
+    },
+    {
+      "kind": "private_route",
+      "line": 10,
+      "path": "src/core/astra-catalog-delivery.js",
+      "text": "const privateRequested = new URLSearchParams(search).get(\"privateAstraOverlay\") === \"1\";"
+    },
+    {
+      "kind": "private_route",
+      "line": 12,
+      "path": "src/core/astra-catalog-delivery.js",
+      "text": "return Object.freeze({ mode: \"private\", catalogUrl: \"./__private-astra__/catalog.json\" });"
+    }
+  ],
+  "public_tree_sha256": "0faab805449e1386fd0bfd2f078f78a54aba6b976c1e96e6a62103f48c145392",
+  "runtime_git_crlf_only_mismatches": [
+    "src/app.js",
+    "src/audio/web-audio-engine.js",
+    "src/core/astra-catalog-delivery.js",
+    "src/core/astra-package.js",
+    "src/core/authored-tempo-map.js",
+    "src/core/configurable-layout.js",
+    "src/core/diagnostics.js",
+    "src/core/event-timeline.js",
+    "src/core/manual-step.js",
+    "src/core/music-package.js",
+    "src/core/performance-events.js",
+    "src/core/performance-session.js",
+    "src/core/pitch-preserving-stretch.js",
+    "src/core/rev2-package.js",
+    "src/core/rev2-product-chart.js",
+    "src/core/rev5-levels.js",
+    "src/core/settings-store.js",
+    "src/core/settings.js",
+    "src/core/summary.js",
+    "src/core/tempo-control.js",
+    "src/core/transport.js",
+    "styles.css"
+  ],
+  "runtime_git_expected_public_transforms": [
+    "index.html"
+  ],
+  "runtime_git_mismatches": [],
+  "runtime_tree": "edb0bf6d683f5a682c02d1998de53526da1ca3ca",
+  "schema": "r4d.music-performance.rev5.staged-v009-static-qa.v1",
+  "secret_hits": [],
+  "stage_leaf": "composite-v009-bc0b3df-r7",
+  "status": "FAIL",
+  "tar_sha256": "2188bfeac43d0ff7a1fe436d96dc08af587d173e31b03f419e6aadf94548442e"
+}

@@ -20,12 +20,20 @@ async (page) => {
   const evidence = process.env.QA_EVIDENCE_DIR;
   const profile = process.env.QA_PROFILE || "390x844";
   const [width, height] = profile.split("x").map(Number);
-  const url = `http://127.0.0.1:8895/?privateAstraOverlay=1&qa=1&qa_candidate=${candidate}&qa_tree_sha256=${runtimeTree}&qa_scenario=rev5-full-six-${encodeURIComponent(packageId)}`;
+  const deliveryMode = process.env.QA_DELIVERY_MODE || "private";
+  const target = new URL(process.env.QA_BASE_URL || "http://127.0.0.1:8895/");
+  if (deliveryMode === "private") target.searchParams.set("privateAstraOverlay", "1");
+  target.searchParams.set("qa", "1");
+  target.searchParams.set("qa_candidate", candidate);
+  target.searchParams.set("qa_tree_sha256", runtimeTree);
+  target.searchParams.set("qa_scenario", `rev5-full-six-${packageId}`);
+  const url = target.href;
   const result = {
     schema: "r4d.music-performance.rev5.private-browser-level.v1",
     candidate_commit: candidate,
     runtime_tree: runtimeTree,
     package_id: packageId,
+    delivery_mode: deliveryMode,
     profile,
     browser: null,
     setup: null,
@@ -83,6 +91,29 @@ async (page) => {
     const box = await page.locator(selector).boundingBox();
     if (!box) throw new Error(`no box for ${selector}`);
     return rawTapPoint(box.x + box.width / 2, box.y + box.height / 2, id);
+  }
+
+  async function rawSwipe(x, fromY, toY, id) {
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ id, x, y: fromY, radiusX: 8, radiusY: 8, force: 1 }] });
+    for (let step = 1; step <= 8; step += 1) {
+      const y = fromY + ((toY - fromY) * step) / 8;
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ id, x, y, radiusX: 8, radiusY: 8, force: 1 }] });
+      await sleep(18);
+    }
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await sleep(120);
+  }
+
+  async function naturallyReach(selector) {
+    const swipes = [];
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const box = await page.locator(selector).boundingBox();
+      if (box && box.y >= 0 && box.y + box.height <= height) return { swipes, box, visible: true };
+      await rawSwipe(width / 2, height - 80, Math.max(120, height * 0.32), 900 + attempt);
+      swipes.push({ from_y: height - 80, to_y: Math.max(120, height * 0.32) });
+    }
+    const box = await page.locator(selector).boundingBox();
+    return { swipes, box, visible: Boolean(box && box.y >= 0 && box.y + box.height <= height) };
   }
 
   async function rawHold(selector, id, durationMs, cancel = false) {
@@ -167,6 +198,8 @@ async (page) => {
   }
 
   async function preview(kind, id) {
+    const reach = await naturallyReach(`[data-preview="${kind}"]`);
+    if (!reach.visible) throw new Error(`preview ${kind} is not naturally reachable`);
     await resetPeaks();
     const before = (await trace()).length;
     const label = `${packageId}-${kind}`;
@@ -178,6 +211,7 @@ async (page) => {
     const events = (await trace()).slice(before);
     return {
       kind,
+      reach,
       capture,
       start: events.find((item) => item.event === "preview_start") ?? null,
       stop: events.find((item) => item.event === "preview_stop") ?? null,
@@ -187,10 +221,18 @@ async (page) => {
   await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.locator("#setup-view").waitFor({ state: "visible" });
   await page.waitForFunction(() => !document.querySelector("#package-select")?.disabled, null, { timeout: 30000 });
+  const initialSetupStatus = await page.locator("#setup-status").textContent();
   const options = await page.locator("#package-select option").evaluateAll((items) => items.map((item) => ({ value: item.value, text: item.textContent })));
   await page.locator("#package-select").selectOption(packageId);
   result.browser = { user_agent: await page.evaluate(() => navigator.userAgent), providers: await page.evaluate(() => window.__MPQA__.providers()) };
-  result.setup = { option_count: options.length, selected: await page.locator("#package-select").inputValue(), default_before_select: options[0]?.value ?? null };
+  result.setup = {
+    option_count: options.length,
+    selected: await page.locator("#package-select").inputValue(),
+    default_before_select: options[0]?.value ?? null,
+    initial_status: initialSetupStatus,
+    status: await page.locator("#setup-status").textContent(),
+    start_reachability: await naturallyReach("#start-button"),
+  };
   await page.screenshot({ path: `${evidence}/${profile}-setup.png`, fullPage: true });
 
   const prepareTraceAt = (await trace()).length;
@@ -232,7 +274,7 @@ async (page) => {
   // Re-read the moving plaque box immediately before dispatch. Reusing the
   // earlier hit-test point can miss a fast plaque after normal browser work.
   const tapEvents = await rawTap(tile.selector, 20);
-  await sleep(1100);
+  await sleep(500);
   const tapCapture = await captureStop(`${packageId}-tap`);
   const tapTrace = (await trace()).slice(tapTraceAt);
   const tapProbe = (await probe()).slice(tapProbeAt);
@@ -252,6 +294,7 @@ async (page) => {
 
   const pauseTraceAt = (await trace()).length;
   const pauseEvents = await openControl(30);
+  const controlSoundState = await page.locator("#control-sound-state").textContent();
   const pausedA = await runtime();
   await sleep(600);
   const pausedB = await runtime();
@@ -271,6 +314,7 @@ async (page) => {
   const pauseTrace = (await trace()).slice(pauseTraceAt);
   result.pause_bpm_continue = {
     pause_pointer: pauseEvents,
+    control_sound_state: controlSoundState,
     frozen: {
       before: { beat: pausedA.session?.beat, logical_s: pausedA.session?.logicalSeconds },
       after: { beat: pausedB.session?.beat, logical_s: pausedB.session?.logicalSeconds },
@@ -392,6 +436,11 @@ async (page) => {
     post_input_request_events_zero: requests.slice(postBaseline.requests).length === 0,
     post_input_fetch_decode_zero: !postInputTrace.some((item) => ["resource_request_start", "fetch_start", "decode_start"].includes(item.event)),
     clean_errors: result.console_errors.length === 0 && result.page_errors.length === 0 && result.request_failures.length === 0 && result.http_errors.length === 0,
+    delivery_label_honest: deliveryMode !== "public" || (
+      result.setup.initial_status.includes("PUBLIC v009 CANDIDATE")
+      && result.pause_bpm_continue.control_sound_state.includes("public Review derivative")
+      && result.pause_bpm_continue.control_sound_state.includes("слуховая приёмка не заявлена")
+    ),
   };
   return result;
 }

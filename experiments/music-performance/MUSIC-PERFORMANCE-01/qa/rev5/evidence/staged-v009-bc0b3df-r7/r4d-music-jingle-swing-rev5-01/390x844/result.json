@@ -1,0 +1,1054 @@
+{
+  "schema": "r4d.music-performance.rev5.private-browser-level.v1",
+  "candidate_commit": "bc0b3df37a294bfde933ec4d5909b55985b3c09a",
+  "runtime_tree": "edb0bf6d683f5a682c02d1998de53526da1ca3ca",
+  "package_id": "r4d-music-jingle-swing-rev5-01",
+  "delivery_mode": "public",
+  "profile": "390x844",
+  "browser": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+    "providers": [
+      "rev3-runtime"
+    ]
+  },
+  "setup": {
+    "option_count": 9,
+    "selected": "r4d-music-jingle-swing-rev5-01",
+    "default_before_select": "r4d-music-shchedryk-industrial-rev5-01",
+    "initial_status": "PUBLIC v009 CANDIDATE · шесть уровней Astra и три контрольных произведения. Start проверит SHA и подготовит выбранный пакет.",
+    "status": "Восстановлены настройки «Jingle Bells · Последний поезд».",
+    "start_reachability": {
+      "swipes": [],
+      "box": {
+        "x": 20,
+        "y": 776.96875,
+        "width": 350,
+        "height": 58
+      },
+      "visible": true
+    }
+  },
+  "prepared": {
+    "start_pointer": [
+      {
+        "event": "pointerdown",
+        "perf_ms": 586.8999999761581,
+        "audio_s": null,
+        "pointer_id": 2,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "start-button"
+      },
+      {
+        "event": "pointerup",
+        "perf_ms": 653.1000000238419,
+        "audio_s": null,
+        "pointer_id": 2,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "start-button"
+      }
+    ],
+    "requests": 82,
+    "http_responses": 82,
+    "resource_ready": 68,
+    "decode_count": 67,
+    "ui_ready": {
+      "schema": "mpqa.trace.v1",
+      "run_id": "local-explicit",
+      "seq": 8,
+      "event": "ui_resources_ready",
+      "perf_ms": 809.1999999284744,
+      "audio_s": 0.04,
+      "context_id": "ctx-1",
+      "data": {
+        "count": 13,
+        "mode": "data-url+object-url"
+      }
+    },
+    "transport_start": {
+      "schema": "mpqa.trace.v1",
+      "run_id": "local-explicit",
+      "seq": 278,
+      "event": "transport_start",
+      "perf_ms": 2686.7999999523163,
+      "audio_s": 1.92,
+      "context_id": "ctx-1",
+      "data": {
+        "transport_s": 0,
+        "tempo": 168,
+        "song_id": "r4d-music-jingle-swing-rev5-01",
+        "reason": "performance_start"
+      }
+    }
+  },
+  "layout": {
+    "source_attacks": 64,
+    "actions": 64,
+    "holds": 1,
+    "hidden_solo": 0,
+    "hands": {
+      "left": 32,
+      "right": 32
+    },
+    "identity": "rev3-source-conserving-layout-v1:cb68c233",
+    "facts": {
+      "actions": 64,
+      "sourceNotes": 64,
+      "actionsPerSecond": 1.0805270229672976,
+      "peakActionsPerSecond": 2,
+      "hands": {
+        "left": 32,
+        "right": 32
+      },
+      "alternatingTransitions": 63,
+      "sameLaneRepeats": 0,
+      "sameHandTransfers": 0,
+      "maxSameHandSeries": 1,
+      "doubleEvents": 0,
+      "holds": 1
+    }
+  },
+  "hands_off": {
+    "sizes": {
+      "mix": 481,
+      "accompaniment": 481,
+      "soloDry": 481,
+      "wet": 481
+    },
+    "peaks": {
+      "mix": 0,
+      "accompaniment": 0,
+      "soloDry": 0,
+      "wet": 0
+    }
+  },
+  "trusted_tap": {
+    "action_id": "custom-note:phrase-001-clip",
+    "pointer_events": [
+      {
+        "event": "pointerdown",
+        "perf_ms": 9731.600000023842,
+        "audio_s": 8.970666666666666,
+        "pointer_id": 3,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "note-head"
+      },
+      {
+        "event": "pointerup",
+        "perf_ms": 9916.899999976158,
+        "audio_s": 9.152,
+        "pointer_id": 3,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "note-tile"
+      }
+    ],
+    "hit": {
+      "schema": "mpqa.trace.v1",
+      "run_id": "local-explicit",
+      "seq": 296,
+      "event": "hit_resolved",
+      "perf_ms": 9733.100000023842,
+      "audio_s": 8.970666666666666,
+      "context_id": "ctx-1",
+      "data": {
+        "pointer_id": 3,
+        "result": "note",
+        "action_id": "custom-note:phrase-001-clip",
+        "source_note_ids": [
+          "phrase-001-clip"
+        ],
+        "kind": "note",
+        "expected_transport_s": 5.8342857142857145,
+        "voice_ids": [
+          "custom-note:phrase-001-clip:3:0"
+        ],
+        "internal_offsets_s": [
+          0
+        ]
+      }
+    },
+    "voice_starts": [
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 295,
+        "event": "voice_start_request",
+        "perf_ms": 9733,
+        "audio_s": 8.970666666666666,
+        "context_id": "ctx-1",
+        "data": {
+          "voice_id": "custom-note:phrase-001-clip:3:0",
+          "pointer_id": 3,
+          "note_id": "custom-note:phrase-001-clip/phrase-001-clip",
+          "action_id": "custom-note:phrase-001-clip",
+          "asset_id": "motif:phrase-001",
+          "source_offset_s": 0.005,
+          "authored_source_offset_s": 0.005,
+          "tempo_scale": 1,
+          "playback_rate": 1,
+          "scheduled_audio_s": 8.970666666666666,
+          "method": "AudioBufferSourceNode.start-authored-phrase"
+        }
+      }
+    ],
+    "browser_pcm_onset": {
+      "event": "solo_signal_onset",
+      "perf_ms": 9872.899999976158,
+      "audio_s": 9.112,
+      "peak": 0.12745504081249237
+    },
+    "same_clock_pointer_to_pcm_ms": 141.333,
+    "capture": {
+      "sizes": {
+        "mix": 13779,
+        "accompaniment": 13779,
+        "soloDry": 12513,
+        "wet": 451
+      },
+      "peaks": {
+        "mix": 0.27533745765686035,
+        "accompaniment": 0.3359323740005493,
+        "soloDry": 0.14524874091148376,
+        "wet": 0
+      }
+    },
+    "requests_after_input": 0,
+    "fetch_decode_stretch_after_input": []
+  },
+  "pause_bpm_continue": {
+    "pause_pointer": [
+      {
+        "event": "pointerdown",
+        "perf_ms": 10852.5,
+        "audio_s": 10.090666666666667,
+        "pointer_id": 4,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "I"
+      },
+      {
+        "event": "pointerup",
+        "perf_ms": 10954,
+        "audio_s": 10.192,
+        "pointer_id": 4,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "I"
+      }
+    ],
+    "control_sound_state": "Astra authored package · public Review derivative · слуховая приёмка не заявлена",
+    "frozen": {
+      "before": {
+        "beat": 13.943999999999997,
+        "logical_s": 5.1
+      },
+      "after": {
+        "beat": 13.943999999999997,
+        "logical_s": 5.1
+      }
+    },
+    "slow": {
+      "bpm": 134,
+      "stretches": [
+        {
+          "schema": "mpqa.trace.v1",
+          "run_id": "local-explicit",
+          "seq": 314,
+          "event": "tempo_stretch_start",
+          "perf_ms": 17066.899999976158,
+          "audio_s": 16.301333333333332,
+          "context_id": "ctx-1",
+          "data": {
+            "package_id": "r4d-music-jingle-swing-rev5-01",
+            "bpm": 134,
+            "tempo_scale": 0.7976190476190477,
+            "method": "granular-overlap-add",
+            "pitch_preserved": true,
+            "decoded_resources_reused": true
+          }
+        },
+        {
+          "schema": "mpqa.trace.v1",
+          "run_id": "local-explicit",
+          "seq": 315,
+          "event": "tempo_stretch_end",
+          "perf_ms": 20884.5,
+          "audio_s": 20.12,
+          "context_id": "ctx-1",
+          "data": {
+            "package_id": "r4d-music-jingle-swing-rev5-01",
+            "bpm": 134,
+            "tempo_scale": 0.7976190476190477,
+            "scale_key": "0.797619",
+            "stretched_resources": 67,
+            "pitch_preserved": true
+          }
+        }
+      ],
+      "fetches": [],
+      "decodes": [],
+      "feedback": "Готово: 134 BPM · pitch сохранён · сеть/decode не повторялись"
+    },
+    "slow_continue_pointer": [
+      {
+        "event": "pointerdown",
+        "perf_ms": 20983.5,
+        "audio_s": 20.221333333333334,
+        "pointer_id": 13,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "continue-button"
+      },
+      {
+        "event": "pointerup",
+        "perf_ms": 21042.5,
+        "audio_s": 20.28,
+        "pointer_id": 13,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "continue-button"
+      }
+    ],
+    "slow_runtime": {
+      "bpm": 134,
+      "beat": 16.403644444444442
+    },
+    "fast": {
+      "bpm": 202,
+      "stretches": [
+        {
+          "schema": "mpqa.trace.v1",
+          "run_id": "local-explicit",
+          "seq": 335,
+          "event": "tempo_stretch_start",
+          "perf_ms": 22652.899999976158,
+          "audio_s": 21.890666666666668,
+          "context_id": "ctx-1",
+          "data": {
+            "package_id": "r4d-music-jingle-swing-rev5-01",
+            "bpm": 202,
+            "tempo_scale": 1.2023809523809523,
+            "method": "granular-overlap-add",
+            "pitch_preserved": true,
+            "decoded_resources_reused": true
+          }
+        },
+        {
+          "schema": "mpqa.trace.v1",
+          "run_id": "local-explicit",
+          "seq": 336,
+          "event": "tempo_stretch_end",
+          "perf_ms": 25243.199999928474,
+          "audio_s": 24.48,
+          "context_id": "ctx-1",
+          "data": {
+            "package_id": "r4d-music-jingle-swing-rev5-01",
+            "bpm": 202,
+            "tempo_scale": 1.2023809523809523,
+            "scale_key": "1.202381",
+            "stretched_resources": 67,
+            "pitch_preserved": true
+          }
+        }
+      ],
+      "fetches": [],
+      "decodes": [],
+      "feedback": "Готово: 202 BPM · pitch сохранён · сеть/decode не повторялись"
+    },
+    "fast_continue_pointer": [
+      {
+        "event": "pointerdown",
+        "perf_ms": 25362.5,
+        "audio_s": 24.6,
+        "pointer_id": 15,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "continue-button"
+      },
+      {
+        "event": "pointerup",
+        "perf_ms": 25410.699999928474,
+        "audio_s": 24.64,
+        "pointer_id": 15,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "continue-button"
+      }
+    ],
+    "resume_events": [
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 305,
+        "event": "intentional_pause",
+        "perf_ms": 11020.199999928474,
+        "audio_s": 10.250666666666667,
+        "context_id": "ctx-1",
+        "data": {
+          "beat": 13.943999999999997,
+          "logical_s": 5.1,
+          "interrupted_holds": 0
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 317,
+        "event": "bpm_replanned",
+        "perf_ms": 20886.600000023842,
+        "audio_s": 20.12,
+        "context_id": "ctx-1",
+        "data": {
+          "bpm": 134,
+          "preserved_beat": 13.943999999999997,
+          "pitch_shift": false,
+          "pitch_preserving_stretch": true
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 319,
+        "event": "bpm_replanned",
+        "perf_ms": 20894.399999976158,
+        "audio_s": 20.130666666666666,
+        "context_id": "ctx-1",
+        "data": {
+          "bpm": 134,
+          "preserved_beat": 13.943999999999997,
+          "pitch_shift": false,
+          "pitch_preserving_stretch": true
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 322,
+        "event": "bpm_replanned",
+        "perf_ms": 21045.600000023842,
+        "audio_s": 20.28,
+        "context_id": "ctx-1",
+        "data": {
+          "bpm": 134,
+          "preserved_beat": 13.943999999999997,
+          "pitch_shift": false,
+          "pitch_preserving_stretch": true
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 326,
+        "event": "astra_phrase_resume",
+        "perf_ms": 21047.600000023842,
+        "audio_s": 20.28,
+        "context_id": "ctx-1",
+        "data": {
+          "resumed_sources": 1,
+          "repeated_attack": false
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 327,
+        "event": "intentional_continue",
+        "perf_ms": 21067.799999952316,
+        "audio_s": 20.301333333333332,
+        "context_id": "ctx-1",
+        "data": {
+          "beat": 13.943999999999997,
+          "logical_s": 6.394029850746268,
+          "pending_layout": false
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 334,
+        "event": "intentional_pause",
+        "perf_ms": 22527.600000023842,
+        "audio_s": 21.76,
+        "context_id": "ctx-1",
+        "data": {
+          "beat": 17.20764444444444,
+          "logical_s": 7.855363184079601,
+          "interrupted_holds": 0
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 338,
+        "event": "bpm_replanned",
+        "perf_ms": 25244.699999928474,
+        "audio_s": 24.48,
+        "context_id": "ctx-1",
+        "data": {
+          "bpm": 202,
+          "preserved_beat": 17.20764444444444,
+          "pitch_shift": false,
+          "pitch_preserving_stretch": true
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 340,
+        "event": "bpm_replanned",
+        "perf_ms": 25252.299999952316,
+        "audio_s": 24.490666666666666,
+        "context_id": "ctx-1",
+        "data": {
+          "bpm": 202,
+          "preserved_beat": 17.20764444444444,
+          "pitch_shift": false,
+          "pitch_preserving_stretch": true
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 343,
+        "event": "bpm_replanned",
+        "perf_ms": 25413,
+        "audio_s": 24.650666666666666,
+        "context_id": "ctx-1",
+        "data": {
+          "bpm": 202,
+          "preserved_beat": 17.20764444444444,
+          "pitch_shift": false,
+          "pitch_preserving_stretch": true
+        }
+      },
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 346,
+        "event": "intentional_continue",
+        "perf_ms": 25447.299999952316,
+        "audio_s": 24.68,
+        "context_id": "ctx-1",
+        "data": {
+          "beat": 17.20764444444444,
+          "logical_s": 5.210983498349835,
+          "pending_layout": false
+        }
+      }
+    ],
+    "resumed_voice_starts": [
+      {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 325,
+        "event": "voice_start_request",
+        "perf_ms": 21047.600000023842,
+        "audio_s": 20.28,
+        "context_id": "ctx-1",
+        "data": {
+          "voice_id": "custom-note:phrase-001-clip:3:1",
+          "pointer_id": 3,
+          "note_id": "custom-note:phrase-001-clip/phrase-001-clip",
+          "action_id": "custom-note:phrase-001-clip",
+          "asset_id": "motif:phrase-001",
+          "source_offset_s": 1.5475223880597007,
+          "authored_source_offset_s": 1.2343333333333328,
+          "tempo_scale": 0.7976190476190477,
+          "playback_rate": 1,
+          "scheduled_audio_s": 20.28,
+          "method": "AudioBufferSourceNode.start-authored-phrase"
+        }
+      }
+    ]
+  },
+  "previews": [
+    {
+      "kind": "reference",
+      "reach": {
+        "swipes": [],
+        "box": {
+          "x": 29,
+          "y": 657,
+          "width": 94,
+          "height": 42
+        },
+        "visible": true
+      },
+      "capture": {
+        "sizes": {
+          "mix": 15457,
+          "accompaniment": 0,
+          "soloDry": 15095,
+          "wet": 539
+        },
+        "peaks": {
+          "mix": 0.35554319620132446,
+          "accompaniment": 0,
+          "soloDry": 0.43358927965164185,
+          "wet": 0
+        }
+      },
+      "start": {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 306,
+        "event": "preview_start",
+        "perf_ms": 12056.600000023842,
+        "audio_s": 11.290666666666667,
+        "context_id": "ctx-1",
+        "data": {
+          "kind": "reference",
+          "scheduled_sources": 1,
+          "separate_transport": true,
+          "aligned_source_offset_s": 5.8342857142857145,
+          "authored_source_offset_s": 5.8342857142857145,
+          "tempo_scale": 1,
+          "playback_rate": 1
+        }
+      },
+      "stop": {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 307,
+        "event": "preview_stop",
+        "perf_ms": 12986.199999928474,
+        "audio_s": 12.221333333333334,
+        "context_id": "ctx-1",
+        "data": {
+          "separate_transport": true
+        }
+      }
+    },
+    {
+      "kind": "solo",
+      "reach": {
+        "swipes": [],
+        "box": {
+          "x": 129,
+          "y": 657,
+          "width": 59.09375,
+          "height": 42
+        },
+        "visible": true
+      },
+      "capture": {
+        "sizes": {
+          "mix": 16753,
+          "accompaniment": 0,
+          "soloDry": 16753,
+          "wet": 569
+        },
+        "peaks": {
+          "mix": 0.18061326444149017,
+          "accompaniment": 0,
+          "soloDry": 0.22026008367538452,
+          "wet": 0
+        }
+      },
+      "start": {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 308,
+        "event": "preview_start",
+        "perf_ms": 13298.199999928474,
+        "audio_s": 12.530666666666667,
+        "context_id": "ctx-1",
+        "data": {
+          "kind": "solo",
+          "scheduled_sources": 1,
+          "separate_transport": true,
+          "aligned_source_offset_s": 5.8342857142857145,
+          "authored_source_offset_s": 5.8342857142857145,
+          "tempo_scale": 1,
+          "playback_rate": 1
+        }
+      },
+      "stop": {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 309,
+        "event": "preview_stop",
+        "perf_ms": 14257.799999952316,
+        "audio_s": 13.490666666666666,
+        "context_id": "ctx-1",
+        "data": {
+          "separate_transport": true
+        }
+      }
+    },
+    {
+      "kind": "accompaniment",
+      "reach": {
+        "swipes": [],
+        "box": {
+          "x": 194.09375,
+          "y": 657,
+          "width": 143.109375,
+          "height": 42
+        },
+        "visible": true
+      },
+      "capture": {
+        "sizes": {
+          "mix": 16753,
+          "accompaniment": 16077,
+          "soloDry": 569,
+          "wet": 569
+        },
+        "peaks": {
+          "mix": 0.26817038655281067,
+          "accompaniment": 0.3270370364189148,
+          "soloDry": 0,
+          "wet": 0
+        }
+      },
+      "start": {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 310,
+        "event": "preview_start",
+        "perf_ms": 14589.199999928474,
+        "audio_s": 13.821333333333333,
+        "context_id": "ctx-1",
+        "data": {
+          "kind": "accompaniment",
+          "scheduled_sources": 1,
+          "separate_transport": true,
+          "aligned_source_offset_s": 5.8342857142857145,
+          "authored_source_offset_s": 5.8342857142857145,
+          "tempo_scale": 1,
+          "playback_rate": 1
+        }
+      },
+      "stop": {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 311,
+        "event": "preview_stop",
+        "perf_ms": 15546.199999928474,
+        "audio_s": 14.781333333333333,
+        "context_id": "ctx-1",
+        "data": {
+          "separate_transport": true
+        }
+      }
+    },
+    {
+      "kind": "together",
+      "reach": {
+        "swipes": [],
+        "box": {
+          "x": 29,
+          "y": 705,
+          "width": 73.09375,
+          "height": 42
+        },
+        "visible": true
+      },
+      "capture": {
+        "sizes": {
+          "mix": 15457,
+          "accompaniment": 15457,
+          "soloDry": 15457,
+          "wet": 539
+        },
+        "peaks": {
+          "mix": 0.3532252907752991,
+          "accompaniment": 0.3270370364189148,
+          "soloDry": 0.22026008367538452,
+          "wet": 0
+        }
+      },
+      "start": {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 312,
+        "event": "preview_start",
+        "perf_ms": 15875.699999928474,
+        "audio_s": 15.112,
+        "context_id": "ctx-1",
+        "data": {
+          "kind": "together",
+          "scheduled_sources": 2,
+          "separate_transport": true,
+          "aligned_source_offset_s": 5.8342857142857145,
+          "authored_source_offset_s": 5.8342857142857145,
+          "tempo_scale": 1,
+          "playback_rate": 1
+        }
+      },
+      "stop": {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 313,
+        "event": "preview_stop",
+        "perf_ms": 16833.799999952316,
+        "audio_s": 16.072,
+        "context_id": "ctx-1",
+        "data": {
+          "separate_transport": true
+        }
+      }
+    }
+  ],
+  "empty_and_miss": {
+    "empty_pointer": [
+      {
+        "event": "pointerdown",
+        "perf_ms": 56811.5,
+        "audio_s": 56.050666666666665,
+        "pointer_id": 17,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "playfield"
+      },
+      {
+        "event": "pointerup",
+        "perf_ms": 56935.199999928474,
+        "audio_s": 56.17066666666667,
+        "pointer_id": 17,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "playfield"
+      }
+    ],
+    "empty_capture": {
+      "sizes": {
+        "mix": 12813,
+        "accompaniment": 12813,
+        "soloDry": 437,
+        "wet": 437
+      },
+      "peaks": {
+        "mix": 0.1986922323703766,
+        "accompaniment": 0.24230758845806122,
+        "soloDry": 0,
+        "wet": 0
+      }
+    },
+    "empty_voice_starts": [],
+    "miss_capture": {
+      "sizes": {
+        "mix": 12813,
+        "accompaniment": 12813,
+        "soloDry": 437,
+        "wet": 437
+      },
+      "peaks": {
+        "mix": 0.381602942943573,
+        "accompaniment": 0.46536946296691895,
+        "soloDry": 0,
+        "wet": 0
+      }
+    }
+  },
+  "holds": [
+    {
+      "action_id": "custom-hold:phrase-050-clip",
+      "mode": "pointerup",
+      "pointer_events": [
+        {
+          "event": "pointerdown",
+          "perf_ms": 55461,
+          "audio_s": 54.693333333333335,
+          "pointer_id": 16,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 55937.299999952316,
+          "audio_s": 55.17066666666667,
+          "pointer_id": 16,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 55938.10000002384,
+          "audio_s": 55.17066666666667,
+          "pointer_id": 16,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        }
+      ],
+      "hit": {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 455,
+        "event": "hit_resolved",
+        "perf_ms": 55462.5,
+        "audio_s": 54.70133333333333,
+        "context_id": "ctx-1",
+        "data": {
+          "pointer_id": 16,
+          "result": "note",
+          "action_id": "custom-hold:phrase-050-clip",
+          "source_note_ids": [
+            "phrase-050-clip"
+          ],
+          "kind": "hold",
+          "expected_transport_s": 36.93148514851485,
+          "voice_ids": [
+            "custom-hold:phrase-050-clip:16:2"
+          ],
+          "internal_offsets_s": [
+            0
+          ]
+        }
+      },
+      "release": {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 459,
+        "event": "voice_release_request",
+        "perf_ms": 55937.699999928474,
+        "audio_s": 55.17066666666667,
+        "context_id": "ctx-1",
+        "data": {
+          "voice_id": "custom-hold:phrase-050-clip:16:2",
+          "pointer_id": 16,
+          "note_id": "custom-hold:phrase-050-clip/phrase-050-clip",
+          "action_id": "custom-hold:phrase-050-clip",
+          "reason": "pointerup",
+          "release_audio_s": 55.17066666666667
+        }
+      }
+    }
+  ],
+  "completion": {
+    "capture": {
+      "sizes": {
+        "mix": 130464,
+        "accompaniment": 130777,
+        "soloDry": 3209,
+        "wet": 3209
+      },
+      "peaks": {
+        "mix": 0.36454224586486816,
+        "accompaniment": 0.44456374645233154,
+        "soloDry": 0,
+        "wet": 0
+      }
+    },
+    "transport_stop": {
+      "schema": "mpqa.trace.v1",
+      "run_id": "local-explicit",
+      "seq": 507,
+      "event": "transport_stop",
+      "perf_ms": 70364.29999995232,
+      "audio_s": 69.6,
+      "context_id": "ctx-1",
+      "data": {
+        "transport_s": 50.16031683168316,
+        "tempo": 202,
+        "song_id": "r4d-music-jingle-swing-rev5-01",
+        "reason": "complete"
+      }
+    },
+    "run_end": {
+      "schema": "mpqa.trace.v1",
+      "run_id": "local-explicit",
+      "seq": 508,
+      "event": "run_end",
+      "perf_ms": 70364.29999995232,
+      "audio_s": 69.6,
+      "context_id": "ctx-1",
+      "data": {
+        "reason": "complete",
+        "transport_s": 50.16031683168316,
+        "active_voice_ids": []
+      }
+    },
+    "summary": {
+      "played": "2 из 64",
+      "missed": "62",
+      "timing": "1817 мс",
+      "holds": "1 короче · 0 близко · 0 дольше"
+    }
+  },
+  "replay": {
+    "pointer_events": [
+      {
+        "event": "pointerdown",
+        "perf_ms": 70767.39999997616,
+        "audio_s": 70,
+        "pointer_id": 18,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "restart-button"
+      },
+      {
+        "event": "pointerup",
+        "perf_ms": 70818.29999995232,
+        "audio_s": 70.05066666666667,
+        "pointer_id": 18,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "restart-button"
+      }
+    ],
+    "status": "running",
+    "bpm": 202,
+    "requests": 0,
+    "fetch_decode": []
+  },
+  "assertions": {
+    "nine_options": true,
+    "default_shchedryk": true,
+    "exact_action_count": true,
+    "exact_hold_count": true,
+    "no_hidden_solo": true,
+    "hands_off_initial_lead_has_no_solo": true,
+    "hands_off_solo_silent": true,
+    "trusted_tap": true,
+    "tap_solo_pcm": true,
+    "tap_no_fetch_decode_stretch": true,
+    "pause_frozen": true,
+    "slow_fast_pitch_preserving": true,
+    "playback_rate_one": true,
+    "preview_four_aligned": true,
+    "empty_no_solo_pcm": true,
+    "miss_no_solo_backing_continues": true,
+    "hold_contract": true,
+    "full_tail_complete": true,
+    "replay_reuses_prepared": true,
+    "replay_preserves_selected_bpm": true,
+    "post_input_request_events_zero": true,
+    "post_input_fetch_decode_zero": true,
+    "clean_errors": true,
+    "delivery_label_honest": true
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "request_failures": [],
+  "http_errors": [],
+  "limitations": [
+    "Headed desktop Chromium with trusted CDP touch is not a physical Android phone or a two-thumb comfort test.",
+    "Browser graph capture is before the OS mixer, wired headphones, DAC and acoustic path.",
+    "No transient browser recording bytes are copied into Git; only PCM peaks, recorder sizes and trace facts are retained."
+  ]
+}
