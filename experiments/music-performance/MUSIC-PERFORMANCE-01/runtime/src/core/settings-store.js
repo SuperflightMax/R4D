@@ -72,6 +72,10 @@ export class RuntimeSettingsStore {
     this.#save();
   }
 
+  hasPackage(packageId) {
+    return Object.prototype.hasOwnProperty.call(this.#state.packages, packageId);
+  }
+
   package(packageId, defaults) {
     const fallback = validatePackageSettings(defaults);
     const stored = this.#state.packages[packageId];

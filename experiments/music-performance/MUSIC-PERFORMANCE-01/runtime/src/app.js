@@ -14,6 +14,14 @@ import {
   setDifficultyLinked,
   validateDifficultyCalibration,
 } from "./core/difficulty.js?rev=6-product-foundation-1";
+import {
+  buildRev6PerformancePlan,
+  createRev6DifficultyCalibration,
+  listRev6RuntimeAssets,
+  loadRev6DifficultyCollection,
+  REV6_DIFFICULTY_COLLECTION_META,
+  Rev6DifficultyConflictError,
+} from "./core/rev6-difficulty-package.js?rev=6-difficulty-v003-1";
 import { ManualStepRecorder, projectManualStepVisual } from "./core/manual-step.js?rev=3-product-fix-1";
 import { validatePackageCatalog } from "./core/music-package.js";
 import { createAuthoredPerformancePlan, selectNearestVisibleAction } from "./core/performance-events.js";
@@ -42,6 +50,7 @@ const ASTRA_CATALOG_DELIVERY = resolveAstraCatalogDelivery({
   search: globalThis.location?.search ?? "",
   publicCatalogUrl: document.querySelector(`meta[name="${PUBLIC_ASTRA_CATALOG_META}"]`)?.content ?? "",
 });
+const REV6_DIFFICULTY_URL = document.querySelector(`meta[name="${REV6_DIFFICULTY_COLLECTION_META}"]`)?.content ?? "";
 const LAYOUT_VERSION = "music-performance-rev3-product-fix-1";
 const KEYBOARD_LANES = Object.freeze({
   Digit1: 0,
@@ -147,6 +156,9 @@ let astraCatalogError = null;
 let tempoPreparation = Promise.resolve();
 let tempoPreparationError = null;
 let difficultyCalibration = null;
+let rev6DifficultyDelivery = null;
+let rev6DifficultyError = null;
+let preparedRev6Build = null;
 
 diagnostics.registerProvider("rev3-runtime", () => buildQaRuntimeSnapshot());
 
@@ -168,6 +180,13 @@ async function loadCatalog() {
         catalog = mergeAstraCatalogs(publicCatalog, astraCatalog);
       } catch (error) {
         astraCatalogError = error;
+      }
+    }
+    if (REV6_DIFFICULTY_URL) {
+      try {
+        rev6DifficultyDelivery = await loadRev6DifficultyCollection({ url: REV6_DIFFICULTY_URL });
+      } catch (error) {
+        rev6DifficultyError = error;
       }
     }
     renderCatalog();
@@ -313,7 +332,11 @@ function renderCatalog() {
   elements.startButton.disabled = catalog.packages.length === 0;
   renderPackageOptions(false);
   elements.setupStatus.textContent = catalog.packages.length
-    ? astraCatalogError
+    ? rev6DifficultyError
+      ? `Rev6 difficulty handoff отклонён: ${rev6DifficultyError.message}. Публичная v009-основа не изменена.`
+      : rev6DifficultyDelivery
+        ? "REV6 LOCAL CANDIDATE · девять точных калибровок v003. Start заранее готовит выбранную музыкальную роль."
+        : astraCatalogError
       ? `Astra catalog недоступен: ${astraCatalogError.message}. Доступны три контрольных произведения.`
       : ASTRA_CATALOG_DELIVERY.mode === "private"
         ? "PRIVATE LOCAL CANDIDATE · шесть полных уровней Astra с K:. Start проверит SHA и подготовит выбранный пакет."
@@ -326,8 +349,22 @@ function renderCatalog() {
 function renderPackageOptions(userSwitch) {
   const entry = selectedCatalogEntry();
   if (!entry) return;
-  const restored = settingsStore.package(entry.id, defaultPackageSettings(entry));
+  const existed = settingsStore.hasPackage(entry.id);
+  let restored = settingsStore.package(entry.id, defaultPackageSettings(entry));
   difficultyCalibration = readDifficultyCalibration(entry, null);
+  if (difficultyCalibration) {
+    const bindState = (state, firstEntry) => ({
+      ...state,
+      calibrationId: difficultyCalibration.calibrationId,
+      manualProfile: firstEntry ? { frequency: false, fingerWork: false, tempo: false } : state.manualProfile,
+      manualTuning: firstEntry ? false : state.manualTuning,
+    });
+    const difficulty = {
+      applied: bindState(restored.difficulty.applied, !existed),
+      draft: bindState(restored.difficulty.draft, !existed),
+    };
+    restored = settingsStore.updatePackage(entry.id, defaultPackageSettings(entry), { difficulty });
+  }
   elements.tempoSelect.replaceChildren(...entry.tempoOptions.map((option) => new Option(option.label, option.id)));
   elements.timbreSelect.replaceChildren(...entry.timbreOptions.map((option) => new Option(option.label, option.id)));
   elements.releaseSelect.replaceChildren(...entry.releaseOptions.map((option) => new Option(option.label, option.id)));
@@ -420,7 +457,7 @@ function cancelDifficultyChanges() {
   markAutosaved();
 }
 
-function applyDifficultyChanges() {
+async function applyDifficultyChanges() {
   if (!currentEntry || !packageSettings) return;
   const change = classifyDifficultyChange(packageSettings.difficulty.applied, packageSettings.difficulty.draft);
   if (change.kind === "none") return;
@@ -429,10 +466,64 @@ function applyDifficultyChanges() {
     return;
   }
   if (["tempo-only", "rebuild"].includes(change.kind)) {
-    // The exact handoff adapter resolves here; musical mutation is deliberately gated until
-    // its real authored moments/layouts and pitch-preserving tempo targets are present.
-    applyDifficultyDraft(packageSettings.difficulty, difficultyCalibration);
-    showControlFeedback("Калибровка распознана, но её runtime adapter ещё не интегрирован в этот foundation candidate.");
+    const delivered = rev6DifficultyDelivery?.levels.get(currentEntry.id);
+    if (!delivered) {
+      showControlFeedback("Exact rev6 level manifest не найден; применённый рисунок сохранён.");
+      return;
+    }
+    elements.difficultyApplyButton.disabled = true;
+    try {
+      const applied = applyDifficultyDraft(packageSettings.difficulty, difficultyCalibration);
+      const built = buildRev6PerformancePlan({
+        levelManifest: delivered.manifest,
+        runtimeManifest: manifest,
+        catalogEntry: currentEntry,
+        difficultyState: applied.bundle.applied,
+        leadBeats: visualLeadBeats(),
+        missWindowBeats: MISS_WINDOW_BEATS,
+      });
+      const bpm = difficultyBpm(currentEntry, delivered.manifest, built.resolved);
+      await engine.prepareDifficultyAssets({
+        calibrationId: delivered.manifest.calibrationId,
+        assetBaseUrl: rev6DifficultyDelivery.collectionUrl,
+        assets: listRev6RuntimeAssets(delivered.manifest),
+        manualBpm: bpm,
+      });
+      const state = { ...applied.bundle.applied, layoutIdentity: built.resolved.identity };
+      packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), {
+        bpm,
+        difficulty: { applied: state, draft: state },
+      });
+      preparedRev6Build = built;
+      if (change.kind === "tempo-only") {
+        applyPreparedAudioOptions();
+        session.setBpm(bpm, engine.now());
+        session.updateVisualLead(visualLeadBeats());
+        renderDifficultyBlocks(currentEntry, packageSettings);
+        populateControlPanel(session.snapshot(engine.now()));
+        showControlFeedback(`Применено ${formatDifficultyValues(state.values)} · ${bpm} BPM. Позиция и рисунок сохранены; Continue продолжит без catch-up.`);
+      } else {
+        applyPreparedAudioOptions();
+        applyStoredLayout();
+        renderDifficultyBlocks(currentEntry, packageSettings);
+        beginPerformance();
+      }
+      markAutosaved();
+      diagnostics.record("difficulty_applied", {
+        change_kind: change.kind,
+        calibration_id: delivered.manifest.calibrationId,
+        identity: built.resolved.identity,
+        values: state.values,
+        facts: built.facts,
+        restart_count: change.kind === "rebuild" ? 1 : 0,
+        pitch_preserved: true,
+      });
+    } catch (error) {
+      if (error instanceof Rev6DifficultyConflictError) renderDifficultyConflict(error);
+      else showControlFeedback(`Сложность не применена: ${error.message}`);
+    } finally {
+      elements.difficultyApplyButton.disabled = false;
+    }
     return;
   }
   const applied = applyDifficultyDraft(packageSettings.difficulty);
@@ -442,6 +533,23 @@ function applyDifficultyChanges() {
   renderDifficultyBlocks(currentEntry, packageSettings);
   showControlFeedback("Связь осей применена без restart; музыкальные значения и позиция не изменились.");
   markAutosaved();
+}
+
+function renderDifficultyConflict(error) {
+  const proposal = formatDifficultyValues(error.proposal);
+  const appliedIdentity = packageSettings.difficulty.applied.layoutIdentity ?? currentLayoutIdentity;
+  for (const state of document.querySelectorAll("[data-difficulty-state]")) {
+    state.dataset.state = "pending";
+    state.textContent = `Конфликт: ${error.message} Ближайший рабочий выбор ${proposal}; значения не изменены. Действует ${appliedIdentity}.`;
+  }
+  showControlFeedback(`Конфликт не применён · предложение ${proposal} · Cancel сохранит ${appliedIdentity}`);
+  diagnostics.record("difficulty_conflict", {
+    values: error.values,
+    proposal: error.proposal,
+    facts: error.facts,
+    applied_identity: appliedIdentity,
+    mutated: false,
+  });
 }
 
 function renderDifficultyBlocks(entry, settings) {
@@ -509,6 +617,15 @@ function renderDifficultyBlocks(entry, settings) {
 }
 
 function readDifficultyCalibration(entry, preparedManifest) {
+  const delivered = rev6DifficultyDelivery?.levels.get(entry?.id)?.manifest ?? null;
+  if (delivered) {
+    try {
+      return createRev6DifficultyCalibration(delivered, entry);
+    } catch (error) {
+      diagnostics.record("difficulty_calibration_rejected", { package_id: entry?.id, reason: error.message });
+      return null;
+    }
+  }
   const candidate = preparedManifest?.difficultyCalibration ?? entry?.difficultyCalibration ?? null;
   if (!candidate) return null;
   try {
@@ -635,6 +752,7 @@ async function prepareAndStart() {
       releaseId: packageSettings.releaseId,
     });
     difficultyCalibration = readDifficultyCalibration(entry, manifest);
+    await prepareRev6AtStart();
     renderDifficultyBlocks(entry, packageSettings);
     await uiPreparation;
     applyPreparedAudioOptions();
@@ -647,9 +765,64 @@ async function prepareAndStart() {
   }
 }
 
+async function prepareRev6AtStart() {
+  preparedRev6Build = null;
+  const delivered = rev6DifficultyDelivery?.levels.get(currentEntry.id);
+  if (!delivered || !difficultyCalibration) return;
+  const change = classifyDifficultyChange(packageSettings.difficulty.applied, packageSettings.difficulty.draft);
+  if (change.kind === "none" && packageSettings.difficulty.applied.manualTuning) return;
+  const candidateBundle = change.kind === "none"
+    ? packageSettings.difficulty
+    : applyDifficultyDraft(packageSettings.difficulty, difficultyCalibration).bundle;
+  const state = candidateBundle.applied;
+  const built = buildRev6PerformancePlan({
+    levelManifest: delivered.manifest,
+    runtimeManifest: manifest,
+    catalogEntry: currentEntry,
+    difficultyState: state,
+    leadBeats: visualLeadBeats(),
+    missWindowBeats: MISS_WINDOW_BEATS,
+  });
+  const bpm = difficultyBpm(currentEntry, delivered.manifest, built.resolved);
+  const difficulty = {
+    applied: { ...state, layoutIdentity: built.resolved.identity },
+    draft: { ...state, layoutIdentity: built.resolved.identity },
+  };
+  packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), { bpm, difficulty });
+  await engine.prepareDifficultyAssets({
+    calibrationId: delivered.manifest.calibrationId,
+    assetBaseUrl: rev6DifficultyDelivery.collectionUrl,
+    assets: listRev6RuntimeAssets(delivered.manifest),
+    manualBpm: bpm,
+  });
+  preparedRev6Build = built;
+  diagnostics.record("difficulty_configuration_prepared", {
+    calibration_id: delivered.manifest.calibrationId,
+    identity: built.resolved.identity,
+    values: built.resolved.values,
+    facts: built.facts,
+    bpm,
+    pitch_preserved: true,
+    playback_rate: 1,
+  });
+}
+
+function difficultyBpm(entry, levelManifest, resolved) {
+  const tempo = levelManifest.tempoLevels[resolved.values.tempo - 1];
+  if (Number.isFinite(tempo.bpm)) return tempo.bpm;
+  return Number((entry.manualTempo.defaultBpm * resolved.tempoScale).toFixed(3));
+}
+
 function applyStoredLayout() {
   const leadBeats = visualLeadBeats();
-  if (packageSettings.layoutPreset === "custom") {
+  if (preparedRev6Build) {
+    performancePlan = preparedRev6Build.plan;
+    currentLayoutIdentity = preparedRev6Build.resolved.identity;
+    currentLayoutFacts = Object.freeze({
+      ...analyzeLayoutFacts(performancePlan, packageSettings.bpm, manifest.durationBeats),
+      rev6: preparedRev6Build.facts,
+    });
+  } else if (packageSettings.layoutPreset === "custom") {
     const built = createConfigurablePerformancePlan(manifest, packageSettings, { leadBeats, missWindowBeats: MISS_WINDOW_BEATS });
     performancePlan = built.plan;
     currentLayoutIdentity = built.identity;

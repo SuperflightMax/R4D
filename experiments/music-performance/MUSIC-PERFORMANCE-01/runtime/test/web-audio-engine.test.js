@@ -528,6 +528,8 @@ test("public Astra resolves allowlisted MP3 from the static payload root and per
   };
   const files = new Map([[`https://runtime.test/assets/audio/astra-rev5/manifests/${manifestSource.packageId}.json`, manifestBytes]]);
   for (const file of manifestSource.runtimeFiles) files.set(`https://runtime.test/${file.path}`, audioBytes.get(file.id));
+  const difficultyBytes = new TextEncoder().encode("rev6-difficulty-pcm-fixture");
+  files.set("https://runtime.test/assets/audio/rev6-difficulty/levels/fixture/moment-01.wav", difficultyBytes);
 
   const context = new FakeAudioContext();
   let fetchCount = 0;
@@ -551,6 +553,23 @@ test("public Astra resolves allowlisted MP3 from the static payload root and per
       releaseId: entry.defaultReleaseId,
     });
     assert.equal(manifest.runtimeMode, "astra-public-full");
+    await engine.prepareDifficultyAssets({
+      calibrationId: "fixture-calibration-v003",
+      assetBaseUrl: "https://runtime.test/assets/audio/rev6-difficulty/collection.json",
+      manualBpm: entry.manualTempo.defaultBpm,
+      assets: [{
+        id: "rev6:moment-01",
+        relativePath: "levels/fixture/moment-01.wav",
+        sha256: hash(difficultyBytes),
+        bytes: difficultyBytes.byteLength,
+        mime: "audio/wav",
+      }],
+    });
+    assert.doesNotThrow(() => engine.updatePerformanceOptions({
+      bpm: engine.preparedOptions.tempo.tempoBpm + 1e-8,
+      timbreId: entry.defaultTimbreId,
+      releaseId: entry.defaultReleaseId,
+    }));
     const fetchesAfterPrepare = fetchCount;
     const decodesAfterPrepare = context.decodeCount;
     engine.startAccompaniment(0.1);
@@ -564,6 +583,14 @@ test("public Astra resolves allowlisted MP3 from the static payload root and per
       clipLeadingSeconds: note.clipLeadingSeconds,
       velocity: note.velocity,
     }, 14, 0.2);
+    engine.noteOn({
+      id: "rev6-note",
+      actionId: "rev6-action",
+      kind: "short",
+      assetId: "rev6:moment-01",
+      clipLeadingSeconds: 0,
+      velocity: .7,
+    }, 15, 0.3);
     assert.equal(fetchCount, fetchesAfterPrepare);
     assert.equal(context.decodeCount, decodesAfterPrepare);
   } finally {

@@ -265,6 +265,45 @@ export class WebAudioMusicEngine {
     return this.#prepared.options;
   }
 
+  async prepareDifficultyAssets({ calibrationId, assetBaseUrl, assets, manualBpm }) {
+    this.#assertPrepared();
+    if (!Array.isArray(assets)) throw new TypeError("difficulty assets must be an array");
+    if (!this.#prepared.mode?.startsWith("astra-")) {
+      if (assets.length) throw new Error("event-timeline difficulty must reuse prepared sampled instruments");
+      return Object.freeze({ calibrationId, decoded: 0, reused: 0 });
+    }
+    const source = this.#prepared.source;
+    let decoded = 0;
+    let reused = 0;
+    for (const asset of assets) {
+      if (source.rawBuffers.has(asset.id)) {
+        reused += 1;
+        continue;
+      }
+      const url = this.#sameOriginUrl(asset.relativePath, assetBaseUrl);
+      const bytes = await this.#fetchBytes(url, asset.sha256, "rev6-difficulty-audio");
+      source.rawBuffers.set(asset.id, await this.#decode(bytes, `rev6-difficulty:${calibrationId}:${asset.id}`));
+      decoded += 1;
+    }
+    for (const key of [...this.#preparedCache.keys()]) {
+      if (key.startsWith(`${source.entry.id}:`)) this.#preparedCache.delete(key);
+    }
+    const bpm = snapManualBpm(manualBpm ?? this.#prepared.options.tempo.tempoBpm, source.entry.manualTempo);
+    const key = `${source.entry.id}:${source.tempoId}:${bpm}:${source.timbreId}:${source.releaseId}:difficulty:${calibrationId}`;
+    this.#prepared = await this.#buildAstraPrepared(source, bpm, key);
+    this.#preparedCache.set(key, this.#prepared);
+    this.#applyPreparedGains(this.#context.currentTime);
+    this.#diagnostics?.record("difficulty_resources_ready", {
+      calibration_id: calibrationId,
+      package_id: source.entry.id,
+      decoded,
+      reused,
+      total: assets.length,
+      before_transport: true,
+    });
+    return Object.freeze({ calibrationId, decoded, reused });
+  }
+
   async #buildAstraPrepared(source, bpm, key) {
     const tempoScale = bpm / source.handoff.manualTempo.defaultBpm;
     const scaleKey = tempoScaleKey(tempoScale);
@@ -412,7 +451,7 @@ export class WebAudioMusicEngine {
   } = {}) {
     this.#assertPrepared();
     if (this.#prepared.mode?.startsWith("astra-")) {
-      if (bpm !== this.#prepared.options.tempo.tempoBpm) {
+      if (Math.abs(bpm - this.#prepared.options.tempo.tempoBpm) > 1e-6) {
         throw new Error("Astra BPM must be prepared before it is applied");
       }
       if (timbreId !== this.#prepared.entry.defaultTimbreId || releaseId !== this.#prepared.entry.defaultReleaseId) {
