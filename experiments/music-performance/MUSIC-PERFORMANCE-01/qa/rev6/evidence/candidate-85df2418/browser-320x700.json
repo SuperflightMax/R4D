@@ -1,0 +1,618 @@
+{
+  "schema": "r4d.music-performance.rev6.exact-candidate-browser.v1",
+  "candidate_commit": "85df24186a757120337520798ba2a65723ce6de4",
+  "staged_tree_sha256": "11177889f3652fcae6c4473341f317e8dc65b86e105f77370f6e28b11795f456",
+  "profile": "320x700",
+  "mode": "interactive",
+  "url": "http://127.0.0.1:8876/index.html?qa=1&qa_candidate=85df24186a757120337520798ba2a65723ce6de4&qa_tree_sha256=11177889f3652fcae6c4473341f317e8dc65b86e105f77370f6e28b11795f456&qa_scenario=rev6-interactive-320x700",
+  "setup": {
+    "option_ids": [
+      "r4d-music-shchedryk-industrial-rev5-01",
+      "r4d-music-jingle-western-rev5-01",
+      "r4d-music-mozart-power-rev5-01",
+      "r4d-music-mozart-orchestra-rev5-01",
+      "r4d-music-jingle-swing-rev5-01",
+      "r4d-music-dog-waltz-polka-rev5-01",
+      "r4d-music-mountain-king-rev2-slice-01",
+      "r4d-music-rondo-alla-turca-rev2-01",
+      "r4d-music-wellerman-rev2-01"
+    ],
+    "default_package": "r4d-music-shchedryk-industrial-rev5-01",
+    "initial_difficulty": {
+      "linked": true,
+      "values": {
+        "frequency": 5,
+        "fingerWork": 5,
+        "tempo": 5
+      },
+      "metrics": {
+        "frequency": "99 моментов · 117 нажатий",
+        "fingerWork": "18 пар · серия рукой ≤2",
+        "tempo": "90% исходного · ≈97 BPM"
+      },
+      "state": "Применено 5/5/5 · rev6-shchedryk-industrial-difficulty-v003"
+    },
+    "linked_changed": {
+      "linked": true,
+      "values": {
+        "frequency": 6,
+        "fingerWork": 6,
+        "tempo": 6
+      },
+      "metrics": {
+        "frequency": "109 моментов · 131 нажатий",
+        "fingerWork": "22 пар · серия рукой ≤2",
+        "tempo": "95% исходного · ≈103 BPM"
+      },
+      "state": "Черновик 6/6/6 · после Apply требуется перестроение и restart. Калибровка найдена."
+    },
+    "unlinked_changed": {
+      "linked": false,
+      "values": {
+        "frequency": 6,
+        "fingerWork": 7,
+        "tempo": 6
+      },
+      "metrics": {
+        "frequency": "109 моментов · 136 нажатий",
+        "fingerWork": "27 пар · серия рукой ≤2",
+        "tempo": "95% исходного · ≈103 BPM"
+      },
+      "state": "Черновик 6/7/6 · после Apply требуется перестроение и restart. Калибровка найдена."
+    },
+    "relinked": {
+      "linked": true,
+      "values": {
+        "frequency": 7,
+        "fingerWork": 7,
+        "tempo": 7
+      },
+      "metrics": {
+        "frequency": "117 моментов · 144 нажатий",
+        "fingerWork": "27 пар · серия рукой ≤2",
+        "tempo": "100% исходного · ≈108 BPM"
+      },
+      "state": "Черновик 7/7/7 · после Apply требуется перестроение и restart. Калибровка найдена."
+    },
+    "reload_draft": {
+      "linked": true,
+      "values": {
+        "frequency": 7,
+        "fingerWork": 7,
+        "tempo": 7
+      },
+      "metrics": {
+        "frequency": "117 моментов · 144 нажатий",
+        "fingerWork": "27 пар · серия рукой ≤2",
+        "tempo": "100% исходного · ≈108 BPM"
+      },
+      "state": "Черновик 7/7/7 · после Apply требуется перестроение и restart. Калибровка найдена."
+    },
+    "reachability": {
+      "visible": true,
+      "box": {
+        "x": 20,
+        "y": 546.078125,
+        "width": 280,
+        "height": 58
+      },
+      "swipes": [
+        {
+          "fromY": 628,
+          "toY": 203
+        },
+        {
+          "fromY": 628,
+          "toY": 203
+        }
+      ]
+    },
+    "geometry": {
+      "scrollWidth": 320,
+      "clientWidth": 320
+    }
+  },
+  "prepared": {
+    "requests": 271,
+    "resourceReady": 257,
+    "decodeStart": 256,
+    "startPointer": [
+      {
+        "event": "pointerdown",
+        "perf_ms": 1508.8999998569489,
+        "audio_s": null,
+        "pointer_id": 4,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "start-button"
+      },
+      {
+        "event": "pointerup",
+        "perf_ms": 1577.6999998092651,
+        "audio_s": null,
+        "pointer_id": 4,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "start-button"
+      },
+      {
+        "event": "lostpointercapture",
+        "perf_ms": 1577.6999998092651,
+        "audio_s": null,
+        "pointer_id": 4,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "start-button"
+      }
+    ],
+    "layoutActions": 131,
+    "layoutSourceAttacks": 131,
+    "difficulty": {
+      "applied": {
+        "schema": "r4d.music-performance.rev6.difficulty-state.v1",
+        "values": {
+          "frequency": 6,
+          "fingerWork": 6,
+          "tempo": 6
+        },
+        "linked": true,
+        "lastUserChanged": "frequency",
+        "manualProfile": {
+          "frequency": false,
+          "fingerWork": false,
+          "tempo": false
+        },
+        "manualTuning": false,
+        "calibrationId": "rev6-shchedryk-industrial-difficulty-v003",
+        "layoutIdentity": "rev6-shchedryk-industrial-difficulty-v003:6-6-6:rev6-difficulty-v003-adapter-1"
+      },
+      "draft": {
+        "schema": "r4d.music-performance.rev6.difficulty-state.v1",
+        "values": {
+          "frequency": 6,
+          "fingerWork": 6,
+          "tempo": 6
+        },
+        "linked": true,
+        "lastUserChanged": "frequency",
+        "manualProfile": {
+          "frequency": false,
+          "fingerWork": false,
+          "tempo": false
+        },
+        "manualTuning": false,
+        "calibrationId": "rev6-shchedryk-industrial-difficulty-v003",
+        "layoutIdentity": "rev6-shchedryk-industrial-difficulty-v003:6-6-6:rev6-difficulty-v003-adapter-1"
+      },
+      "change": {
+        "kind": "none",
+        "changedAxes": [],
+        "linkChanged": false
+      },
+      "calibrationId": "rev6-shchedryk-industrial-difficulty-v003"
+    }
+  },
+  "interactive": {
+    "tap": {
+      "action_id": "moment-821791deb7e62c0f",
+      "pointer": [
+        {
+          "event": "pointerdown",
+          "perf_ms": 11388.399999856949,
+          "audio_s": 9.752380952380953,
+          "pointer_id": 5,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 11996.599999904633,
+          "audio_s": 10.361904761904762,
+          "pointer_id": 5,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 11997.099999904633,
+          "audio_s": 10.361904761904762,
+          "pointer_id": 5,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        }
+      ],
+      "hit": {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 1046,
+        "event": "hit_resolved",
+        "perf_ms": 11390,
+        "audio_s": 9.752380952380953,
+        "context_id": "ctx-1",
+        "data": {
+          "pointer_id": 5,
+          "result": "note",
+          "action_id": "moment-821791deb7e62c0f",
+          "source_note_ids": [
+            "moment-821791deb7e62c0f"
+          ],
+          "kind": "motif",
+          "expected_transport_s": 2.465497076023392,
+          "voice_ids": [
+            "moment-821791deb7e62c0f:5:0"
+          ],
+          "internal_offsets_s": [
+            0
+          ]
+        }
+      },
+      "voice_starts": [
+        {
+          "schema": "mpqa.trace.v1",
+          "run_id": "local-explicit",
+          "seq": 1045,
+          "event": "voice_start_request",
+          "perf_ms": 11389.899999856949,
+          "audio_s": 9.752380952380953,
+          "context_id": "ctx-1",
+          "data": {
+            "voice_id": "moment-821791deb7e62c0f:5:0",
+            "pointer_id": 5,
+            "note_id": "moment-821791deb7e62c0f/moment-821791deb7e62c0f",
+            "action_id": "moment-821791deb7e62c0f",
+            "asset_id": "rev6:moment-821791deb7e62c0f",
+            "source_offset_s": 0,
+            "authored_source_offset_s": 0,
+            "tempo_scale": 0.95,
+            "playback_rate": 1,
+            "scheduled_audio_s": 9.752380952380953,
+            "method": "AudioBufferSourceNode.start-authored-phrase"
+          }
+        }
+      ],
+      "capture": {
+        "sizes": {
+          "mix": 21331,
+          "accompaniment": 701,
+          "soloDry": 21331,
+          "wet": 701
+        },
+        "peaks": {
+          "mix": 0.057728298008441925,
+          "accompaniment": 0,
+          "soloDry": 0.07040036469697952,
+          "wet": 0
+        }
+      },
+      "onset": {
+        "event": "solo_signal_onset",
+        "perf_ms": 11528,
+        "audio_s": 9.891700680272109,
+        "peak": 0.03962171822786331
+      },
+      "same_clock_pointer_to_pcm_ms": 139.32
+    },
+    "hold": {
+      "action_id": "moment-94fe9b77f1c739bf",
+      "pointer": [
+        {
+          "event": "pointerdown",
+          "perf_ms": 15296.5,
+          "audio_s": 13.662040816326531,
+          "pointer_id": 6,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-head"
+        },
+        {
+          "event": "pointercancel",
+          "perf_ms": 15962.399999856949,
+          "audio_s": 14.320907029478459,
+          "pointer_id": 6,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 15963.099999904633,
+          "audio_s": 14.320907029478459,
+          "pointer_id": 6,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "note-tile"
+        }
+      ],
+      "during_start": true,
+      "during_release": false,
+      "release": {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 1060,
+        "event": "voice_release_request",
+        "perf_ms": 15962.699999809265,
+        "audio_s": 14.320907029478459,
+        "context_id": "ctx-1",
+        "data": {
+          "voice_id": "moment-94fe9b77f1c739bf:6:1",
+          "pointer_id": 6,
+          "note_id": "moment-94fe9b77f1c739bf/phrase-002:coarse",
+          "action_id": "moment-94fe9b77f1c739bf",
+          "reason": "pointercancel",
+          "release_audio_s": 14.320907029478459
+        }
+      },
+      "capture": {
+        "sizes": {
+          "mix": 14761,
+          "accompaniment": 14761,
+          "soloDry": 12813,
+          "wet": 481
+        },
+        "peaks": {
+          "mix": 0.4113243818283081,
+          "accompaniment": 0.5016151070594788,
+          "soloDry": 0.06048941612243652,
+          "wet": 0
+        }
+      }
+    },
+    "miss": {
+      "event": {
+        "schema": "mpqa.trace.v1",
+        "run_id": "local-explicit",
+        "seq": 1063,
+        "event": "action_missed",
+        "perf_ms": 16994.099999904633,
+        "audio_s": 15.36,
+        "context_id": "ctx-1",
+        "data": {
+          "action_id": "moment-3ebb051c28b468ed",
+          "expected_transport_s": 3.0502923976608187
+        }
+      },
+      "capture": {
+        "sizes": {
+          "mix": 10865,
+          "accompaniment": 10865,
+          "soloDry": 393,
+          "wet": 392
+        },
+        "peaks": {
+          "mix": 0.31369122862815857,
+          "accompaniment": 0.38255026936531067,
+          "soloDry": 0,
+          "wet": 0
+        }
+      },
+      "voice_starts_after": []
+    },
+    "pause": {
+      "pointer": [
+        {
+          "event": "pointerdown",
+          "perf_ms": 18230.099999904633,
+          "audio_s": 16.590657596371884,
+          "pointer_id": 7,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "I"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 18306.39999985695,
+          "audio_s": 16.671927437641724,
+          "pointer_id": 7,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "I"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 18306.39999985695,
+          "audio_s": 16.671927437641724,
+          "pointer_id": 7,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "I"
+        }
+      ],
+      "before": {
+        "beat": 8.317791836734695,
+        "logical_s": 4.990521541950114
+      },
+      "after": {
+        "beat": 8.317791836734695,
+        "logical_s": 4.990521541950114
+      },
+      "control_initial": {
+        "linked": true,
+        "values": {
+          "frequency": 6,
+          "fingerWork": 6,
+          "tempo": 6
+        },
+        "metrics": {
+          "frequency": "109 моментов · 131 нажатий",
+          "fingerWork": "22 пар · серия рукой ≤2",
+          "tempo": "95% исходного · ≈103 BPM"
+        },
+        "state": "Применено 6/6/6 · rev6-shchedryk-industrial-difficulty-v003"
+      },
+      "tempo_draft": {
+        "linked": false,
+        "values": {
+          "frequency": 6,
+          "fingerWork": 6,
+          "tempo": 7
+        },
+        "metrics": {
+          "frequency": "109 моментов · 131 нажатий",
+          "fingerWork": "22 пар · серия рукой ≤2",
+          "tempo": "100% исходного · ≈108 BPM"
+        },
+        "state": "Черновик 6/6/7 · после Apply продолжение с той же позиции. Калибровка найдена."
+      },
+      "after_apply": {
+        "applied": {
+          "schema": "r4d.music-performance.rev6.difficulty-state.v1",
+          "values": {
+            "frequency": 6,
+            "fingerWork": 6,
+            "tempo": 7
+          },
+          "linked": false,
+          "lastUserChanged": "tempo",
+          "manualProfile": {
+            "frequency": false,
+            "fingerWork": false,
+            "tempo": false
+          },
+          "manualTuning": false,
+          "calibrationId": "rev6-shchedryk-industrial-difficulty-v003",
+          "layoutIdentity": "rev6-shchedryk-industrial-difficulty-v003:6-6-7:rev6-difficulty-v003-adapter-1"
+        },
+        "draft": {
+          "schema": "r4d.music-performance.rev6.difficulty-state.v1",
+          "values": {
+            "frequency": 6,
+            "fingerWork": 6,
+            "tempo": 7
+          },
+          "linked": false,
+          "lastUserChanged": "tempo",
+          "manualProfile": {
+            "frequency": false,
+            "fingerWork": false,
+            "tempo": false
+          },
+          "manualTuning": false,
+          "calibrationId": "rev6-shchedryk-industrial-difficulty-v003",
+          "layoutIdentity": "rev6-shchedryk-industrial-difficulty-v003:6-6-7:rev6-difficulty-v003-adapter-1"
+        },
+        "change": {
+          "kind": "none",
+          "changedAxes": [],
+          "linkChanged": false
+        },
+        "calibrationId": "rev6-shchedryk-industrial-difficulty-v003"
+      },
+      "apply_events": [
+        {
+          "schema": "mpqa.trace.v1",
+          "run_id": "local-explicit",
+          "seq": 1072,
+          "event": "difficulty_applied",
+          "perf_ms": 19624.199999809265,
+          "audio_s": 17.98095238095238,
+          "context_id": "ctx-1",
+          "data": {
+            "change_kind": "tempo-only",
+            "calibration_id": "rev6-shchedryk-industrial-difficulty-v003",
+            "identity": "rev6-shchedryk-industrial-difficulty-v003:6-6-7:rev6-difficulty-v003-adapter-1",
+            "values": {
+              "frequency": 6,
+              "fingerWork": 6,
+              "tempo": 7
+            },
+            "facts": {
+              "momentCount": 109,
+              "actionCount": 131,
+              "pairCount": 22,
+              "holdCount": 11,
+              "repeatCount": 15,
+              "transferCount": 4,
+              "maxSameHandSeries": 2,
+              "requestedPairCount": 22,
+              "tempoScale": 1
+            },
+            "restart_count": 0,
+            "pitch_preserved": true
+          }
+        }
+      ],
+      "continue_pointer": [
+        {
+          "event": "pointerdown",
+          "perf_ms": 19984.699999809265,
+          "audio_s": 18.3524716553288,
+          "pointer_id": 9,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "continue-button"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 20045.599999904633,
+          "audio_s": 18.410521541950114,
+          "pointer_id": 9,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "continue-button"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 20045.699999809265,
+          "audio_s": 18.410521541950114,
+          "pointer_id": 9,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "continue-button"
+        }
+      ],
+      "continued": {
+        "status": "running",
+        "beat": 8.573791836734692,
+        "logical_s": 4.883217687074828
+      }
+    },
+    "post_input_requests": 0,
+    "post_input_fetch_decode_stretch": []
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "request": [],
+    "http": []
+  },
+  "assertions": {
+    "nine_songs_default_shchedryk": true,
+    "viewport_no_horizontal_overflow": true,
+    "linked_changes_all_axes": true,
+    "unlinked_changes_one_axis": true,
+    "relink_uses_last_manual": true,
+    "draft_persists_reload": true,
+    "natural_start_trusted_touch": true,
+    "layout_has_real_actions": true,
+    "pause_frozen": true,
+    "clean_errors": true,
+    "moving_plaque_trusted_hit_pcm": true,
+    "hold_active_until_cancel_release": true,
+    "miss_silent_solo_backing_live": true,
+    "tempo_only_apply_no_restart": true,
+    "continue_running": true,
+    "post_input_no_request_fetch_decode_stretch": true
+  },
+  "limitations": [
+    "Headed desktop Chromium touch emulation is not a physical phone or human two-thumb evidence.",
+    "Browser graph PCM is upstream of the OS mixer, wired headphones, DAC and acoustic path."
+  ]
+}

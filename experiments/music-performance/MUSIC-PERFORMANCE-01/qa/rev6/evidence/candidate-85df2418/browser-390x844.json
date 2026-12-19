@@ -1,0 +1,292 @@
+{
+  "schema": "r4d.music-performance.rev6.exact-candidate-browser.v1",
+  "candidate_commit": "85df24186a757120337520798ba2a65723ce6de4",
+  "staged_tree_sha256": "11177889f3652fcae6c4473341f317e8dc65b86e105f77370f6e28b11795f456",
+  "profile": "390x844",
+  "mode": "smoke",
+  "url": "http://127.0.0.1:8876/index.html?qa=1&qa_candidate=85df24186a757120337520798ba2a65723ce6de4&qa_tree_sha256=11177889f3652fcae6c4473341f317e8dc65b86e105f77370f6e28b11795f456&qa_scenario=rev6-smoke-390x844",
+  "setup": {
+    "option_ids": [
+      "r4d-music-shchedryk-industrial-rev5-01",
+      "r4d-music-jingle-western-rev5-01",
+      "r4d-music-mozart-power-rev5-01",
+      "r4d-music-mozart-orchestra-rev5-01",
+      "r4d-music-jingle-swing-rev5-01",
+      "r4d-music-dog-waltz-polka-rev5-01",
+      "r4d-music-mountain-king-rev2-slice-01",
+      "r4d-music-rondo-alla-turca-rev2-01",
+      "r4d-music-wellerman-rev2-01"
+    ],
+    "default_package": "r4d-music-shchedryk-industrial-rev5-01",
+    "initial_difficulty": {
+      "linked": true,
+      "values": {
+        "frequency": 5,
+        "fingerWork": 5,
+        "tempo": 5
+      },
+      "metrics": {
+        "frequency": "99 моментов · 117 нажатий",
+        "fingerWork": "18 пар · серия рукой ≤2",
+        "tempo": "90% исходного · ≈97 BPM"
+      },
+      "state": "Применено 5/5/5 · rev6-shchedryk-industrial-difficulty-v003"
+    },
+    "linked_changed": {
+      "linked": true,
+      "values": {
+        "frequency": 6,
+        "fingerWork": 6,
+        "tempo": 6
+      },
+      "metrics": {
+        "frequency": "109 моментов · 131 нажатий",
+        "fingerWork": "22 пар · серия рукой ≤2",
+        "tempo": "95% исходного · ≈103 BPM"
+      },
+      "state": "Черновик 6/6/6 · после Apply требуется перестроение и restart. Калибровка найдена."
+    },
+    "unlinked_changed": {
+      "linked": false,
+      "values": {
+        "frequency": 6,
+        "fingerWork": 7,
+        "tempo": 6
+      },
+      "metrics": {
+        "frequency": "109 моментов · 136 нажатий",
+        "fingerWork": "27 пар · серия рукой ≤2",
+        "tempo": "95% исходного · ≈103 BPM"
+      },
+      "state": "Черновик 6/7/6 · после Apply требуется перестроение и restart. Калибровка найдена."
+    },
+    "relinked": {
+      "linked": true,
+      "values": {
+        "frequency": 7,
+        "fingerWork": 7,
+        "tempo": 7
+      },
+      "metrics": {
+        "frequency": "117 моментов · 144 нажатий",
+        "fingerWork": "27 пар · серия рукой ≤2",
+        "tempo": "100% исходного · ≈108 BPM"
+      },
+      "state": "Черновик 7/7/7 · после Apply требуется перестроение и restart. Калибровка найдена."
+    },
+    "reload_draft": {
+      "linked": true,
+      "values": {
+        "frequency": 7,
+        "fingerWork": 7,
+        "tempo": 7
+      },
+      "metrics": {
+        "frequency": "117 моментов · 144 нажатий",
+        "fingerWork": "27 пар · серия рукой ≤2",
+        "tempo": "100% исходного · ≈108 BPM"
+      },
+      "state": "Черновик 7/7/7 · после Apply требуется перестроение и restart. Калибровка найдена."
+    },
+    "reachability": {
+      "visible": true,
+      "box": {
+        "x": 20,
+        "y": 618.96875,
+        "width": 350,
+        "height": 58
+      },
+      "swipes": [
+        {
+          "fromY": 772,
+          "toY": 244.76
+        }
+      ]
+    },
+    "geometry": {
+      "scrollWidth": 390,
+      "clientWidth": 390
+    }
+  },
+  "prepared": {
+    "requests": 271,
+    "resourceReady": 257,
+    "decodeStart": 256,
+    "startPointer": [
+      {
+        "event": "pointerdown",
+        "perf_ms": 1161.2999999523163,
+        "audio_s": null,
+        "pointer_id": 3,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "start-button"
+      },
+      {
+        "event": "pointerup",
+        "perf_ms": 1245.8999998569489,
+        "audio_s": null,
+        "pointer_id": 3,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "start-button"
+      },
+      {
+        "event": "lostpointercapture",
+        "perf_ms": 1246,
+        "audio_s": null,
+        "pointer_id": 3,
+        "pointer_type": "touch",
+        "trusted": true,
+        "note_id": null,
+        "target": "start-button"
+      }
+    ],
+    "layoutActions": 144,
+    "layoutSourceAttacks": 144,
+    "difficulty": {
+      "applied": {
+        "schema": "r4d.music-performance.rev6.difficulty-state.v1",
+        "values": {
+          "frequency": 7,
+          "fingerWork": 7,
+          "tempo": 7
+        },
+        "linked": true,
+        "lastUserChanged": "fingerWork",
+        "manualProfile": {
+          "frequency": false,
+          "fingerWork": false,
+          "tempo": false
+        },
+        "manualTuning": false,
+        "calibrationId": "rev6-shchedryk-industrial-difficulty-v003",
+        "layoutIdentity": "rev6-shchedryk-industrial-difficulty-v003:7-7-7:rev6-difficulty-v003-adapter-1"
+      },
+      "draft": {
+        "schema": "r4d.music-performance.rev6.difficulty-state.v1",
+        "values": {
+          "frequency": 7,
+          "fingerWork": 7,
+          "tempo": 7
+        },
+        "linked": true,
+        "lastUserChanged": "fingerWork",
+        "manualProfile": {
+          "frequency": false,
+          "fingerWork": false,
+          "tempo": false
+        },
+        "manualTuning": false,
+        "calibrationId": "rev6-shchedryk-industrial-difficulty-v003",
+        "layoutIdentity": "rev6-shchedryk-industrial-difficulty-v003:7-7-7:rev6-difficulty-v003-adapter-1"
+      },
+      "change": {
+        "kind": "none",
+        "changedAxes": [],
+        "linkChanged": false
+      },
+      "calibrationId": "rev6-shchedryk-industrial-difficulty-v003"
+    }
+  },
+  "interactive": {
+    "pause": {
+      "pointer": [
+        {
+          "event": "pointerdown",
+          "perf_ms": 5500.599999904633,
+          "audio_s": 4.20281179138322,
+          "pointer_id": 4,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "I"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 5595.5,
+          "audio_s": 4.292789115646259,
+          "pointer_id": 4,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "I"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 5595.5,
+          "audio_s": 4.292789115646259,
+          "pointer_id": 4,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "I"
+        }
+      ],
+      "before": {
+        "beat": 0,
+        "logical_s": 0
+      },
+      "after": {
+        "beat": 0,
+        "logical_s": 0
+      },
+      "continue_pointer": [
+        {
+          "event": "pointerdown",
+          "perf_ms": 6482.700000047684,
+          "audio_s": 5.180952380952381,
+          "pointer_id": 5,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "continue-button"
+        },
+        {
+          "event": "pointerup",
+          "perf_ms": 6542.899999856949,
+          "audio_s": 5.241904761904762,
+          "pointer_id": 5,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "continue-button"
+        },
+        {
+          "event": "lostpointercapture",
+          "perf_ms": 6543,
+          "audio_s": 5.241904761904762,
+          "pointer_id": 5,
+          "pointer_type": "touch",
+          "trusted": true,
+          "note_id": null,
+          "target": "continue-button"
+        }
+      ]
+    }
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "request": [],
+    "http": []
+  },
+  "assertions": {
+    "nine_songs_default_shchedryk": true,
+    "viewport_no_horizontal_overflow": true,
+    "linked_changes_all_axes": true,
+    "unlinked_changes_one_axis": true,
+    "relink_uses_last_manual": true,
+    "draft_persists_reload": true,
+    "natural_start_trusted_touch": true,
+    "layout_has_real_actions": true,
+    "pause_frozen": true,
+    "clean_errors": true
+  },
+  "limitations": [
+    "Headed desktop Chromium touch emulation is not a physical phone or human two-thumb evidence.",
+    "Browser graph PCM is upstream of the OS mixer, wired headphones, DAC and acoustic path."
+  ]
+}
