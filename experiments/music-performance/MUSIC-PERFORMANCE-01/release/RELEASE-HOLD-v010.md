@@ -1,4 +1,6 @@
-# MUSIC-PERFORMANCE-01 rev6 — v010 publication HOLD
+# MUSIC-PERFORMANCE-01 rev6 — v010 publication HOLD (историческая подготовка)
+
+Этот HOLD снят узким route-scoped MIME-разрешением в продолжение прямого public GO Макса `Sentinel_b3033fd2d9788191a8a1b4cf33000960`. Фактическая immutable публикация и текущие identities зафиксированы в `RELEASE-v010.md` и `PUBLICATION-v010.json`; ниже сохранён pre-publication audit trail.
 
 Статус: `MAX_PUBLICATION_GO_RECEIVED / BLOCKED_BEFORE_SERVER_MUTATION_MIME`.
 

@@ -1,0 +1,82 @@
+{
+  "schema": "r4d.music-performance.publication.v10",
+  "status": "PUBLISHED_REVIEW_LEAD_POSTCHECK_PASS_INDEPENDENT_PUBLIC_QA_PENDING",
+  "go": "Sentinel_b3033fd2d9788191a8a1b4cf33000960",
+  "product_commit": "85df24186a757120337520798ba2a65723ce6de4",
+  "product_tree": "a07f286fba47284fb7cc1f043736a4305cf34918",
+  "runtime_subtree": "f909a7bd5dfd8699ee1a05f913482b58e84917d2",
+  "candidate_qa_commit": "78207725b7377416518af53e7e551bde8c619d35",
+  "candidate_qa_verdict": "PASS",
+  "url": "https://superflight.space/review/r4d/music-performance-01/v010/",
+  "release_root": "/srv/superflight-review/releases/music-performance-01-v010",
+  "backup": "/opt/superflight-studio/backups/review-music-performance-01-v010",
+  "rollback": "sudo python3 /opt/superflight-studio/backups/review-music-performance-01-v010/rollback.py",
+  "previous_root": "/srv/superflight-review/releases/music-performance-01-v009",
+  "previous_manifest_sha256": "e5d215ac00357c3c0444e1108c4e8bc78c7530f2ef88be932bec49056509fd87",
+  "previous_tree_sha256": "acaf5f8e8ab6304feb5e62091c85fa1ea1cafeead2f865074ab98ab9605e1ccd",
+  "previous_snippet_sha256": "c97d0ea63294510b750581200fcb393dd5da9393f32417c5b7bc6017b65ba3d6",
+  "published_snippet_sha256": "4a10c10acaa7ace171b00f564b7eec3346f1283cac1fa7c3faa25e0ce125da51",
+  "v010_location_sha256": "d5b7b0b564743bc0882691912535ec67ceddea11eba5000dbb7e256df293ec1d",
+  "payload_manifest_sha256": "187b29e007de77860cf2f9db1f61ea41125cc4463e983920f512401cbeaa1a3e",
+  "payload_tar_sha256": "57c4e047d84b3711e2a6425f57cb6b3ba00f561f98bd3c1d199eb115e957c1c7",
+  "public_payload_tree_sha256": "175b0e345b04bce693a762d7c1406edf56f05957a17a226ea78999652ff021be",
+  "public_file_count": 2220,
+  "public_total_bytes": 337922372,
+  "release_manifest_sha256": "07343cfbde74cad518aa8375b8de5e048f2f66c474daae9f643e822aa0df0a80",
+  "release_tree_sha256": "25f0dec10e68d6dbe90faf12874db63488c5959252d7f4703e07c700415bf8c5",
+  "whole_review_tree": {
+    "files": 6299,
+    "bytes": 1052698833,
+    "added_files": 2220,
+    "preserved_files": 4077,
+    "changed_existing_files": 2
+  },
+  "catalogs": {
+    "review/index.html": "05f82a57f6b0452a1d5beb53b3a57c7973bb6d130c0de0ce938308e2c0a8707b",
+    "review/r4d/index.html": "1bc38970a43c94ad50a221528c956570e1289a6485d2d4a8381087a0fda00ed2"
+  },
+  "v009_identity_sha256": "79e13c7d1deabc818f475da1fd7ecc02b696c9bb2b1fc0bf844ed8fcd971ce5a",
+  "published_at_utc": "2026-12-27T19:28:36.167979+00:00",
+  "backup_hashes": {
+    "STATE.json": "bcbd9f34a85a6067cddf87b467003a155b32410c538fce1a79af9115c7668ca1",
+    "PUBLISHED.json": "51aae0b098bf2c45acaeca17f3c8beb658011a8abdec16e6710eee736286af87",
+    "rollback.py": "2b58a3f49978b3fa6f0e79181bb5921f5883a7eb3d497d7f8ef7dca2a7cb2542",
+    "review.locations.conf.before": "c97d0ea63294510b750581200fcb393dd5da9393f32417c5b7bc6017b65ba3d6",
+    "candidate.locations.conf": "4a10c10acaa7ace171b00f564b7eec3346f1283cac1fa7c3faa25e0ce125da51"
+  },
+  "route_scoped_mime": {
+    "scope": "/review/r4d/music-performance-01/v010/",
+    "wav": "audio/wav",
+    "global_or_other_route_change": false,
+    "representative_wav": {
+      "path": "assets/audio/rev6-difficulty/levels/rev6-dog-polka-difficulty-v003/subdivisions/phrase-002-moment-01.wav",
+      "bytes": 144764,
+      "sha256": "8328843a2b9b01724831d4b8e374ba2fb09cbde8405dfe6ea376e70dd95f08ab",
+      "content_type": "audio/wav"
+    }
+  },
+  "postcheck": {
+    "all_resources": "2220/2220 SHA-256, size and MIME exact over HTTPS",
+    "public_packages": 9,
+    "default_package": "r4d-music-shchedryk-industrial-rev5-01",
+    "excluded_paths_404": 5,
+    "private_reference_hits": 0,
+    "nginx": "sudo nginx -t PASS; service active",
+    "browser_320x700": "PASS: raw trusted touch Start/tap/hold/Pause/Continue, nonzero solo PCM, zero post-input requests, clean console/network",
+    "browser_390x844": "PASS_WITH_LIMITATION: Start completed just after the 240-second harness boundary; 117 actions, raw trusted touch Pause/Continue, frozen pause, clean console and HTTP 200 assets",
+    "independent_public_qa": "PENDING"
+  },
+  "release_implementation_commits": [
+    "90195034e060742ad8fd67b4f3f25d17fb8ce0d2",
+    "0ad6cf7c2927bf006e66142ae93eee6ec8e5bb9f",
+    "b44235e0b1d571531236ef41071a13537273240f"
+  ],
+  "limitations": [
+    "Independent external HTTPS QA has not yet completed.",
+    "The 390x844 public preparation exceeded the 240-second Lead harness boundary on the observed network before completing without console or HTTP errors.",
+    "No physical phone, wired headphones, OS mixer, DAC latency or acoustic output was verified.",
+    "Human two-thumb playability at 10/10/10 was not claimed.",
+    "Musical taste and listening acceptance remain Max's decision.",
+    "v009 and all earlier public leaves remain immutable."
+  ]
+}
