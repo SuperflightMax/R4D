@@ -282,7 +282,12 @@ def verify_leaf(leaf: Path, payload_rows: list[dict[str, object]]) -> None:
         raise ValueError("Public Astra catalog does not expose six levels")
     if not isinstance(control_packages, list) or len(control_packages) != 3:
         raise ValueError("Public control catalog does not expose three levels")
-    package_ids = {str(item.get("id")) for item in [*astra_packages, *control_packages]}
+    package_ids = {
+        str(item.get("id") or item.get("packageId") or item.get("package_id"))
+        for item in [*astra_packages, *control_packages]
+    }
+    if "None" in package_ids:
+        raise ValueError("Public catalog package identity is absent")
     if len(package_ids) != 9:
         raise ValueError("Combined public catalogs do not expose nine unique levels")
 
