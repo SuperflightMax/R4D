@@ -1,8 +1,21 @@
 # MUSIC-PERFORMANCE-01 rev6 — v010 publication HOLD
 
-Статус: `HOLD_BEFORE_PUBLICATION`.
+Статус: `MAX_PUBLICATION_GO_RECEIVED / BLOCKED_BEFORE_SERVER_MUTATION_MIME`.
 
-Приоритетное уточнение `PIANO-REV6-PUBLICATION-HOLD-1647-URGENT-ONCE` получено до server transfer, leaf creation, catalog mutation или Review switch. Новая открытая публикация rev6 не разрешена до прямого актуального подтверждения Max именно на открытую выкладку следующего билда.
+27 декабря 2026 в 19:44 Kyiv Max прямо разрешил одну открытую публикацию exact v010: `Sentinel_b3033fd2d9788191a8a1b4cf33000960`, «На Magic Piano, конечно, можно выложить, нужно». Permission gate HOLD снят, однако fresh preflight обнаружил новый технический blocker до server transfer.
+
+## Fresh release preflight после Max GO
+
+- Duplicate gate: v010 URL HTTP `404`; v010 leaf/root/backup отсутствуют; upload/transfer `0 bytes`, catalog mutation и switch не выполнялись.
+- Active root всё ещё `/srv/superflight-review/releases/music-performance-01-v009`; snippet `c97d0ea63294510b750581200fcb393dd5da9393f32417c5b7bc6017b65ba3d6`; manifest `e5d215ac00357c3c0444e1108c4e8bc78c7530f2ef88be932bec49056509fd87`; v009 identity `79e13c7d1deabc818f475da1fd7ecc02b696c9bb2b1fc0bf844ed8fcd971ce5a`.
+- Lock свободна, nginx active/config PASS, server free space `58,591,485,952` bytes.
+- Exact prepared package повторно совпал: manifest `187b29e007de77860cf2f9db1f61ea41125cc4463e983920f512401cbeaa1a3e`, tar `57c4e047d84b3711e2a6425f57cb6b3ba00f561f98bd3c1d199eb115e957c1c7`, tree `175b0e345b04bce693a762d7c1406edf56f05957a17a226ea78999652ff021be`.
+
+**Blocker:** public allowlist содержит `1,349` exact runtime WAV (`243,665,572` bytes) с обязательным MIME `audio/wav`. Effective `nginx -T` не содержит mapping для `.wav`; единственная строка с `wav` — `application/x-shockwave-flash swf`. В active Review root опубликованных WAV нет, поэтому существующего route-specific override также нет. При неизменной конфигурации эти assets будут отданы как `application/octet-stream`, и exact MIME/hash public gate в `publish_server_v010.py` закономерно остановится после switch.
+
+Release не ослабляет этот gate и не меняет продукт самовольно. Возможные unblock-пути требуют нового точного решения/authority: (1) разрешить минимальный Review MIME mapping `.wav → audio/wav`; (2) новый перекодированный/переименованный payload с новым Product/QA cycle; либо (3) явно принять `application/octet-stream` и выпустить новый manifest/QA gate. Текущее поручение запрещает server config changes, transcoding/rebuild и substantive drift, поэтому публикация остановлена до мутации.
+
+Исторический permission HOLD `PIANO-REV6-PUBLICATION-HOLD-1647-URGENT-ONCE` был получен до server transfer, leaf creation, catalog mutation или Review switch и соблюдён. Теперь он снят Sentinel Max выше; текущая остановка вызвана только новым MIME blocker.
 
 ## Exact candidate и локальная подготовка
 
