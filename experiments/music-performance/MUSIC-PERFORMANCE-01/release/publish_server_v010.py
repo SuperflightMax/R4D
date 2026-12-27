@@ -80,6 +80,55 @@ V9.BACKUP = BACKUP
 V9.LIVE_SNIPPET = LIVE_SNIPPET
 V9.LOCK_PATH = LOCK_PATH
 
+GENERAL_REVIEW_MARKER = b"location ^~ /review/ {\n"
+V010_LOCATION = f'''# MUSIC-PERFORMANCE-01 v010 only: preserve Review guards and add exact WAV MIME.
+location ^~ /review/r4d/music-performance-01/v010/ {{
+    if ($http_origin !~ "^$|^https://superflight\\.space$") {{ return 403; }}
+    if ($uri ~ "(^|/)\\.") {{ return 404; }}
+
+    root {NEW_ROOT};
+    include /etc/nginx/mime.types;
+    types {{ application/javascript mjs; audio/wav wav; }}
+    index index.html;
+    try_files $uri $uri/ =404;
+    autoindex off;
+    disable_symlinks on;
+    limit_except GET {{ deny all; }}
+
+    add_header Cache-Control "no-store" always;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Robots-Tag "noindex, nofollow, noarchive" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "same-origin" always;
+    add_header X-Frame-Options "DENY" always;
+}}
+
+'''.encode("utf-8")
+
+
+def review_roots(payload: bytes) -> list[Path]:
+    return [Path(match.group(2).decode("utf-8").strip()) for match in H.ROOT_PATTERN.finditer(payload)]
+
+
+def candidate_snippet(before: bytes, old_root: Path) -> bytes:
+    if review_roots(before) != [old_root]:
+        raise ValueError("Live Review snippet does not have one expected root")
+    if b"location ^~ /review/r4d/music-performance-01/v010/" in before:
+        raise ValueError("v010 MIME location already exists")
+    replaced, count = H.ROOT_PATTERN.subn(
+        lambda match: match.group(1) + str(NEW_ROOT).encode("utf-8") + match.group(3), before, count=1
+    )
+    if count != 1 or replaced.count(GENERAL_REVIEW_MARKER) != 1:
+        raise ValueError("Could not construct root-only Review candidate")
+    after = replaced.replace(GENERAL_REVIEW_MARKER, V010_LOCATION + GENERAL_REVIEW_MARKER, 1)
+    if review_roots(after) != [NEW_ROOT, NEW_ROOT]:
+        raise ValueError("Candidate snippet roots are not v010-only plus general Review")
+    normalized = after.replace(V010_LOCATION, b"", 1)
+    normalized = normalized.replace(str(NEW_ROOT).encode("utf-8"), str(old_root).encode("utf-8"), 1)
+    if normalized != before:
+        raise ValueError("Candidate snippet changes bytes beyond root and v010 MIME location")
+    return after
+
 
 def replace_one(value: str, pattern: str, replacement: str, label: str) -> str:
     result, count = re.subn(pattern, replacement, value, count=1, flags=re.DOTALL)
@@ -242,7 +291,38 @@ def fetch(url: str, retry_http_statuses: tuple[int, ...] = ()) -> tuple[bytes, s
     return V9.fetch(url, retry_http_statuses)
 
 
-def verify_public_delivery(payload_rows: list[dict[str, object]], catalog_hashes: dict[str, str]) -> dict[str, object]:
+def representative_review_snapshot(root: Path) -> dict[str, dict[str, object]]:
+    leaf = root / Path(*V009_LEAF.parts)
+    if not leaf.is_dir():
+        raise ValueError("Immutable v009 leaf is absent for representative route snapshot")
+    selected = [PurePosixPath("review/index.html"), PurePosixPath("review/r4d/index.html")]
+    for suffix in (".html", ".css", ".js", ".json", ".mp3", ".png"):
+        matches = sorted(path for path in leaf.rglob(f"*{suffix}") if path.is_file())
+        if not matches:
+            raise ValueError(f"v009 representative {suffix} resource is absent")
+        selected.append(PurePosixPath(matches[0].relative_to(root).as_posix()))
+    nonce = hashlib.sha256((H.utc_now() + "-representative").encode()).hexdigest()[:20]
+    result: dict[str, dict[str, object]] = {}
+    for relative in selected:
+        payload, resolved, status, headers = fetch(
+            f"https://superflight.space/{relative}?release_snapshot={nonce}", (404, 502, 503, 504)
+        )
+        parsed = urllib.parse.urlsplit(resolved)
+        if status != 200 or parsed.scheme != "https" or parsed.hostname != "superflight.space":
+            raise ValueError(f"Representative Review route is unavailable: {relative}")
+        result[str(relative)] = {
+            "bytes": len(payload),
+            "sha256": H.sha256_bytes(payload),
+            "content_type": headers.get("content-type", "").split(";", 1)[0].strip().lower(),
+        }
+    return result
+
+
+def verify_public_delivery(
+    payload_rows: list[dict[str, object]],
+    catalog_hashes: dict[str, str],
+    representative_before: dict[str, dict[str, object]],
+) -> dict[str, object]:
     nonce = hashlib.sha256(H.utc_now().encode()).hexdigest()[:20]
 
     def check_row(row: dict[str, object]) -> str:
@@ -270,6 +350,9 @@ def verify_public_delivery(payload_rows: list[dict[str, object]], catalog_hashes
     )
     if status != 200 or urllib.parse.urlsplit(resolved).hostname != "superflight.space" or H.sha256_bytes(v009) != V009_IDENTITY_SHA256:
         raise ValueError("Public v009 identity changed")
+    representative_after = representative_review_snapshot(NEW_ROOT)
+    if representative_after != representative_before:
+        raise ValueError("Representative v009/Review routes or MIME changed")
     excluded_paths = ("rev6-qa-export.json", "rev6-payload-manifest.json", "build-identity.json", "private.zip", "source.flac")
     for relative in excluded_paths:
         try:
@@ -287,6 +370,7 @@ def verify_public_delivery(payload_rows: list[dict[str, object]], catalog_hashes
         "v009_identity_sha256": V009_IDENTITY_SHA256,
         "excluded_paths_404": len(excluded_paths),
         "https_host": "superflight.space",
+        "representative_review_routes": representative_after,
     }
 
 
@@ -300,14 +384,13 @@ lock = pathlib.Path("{LOCK_PATH}").open("a+")
 fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
 sha = lambda data: hashlib.sha256(data).hexdigest()
 root_pattern = re.compile(rb"(?m)^(\\s*root\\s+)([^;\\r\\n]+)(;\\s*)$")
-def root(data):
-    matches = list(root_pattern.finditer(data)); assert len(matches) == 1
-    return matches[0].group(2).decode().strip()
+def roots(data):
+    return [match.group(2).decode().strip() for match in root_pattern.finditer(data)]
 before = (b / "review.locations.conf.before").read_bytes()
 live = p.read_bytes()
 assert sha(before) == s["previous_snippet_sha256"], "Corrupt rollback snippet"
 assert sha(live) == s["published_snippet_sha256"], "Later Review switch; refusing rollback"
-assert root(live) == s["root"], "Later Review root; refusing rollback"
+assert roots(live) == [s["root"], s["root"]], "Later Review root/config; refusing rollback"
 assert hashlib.sha256(pathlib.Path(s["root"], "RELEASE_MANIFEST.json").read_bytes()).hexdigest() == s["manifest_sha256"]
 subprocess.run(["nginx", "-t"], check=True)
 stat = p.stat(); fd, temporary = tempfile.mkstemp(prefix=".review-music-v010-rollback-", dir=p.parent)
@@ -344,7 +427,7 @@ def main() -> int:
         raise ValueError(f"Invalid current Review root: {old_root}")
     if NEW_ROOT.exists() or BACKUP.exists() or (old_root / Path(*LEAF.parts)).exists():
         raise FileExistsError("v010 root/backup/leaf already exists; refusing duplicate release")
-    after = V9.candidate_snippet(before, old_root)
+    after = candidate_snippet(before, old_root)
     before_sha256 = H.sha256_bytes(before)
     after_sha256 = H.sha256_bytes(after)
     H.command("nginx", "-t")
@@ -359,6 +442,7 @@ def main() -> int:
     if not v009_identity.is_file() or H.sha256_file(v009_identity) != V009_IDENTITY_SHA256:
         raise ValueError("Immutable v009 identity is absent or changed")
     protected = H.protected_hashes()
+    representative_before = representative_review_snapshot(old_root)
     catalog_projection: dict[str, dict[str, object]] = {}
     for relative, expected_cards in CATALOGS.items():
         source = (old_root / Path(*relative.parts)).read_bytes()
@@ -382,6 +466,8 @@ def main() -> int:
         "previous_files": len(old_rows), "previous_bytes": old_bytes, "catalogs": catalog_projection,
         "new_root": str(NEW_ROOT), "backup": str(BACKUP), "public_url": PUBLIC_URL,
         "free_bytes": usage.free, "required_bytes": required, "protected": protected,
+        "v010_location_sha256": H.sha256_bytes(V010_LOCATION),
+        "representative_review_routes": representative_before,
     }
     if args.preflight_only:
         print(json.dumps(preflight, ensure_ascii=False, sort_keys=True))
@@ -486,7 +572,7 @@ def main() -> int:
         H.write_json(BACKUP / "STATE.json", state)
         write_rollback()
 
-        if H.sha256_bytes(LIVE_SNIPPET.read_bytes()) != before_sha256 or V9.read_live_root(LIVE_SNIPPET.read_bytes()) != old_root:
+        if H.sha256_bytes(LIVE_SNIPPET.read_bytes()) != before_sha256 or review_roots(LIVE_SNIPPET.read_bytes()) != [old_root]:
             raise ValueError("Live Review snippet changed immediately before switch")
         if H.tree_sha256(H.file_rows(old_root)) != old_tree or H.protected_hashes() != protected:
             raise ValueError("Previous Review root/protected components changed before switch")
@@ -498,9 +584,9 @@ def main() -> int:
         H.command("nginx", "-t")
         H.command("systemctl", "reload", "nginx")
         H.command("systemctl", "is-active", "--quiet", "nginx")
-        if H.sha256_file(LIVE_SNIPPET) != after_sha256 or V9.read_live_root(LIVE_SNIPPET.read_bytes()) != NEW_ROOT:
+        if H.sha256_file(LIVE_SNIPPET) != after_sha256 or review_roots(LIVE_SNIPPET.read_bytes()) != [NEW_ROOT, NEW_ROOT]:
             raise ValueError("Live Review snippet does not match v010 root")
-        public_check = verify_public_delivery(payload_rows, catalog_hashes)
+        public_check = verify_public_delivery(payload_rows, catalog_hashes, representative_before)
         if H.protected_hashes() != protected:
             raise ValueError("Protected server component changed after publication")
         published = dict(state)
