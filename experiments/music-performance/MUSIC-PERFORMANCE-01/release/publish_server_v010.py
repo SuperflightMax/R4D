@@ -356,8 +356,15 @@ def verify_public_delivery(
     if status != 200 or urllib.parse.urlsplit(resolved).hostname != "superflight.space" or H.sha256_bytes(v009) != V009_IDENTITY_SHA256:
         raise ValueError("Public v009 identity changed")
     representative_after = representative_review_snapshot(NEW_ROOT)
-    if representative_after != representative_before:
+    catalog_paths = {str(path) for path in CATALOGS}
+    unchanged_before = {path: row for path, row in representative_before.items() if path not in catalog_paths}
+    unchanged_after = {path: row for path, row in representative_after.items() if path not in catalog_paths}
+    if unchanged_after != unchanged_before:
         raise ValueError("Representative v009/Review routes or MIME changed")
+    for relative, expected_sha in catalog_hashes.items():
+        observed = representative_after.get(relative)
+        if not observed or observed["sha256"] != expected_sha or observed["content_type"] != "text/html":
+            raise ValueError(f"Representative public catalog mismatch: {relative}")
     excluded_paths = ("rev6-qa-export.json", "rev6-payload-manifest.json", "build-identity.json", "private.zip", "source.flac")
     for relative in excluded_paths:
         try:
@@ -412,11 +419,107 @@ subprocess.run(["systemctl", "is-active", "--quiet", "nginx"], check=True)
     path.chmod(0o755)
 
 
+def resume_staged_release(
+    before: bytes,
+    before_stat: os.stat_result,
+    old_root: Path,
+    payload_rows: list[dict[str, object]],
+    preflight_only: bool,
+) -> int:
+    state_path = BACKUP / "STATE.json"
+    published_path = BACKUP / "PUBLISHED.json"
+    if not NEW_ROOT.is_dir() or not BACKUP.is_dir() or not state_path.is_file():
+        raise FileNotFoundError("Exact staged v010 root/backup is incomplete")
+    if published_path.exists():
+        raise FileExistsError("v010 is already published; refusing duplicate release")
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+    if state.get("status") != "STAGED" or state.get("root") != str(NEW_ROOT):
+        raise ValueError("Saved v010 state is not an exact resumable staging record")
+    if state.get("previous_root") != str(old_root):
+        raise ValueError("Active Review root is not the staged v010 predecessor")
+    if H.sha256_bytes(before) != state.get("previous_snippet_sha256"):
+        raise ValueError("Live Review snippet changed after staged rollback")
+    if H.tree_sha256(H.file_rows(old_root)) != state.get("previous_tree_sha256"):
+        raise ValueError("Previous Review root changed after staged rollback")
+    if H.sha256_file(old_root / "RELEASE_MANIFEST.json") != state.get("previous_manifest_sha256"):
+        raise ValueError("Previous Review manifest changed after staged rollback")
+    if H.protected_hashes() != state.get("protected"):
+        raise ValueError("Protected server component changed after staged rollback")
+
+    leaf = NEW_ROOT / Path(*LEAF.parts)
+    verify_leaf(leaf, payload_rows)
+    new_rows = H.file_rows(NEW_ROOT)
+    new_dirs = H.directory_rows(NEW_ROOT)
+    H.assert_current_manifest(NEW_ROOT, new_rows, new_dirs)
+    if H.sha256_file(NEW_ROOT / "RELEASE_MANIFEST.json") != state.get("manifest_sha256"):
+        raise ValueError("Staged v010 release manifest changed")
+    if H.tree_sha256(new_rows) != state.get("release_tree_sha256"):
+        raise ValueError("Staged v010 release tree changed")
+    for name, expected in (
+        ("public-payload-manifest.json", PAYLOAD_MANIFEST_SHA256),
+        ("public-payload.tar", PAYLOAD_TAR_SHA256),
+    ):
+        path = BACKUP / name
+        if not path.is_file() or H.sha256_file(path) != expected:
+            raise ValueError(f"Saved v010 release input changed: {name}")
+
+    after = (BACKUP / "candidate.locations.conf").read_bytes()
+    if H.sha256_bytes(after) != state.get("published_snippet_sha256"):
+        raise ValueError("Saved v010 candidate snippet changed")
+    if candidate_snippet(before, old_root) != after or review_roots(after) != [NEW_ROOT, NEW_ROOT]:
+        raise ValueError("Saved v010 candidate snippet is not the exact route-scoped configuration")
+    catalog_hashes = {str(path): str(value) for path, value in state.get("catalogs", {}).items()}
+    if set(catalog_hashes) != {str(path) for path in CATALOGS}:
+        raise ValueError("Saved v010 catalog identities are incomplete")
+    for relative, expected_sha in catalog_hashes.items():
+        if H.sha256_file(NEW_ROOT / Path(*PurePosixPath(relative).parts)) != expected_sha:
+            raise ValueError(f"Staged v010 catalog changed: {relative}")
+    representative_before = representative_review_snapshot(old_root)
+    if preflight_only:
+        print(json.dumps({
+            "status": "RESUME_PREFLIGHT_PASS",
+            "previous_root": str(old_root),
+            "previous_snippet_sha256": state["previous_snippet_sha256"],
+            "root": str(NEW_ROOT),
+            "manifest_sha256": state["manifest_sha256"],
+            "release_tree_sha256": state["release_tree_sha256"],
+            "published_snippet_sha256": state["published_snippet_sha256"],
+            "payload_manifest_sha256": PAYLOAD_MANIFEST_SHA256,
+            "payload_tar_sha256": PAYLOAD_TAR_SHA256,
+            "public_url": PUBLIC_URL,
+            "catalogs": catalog_hashes,
+        }, ensure_ascii=False, sort_keys=True))
+        return 0
+
+    switched = False
+    try:
+        H.write_atomic(LIVE_SNIPPET, after, before_stat.st_mode & 0o7777, before_stat.st_uid, before_stat.st_gid)
+        switched = True
+        H.command("nginx", "-t")
+        H.command("systemctl", "reload", "nginx")
+        H.command("systemctl", "is-active", "--quiet", "nginx")
+        if H.sha256_file(LIVE_SNIPPET) != state.get("published_snippet_sha256") or review_roots(LIVE_SNIPPET.read_bytes()) != [NEW_ROOT, NEW_ROOT]:
+            raise ValueError("Live Review snippet does not match resumed v010 root")
+        public_check = verify_public_delivery(payload_rows, catalog_hashes, representative_before)
+        if H.protected_hashes() != state.get("protected"):
+            raise ValueError("Protected server component changed after resumed publication")
+        published = dict(state)
+        published.update({"status": "PUBLISHED_REVIEW_PUBLIC_QA_PENDING", "switched_at": H.utc_now(), "public_check": public_check})
+        H.write_json(published_path, published, exclusive=True)
+        print(json.dumps(published, ensure_ascii=False, sort_keys=True))
+        return 0
+    except Exception:
+        if switched:
+            V9.rollback_snippet(before, before_stat)
+        raise
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--payload-manifest", required=True, type=Path)
     parser.add_argument("--payload-tar", required=True, type=Path)
     parser.add_argument("--preflight-only", action="store_true")
+    parser.add_argument("--resume-staged", action="store_true")
     args = parser.parse_args()
     manifest_path = args.payload_manifest.resolve(strict=True)
     payload_tar = args.payload_tar.resolve(strict=True)
@@ -430,6 +533,8 @@ def main() -> int:
     old_root = V9.read_live_root(before)
     if not old_root.is_dir() or old_root == NEW_ROOT:
         raise ValueError(f"Invalid current Review root: {old_root}")
+    if args.resume_staged:
+        return resume_staged_release(before, before_stat, old_root, payload_rows, args.preflight_only)
     if NEW_ROOT.exists() or BACKUP.exists() or (old_root / Path(*LEAF.parts)).exists():
         raise FileExistsError("v010 root/backup/leaf already exists; refusing duplicate release")
     after = candidate_snippet(before, old_root)
