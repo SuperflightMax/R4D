@@ -1,0 +1,17 @@
+{
+  "schema": "r4d.music-performance.qa.rev6.public-v010-browser-command-observation.v1",
+  "candidate_commit": "85df24186a757120337520798ba2a65723ce6de4",
+  "public_tree_sha256": "175b0e345b04bce693a762d7c1406edf56f05957a17a226ea78999652ff021be",
+  "profile": "390x844",
+  "attempt": 1,
+  "fresh_context": true,
+  "cache_busted": true,
+  "preparation_timeout_ms": 600000,
+  "locator": "#performance-view",
+  "observed_state": "hidden",
+  "hidden_poll_observations": 1171,
+  "process_exit_code": 1,
+  "error": "locator.waitFor: Timeout 600000ms exceeded while #performance-view remained hidden",
+  "verdict": "PREPARATION_TIMEOUT",
+  "note": "The first gate version did not persist partial request counters on timeout; the independently repeated 900-second attempt records them in browser-390x844-retry.json."
+}

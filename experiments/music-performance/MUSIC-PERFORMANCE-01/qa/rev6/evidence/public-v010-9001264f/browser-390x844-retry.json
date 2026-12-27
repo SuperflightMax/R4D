@@ -1,0 +1,52 @@
+{
+  "schema": "r4d.music-performance.qa.rev6.public-v010-browser-preparation-failure.v1",
+  "candidate_commit": "85df24186a757120337520798ba2a65723ce6de4",
+  "public_tree_sha256": "175b0e345b04bce693a762d7c1406edf56f05957a17a226ea78999652ff021be",
+  "profile": "390x844",
+  "url": "https://superflight.space/review/r4d/music-performance-01/v010/?qa=1&qa_candidate=85df24186a757120337520798ba2a65723ce6de4&qa_tree_sha256=175b0e345b04bce693a762d7c1406edf56f05957a17a226ea78999652ff021be&qa_public_v010=1798403735020-390x844",
+  "preparation_timeout_ms": 900000,
+  "preparation_elapsed_s": 900.454,
+  "preparation_requests": 187,
+  "preparation_resource_ready": 171,
+  "preparation_decode_start": 171,
+  "start_pointer": [
+    {
+      "event": "pointerdown",
+      "perf_ms": 62179.5,
+      "audio_s": null,
+      "pointer_id": 5,
+      "pointer_type": "touch",
+      "trusted": true,
+      "note_id": null,
+      "target": "start-button"
+    },
+    {
+      "event": "pointerup",
+      "perf_ms": 62245.30000001192,
+      "audio_s": null,
+      "pointer_id": 5,
+      "pointer_type": "touch",
+      "trusted": true,
+      "note_id": null,
+      "target": "start-button"
+    },
+    {
+      "event": "lostpointercapture",
+      "perf_ms": 62245.30000001192,
+      "audio_s": null,
+      "pointer_id": 5,
+      "pointer_type": "touch",
+      "trusted": true,
+      "note_id": null,
+      "target": "start-button"
+    }
+  ],
+  "errors": {
+    "console": [],
+    "page": [],
+    "request": [],
+    "http": []
+  },
+  "error": "TimeoutError: locator.waitFor: Timeout 900000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#performance-view') to be visible\u001b[22m\n\u001b[2m    1754 × locator resolved to hidden <section hidden=\"\" id=\"performance-view\" class=\"performance-view\">…</section>\u001b[22m\n",
+  "verdict": "PREPARATION_TIMEOUT"
+}
