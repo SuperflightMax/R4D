@@ -500,9 +500,20 @@ test("public Astra resolves allowlisted MP3 from the static payload root and per
       anchors: [{ id: "public-anchor" }],
     },
   });
+  const unusedBytes = new TextEncoder().encode("public-astra:unused-phrase");
+  audioBytes.set("unused-phrase", unusedBytes);
   const manifestSource = {
     ...privateManifest,
-    runtimeFiles: privateManifest.runtimeFiles.map((file) => ({ ...file, path: file.path.replace(/\.wav$/, ".mp3") })),
+    runtimeFiles: [
+      ...privateManifest.runtimeFiles.map((file) => ({ ...file, path: file.path.replace(/\.wav$/, ".mp3") })),
+      {
+        id: "unused-phrase",
+        kind: "audio",
+        path: `${privateManifest.runtimeFiles[0].path.split("/").slice(0, 3).join("/")}/unused-phrase.mp3`,
+        sha256: hash(unusedBytes),
+        bytes: unusedBytes.byteLength,
+      },
+    ],
     soundProvenance: { ...privateManifest.soundProvenance, privateLocalOverlay: false },
     handoff: {
       kind: "public-derivative",
@@ -546,13 +557,26 @@ test("public Astra resolves allowlisted MP3 from the static payload root and per
   Object.defineProperty(globalThis, "location", { configurable: true, value: new URL("https://runtime.test/index.html") });
   try {
     await engine.activate();
+    const progress = [];
     const manifest = await engine.preparePackage(entry, {
       tempoId: entry.defaultTempoId,
       manualBpm: entry.manualTempo.defaultBpm,
       timbreId: entry.defaultTimbreId,
       releaseId: entry.defaultReleaseId,
+    }, {
+      closureKey: "fixture-attempt",
+      onProgress: (snapshot) => progress.push(snapshot),
+      resolveAstraClosure: () => ({
+        baseAssetIds: ["reference", "player-role-reference", "backing", "motif:phrase-001"],
+        additionalAssets: [],
+        manualBpm: entry.manualTempo.defaultBpm,
+      }),
     });
     assert.equal(manifest.runtimeMode, "astra-public-full");
+    assert.equal(fetchCount, 5, "manifest plus four selected-attempt assets");
+    assert.equal(context.decodeCount, 4);
+    assert.equal(progress.at(-1).loaded, 4);
+    assert.equal(progress.at(-1).total, 4);
     await engine.prepareDifficultyAssets({
       calibrationId: "fixture-calibration-v003",
       assetBaseUrl: "https://runtime.test/assets/audio/rev6-difficulty/collection.json",

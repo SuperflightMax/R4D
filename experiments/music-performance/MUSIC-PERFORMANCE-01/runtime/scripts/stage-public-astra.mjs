@@ -78,10 +78,26 @@ const PUBLIC_RUNTIME_REPLACEMENTS = Object.freeze([
   }),
   Object.freeze({
     relative: "src/audio/web-audio-engine.js",
-    from: `      const delivery = handoff.soundProvenance.privateLocalOverlay ? "private" : "public";
-      const assetPrefix = delivery === "private" ? "./__private-astra__/" : "./";`,
-    to: `      const delivery = "public";
-      const assetPrefix = "./";`,
+    from: `    const delivery = handoff.soundProvenance.privateLocalOverlay ? "private" : "public";
+    const completeness = handoff.handoff.kind === "risk-slice" ? "risk" : "full";`,
+    to: `    const delivery = "public";
+    const completeness = handoff.handoff.kind === "risk-slice" ? "risk" : "full";`,
+  }),
+  Object.freeze({
+    relative: "src/audio/web-audio-engine.js",
+    from: `      this.#astraSourceCache.set(handoff.packageId, source);
+    }
+    const assetPrefix = delivery === "private" ? "./__private-astra__/" : "./";`,
+    to: `      this.#astraSourceCache.set(handoff.packageId, source);
+    }
+    const assetPrefix = "./";`,
+  }),
+  Object.freeze({
+    relative: "src/audio/web-audio-engine.js",
+    from: `    const delivery = source.handoff.soundProvenance.privateLocalOverlay ? "private" : "public";
+    const assetPrefix = delivery === "private" ? "./__private-astra__/" : "./";`,
+    to: `    const delivery = "public";
+    const assetPrefix = "./";`,
   }),
   Object.freeze({
     relative: "src/core/astra-package.js",

@@ -255,6 +255,26 @@ export function listRev6RuntimeAssets(levelManifest) {
   return Object.freeze([...assets.values()]);
 }
 
+export function listRev6AttemptBaseAssetIds(runtimeManifest, plan) {
+  if (!runtimeManifest || !Array.isArray(runtimeManifest.runtimeFiles)) {
+    throw new TypeError("rev6 attempt closure requires runtime files");
+  }
+  if (!plan || !Array.isArray(plan.actions)) throw new TypeError("rev6 attempt closure requires a performance plan");
+  const audioIds = new Set(runtimeManifest.runtimeFiles.filter((file) => file.kind === "audio").map((file) => file.id));
+  const required = new Set();
+  for (const action of plan.actions) {
+    for (const note of action.notes ?? []) {
+      if (typeof note.assetId === "string" && !note.assetId.startsWith("rev6:")) required.add(note.assetId);
+    }
+  }
+  for (const event of runtimeManifest.backingEvents ?? []) required.add(event.assetId);
+  if (runtimeManifest.preview?.referenceAssetId) required.add(runtimeManifest.preview.referenceAssetId);
+  if (audioIds.has("player-role-reference")) required.add("player-role-reference");
+  const unknown = [...required].filter((id) => !audioIds.has(id));
+  if (unknown.length) throw new Error(`rev6 attempt closure references unknown base assets: ${unknown.join(", ")}`);
+  return Object.freeze([...required].sort((left, right) => left.localeCompare(right)));
+}
+
 function runtimeAsset(id, audio) {
   return Object.freeze({
     id,

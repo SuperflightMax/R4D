@@ -298,7 +298,7 @@ test("Start preparation decodes the complete reachable UI image graph before gam
   assert.deepEqual([...cssProperties].filter((property) => !configuredProperties.has(property)), []);
   assert.doesNotMatch(css, /url\("\.\/assets\/ui\/rev2\//);
   assert.match(app, /const uiPreparation = prepareUiImages\(\);[\s\S]*?await uiPreparation;[\s\S]*?beginPerformance\(\);/);
-  assert.match(app, /fetch\(asset\.path, \{ cache: "no-store" \}\)/);
+  assert.match(app, /retryWithTimeout\(async \(\{ signal \}\) => \{[\s\S]*?fetch\(asset\.path, \{ cache: "no-store", signal \}\)/);
   assert.match(app, /reader\.readAsDataURL\(blob\);/);
   assert.match(app, /asset\.mode === "object-url" \? URL\.createObjectURL\(blob\) : await blobToDataUrl\(blob\)/);
   assert.match(app, /document\.documentElement\.style\.setProperty\(asset\.property, `url\("\$\{sourceUrl\}"\)`\);/);

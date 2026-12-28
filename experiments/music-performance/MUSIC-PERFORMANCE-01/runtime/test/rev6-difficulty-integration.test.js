@@ -5,6 +5,7 @@ import { createLegacyDifficultyState } from "../src/core/difficulty.js";
 import {
   buildRev6PerformancePlan,
   createRev6DifficultyCalibration,
+  listRev6AttemptBaseAssetIds,
   listRev6RuntimeAssets,
   resolveRev6Difficulty,
   Rev6DifficultyConflictError,
@@ -84,6 +85,40 @@ test("asset allowlist contains only exact new WAV identities; reused public phra
   assert.equal(assets.length, 11);
   assert.ok(assets.every((asset) => asset.relativePath.endsWith(".wav")));
   assert.ok(assets.every((asset) => /^rev6:/.test(asset.id)));
+});
+
+test("selected attempt closure contains only its played phrases plus backing and aligned previews", () => {
+  const manifest = levelFixture();
+  manifest.moments[0].audioMode = "reuse-public-v009-phrase";
+  manifest.moments[1].audioMode = "reuse-public-v009-phrase";
+  const runtime = runtimeManifest();
+  runtime.runtimeFiles = [
+    ...runtime.authoredActions.map((action) => ({ id: action.notes[0].assetId, kind: "audio" })),
+    { id: "reference", kind: "audio" },
+    { id: "player-role-reference", kind: "audio" },
+    { id: "backing", kind: "audio" },
+    { id: "unused", kind: "audio" },
+  ];
+  runtime.backingEvents = [{ assetId: "backing" }];
+  runtime.preview = { referenceAssetId: "reference" };
+  const built = buildRev6PerformancePlan({
+    levelManifest: manifest,
+    runtimeManifest: runtime,
+    catalogEntry: catalogEntry(),
+    difficultyState: calibratedState(manifest.calibrationId, 5, true),
+  });
+  assert.deepEqual(listRev6AttemptBaseAssetIds(runtime, built.plan), [
+    "backing",
+    "motif:group-1",
+    "motif:group-2",
+    "motif:group-3",
+    "motif:group-4",
+    "motif:group-5",
+    "player-role-reference",
+    "reference",
+  ]);
+  assert.ok(!listRev6AttemptBaseAssetIds(runtime, built.plan).includes("unused"));
+  assert.equal(built.runtimeAssets.length, 0);
 });
 
 function calibratedState(calibrationId, level, linked, overrides = {}) {

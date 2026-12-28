@@ -31,6 +31,7 @@ const OVERLAY_FILES = Object.freeze([
   "styles.css",
   "src/app.js",
   "src/audio/web-audio-engine.js",
+  "src/core/bounded-preparation.js",
   "src/core/difficulty.js",
   "src/core/rev6-difficulty-package.js",
   "src/core/settings-store.js",
@@ -330,8 +331,14 @@ function difficultyState(calibrationId, frequency, fingerWork, tempo, linked) {
 
 function materializePublicRuntime(root) {
   replaceExact(path.join(root, "src", "audio", "web-audio-engine.js"),
-    `      const delivery = handoff.soundProvenance.privateLocalOverlay ? "private" : "public";\n      const assetPrefix = delivery === "private" ? "./__private-astra__/" : "./";`,
-    `      const delivery = "public";\n      const assetPrefix = "./";`);
+    `    const delivery = handoff.soundProvenance.privateLocalOverlay ? "private" : "public";\n    const completeness = handoff.handoff.kind === "risk-slice" ? "risk" : "full";`,
+    `    const delivery = "public";\n    const completeness = handoff.handoff.kind === "risk-slice" ? "risk" : "full";`);
+  replaceExact(path.join(root, "src", "audio", "web-audio-engine.js"),
+    `      this.#astraSourceCache.set(handoff.packageId, source);\n    }\n    const assetPrefix = delivery === "private" ? "./__private-astra__/" : "./";`,
+    `      this.#astraSourceCache.set(handoff.packageId, source);\n    }\n    const assetPrefix = "./";`);
+  replaceExact(path.join(root, "src", "audio", "web-audio-engine.js"),
+    `    const delivery = source.handoff.soundProvenance.privateLocalOverlay ? "private" : "public";\n    const assetPrefix = delivery === "private" ? "./__private-astra__/" : "./";`,
+    `    const delivery = "public";\n    const assetPrefix = "./";`);
   replaceExact(path.join(root, "src", "app.js"),
     `      : ASTRA_CATALOG_DELIVERY.mode === "private"\n        ? "PRIVATE LOCAL CANDIDATE · шесть полных уровней Astra с K:. Start проверит SHA и подготовит выбранный пакет."\n        : ASTRA_CATALOG_DELIVERY.mode === "public"`,
     `      : ASTRA_CATALOG_DELIVERY.mode === "public"`);

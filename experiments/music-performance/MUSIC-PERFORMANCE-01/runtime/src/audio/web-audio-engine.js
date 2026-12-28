@@ -9,6 +9,11 @@ import { snapManualBpm } from "../core/tempo-control.js";
 import { validateAstraRuntimePackage, ASTRA_RUNTIME_PACKAGE_SCHEMA } from "../core/astra-package.js";
 import { AuthoredTempoMap } from "../core/authored-tempo-map.js";
 import { stretchAudioBuffer, tempoScaleKey } from "../core/pitch-preserving-stretch.js";
+import {
+  normalizePreparationPolicy,
+  prepareResourceClosure,
+  retryWithTimeout,
+} from "../core/bounded-preparation.js";
 
 const MASTER_HEADROOM_GAIN = 0.82;
 const ACCOMPANIMENT_BUS_GAIN = 0.82;
@@ -24,6 +29,9 @@ export class WebAudioMusicEngine {
   #prepared = null;
   #preparedCache = new Map();
   #astraSourceCache = new Map();
+  #manifestCache = new Map();
+  #decodedBufferCache = new Map();
+  #preparationPolicy;
   #voices = new Map();
   #logicalVoices = new Map();
   #releaseTails = new Set();
@@ -42,11 +50,13 @@ export class WebAudioMusicEngine {
     fetchImpl = globalThis.fetch.bind(globalThis),
     cryptoImpl = globalThis.crypto,
     diagnostics = null,
+    preparationPolicy = {},
   } = {}) {
     this.#contextFactory = contextFactory;
     this.#fetch = fetchImpl;
     this.#crypto = cryptoImpl;
     this.#diagnostics = diagnostics;
+    this.#preparationPolicy = normalizePreparationPolicy(preparationPolicy);
   }
 
   get preparedManifest() {
@@ -115,14 +125,15 @@ export class WebAudioMusicEngine {
     });
   }
 
-  async preparePackage(catalogEntry, selection) {
+  async preparePackage(catalogEntry, selection, preparation = {}) {
     if (!this.#context) throw new Error("activate AudioContext before preparing a package");
-    const preparedKey = `${catalogEntry.id}:${selection.tempoId}:${selection.manualBpm ?? "fixed"}:${selection.timbreId}:${selection.releaseId}`;
-    if (this.#prepared?.key === preparedKey) return this.#prepared.manifest;
+    const closureKey = preparation.closureKey ? `:${preparation.closureKey}` : "";
+    const preparedKey = `${catalogEntry.id}:${selection.tempoId}:${selection.manualBpm ?? "fixed"}:${selection.timbreId}:${selection.releaseId}${closureKey}`;
+    if (this.#prepared?.key === preparedKey && !preparation.resolveAstraClosure) return this.#prepared.manifest;
 
     this.stopAll(this.#context.currentTime, "song_change");
     const cached = this.#preparedCache.get(preparedKey);
-    if (cached) {
+    if (cached && !preparation.resolveAstraClosure) {
       this.#prepared = cached;
       this.#applyPreparedGains(this.#context.currentTime);
       this.#diagnostics?.record("resource_ready", {
@@ -133,8 +144,12 @@ export class WebAudioMusicEngine {
       return cached.manifest;
     }
     const manifestUrl = this.#sameOriginUrl(catalogEntry.manifest, globalThis.location?.href);
-    const manifestBytes = await this.#fetchBytes(manifestUrl, catalogEntry.manifestSha256, "manifest");
-    const manifestSource = JSON.parse(new TextDecoder().decode(manifestBytes));
+    let manifestSource = this.#manifestCache.get(catalogEntry.id);
+    if (!manifestSource) {
+      const manifestBytes = await this.#fetchBytes(manifestUrl, catalogEntry.manifestSha256, "manifest");
+      manifestSource = JSON.parse(new TextDecoder().decode(manifestBytes));
+      this.#manifestCache.set(catalogEntry.id, manifestSource);
+    }
     if (manifestSource.schema === ASTRA_RUNTIME_PACKAGE_SCHEMA) {
       return this.#prepareAstraPackage({
         catalogEntry,
@@ -142,6 +157,7 @@ export class WebAudioMusicEngine {
         preparedKey,
         manifestUrl,
         manifestSource,
+        preparation,
       });
     }
     if (manifestSource.contractVersion === 3) {
@@ -201,7 +217,7 @@ export class WebAudioMusicEngine {
     return manifest;
   }
 
-  async #prepareAstraPackage({ catalogEntry, selection, preparedKey, manifestUrl, manifestSource }) {
+  async #prepareAstraPackage({ catalogEntry, selection, preparedKey, manifestUrl, manifestSource, preparation }) {
     const handoff = validateAstraRuntimePackage(manifestSource);
     if (handoff.packageId !== catalogEntry.id) {
       throw new Error(`catalog id ${catalogEntry.id} does not match Astra package id ${handoff.packageId}`);
@@ -209,34 +225,39 @@ export class WebAudioMusicEngine {
     if (selection.timbreId !== catalogEntry.defaultTimbreId || selection.releaseId !== catalogEntry.defaultReleaseId) {
       throw new Error("Astra packages only expose their authored sound");
     }
-    const bpm = snapManualBpm(selection.manualBpm ?? handoff.manualTempo.defaultBpm, catalogEntry.manualTempo);
+    const delivery = handoff.soundProvenance.privateLocalOverlay ? "private" : "public";
+    const completeness = handoff.handoff.kind === "risk-slice" ? "risk" : "full";
+    const runtimeMode = `astra-${delivery}-${completeness}`;
+    const runtimeManifest = Object.freeze({
+      ...handoff,
+      id: handoff.packageId,
+      patternId: `${handoff.packageId}:authored-${runtimeMode}-v1`,
+      authoredActions: handoff.actions,
+      runtimeMode,
+    });
+    const closure = preparation.resolveAstraClosure?.(runtimeManifest) ?? null;
+    const bpm = snapManualBpm(closure?.manualBpm ?? selection.manualBpm ?? handoff.manualTempo.defaultBpm, catalogEntry.manualTempo);
     if (handoff.manualTempo.lockedToAuthoredMap && bpm !== handoff.manualTempo.defaultBpm) {
       throw new Error("Astra risk slice is locked to its authored tempo map");
     }
+    const effectivePreparedKey = closure?.manualBpm === undefined
+      ? preparedKey
+      : `${catalogEntry.id}:${selection.tempoId}:${bpm}:${selection.timbreId}:${selection.releaseId}${preparation.closureKey ? `:${preparation.closureKey}` : ""}`;
+    const baseAudio = handoff.runtimeFiles.filter((item) => item.kind === "audio");
+    const requiredBaseIds = closure
+      ? new Set(closure.baseAssetIds ?? [])
+      : new Set(baseAudio.map((file) => file.id));
+    const unknownBaseIds = [...requiredBaseIds].filter((id) => !baseAudio.some((file) => file.id === id));
+    if (unknownBaseIds.length) throw new Error(`Astra closure references unknown assets: ${unknownBaseIds.join(", ")}`);
     let source = this.#astraSourceCache.get(handoff.packageId);
     if (!source) {
       const rawBuffers = new Map();
-      const delivery = handoff.soundProvenance.privateLocalOverlay ? "private" : "public";
-      const assetPrefix = delivery === "private" ? "./__private-astra__/" : "./";
-      for (const file of handoff.runtimeFiles.filter((item) => item.kind === "audio")) {
-        const url = this.#sameOriginUrl(`${assetPrefix}${file.path}`, globalThis.location?.href ?? manifestUrl);
-        const bytes = await this.#fetchBytes(url, file.sha256, `astra-${delivery}-audio`);
-        rawBuffers.set(file.id, await this.#decode(bytes, `astra-${delivery}:${handoff.packageId}:${file.id}`));
-      }
-      const completeness = handoff.handoff.kind === "risk-slice" ? "risk" : "full";
-      const runtimeMode = `astra-${delivery}-${completeness}`;
-      const runtimeManifest = Object.freeze({
-        ...handoff,
-        id: handoff.packageId,
-        patternId: `${handoff.packageId}:authored-${runtimeMode}-v1`,
-        authoredActions: handoff.actions,
-        runtimeMode,
-      });
       source = Object.freeze({
         entry: catalogEntry,
         handoff,
         runtimeManifest,
         rawBuffers,
+        activeAssetIds: new Set(),
         tempoMap: new AuthoredTempoMap(handoff.tempoMap),
         timbreId: selection.timbreId,
         releaseId: selection.releaseId,
@@ -244,8 +265,34 @@ export class WebAudioMusicEngine {
       });
       this.#astraSourceCache.set(handoff.packageId, source);
     }
-    this.#prepared = await this.#buildAstraPrepared(source, bpm, preparedKey);
-    this.#preparedCache.set(preparedKey, this.#prepared);
+    const assetPrefix = delivery === "private" ? "./__private-astra__/" : "./";
+    const resources = baseAudio
+      .filter((file) => requiredBaseIds.has(file.id))
+      .map((file) => ({
+        id: file.id,
+        url: this.#sameOriginUrl(`${assetPrefix}${file.path}`, globalThis.location?.href ?? manifestUrl),
+        sha256: file.sha256,
+        bytes: file.bytes,
+        kind: `astra-${delivery}-audio`,
+      }));
+    for (const asset of closure?.additionalAssets ?? []) {
+      resources.push({
+        id: asset.id,
+        url: this.#sameOriginUrl(asset.relativePath, asset.baseUrl),
+        sha256: asset.sha256,
+        bytes: asset.bytes,
+        kind: "rev7-attempt-audio",
+      });
+    }
+    const preparedAssets = await this.#prepareAudioResources(resources, {
+      calibrationId: closure?.calibrationId ?? null,
+      onProgress: preparation.onProgress,
+    });
+    for (const [id, buffer] of preparedAssets) source.rawBuffers.set(id, buffer);
+    source.activeAssetIds.clear();
+    resources.forEach((resource) => source.activeAssetIds.add(resource.id));
+    this.#prepared = await this.#buildAstraPrepared(source, bpm, effectivePreparedKey);
+    this.#preparedCache.set(effectivePreparedKey, this.#prepared);
     this.#applyPreparedGains(this.#context.currentTime);
     return this.#prepared.manifest;
   }
@@ -265,7 +312,14 @@ export class WebAudioMusicEngine {
     return this.#prepared.options;
   }
 
-  async prepareDifficultyAssets({ calibrationId, assetBaseUrl, assets, manualBpm }) {
+  async prepareDifficultyAssets({
+    calibrationId,
+    assetBaseUrl,
+    assets,
+    baseAssetIds = null,
+    manualBpm,
+    onProgress = () => {},
+  }) {
     this.#assertPrepared();
     if (!Array.isArray(assets)) throw new TypeError("difficulty assets must be an array");
     if (!this.#prepared.mode?.startsWith("astra-")) {
@@ -273,18 +327,35 @@ export class WebAudioMusicEngine {
       return Object.freeze({ calibrationId, decoded: 0, reused: 0 });
     }
     const source = this.#prepared.source;
-    let decoded = 0;
-    let reused = 0;
-    for (const asset of assets) {
-      if (source.rawBuffers.has(asset.id)) {
-        reused += 1;
-        continue;
-      }
-      const url = this.#sameOriginUrl(asset.relativePath, assetBaseUrl);
-      const bytes = await this.#fetchBytes(url, asset.sha256, "rev6-difficulty-audio");
-      source.rawBuffers.set(asset.id, await this.#decode(bytes, `rev6-difficulty:${calibrationId}:${asset.id}`));
-      decoded += 1;
-    }
+    const delivery = source.handoff.soundProvenance.privateLocalOverlay ? "private" : "public";
+    const assetPrefix = delivery === "private" ? "./__private-astra__/" : "./";
+    const selectedBaseIds = baseAssetIds === null
+      ? new Set([...source.activeAssetIds].filter((id) => !id.startsWith("rev6:")))
+      : new Set(baseAssetIds);
+    const baseAudio = source.handoff.runtimeFiles.filter((item) => item.kind === "audio");
+    const unknownBaseIds = [...selectedBaseIds].filter((id) => !baseAudio.some((file) => file.id === id));
+    if (unknownBaseIds.length) throw new Error(`Astra closure references unknown assets: ${unknownBaseIds.join(", ")}`);
+    const resources = baseAudio.filter((file) => selectedBaseIds.has(file.id)).map((file) => ({
+      id: file.id,
+      url: this.#sameOriginUrl(`${assetPrefix}${file.path}`, globalThis.location?.href),
+      sha256: file.sha256,
+      bytes: file.bytes,
+      kind: `astra-${delivery}-audio`,
+    }));
+    resources.push(...assets.map((asset) => ({
+      id: asset.id,
+      url: this.#sameOriginUrl(asset.relativePath, assetBaseUrl),
+      sha256: asset.sha256,
+      bytes: asset.bytes,
+      kind: "rev6-difficulty-audio",
+    })));
+    const before = new Set(source.rawBuffers.keys());
+    const buffers = await this.#prepareAudioResources(resources, { calibrationId, onProgress });
+    for (const [id, buffer] of buffers) source.rawBuffers.set(id, buffer);
+    source.activeAssetIds.clear();
+    resources.forEach((resource) => source.activeAssetIds.add(resource.id));
+    const reused = resources.filter((asset) => before.has(asset.id)).length;
+    const decoded = resources.length - reused;
     for (const key of [...this.#preparedCache.keys()]) {
       if (key.startsWith(`${source.entry.id}:`)) this.#preparedCache.delete(key);
     }
@@ -304,6 +375,41 @@ export class WebAudioMusicEngine {
     return Object.freeze({ calibrationId, decoded, reused });
   }
 
+  async #prepareAudioResources(resources, { calibrationId = null, onProgress = () => {} } = {}) {
+    if (!resources.length) {
+      onProgress(Object.freeze({
+        phase: "ready", loaded: 0, total: 0, loadedBytes: 0, totalBytes: 0,
+        reused: 0, fetched: 0, decoded: 0, activeFetches: 0, activeDecodes: 0,
+        retries: 0, failedResourceId: null, error: null,
+      }));
+      return new Map();
+    }
+    const result = await prepareResourceClosure({
+      resources,
+      cache: this.#decodedBufferCache,
+      policy: this.#preparationPolicy,
+      onProgress,
+      onAttempt: (event) => this.#diagnostics?.record(`preparation_${event.phase}`, {
+        ...event,
+        calibration_id: calibrationId,
+      }),
+      fetchBytes: (resource, attempt) => this.#fetchBytesOnce(resource.url, resource.sha256, resource.kind, attempt),
+      decodeBytes: (resource, bytes) => this.#decode(bytes, `preload:${calibrationId ?? "package"}:${resource.id}`),
+    });
+    this.#diagnostics?.record("preparation_closure_ready", {
+      calibration_id: calibrationId,
+      loaded: result.progress.loaded,
+      total: result.progress.total,
+      loaded_bytes: result.progress.loadedBytes,
+      total_bytes: result.progress.totalBytes,
+      reused: result.progress.reused,
+      retries: result.progress.retries,
+      fetch_concurrency: this.#preparationPolicy.fetchConcurrency,
+      decode_concurrency: this.#preparationPolicy.decodeConcurrency,
+    });
+    return result.buffers;
+  }
+
   async #buildAstraPrepared(source, bpm, key) {
     const tempoScale = bpm / source.handoff.manualTempo.defaultBpm;
     const scaleKey = tempoScaleKey(tempoScale);
@@ -318,7 +424,9 @@ export class WebAudioMusicEngine {
         decoded_resources_reused: true,
       });
       audioBuffers = new Map();
-      for (const [assetId, buffer] of source.rawBuffers) {
+      for (const assetId of source.activeAssetIds) {
+        const buffer = source.rawBuffers.get(assetId);
+        if (!buffer) throw new Error(`active Astra resource ${assetId} is not decoded`);
         await Promise.resolve();
         audioBuffers.set(assetId, stretchAudioBuffer(this.#context, buffer, tempoScale));
       }
@@ -330,7 +438,7 @@ export class WebAudioMusicEngine {
         stretched_resources: audioBuffers.size,
         pitch_preserved: true,
       });
-    }
+    } else audioBuffers = new Map([...source.activeAssetIds].map((id) => [id, source.rawBuffers.get(id)]));
     const options = Object.freeze({
       tempo: Object.freeze({
         id: "authored-tempo-map",
@@ -982,8 +1090,19 @@ export class WebAudioMusicEngine {
   }
 
   async #fetchBytes(url, expectedSha256, kind) {
-    this.#diagnostics?.record("resource_request_start", { resource_id: url, kind });
-    const response = await this.#fetch(url, { cache: "no-store" });
+    return retryWithTimeout(
+      (attempt) => this.#fetchBytesOnce(url, expectedSha256, kind, attempt),
+      {
+        resource: { id: url },
+        policy: this.#preparationPolicy,
+        onAttempt: (event) => this.#diagnostics?.record(`preparation_${event.phase}`, event),
+      },
+    );
+  }
+
+  async #fetchBytesOnce(url, expectedSha256, kind, { signal = undefined, attempt = 1, maxAttempts = 1 } = {}) {
+    this.#diagnostics?.record("resource_request_start", { resource_id: url, kind, attempt, max_attempts: maxAttempts });
+    const response = await this.#fetch(url, { cache: "no-store", signal });
     if (!response.ok) throw new Error(`failed to load ${url}: HTTP ${response.status}`);
     const bytes = await response.arrayBuffer();
     const actualSha256 = await sha256Hex(bytes, this.#crypto);

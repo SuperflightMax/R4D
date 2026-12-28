@@ -17,11 +17,12 @@ import {
 import {
   buildRev6PerformancePlan,
   createRev6DifficultyCalibration,
-  listRev6RuntimeAssets,
+  listRev6AttemptBaseAssetIds,
   loadRev6DifficultyCollection,
   REV6_DIFFICULTY_COLLECTION_META,
   Rev6DifficultyConflictError,
 } from "./core/rev6-difficulty-package.js?rev=6-difficulty-v003-1";
+import { retryWithTimeout } from "./core/bounded-preparation.js?rev=7-preload-1";
 import { ManualStepRecorder, projectManualStepVisual } from "./core/manual-step.js?rev=3-product-fix-1";
 import { validatePackageCatalog } from "./core/music-package.js";
 import { createAuthoredPerformancePlan, selectNearestVisibleAction } from "./core/performance-events.js";
@@ -95,7 +96,7 @@ const elements = Object.fromEntries(
   [
     "setup-view", "setup-status", "package-select", "tempo-select", "fixed-tempo-field",
     "manual-tempo-input", "manual-tempo-value", "manual-tempo-status", "visual-speed-select",
-    "timbre-select", "release-select", "spatial-fx-input", "start-button", "performance-view",
+    "timbre-select", "release-select", "spatial-fx-input", "start-button", "preparation-retry", "performance-view",
     "performance-title", "performance-meta", "playfield", "notes-layer", "empty-tap-layer",
     "contact-layer", "control-launcher", "control-overlay", "control-shell", "control-pause-kind",
     "control-title", "continue-button", "control-song-name", "control-bpm", "control-bpm-output",
@@ -199,6 +200,7 @@ async function loadCatalog() {
 
 function bindEvents() {
   elements.startButton.addEventListener("click", prepareAndStart);
+  elements.preparationRetry.addEventListener("click", prepareAndStart);
   elements.restartButton.addEventListener("click", restartWithSavedPackageSettings);
   elements.backButton.addEventListener("click", () => showSetup("Выбери произведение и начни новое исполнение."));
   elements.packageSelect.addEventListener("change", () => {
@@ -486,8 +488,10 @@ async function applyDifficultyChanges() {
       await engine.prepareDifficultyAssets({
         calibrationId: delivered.manifest.calibrationId,
         assetBaseUrl: rev6DifficultyDelivery.collectionUrl,
-        assets: listRev6RuntimeAssets(delivered.manifest),
+        assets: built.runtimeAssets,
+        baseAssetIds: listRev6AttemptBaseAssetIds(manifest, built.plan),
         manualBpm: bpm,
+        onProgress: (progress) => renderPreparationProgress(progress, { control: true }),
       });
       const state = { ...applied.bundle.applied, layoutIdentity: built.resolved.identity };
       packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), {
@@ -684,9 +688,14 @@ function prepareUiImages() {
   if (uiImagePreparation) return uiImagePreparation;
   const objectUrls = [];
   uiImagePreparation = Promise.all(UI_IMAGE_ASSETS.map(async (asset) => {
-    const response = await fetch(asset.path, { cache: "no-store" });
-    if (!response.ok) throw new Error(`${asset.path} HTTP ${response.status}`);
-    const blob = await response.blob();
+    const blob = await retryWithTimeout(async ({ signal }) => {
+      const response = await fetch(asset.path, { cache: "no-store", signal });
+      if (!response.ok) throw new Error(`${asset.path} HTTP ${response.status}`);
+      return response.blob();
+    }, {
+      resource: { id: asset.path },
+      onAttempt: (event) => diagnostics.record(`ui_preparation_${event.phase}`, event),
+    });
     const sourceUrl = asset.mode === "object-url" ? URL.createObjectURL(blob) : await blobToDataUrl(blob);
     if (asset.mode === "object-url") objectUrls.push(sourceUrl);
     const image = new Image();
@@ -736,6 +745,7 @@ async function prepareAndStart() {
   });
 
   setPreparationDisabled(true);
+  elements.preparationRetry.hidden = true;
   elements.setupStatus.textContent = "Активируем звук и готовим музыкальный пакет…";
   try {
     const uiPreparation = prepareUiImages();
@@ -745,66 +755,141 @@ async function prepareAndStart() {
       effectsLevel: globalSettings.effectsLevel,
       masterGain: globalSettings.masterGain,
     });
+    difficultyCalibration = readDifficultyCalibration(entry, null);
+    const rev6Candidate = createRev6StartCandidate(entry);
+    const closureKey = rev6Candidate
+      ? `${rev6Candidate.delivered.manifest.calibrationId}:${formatDifficultyValues(rev6Candidate.state.values)}`
+      : `authored:${packageSettings.bpm}`;
     manifest = await engine.preparePackage(entry, {
       tempoId: entry.defaultTempoId,
       manualBpm: packageSettings.bpm,
       timbreId: packageSettings.timbreId,
       releaseId: packageSettings.releaseId,
+    }, {
+      closureKey,
+      onProgress: renderPreparationProgress,
+      resolveAstraClosure(runtimeManifest) {
+        return resolveAstraStartClosure(runtimeManifest, rev6Candidate);
+      },
     });
     difficultyCalibration = readDifficultyCalibration(entry, manifest);
-    await prepareRev6AtStart();
+    commitRev6StartCandidate(rev6Candidate, manifest);
     renderDifficultyBlocks(entry, packageSettings);
     await uiPreparation;
     applyPreparedAudioOptions();
     applyStoredLayout();
     beginPerformance();
   } catch (error) {
-    showSetup(`Не удалось подготовить пакет: ${error.message}`);
+    showSetup(`Не удалось подготовить выбранную попытку: ${error.message}`);
+    elements.preparationRetry.hidden = false;
   } finally {
     setPreparationDisabled(false);
   }
 }
 
-async function prepareRev6AtStart() {
+function createRev6StartCandidate(entry) {
   preparedRev6Build = null;
-  const delivered = rev6DifficultyDelivery?.levels.get(currentEntry.id);
-  if (!delivered || !difficultyCalibration) return;
+  const delivered = rev6DifficultyDelivery?.levels.get(entry.id);
+  if (!delivered || !difficultyCalibration) return null;
   const change = classifyDifficultyChange(packageSettings.difficulty.applied, packageSettings.difficulty.draft);
-  if (change.kind === "none" && packageSettings.difficulty.applied.manualTuning) return;
+  if (change.kind === "none" && packageSettings.difficulty.applied.manualTuning) return null;
   const candidateBundle = change.kind === "none"
     ? packageSettings.difficulty
     : applyDifficultyDraft(packageSettings.difficulty, difficultyCalibration).bundle;
-  const state = candidateBundle.applied;
+  return { delivered, state: candidateBundle.applied, built: null, bpm: null };
+}
+
+function resolveAstraStartClosure(runtimeManifest, candidate) {
+  if (!candidate) {
+    const plan = createAuthoredPerformancePlan(runtimeManifest, {
+      leadBeats: visualLeadBeats(),
+      missWindowBeats: MISS_WINDOW_BEATS,
+    });
+    return {
+      baseAssetIds: listRev6AttemptBaseAssetIds(runtimeManifest, plan),
+      additionalAssets: [],
+      manualBpm: packageSettings.bpm,
+    };
+  }
   const built = buildRev6PerformancePlan({
-    levelManifest: delivered.manifest,
-    runtimeManifest: manifest,
+    levelManifest: candidate.delivered.manifest,
+    runtimeManifest,
     catalogEntry: currentEntry,
-    difficultyState: state,
+    difficultyState: candidate.state,
     leadBeats: visualLeadBeats(),
     missWindowBeats: MISS_WINDOW_BEATS,
   });
-  const bpm = difficultyBpm(currentEntry, delivered.manifest, built.resolved);
+  candidate.built = built;
+  candidate.bpm = difficultyBpm(currentEntry, candidate.delivered.manifest, built.resolved);
+  return {
+    baseAssetIds: listRev6AttemptBaseAssetIds(runtimeManifest, built.plan),
+    additionalAssets: built.runtimeAssets.map((asset) => ({
+      ...asset,
+      baseUrl: rev6DifficultyDelivery.collectionUrl,
+    })),
+    calibrationId: candidate.delivered.manifest.calibrationId,
+    manualBpm: candidate.bpm,
+  };
+}
+
+function commitRev6StartCandidate(candidate, runtimeManifest) {
+  if (!candidate) {
+    preparedRev6Build = null;
+    return;
+  }
+  if (!candidate.built) {
+    candidate.built = buildRev6PerformancePlan({
+      levelManifest: candidate.delivered.manifest,
+      runtimeManifest,
+      catalogEntry: currentEntry,
+      difficultyState: candidate.state,
+      leadBeats: visualLeadBeats(),
+      missWindowBeats: MISS_WINDOW_BEATS,
+    });
+    candidate.bpm = difficultyBpm(currentEntry, candidate.delivered.manifest, candidate.built.resolved);
+  }
+  const state = candidate.state;
+  const built = candidate.built;
   const difficulty = {
     applied: { ...state, layoutIdentity: built.resolved.identity },
     draft: { ...state, layoutIdentity: built.resolved.identity },
   };
-  packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), { bpm, difficulty });
-  await engine.prepareDifficultyAssets({
-    calibrationId: delivered.manifest.calibrationId,
-    assetBaseUrl: rev6DifficultyDelivery.collectionUrl,
-    assets: listRev6RuntimeAssets(delivered.manifest),
-    manualBpm: bpm,
+  packageSettings = settingsStore.updatePackage(currentEntry.id, defaultPackageSettings(currentEntry), {
+    bpm: candidate.bpm,
+    difficulty,
   });
   preparedRev6Build = built;
   diagnostics.record("difficulty_configuration_prepared", {
-    calibration_id: delivered.manifest.calibrationId,
+    calibration_id: candidate.delivered.manifest.calibrationId,
     identity: built.resolved.identity,
     values: built.resolved.values,
     facts: built.facts,
-    bpm,
+    bpm: candidate.bpm,
+    closure_assets: built.runtimeAssets.length,
+    closure_bytes: built.runtimeAssets.reduce((sum, asset) => sum + asset.bytes, 0),
     pitch_preserved: true,
     playback_rate: 1,
   });
+}
+
+function renderPreparationProgress(progress, { control = false } = {}) {
+  const loaded = Number(progress.loaded ?? 0);
+  const total = Number(progress.total ?? 0);
+  const bytes = `${formatBytes(progress.loadedBytes ?? 0)} / ${formatBytes(progress.totalBytes ?? 0)}`;
+  const retries = progress.retries ? ` · повторов ${progress.retries}` : "";
+  const activity = progress.phase === "ready"
+    ? "Звук готов"
+    : progress.phase === "error"
+      ? "Подготовка остановлена"
+      : `Готовим звук ${loaded}/${total}`;
+  const message = `${activity} · ${bytes}${retries}`;
+  elements.setupStatus.textContent = message;
+  if (control) showControlFeedback(message);
+}
+
+function formatBytes(bytes) {
+  if (bytes < 1024 * 1024) return `${Math.ceil(bytes / 1024)} КБ`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} МБ`;
 }
 
 function difficultyBpm(entry, levelManifest, resolved) {
@@ -1990,6 +2075,7 @@ function selectedCatalogEntry() {
 
 function setPreparationDisabled(disabled) {
   elements.startButton.disabled = disabled;
+  elements.preparationRetry.disabled = disabled;
   elements.restartButton.disabled = disabled;
 }
 
