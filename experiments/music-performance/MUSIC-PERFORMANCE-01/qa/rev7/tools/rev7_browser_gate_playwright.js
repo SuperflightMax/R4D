@@ -1,6 +1,7 @@
 async (page) => {
   const fs = process.getBuiltinModule("fs/promises");
   const scenario = process.env.QA_SCENARIO || "cold";
+  const publicEntryOnly = scenario === "public-entry-only";
   const profile = process.env.QA_PROFILE || "320x700";
   const [width, height] = profile.split("x").map(Number);
   const output = process.env.QA_OUTPUT;
@@ -29,6 +30,24 @@ async (page) => {
   await page.addInitScript({ path: probePath });
   await page.setViewportSize({ width, height });
   const context = page.context();
+  const blockedPublicRequests = [];
+  if (publicEntryOnly) {
+    const manifest = JSON.parse(await fs.readFile(process.env.QA_PUBLIC_MANIFEST, "utf8"));
+    const allowedMime = /^(text\/(html|css|javascript)|application\/(javascript|json)|image\/png)$/;
+    const allowed = new Set(manifest.files.filter((row) => allowedMime.test(row.mime)).map((row) => row.path));
+    if (target.protocol !== "https:" || target.pathname !== "/review/r4d/music-performance-01/v011/" || target.hostname !== "superflight.space") {
+      throw new Error("Public entry mode requires the exact v011 HTTPS origin and route");
+    }
+    await context.route("**/*", async (route) => {
+      const url = new URL(route.request().url());
+      const relative = url.pathname === target.pathname ? "index.html" : url.pathname.slice(target.pathname.length);
+      if (url.origin === target.origin && url.pathname.startsWith(target.pathname) && allowed.has(relative) && route.request().resourceType() !== "media") {
+        return route.continue();
+      }
+      blockedPublicRequests.push({ url: url.origin + url.pathname, type: route.request().resourceType() });
+      await route.abort("blockedbyclient");
+    });
+  }
   const cdp = await context.newCDPSession(page);
   const network = { encoded_bytes: 0, loading_finished: [], loading_failed: [], responses: [] };
   cdp.on("Network.loadingFinished", (event) => {
@@ -442,6 +461,19 @@ async (page) => {
       "The candidate is served from immutable local staging; public HTTPS QA is a separate gate.",
     ],
   };
+  if (publicEntryOnly) {
+    result.identity = {
+      product_commit: "b6cea1a2f7220f5dbc893c4c7c5cce9b663c14df",
+      release_commit: "d209adbe48c875ce5af56533aacd5e84f8ec09de",
+      public_tree: "13a24fc7b512366087cd89681132b64584abfce90cf0dc44d0bf4c18211f2dc1",
+      kind: "public-v011-entry-only",
+    };
+    result.limitations = [
+      "Public HTTPS setup only. Start was not activated; only allowlisted non-media requests may exit the browser.",
+      "Closure, PCM, gameplay and post-input network/decode are NOT_RUN. No physical device or acoustic evidence.",
+    ];
+    result.blocked_public_requests = blockedPublicRequests;
+  }
 
   try {
     const opened = await openSetup();
@@ -451,7 +483,19 @@ async (page) => {
     const geometry = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }));
     result.setup = { ...opened, default_package: defaultPackage, initial, applied_777: applied777, geometry };
 
-    if (scenario === "all-nine" || scenario === "one-song") {
+    if (publicEntryOnly) {
+      const reach = await naturallyReach("#start-button");
+      const changed777 = await difficultyState("setup");
+      result.setup.entry = { reach, selected_777_after_swipe: changed777, start_activated: false };
+      result.assertions = {
+        exact_https_entry: new URL(page.url()).origin === target.origin && new URL(page.url()).pathname === target.pathname,
+        nine_distinct_packages_shchedryk_default: new Set(opened.options).size === 9 && defaultPackage === "r4d-music-shchedryk-industrial-rev5-01",
+        setup_draft_only_linked_777: changed777.linked && Object.values(changed777.values).every((value) => value === 7),
+        natural_start_reach_no_horizontal_overflow: reach.visible && reach.box.width >= 44 && reach.box.height >= 44 && geometry.scrollWidth === geometry.clientWidth,
+        no_unexpected_setup_traffic: blockedPublicRequests.every((request) => request.url === `${target.origin}/favicon.ico`),
+        no_setup_http_or_page_errors: errors.http.length === 0 && errors.page.length === 0 && errors.console.every((item) => blockedPublicRequests.some((request) => request.url === `${target.origin}/favicon.ico`) && /ERR_BLOCKED_BY_CLIENT/.test(item)) && errors.request.every((item) => item.url === `${target.origin}/favicon.ico` && /ERR_BLOCKED_BY_CLIENT/.test(item.error)),
+      };
+    } else if (scenario === "all-nine" || scenario === "one-song") {
       const trustedTouch = (events) => events?.some((event) => event.event === "pointerdown" && event.trusted && event.pointer_type === "touch");
       if (scenario === "one-song" && !opened.options.includes(onlySong)) throw new Error("QA_SONG_ID must identify a catalog entry");
       result.all_nine = [];
@@ -537,7 +581,7 @@ async (page) => {
       }
     }
     result.verdict = Object.values(result.assertions).every(Boolean)
-      ? (expectedKind === "control" ? "CONTROL_OBSERVATION_PASS" : "SCENARIO_PASS")
+      ? (publicEntryOnly ? "PUBLIC_ENTRY_ONLY_PASS" : expectedKind === "control" ? "CONTROL_OBSERVATION_PASS" : "SCENARIO_PASS")
       : "SCENARIO_FAIL";
   } catch (error) {
     result.error = String(error?.stack || error);
